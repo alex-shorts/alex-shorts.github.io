@@ -6,6 +6,7 @@ import {
   parseSTL, printable, rememberSTL, setFont,
 } from "./geom.js";
 import { mountComments } from "./comments.js";
+import { startTest } from "./physics.js";
 import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js";
 
 const COLORS = ["#2f6fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227", "#3aa0b8", "#d06aa0"];
@@ -65,6 +66,8 @@ export async function showEditor(app, hash) {
   const meshMap = new Map();
   let measureOn = false;
   const measurePts = [];
+  let testSession = null;
+  const clock = new THREE.Clock();
 
   app.innerHTML = `
     <div class="desk">
@@ -89,6 +92,8 @@ export async function showEditor(app, hash) {
           </label>
           <button type="button" id="btn-measure">Measure</button>
           <button type="button" id="btn-fit">Fit</button>
+          <button type="button" id="btn-test">Test</button>
+          <button type="button" id="btn-test-reset" hidden>Reset</button>
           <button type="button" id="view-top">Top</button>
           <button type="button" id="view-front">Front</button>
           <button type="button" id="view-side">Side</button>
@@ -105,6 +110,7 @@ export async function showEditor(app, hash) {
         <div class="banner" id="bed-warning" hidden>This sticks off the X2D bed (256 × 256 × 261 mm).</div>
         <div class="banner" id="hole-hint" hidden style="top:96px">Holes cut the solid when you group them together.</div>
         <div class="floater" id="live-size">Nothing selected</div>
+        <div class="banner" id="test-hint" hidden>Test is on. Drag a part to pull it. Let go and it keeps moving.</div>
         <div class="bed-tag">X2D bed · 256 × 256 mm</div>
         <div id="measure-label" class="measure-label" hidden></div>
         <div id="comment-drawer" class="panel" hidden style="position:absolute;top:58px;right:8px;width:min(380px,calc(100% - 16px));max-height:calc(100% - 70px);z-index:6;border-radius:14px;box-shadow:var(--shadow)"></div>
@@ -216,6 +222,7 @@ export async function showEditor(app, hash) {
   }
 
   function commit(fn) {
+    if (testSession) stopTest();
     undoStack.push(JSON.stringify(stripDoc(doc)));
     if (undoStack.length > 60) undoStack.shift();
     redoStack.length = 0;
@@ -815,6 +822,7 @@ export async function showEditor(app, hash) {
   }
 
   function undo() {
+    if (testSession) stopTest();
     if (!undoStack.length) return;
     redoStack.push(JSON.stringify(stripDoc(doc)));
     const prev = JSON.parse(undoStack.pop());
@@ -825,6 +833,7 @@ export async function showEditor(app, hash) {
     afterChange();
   }
   function redo() {
+    if (testSession) stopTest();
     if (!redoStack.length) return;
     undoStack.push(JSON.stringify(stripDoc(doc)));
     const next = JSON.parse(redoStack.pop());
@@ -854,6 +863,8 @@ export async function showEditor(app, hash) {
   document.getElementById("redo").onclick = redo;
   document.getElementById("snap").onchange = (e) => { doc.snap = Number(e.target.value); persist(); };
   document.getElementById("btn-fit").onclick = () => viewFrom("fit");
+  document.getElementById("btn-test").onclick = () => { if (testSession) stopTest(); else beginTest(); };
+  document.getElementById("btn-test-reset").onclick = () => testSession?.restore();
   document.getElementById("view-top").onclick = () => viewFrom("top");
   document.getElementById("view-front").onclick = () => viewFrom("front");
   document.getElementById("view-side").onclick = () => viewFrom("side");
@@ -943,9 +954,67 @@ export async function showEditor(app, hash) {
     return raycaster.ray.intersectPlane(used, hit) ? hit : null;
   }
 
+  async function beginTest() {
+    const anySlide = doc.shapes.some((s) => s.slide);
+    const meshes = [...meshMap.entries()]
+      .filter(([, m]) => m.userData.role !== "hole" && m.visible)
+      .map(([id, mesh]) => {
+        const shape = shapeById(id);
+        return { mesh, slide: shape?.slide || null, fixed: anySlide ? !shape?.slide : false };
+      });
+    if (!meshes.length) {
+      toast("Add a solid part first. Holes are not physical until they are grouped.");
+      return;
+    }
+    document.getElementById("btn-test").textContent = "Starting…";
+    try {
+      testSession = await startTest(meshes);
+    } catch (err) {
+      toast(err.message || "The physics test could not start.");
+      document.getElementById("btn-test").textContent = "Test";
+      return;
+    }
+    for (const mesh of meshMap.values()) {
+      const gizmo = mesh.getObjectByName("gizmo");
+      const wire = mesh.getObjectByName("select-box");
+      if (gizmo) gizmo.visible = false;
+      if (wire) wire.visible = false;
+    }
+    document.getElementById("btn-test").textContent = "Stop test";
+    document.getElementById("btn-test").classList.add("primary");
+    document.getElementById("btn-test-reset").hidden = false;
+    document.getElementById("test-hint").hidden = false;
+    clock.getDelta();
+  }
+
+  function stopTest() {
+    if (!testSession) return;
+    testSession.restore();
+    testSession.free();
+    testSession = null;
+    document.getElementById("btn-test").textContent = "Test";
+    document.getElementById("btn-test").classList.remove("primary");
+    document.getElementById("btn-test-reset").hidden = true;
+    document.getElementById("test-hint").hidden = true;
+    refreshSelectionPaint();
+  }
+
   renderer.domElement.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     pointerRay(e);
+    if (testSession) {
+      const hit = raycaster.intersectObjects(
+        [...meshMap.values()].filter((m) => m.userData.role !== "hole"),
+        false
+      )[0];
+      if (hit && testSession.begin(hit.object, hit.point, raycaster)) {
+        controls.enabled = false;
+        gesture = { kind: "physics" };
+        renderer.domElement.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+      return;
+    }
     const shape = single();
     const mesh = shape && meshMap.get(shape.id);
     const gizmo = mesh && mesh.getObjectByName("gizmo");
@@ -1026,6 +1095,11 @@ export async function showEditor(app, hash) {
   }, true);
 
   renderer.domElement.addEventListener("pointermove", (e) => {
+    if (gesture?.kind === "physics") {
+      pointerRay(e);
+      testSession?.move(raycaster);
+      return;
+    }
     if (!gesture || gesture.kind === "measure") return;
     pointerRay(e);
     const shape = shapeById(gesture.shapeId);
@@ -1042,8 +1116,17 @@ export async function showEditor(app, hash) {
       }
       gesture.ids.forEach((id, i) => {
         const s = shapeById(id);
-        s.pos[0] = snap(gesture.origins[i][0] + dx);
-        s.pos[1] = snap(gesture.origins[i][1] + dy);
+        if (s.slide) {
+          const axis = new THREE.Vector3(...s.slide.axis).normalize();
+          const home = new THREE.Vector3(...s.slide.home);
+          const proposed = new THREE.Vector3(gesture.origins[i][0] + dx, gesture.origins[i][1] + dy, gesture.origins[i][2]);
+          const travel = Math.max(0, Math.min(s.slide.travel, proposed.clone().sub(home).dot(axis)));
+          const next = home.clone().addScaledVector(axis, travel);
+          s.pos = [next.x, next.y, next.z];
+        } else {
+          s.pos[0] = snap(gesture.origins[i][0] + dx);
+          s.pos[1] = snap(gesture.origins[i][1] + dy);
+        }
         syncShape(s, false);
       });
       pokeReadout();
@@ -1090,10 +1173,11 @@ export async function showEditor(app, hash) {
   });
 
   const endGesture = () => {
-    if (gesture && gesture.moved) persist();
+    if (gesture?.kind === "physics") testSession?.end();
+    else if (gesture && gesture.moved) persist();
     gesture = null;
     controls.enabled = true;
-    refreshInspector();
+    if (!testSession) refreshInspector();
   };
   renderer.domElement.addEventListener("pointerup", endGesture);
   renderer.domElement.addEventListener("pointercancel", endGesture);
@@ -1128,6 +1212,7 @@ export async function showEditor(app, hash) {
 
   function animate() {
     frame = requestAnimationFrame(animate);
+    if (testSession) testSession.step(clock.getDelta());
     controls.update();
     const distScale = camera.position.distanceTo(controls.target);
     for (const mesh of meshMap.values()) {
@@ -1158,10 +1243,23 @@ export async function showEditor(app, hash) {
   window.modelDesk = {
     getDoc: () => doc,
     getSelection: () => selection.slice(),
+    getPose: () => [...meshMap.entries()].map(([id, mesh]) => ({
+      id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z,
+    })),
+    project: (index) => {
+      const mesh = [...meshMap.values()][index];
+      if (!mesh) return null;
+      const v = mesh.position.clone().project(camera);
+      return { x: v.x * 0.5 + 0.5, y: -v.y * 0.5 + 0.5 };
+    },
   };
 
   return {
     destroy() {
+      if (testSession) {
+        testSession.free();
+        testSession = null;
+      }
       cancelAnimationFrame(frame);
       removeEventListener("keydown", onKey);
       removeEventListener("resize", resize);
@@ -1186,12 +1284,13 @@ async function docFromProject(id) {
     rememberSTL(key, parsed.positions, parsed.indices);
     const euler = new THREE.Euler(part.rot[0] || 0, part.rot[1] || 0, part.rot[2] || 0, "XYZ");
     const center = new THREE.Vector3(...parsed.center).applyEuler(euler);
+    const pos = [part.pos[0] + center.x, part.pos[1] + center.y, part.pos[2] + center.z];
     doc.shapes.push({
       id: uid(), type: "stl", name: part.name, role: "solid", color: part.color,
       stlKey: key, url: `${id}/${part.file}`,
-      pos: [part.pos[0] + center.x, part.pos[1] + center.y, part.pos[2] + center.z],
-      rot: (part.rot || [0, 0, 0]).map((r) => r * 180 / Math.PI),
+      pos, rot: (part.rot || [0, 0, 0]).map((r) => r * 180 / Math.PI),
       size: [1, 1, 1], mirror: [1, 1, 1],
+      slide: part.move ? { axis: part.move.axis, travel: part.move.travel, home: pos } : undefined,
     });
   }
   return doc;

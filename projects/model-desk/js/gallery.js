@@ -12,7 +12,7 @@ export async function showGallery(app) {
   app.innerHTML = `
     <div class="page">
       <h1>Model Desk</h1>
-      <p class="lede">Design a print for the Bambu Lab X2D, look at a project, and leave a note. No logins. Each laptop keeps its own shapes until you export them or send a comment.</p>
+      <p class="lede">Design a print for the Bambu Lab X2D, pull the parts to see if they move, and leave a note. No logins. Each laptop keeps its own shapes until you export them or send a comment.</p>
       <div class="row" style="margin-bottom:1rem">
         <a class="btn primary" href="#/edit" id="new-design">New shape</a>
       </div>
