@@ -1,0 +1,239 @@
+{
+  "id": "katana-dagger",
+  "name": "Mini tanto",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "strength": "lean",
+  "source": "katana-dagger.scad",
+  "previewPart": 9,
+  "summary": "Mini telescoping tanto. Four blades draw out along one arc and collapse inside a round handle.",
+  "updated": "2026-11-30",
+  "camera": {
+    "target": [
+      40,
+      0,
+      250
+    ],
+    "span": [
+      340,
+      560,
+      620
+    ],
+    "lift": 16
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "Handle",
+      "part": 0,
+      "stlName": "handle",
+      "file": "stl/handle v1.stl",
+      "color": "#4d5966",
+      "pos": [
+        0.0176,
+        0,
+        6.5
+      ],
+      "rot": [
+        0,
+        0.005417,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "blade",
+      "name": "Outer blade",
+      "part": 1,
+      "stlName": "outer blade",
+      "file": "stl/outer blade v1.stl",
+      "color": "#9aa6b2",
+      "pos": [
+        5.797,
+        0,
+        117.8099
+      ],
+      "rot": [
+        0,
+        0.098333,
+        0
+      ],
+      "explode": [
+        14,
+        0,
+        30
+      ]
+    },
+    {
+      "id": "blade2",
+      "name": "Blade 2",
+      "part": 2,
+      "stlName": "blade 2",
+      "file": "stl/blade 2 v1.stl",
+      "color": "#b9c4ce",
+      "pos": [
+        18.9426,
+        0,
+        212.3754
+      ],
+      "rot": [
+        0,
+        0.177917,
+        0
+      ],
+      "explode": [
+        28,
+        0,
+        80
+      ]
+    },
+    {
+      "id": "blade3",
+      "name": "Blade 3",
+      "part": 3,
+      "stlName": "blade 3",
+      "file": "stl/blade 3 v1.stl",
+      "color": "#d3dbe2",
+      "pos": [
+        39.5644,
+        0,
+        305.5965
+      ],
+      "rot": [
+        0,
+        0.2575,
+        0
+      ],
+      "explode": [
+        42,
+        0,
+        140
+      ]
+    },
+    {
+      "id": "tip",
+      "name": "Tip",
+      "part": 4,
+      "stlName": "tip",
+      "file": "stl/tip v1.stl",
+      "color": "#e7edf2",
+      "pos": [
+        67.532,
+        0,
+        396.8832
+      ],
+      "rot": [
+        0,
+        0.337083,
+        0
+      ],
+      "explode": [
+        56,
+        0,
+        210
+      ]
+    },
+    {
+      "id": "cap",
+      "name": "Pommel cap",
+      "part": 5,
+      "stlName": "pommel cap",
+      "file": "stl/pommel cap v1.stl",
+      "color": "#2a3036",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        -48
+      ]
+    }
+  ],
+  "plates": [],
+  "renders": [
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "note": "Imported from 3d-print/lines/katana-dagger. Each part prints on its base."
+    }
+  ],
+  "dims": [
+    {
+      "a": [
+        -48,
+        0,
+        0
+      ],
+      "b": [
+        -48,
+        0,
+        507.96
+      ],
+      "tick": [
+        1,
+        0,
+        0
+      ],
+      "text": "Height 508 mm"
+    },
+    {
+      "a": [
+        0,
+        26,
+        507.96
+      ],
+      "b": [
+        112.81,
+        26,
+        507.96
+      ],
+      "tick": [
+        0,
+        1,
+        0
+      ],
+      "text": "Curve 113 mm"
+    },
+    {
+      "a": [
+        -31,
+        -28,
+        40
+      ],
+      "b": [
+        31,
+        -28,
+        40
+      ],
+      "tick": [
+        0,
+        1,
+        0
+      ],
+      "text": "Grip 62 mm"
+    }
+  ],
+  "generatedAt": "2026-11-30"
+}

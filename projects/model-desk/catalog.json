@@ -10,9 +10,37 @@
     {
       "id": "web-fidget",
       "name": "Web fidget",
-      "summary": "Pull the hub and six arms splay together. Let go and the speed stays in the parts.",
+      "summary": "Twelve star rings on a center handle. Pull the handle and each ring rises until it stops on the next lip.",
+      "version": 2,
+      "thumb": "web-fidget/renders/assembled.png"
+    },
+    {
+      "id": "katana-dagger",
+      "name": "Mini tanto",
+      "summary": "Four blades draw out along one arc and collapse inside a round handle.",
       "version": 1,
-      "thumb": "web-fidget/thumb.png"
+      "thumb": "katana-dagger/renders/assembled.png"
+    },
+    {
+      "id": "crayon-case",
+      "name": "Crayon Case",
+      "summary": "Snap case for a Crayola 24-count box, with one maze wrapping the closed case.",
+      "version": 1,
+      "thumb": "crayon-case/renders/assembled.png"
+    },
+    {
+      "id": "basketball-earrings",
+      "name": "Basketball Earrings",
+      "summary": "A pair of hollow basketball earrings. Orange spiral ribs and black seams.",
+      "version": 1,
+      "thumb": "basketball-earrings/renders/assembled.png"
+    },
+    {
+      "id": "airless-basketball-earings",
+      "name": "Airless Basketball Earings",
+      "summary": "A pair of airless basketball earrings. Orange hex shells, black seams, and a HEAT wordmark.",
+      "version": 1,
+      "thumb": "airless-basketball-earings/renders/assembled.png"
     }
   ]
 }
