@@ -1,0 +1,282 @@
+{
+  "id": "charging-station",
+  "name": "Charging Station",
+  "version": 15,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "strength": "lean",
+  "source": "station.scad",
+  "layout": "layout.json",
+  "previewPart": 9,
+  "summary": "A 250 \u00d7 152.4 mm station for a tablet and phones. Lid drops in. Two drawers print in place in the fluted wall.",
+  "updated": "2026-11-29",
+  "parts": [
+    {
+      "id": "base",
+      "name": "Base",
+      "part": 0,
+      "stlName": "base",
+      "file": "stl/base v15.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "part": 1,
+      "stlName": "lid",
+      "file": "stl/lid v15.stl",
+      "color": "#f0a030",
+      "pos": [
+        4.8,
+        4.8,
+        42.6
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "small",
+      "name": "Small divider",
+      "part": 2,
+      "stlName": "small divider",
+      "file": "stl/small divider v15.stl",
+      "color": "#d05a5a",
+      "pos": [
+        9.1,
+        50.7,
+        44.6
+      ],
+      "rot": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        150
+      ]
+    },
+    {
+      "id": "mid",
+      "name": "3.5\" divider",
+      "part": 4,
+      "stlName": "divider 3.5in",
+      "file": "stl/divider 3.5in v15.stl",
+      "color": "#8a6fd0",
+      "pos": [
+        9.1,
+        91.6,
+        44.6
+      ],
+      "rot": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        170
+      ]
+    },
+    {
+      "id": "short",
+      "name": "3\" divider",
+      "part": 3,
+      "stlName": "divider 3in",
+      "file": "stl/divider 3in v15.stl",
+      "color": "#3aa36b",
+      "pos": [
+        9.1,
+        132.5,
+        44.6
+      ],
+      "rot": [
+        1.5707963267948966,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        190
+      ]
+    },
+    {
+      "id": "drawerL",
+      "name": "Drawer left",
+      "part": 5,
+      "stlName": "drawer left",
+      "file": "stl/drawer left v15.stl",
+      "color": "#4a8ad0",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        -70,
+        0
+      ],
+      "move": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "travel": 52
+      }
+    },
+    {
+      "id": "drawerR",
+      "name": "Drawer right",
+      "part": 6,
+      "stlName": "drawer right",
+      "file": "stl/drawer right v15.stl",
+      "color": "#4a8ad0",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        -70,
+        0
+      ],
+      "move": {
+        "axis": [
+          0,
+          -1,
+          0
+        ],
+        "travel": 52
+      }
+    }
+  ],
+  "plates": [
+    "plates/plate 1 - base.3mf",
+    "plates/plate 2 - drawers.3mf",
+    "plates/plate 3 - lid + 3in divider.3mf",
+    "plates/plate 4 - 4.5in + 3.5in dividers.3mf"
+  ],
+  "renders": [
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "history": [
+    {
+      "version": 15,
+      "date": "2026-11-29",
+      "note": "Seeded from Alex's working model. Mating sizes still match the printed v13 base."
+    }
+  ],
+  "dims": [
+    {
+      "a": [
+        0,
+        -32,
+        0
+      ],
+      "b": [
+        250,
+        -32,
+        0
+      ],
+      "text": "Length 250 mm"
+    },
+    {
+      "a": [
+        275,
+        0,
+        0
+      ],
+      "b": [
+        275,
+        152.4,
+        0
+      ],
+      "text": "Depth 152.4 mm"
+    },
+    {
+      "a": [
+        -18,
+        0,
+        0
+      ],
+      "b": [
+        -18,
+        0,
+        61.6
+      ],
+      "text": "Backrest 61.6 mm"
+    },
+    {
+      "a": [
+        268,
+        152.4,
+        0
+      ],
+      "b": [
+        268,
+        152.4,
+        49.6
+      ],
+      "text": "Wall / lid 49.6 mm"
+    },
+    {
+      "a": [
+        210,
+        110,
+        4.5
+      ],
+      "b": [
+        210,
+        110,
+        42.6
+      ],
+      "text": "Cavity 38.1 mm"
+    }
+  ],
+  "generatedAt": "2026-11-30"
+}

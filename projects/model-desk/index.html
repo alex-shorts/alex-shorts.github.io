@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Desk</title>
+  <meta name="description" content="Design 3D prints for a Bambu Lab X2D, then leave a note. No logins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/desk.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">Model Desk</a>
+    <nav>
+      <a href="#/" data-nav="home">Designs</a>
+      <a href="#/edit" data-nav="edit">Editor</a>
+      <a href="../../">All projects</a>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

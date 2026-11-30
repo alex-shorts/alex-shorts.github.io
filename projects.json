@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "model-desk",
+      "name": "Model Desk",
+      "desc": "Design 3D prints for the Bambu X2D, then leave a note. No logins.",
+      "href": "projects/model-desk/",
+      "image": "projects/model-desk/charging-station/renders/assembled.png",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-11-30"
+    },
+    {
       "id": "home-school-for-college-credit",
       "name": "Home School For College Credit",
       "desc": "Eight years of skill against six years of school. Time first.",

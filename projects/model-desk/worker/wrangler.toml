@@ -1,0 +1,10 @@
+name = "model-desk-doorbell"
+main = "src/index.js"
+compatibility_date = "2024-12-01"
+
+# Do not put secrets in this file.
+# After `npx wrangler login` from this directory:
+#   npx wrangler secret put MODEL_DESK_WEBHOOK_URL
+#   npx wrangler secret put MODEL_DESK_WEBHOOK_SECRET
+# Then deploy with: npx wrangler deploy
+# Paste the workers.dev URL into ../config.json as workerUrl.

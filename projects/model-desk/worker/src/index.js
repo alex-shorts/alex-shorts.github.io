@@ -1,0 +1,138 @@
+/**
+ * Model Desk doorbell.
+ * Accepts a comment from the desk and forwards it to MODEL_DESK_WEBHOOK_URL.
+ * Secrets stay in the Worker environment. Nothing in this file is a secret.
+ */
+
+const PAGE_ORIGIN = "https://alex-shorts.github.io";
+const MAX_BODY = 1_200_000;
+const MAX_IMAGE = 1_000_000;
+const MAX_DESIGN = 800_000;
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = 8;
+const hits = new Map();
+
+function originAllowed(origin) {
+  if (!origin) return false;
+  if (origin === PAGE_ORIGIN) return true;
+  try {
+    const url = new URL(origin);
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    return local && (url.protocol === "http:" || url.protocol === "https:");
+  } catch {
+    return false;
+  }
+}
+
+function cors(origin) {
+  if (!originAllowed(origin)) return { Vary: "Origin" };
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function json(status, body, origin) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", ...cors(origin) },
+  });
+}
+
+function limited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  return false;
+}
+
+function bad(value, pattern) {
+  return typeof value !== "string" || !pattern.test(value);
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    if (request.method === "OPTIONS") {
+      if (!originAllowed(origin)) return json(403, { error: "Origin not allowed" }, "");
+      return new Response(null, { status: 204, headers: cors(origin) });
+    }
+    if (request.method !== "POST") return json(405, { error: "POST a comment" }, origin);
+    if (!originAllowed(origin)) return json(403, { error: "Origin not allowed" }, "");
+
+    const ip = request.headers.get("CF-Connecting-IP") || request.headers.get("X-Forwarded-For") || "local";
+    if (limited(ip.split(",")[0].trim())) return json(429, { error: "Too many notes from this network. Wait a minute." }, origin);
+
+    const declared = Number(request.headers.get("content-length") || 0);
+    if (declared > MAX_BODY) return json(413, { error: "Comment is too large" }, origin);
+    const text = await request.text();
+    if (text.length > MAX_BODY) return json(413, { error: "Comment is too large" }, origin);
+
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      return json(400, { error: "Body must be JSON" }, origin);
+    }
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      return json(400, { error: "Body must be a JSON object" }, origin);
+    }
+
+    const project = String(data.project || "").trim();
+    const comment = String(data.comment || "").trim();
+    if (bad(project, /^[\w .-]{1,80}$/) || bad(comment, /^[\s\S]{1,4000}$/)) {
+      return json(400, { error: "Need a project name and a comment" }, origin);
+    }
+    let author = "";
+    if (data.author != null && String(data.author).trim()) {
+      author = String(data.author).trim();
+      if (author.length > 80) return json(400, { error: "Name is too long" }, origin);
+    }
+    let image = null;
+    if (data.image != null && data.image !== "") {
+      image = String(data.image);
+      if (!/^data:image\/(png|jpeg|jpg|webp);base64,[a-z0-9+/=\s]+$/i.test(image) || image.length > MAX_IMAGE) {
+        return json(400, { error: "Picture must be a small PNG or JPEG data URL" }, origin);
+      }
+    }
+    let design = null;
+    if (data.design != null) {
+      if (typeof data.design !== "object" || Array.isArray(data.design)) {
+        return json(400, { error: "Design must be a JSON object" }, origin);
+      }
+      const encoded = JSON.stringify(data.design);
+      if (encoded.length > MAX_DESIGN) return json(413, { error: "Design JSON is too large" }, origin);
+      design = data.design;
+    }
+
+    const url = env.MODEL_DESK_WEBHOOK_URL;
+    const secret = env.MODEL_DESK_WEBHOOK_SECRET;
+    if (!url || !secret) return json(500, { error: "Webhook is not configured" }, origin);
+
+    const forward = await fetch(url, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${secret}`,
+      },
+      body: JSON.stringify({
+        project,
+        comment,
+        author,
+        image,
+        design,
+        receivedAt: new Date().toISOString(),
+      }),
+    });
+    if (!forward.ok) return json(502, { error: "Webhook rejected the comment" }, origin);
+    return json(200, { ok: true, message: "Sent, Builder Bob is on it" }, origin);
+  },
+};

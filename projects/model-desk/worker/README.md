@@ -1,0 +1,37 @@
+# model-desk-doorbell
+
+Cloudflare Worker that takes a comment from Model Desk and forwards it. The page does not store the webhook URL or the bearer token.
+
+The Worker accepts `POST` JSON:
+
+```json
+{
+  "project": "charging-station",
+  "comment": "The left drawer sticks",
+  "author": "Alex",
+  "image": "data:image/jpeg;base64,...",
+  "design": { "shapes": [] }
+}
+```
+
+`author`, `image`, and `design` are optional. The body must stay under about 1.2 MB. Browsers may call it from `https://alex-shorts.github.io` and from localhost. It forwards the same fields plus `receivedAt` to `MODEL_DESK_WEBHOOK_URL` with `Authorization: Bearer <MODEL_DESK_WEBHOOK_SECRET>`.
+
+## Deploy
+
+Do this from `projects/model-desk/worker` on a machine where you want the live bell. This repo does not deploy it.
+
+1. Install Wrangler if you do not have it: `npm install --global wrangler` (or use `npx wrangler`).
+2. `npx wrangler login`
+3. `npx wrangler secret put MODEL_DESK_WEBHOOK_URL`  
+   Paste the full URL that should receive the JSON (the automation that wakes an agent).
+4. `npx wrangler secret put MODEL_DESK_WEBHOOK_SECRET`  
+   Paste a long random string. The same value has to be what the receiver expects. It never goes in git.
+5. `npx wrangler deploy`  
+   Wrangler prints a URL like `https://model-desk-doorbell.<account>.workers.dev`.
+6. Put that URL in `projects/model-desk/config.json` as `workerUrl`, replacing `https://model-desk-doorbell.example.workers.dev`, and push.
+
+Until step 6, the comment button shows that the bell did not answer.
+
+## Local check
+
+`node test.mjs` from this folder starts a fake webhook and checks CORS, validation, and the forwarded bearer token. No Cloudflare account required.
