@@ -1,9 +1,6 @@
-import { showEditor } from "./editor.js";
-import { showGallery } from "./gallery.js";
-import { showViewer } from "./viewer.js";
-
 const app = document.getElementById("app");
 let current = null;
+const v = "7";
 
 function highlight(hash) {
   document.querySelectorAll("[data-nav]").forEach((a) => {
@@ -19,14 +16,21 @@ async function render() {
   highlight(hash);
   if (current?.destroy) current.destroy();
   current = null;
-  app.innerHTML = "";
+  app.innerHTML = `<p class="page">Loading the desk…</p>`;
   try {
-    if (hash.startsWith("#/edit")) current = await showEditor(app, hash);
-    else if (hash.startsWith("#/p/")) current = await showViewer(app, hash.slice(4));
-    else current = await showGallery(app);
+    if (hash.startsWith("#/edit")) {
+      const { showEditor } = await import(`./editor.js?v=${v}`);
+      current = await showEditor(app, hash);
+    } else if (hash.startsWith("#/p/")) {
+      const { showViewer } = await import(`./viewer.js?v=${v}`);
+      current = await showViewer(app, hash.slice(4));
+    } else {
+      const { showGallery } = await import(`./gallery.js?v=${v}`);
+      current = await showGallery(app);
+    }
   } catch (err) {
     console.error(err);
-    app.innerHTML = `<p class="page">Something went wrong: ${String(err.message || err)}</p>`;
+    app.innerHTML = `<p class="page">The desk did not start. ${String(err.message || err)}</p>`;
   }
 }
 
