@@ -3,7 +3,6 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { mountComments } from "./comments.js";
 import { startTest } from "./physics.js";
-import { createCrayonFlex } from "./pla-flex.js";
 import { createWebFidget } from "./web-fidget.js";
 
 export async function showViewer(app, id) {
@@ -52,10 +51,11 @@ export async function showViewer(app, id) {
     </div>`;
 
   const toggles = document.getElementById("part-toggles");
-  toggles.innerHTML = man.parts.map((p) => `
+  const parts = man.parts || [];
+  toggles.innerHTML = parts.map((p) => `
     <label class="check"><input type="checkbox" data-part="${p.id}" checked> ${escapeHtml(p.name)}</label>`).join("");
   document.getElementById("downloads").innerHTML = [
-    ...(man.parts || []).map((p) => `<a class="btn" href="${project}/${encodeURI(p.file)}" download>STL · ${escapeHtml(p.name)}</a>`),
+    ...parts.map((p) => `<a class="btn" href="${project}/${encodeURI(p.file)}" download>STL · ${escapeHtml(p.name)}</a>`),
     ...(man.plates || []).map((p) => `<a class="btn" href="${project}/${encodeURI(p)}">3MF · ${escapeHtml(p.split("/").pop())}</a>`),
   ].join("");
   document.getElementById("history").innerHTML = (man.history || []).map((h) =>
@@ -95,17 +95,10 @@ export async function showViewer(app, id) {
     controls.update();
     document.getElementById("test-hint").textContent = "Drag the teal hub up. Every arm splays with it. Let go and the speed stays in the parts until the hinges and the other arms take it out. Drag one arm and the rest of the web follows.";
   }
-  if (man.sim === "pla-flex") {
-    flexModel = createCrayonFlex(scene);
-    controls.target.set(49, 8, 12);
-    camera.position.set(20, -150, 130);
-    controls.update();
-    document.getElementById("test-hint").textContent = "Drag a wall. The hinge bends, and the tabs have to flex to snap. Green is still elastic PLA. Red means it will crease.";
-  }
   let exploded = false;
   const loader = new STLLoader();
   const moves = document.getElementById("moves");
-  for (const part of man.parts) {
+  for (const part of parts) {
     part.offset = 0;
     if (part.move) {
       const row = document.createElement("label");
