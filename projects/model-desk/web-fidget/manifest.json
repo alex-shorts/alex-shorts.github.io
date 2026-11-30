@@ -1,0 +1,14 @@
+{
+  "id": "web-fidget",
+  "name": "Web fidget",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "summary": "Six arms on a hub. Pull the hub and they splay. The mouse puts speed into the part you grab, and the pushrods pass that speed to the rest.",
+  "sim": "web-fidget",
+  "parts": [],
+  "plates": [],
+  "renders": ["thumb.png"],
+  "history": [
+    { "version": 1, "date": "2026-11-30", "note": "First web. Pull the hub to splay the arms." }
+  ]
+}
