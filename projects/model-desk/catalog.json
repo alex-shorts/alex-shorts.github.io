@@ -1,0 +1,11 @@
+{
+  "projects": [
+    {
+      "id": "charging-station",
+      "name": "Charging Station",
+      "summary": "Tablet and phone station with a drop-in lid, three dividers, and two print-in-place drawers. Fits the X2D bed.",
+      "version": 15,
+      "thumb": "charging-station/renders/assembled.png"
+    }
+  ]
+}

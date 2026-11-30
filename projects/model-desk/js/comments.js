@@ -1,0 +1,250 @@
+/** Comment desk: optional name, red-pen markup, design JSON, applied log. */
+
+let workerUrl = "";
+
+export async function loadConfig() {
+  if (workerUrl) return workerUrl;
+  const res = await fetch("config.json", { cache: "no-store" });
+  const cfg = await res.json();
+  workerUrl = cfg.workerUrl || "";
+  return workerUrl;
+}
+
+function shrinkCanvas(source) {
+  const maxEdge = 1280;
+  let w = source.width;
+  let h = source.height;
+  const edge = Math.max(w, h);
+  if (edge > maxEdge) {
+    const k = maxEdge / edge;
+    w = Math.round(w * k);
+    h = Math.round(h * k);
+  }
+  const canvas = document.createElement("canvas");
+  const paint = (width, height, quality) => {
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext("2d").drawImage(source, 0, 0, width, height);
+    return canvas.toDataURL("image/jpeg", quality);
+  };
+  let quality = 0.82;
+  let url = paint(w, h, quality);
+  while (url.length > 900000 && (quality > 0.42 || w > 480)) {
+    if (quality > 0.45) quality -= 0.12;
+    else {
+      w = Math.max(320, Math.round(w * 0.75));
+      h = Math.max(240, Math.round(h * 0.75));
+      quality = 0.7;
+    }
+    url = paint(w, h, quality);
+  }
+  return url;
+}
+
+export function mountComments(parent, api) {
+  parent.innerHTML = `
+    <section class="comments" id="comment-desk">
+      <h2>Tell Builder Bob</h2>
+      <p class="hint">No password. A name is optional. Mark the picture if a spot is hard to describe.</p>
+      <label>Name <input id="comment-author" maxlength="80" placeholder="Optional" autocomplete="nickname"></label>
+      <label class="stack">What should change?
+        <textarea id="comment-text" maxlength="4000" rows="4" placeholder="The drawer sticks on the left side"></textarea>
+      </label>
+      <div class="comment-actions">
+        <button type="button" id="comment-mark">Mark the picture</button>
+        <label class="check" id="include-wrap"><input type="checkbox" id="comment-include-design"> Include the shapes</label>
+        <button type="button" class="primary" id="comment-send">Send</button>
+      </div>
+      <div id="markup-panel" hidden>
+        <div class="row">
+          <button type="button" id="tool-pen" class="primary" aria-pressed="true">Pen</button>
+          <button type="button" id="tool-circle" aria-pressed="false">Circle</button>
+          <button type="button" id="tool-clear">Clear</button>
+          <button type="button" id="markup-done" class="primary">Use this picture</button>
+          <button type="button" id="markup-cancel">Cancel</button>
+        </div>
+        <canvas id="markup-canvas"></canvas>
+      </div>
+      <p id="comment-status" class="status" role="status"></p>
+      <h3>Already done</h3>
+      <div id="applied-comments"><p class="hint">Loading notes…</p></div>
+    </section>`;
+
+  const author = parent.querySelector("#comment-author");
+  const text = parent.querySelector("#comment-text");
+  const include = parent.querySelector("#comment-include-design");
+  const includeWrap = parent.querySelector("#include-wrap");
+  const status = parent.querySelector("#comment-status");
+  const panel = parent.querySelector("#markup-panel");
+  const canvas = parent.querySelector("#markup-canvas");
+  const ctx = canvas.getContext("2d");
+  let marked = null;
+  let imageReady = false;
+  let tool = "pen";
+  let drawing = null;
+
+  if (!api.allowDesign) includeWrap.hidden = true;
+
+  function setTool(next) {
+    tool = next;
+    parent.querySelector("#tool-pen").setAttribute("aria-pressed", String(next === "pen"));
+    parent.querySelector("#tool-pen").classList.toggle("primary", next === "pen");
+    parent.querySelector("#tool-circle").setAttribute("aria-pressed", String(next === "circle"));
+    parent.querySelector("#tool-circle").classList.toggle("primary", next === "circle");
+  }
+
+  parent.querySelector("#tool-pen").onclick = () => setTool("pen");
+  parent.querySelector("#tool-circle").onclick = () => setTool("circle");
+  parent.querySelector("#tool-clear").onclick = () => {
+    if (marked) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(marked, 0, 0, canvas.width, canvas.height);
+    }
+  };
+
+  parent.querySelector("#comment-mark").onclick = () => {
+    const src = api.canvas();
+    if (!src) {
+      status.textContent = "The picture is not ready yet.";
+      return;
+    }
+    const shot = document.createElement("canvas");
+    const edge = Math.max(src.width, src.height);
+    const k = edge > 1280 ? 1280 / edge : 1;
+    shot.width = Math.round(src.width * k);
+    shot.height = Math.round(src.height * k);
+    shot.getContext("2d").drawImage(src, 0, 0, shot.width, shot.height);
+    marked = shot;
+    canvas.width = shot.width;
+    canvas.height = shot.height;
+    ctx.drawImage(shot, 0, 0);
+    panel.hidden = false;
+    imageReady = false;
+  };
+
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    const sx = canvas.width / r.width;
+    const sy = canvas.height / r.height;
+    return [(e.clientX - r.left) * sx, (e.clientY - r.top) * sy];
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!marked) return;
+    canvas.setPointerCapture(e.pointerId);
+    const [x, y] = point(e);
+    drawing = { x, y, snapshot: ctx.getImageData(0, 0, canvas.width, canvas.height) };
+    ctx.strokeStyle = "#e10600";
+    ctx.lineWidth = Math.max(3, canvas.width / 240);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const [x, y] = point(e);
+    if (tool === "pen") {
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    } else {
+      ctx.putImageData(drawing.snapshot, 0, 0);
+      ctx.beginPath();
+      ctx.strokeStyle = "#e10600";
+      ctx.lineWidth = Math.max(3, canvas.width / 240);
+      const r = Math.hypot(x - drawing.x, y - drawing.y);
+      ctx.arc(drawing.x, drawing.y, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  });
+  canvas.addEventListener("pointerup", () => { drawing = null; });
+  canvas.addEventListener("pointercancel", () => { drawing = null; });
+
+  parent.querySelector("#markup-cancel").onclick = () => { panel.hidden = true; imageReady = false; };
+  parent.querySelector("#markup-done").onclick = () => {
+    imageReady = true;
+    panel.hidden = false;
+    status.textContent = "Picture attached.";
+    status.className = "status good";
+  };
+
+  async function refreshApplied() {
+    const host = parent.querySelector("#applied-comments");
+    const project = api.projectId();
+    if (/^d[a-z0-9]+$/i.test(project)) {
+      host.innerHTML = `<p class="hint">Notes from the shop show up here after they are built.</p>`;
+      return;
+    }
+    try {
+      const res = await fetch(`${project}/comments.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("none");
+      const rows = await res.json();
+      if (!rows.length) {
+        host.innerHTML = `<p class="hint">Nothing has been built from a note yet.</p>`;
+        return;
+      }
+      host.innerHTML = rows.map((row) => `
+        <article class="note">
+          <header>
+            <span class="pill">${escapeHtml(row.status || "open")}</span>
+            <strong>${escapeHtml(row.author || "Someone")}</strong>
+            <span class="hint">v${escapeHtml(row.version ?? "")} · ${escapeHtml(row.date || "")}</span>
+          </header>
+          <p>${escapeHtml(row.comment || "")}</p>
+          ${row.summary ? `<p class="summary">${escapeHtml(row.summary)}</p>` : ""}
+        </article>`).join("");
+    } catch {
+      host.innerHTML = `<p class="hint">Notes from the shop show up here after they are built.</p>`;
+    }
+  }
+
+  parent.querySelector("#comment-send").onclick = async () => {
+    const comment = text.value.trim();
+    if (!comment) {
+      status.textContent = "Write what should change.";
+      status.className = "status bad";
+      return;
+    }
+    const payload = {
+      project: api.projectId(),
+      comment,
+    };
+    const who = author.value.trim();
+    if (who) payload.author = who;
+    if (imageReady && marked) payload.image = shrinkCanvas(canvas);
+    if (include.checked && api.design) {
+      payload.design = api.design();
+    }
+    const body = JSON.stringify(payload);
+    if (body.length > 1100000) {
+      status.textContent = "That picture is still too big to send. Clear the marks or leave the shapes out.";
+      status.className = "status bad";
+      return;
+    }
+    status.textContent = "Sending…";
+    status.className = "status";
+    try {
+      const url = await loadConfig();
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body,
+      });
+      if (!res.ok) throw new Error((await res.text()) || res.statusText);
+      status.textContent = "Sent, Builder Bob is on it";
+      status.className = "status good";
+      text.value = "";
+    } catch (err) {
+      status.textContent = "The desk bell did not answer. Check the worker URL in config.json.";
+      status.className = "status bad";
+      console.error(err);
+    }
+  };
+
+  refreshApplied();
+  return { refreshApplied };
+}
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}

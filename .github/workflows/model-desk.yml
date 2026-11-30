@@ -1,0 +1,56 @@
+name: Model Desk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/model-desk/**/*.scad"
+      - "projects/model-desk/**/layout.json"
+      - "projects/model-desk/scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-desk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[model-desk-bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OpenSCAD with manifold
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libopengl0 xvfb libspatialindex-dev python3-pip
+          curl -fsSL -o /tmp/OpenSCAD.AppImage https://files.openscad.org/rc/OpenSCAD-2026.11-RC0-x86_64.AppImage
+          chmod +x /tmp/OpenSCAD.AppImage
+          (cd /tmp && ./OpenSCAD.AppImage --appimage-extract)
+          sudo mv /tmp/squashfs-root /opt/openscad
+          printf '%s\n' '#!/bin/bash' \
+            'export LD_LIBRARY_PATH="/opt/openscad/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"' \
+            'exec /opt/openscad/usr/bin/openscad "$@"' | sudo tee /usr/local/bin/openscad >/dev/null
+          sudo chmod +x /usr/local/bin/openscad
+          openscad --version
+
+      - name: Install mesh tools
+        run: python3 -m pip install --break-system-packages -r projects/model-desk/scripts/requirements.txt
+
+      - name: Export STLs, check meshes, render, build plates
+        run: python3 projects/model-desk/scripts/build_projects.py
+
+      - name: Commit generated files
+        run: |
+          git config user.name "model-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/model-desk
+          if git diff --cached --quiet; then
+            echo "No generated changes"
+            exit 0
+          fi
+          git commit -m "Rebuild Model Desk meshes and plates [model-desk-bot]"
+          git push

@@ -1,0 +1,29 @@
+{
+  "folder": "stl",
+  "out": "plates",
+  "nozzle": "0.4",
+  "part_filament": "Bambu PLA Matte",
+  "support_filament": "Bambu Support For PLA/PETG",
+  "strength": "lean",
+  "plates": [
+    {
+      "name": "plate 1 - base",
+      "objects": {"base v15.stl": [128, 100]},
+      "supports": true,
+      "tower": [110, 195],
+      "overrides": {"support_threshold_angle": "15"}
+    },
+    {
+      "name": "plate 2 - drawers",
+      "objects": ["drawer left v15.stl", "drawer right v15.stl"]
+    },
+    {
+      "name": "plate 3 - lid + 3in divider",
+      "objects": ["lid v15.stl", "divider 3in v15.stl"]
+    },
+    {
+      "name": "plate 4 - 4.5in + 3.5in dividers",
+      "objects": ["small divider v15.stl", "divider 3.5in v15.stl"]
+    }
+  ]
+}
