@@ -2,6 +2,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { mountComments } from "./comments.js";
+import { startTest } from "./physics.js";
+import { createCrayonFlex } from "./pla-flex.js";
 
 export async function showViewer(app, id) {
   document.body.dataset.view = "viewer";
@@ -28,6 +30,13 @@ export async function showViewer(app, id) {
         <div class="row" style="margin-top:0.4rem">
           <button type="button" id="explode" class="primary">Explode</button>
           <button type="button" id="assemble">Assemble</button>
+        </div>
+        <h2>Try it</h2>
+        <p class="hint" id="test-hint">Drag a drawer straight out. It stays on its rail, hits the base, and stops at the end of the travel.</p>
+        <p class="hint" id="flex-readout" hidden></p>
+        <div class="row">
+          <button type="button" id="btn-test">Test</button>
+          <button type="button" id="btn-test-reset" hidden>Reset</button>
         </div>
         <h2>Files</h2>
         <div class="actions" id="downloads"></div>
@@ -76,6 +85,14 @@ export async function showViewer(app, id) {
   scene.add(grid);
 
   const meshes = new Map();
+  let flexModel = null;
+  if (man.sim === "pla-flex") {
+    flexModel = createCrayonFlex(scene);
+    controls.target.set(49, 8, 12);
+    camera.position.set(20, -150, 130);
+    controls.update();
+    document.getElementById("test-hint").textContent = "Drag a wall. The hinge bends, and the tabs have to flex to snap. Green is still elastic PLA. Red means it will crease.";
+  }
   let exploded = false;
   const loader = new STLLoader();
   const moves = document.getElementById("moves");
@@ -93,10 +110,50 @@ export async function showViewer(app, id) {
         color: part.color || "#3f7fbf", roughness: 0.5, metalness: 0.05,
       }));
       mesh.rotation.set(part.rot?.[0] || 0, part.rot?.[1] || 0, part.rot?.[2] || 0);
+      mesh.userData.partId = part.id;
+      mesh.userData.slide = !!part.move;
       meshes.set(part.id, mesh);
       scene.add(mesh);
       place(part);
+      if (meshes.size === man.parts.length) armStation();
     });
+  }
+
+  async function armStation() {
+    if (flexModel || testSession || !man.parts.some((p) => p.move)) return;
+    const items = man.parts.map((p) => ({
+      mesh: meshes.get(p.id),
+      slide: p.move ? { axis: p.move.axis, travel: p.move.travel, home: p.pos } : null,
+      fixed: !p.move,
+      collide: p.id === "base" || !!p.move,
+    }));
+    try {
+      testSession = await startTest(items);
+    } catch (err) {
+      console.error(err);
+      return;
+    }
+    document.getElementById("btn-test").textContent = "Stop test";
+    document.getElementById("btn-test").classList.add("primary");
+    document.getElementById("btn-test-reset").hidden = false;
+    clock.getDelta();
+  }
+
+  function syncMoveReadouts() {
+    for (const part of man.parts) {
+      if (!part.move) continue;
+      const mesh = meshes.get(part.id);
+      if (!mesh) continue;
+      const axis = part.move.axis;
+      const travel = (mesh.position.x - part.pos[0]) * axis[0]
+        + (mesh.position.y - part.pos[1]) * axis[1]
+        + (mesh.position.z - part.pos[2]) * axis[2];
+      part.offset = travel;
+      const input = moves.querySelector(`[data-move="${part.id}"]`);
+      const readout = moves.querySelector(`[data-readout="${part.id}"]`);
+      if (readout) readout.textContent = travel.toFixed(1);
+      if (input && document.activeElement !== input) input.value = String(travel);
+    }
   }
 
   function place(part) {
@@ -125,16 +182,108 @@ export async function showViewer(app, id) {
     part.offset = Number(e.target.value);
     const readout = moves.querySelector(`[data-readout="${id}"]`);
     if (readout) readout.textContent = part.offset.toFixed(1);
-    place(part);
+    if (testSession?.setSlide) testSession.setSlide(meshes.get(id), part.offset);
+    else place(part);
   });
-  document.getElementById("explode").onclick = () => {
-    exploded = true;
-    man.parts.forEach(place);
-  };
   document.getElementById("assemble").onclick = () => {
+    if (testSession) stopTest();
     exploded = false;
     man.parts.forEach(place);
   };
+
+  let testSession = null;
+  const clock = new THREE.Clock();
+  const raycaster = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  let grabbing = false;
+
+  function pointerRay(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+  }
+
+  async function beginTest() {
+    if (flexModel) {
+      testSession = flexModel;
+      document.getElementById("btn-test").textContent = "Stop test";
+      document.getElementById("btn-test").classList.add("primary");
+      document.getElementById("btn-test-reset").hidden = false;
+      document.getElementById("flex-readout").hidden = false;
+      clock.getDelta();
+      return;
+    }
+    if (man.parts.some((p) => p.move)) {
+      await armStation();
+      return;
+    }
+    const list = [...meshes.values()].filter((m) => m.visible);
+    if (list.length < man.parts.length) {
+      document.getElementById("btn-test").textContent = "Still loading…";
+      return;
+    }
+    document.getElementById("btn-test").textContent = "Starting…";
+    try {
+      testSession = await startTest(list);
+    } catch (err) {
+      console.error(err);
+      document.getElementById("btn-test").textContent = "Test";
+      return;
+    }
+    document.getElementById("btn-test").textContent = "Stop test";
+    document.getElementById("btn-test").classList.add("primary");
+    document.getElementById("btn-test-reset").hidden = false;
+    clock.getDelta();
+  }
+
+  function stopTest() {
+    if (!testSession) return;
+    testSession.restore();
+    if (!flexModel) testSession.free();
+    testSession = null;
+    grabbing = false;
+    controls.enabled = true;
+    document.getElementById("btn-test").textContent = "Test";
+    document.getElementById("btn-test").classList.remove("primary");
+    document.getElementById("btn-test-reset").hidden = true;
+    document.getElementById("flex-readout").hidden = true;
+    if (!flexModel) man.parts.forEach(place);
+  }
+
+  document.getElementById("btn-test").onclick = () => { if (testSession) stopTest(); else beginTest(); };
+  document.getElementById("btn-test-reset").onclick = () => testSession?.restore();
+  document.getElementById("explode").onclick = () => {
+    if (testSession) stopTest();
+    exploded = true;
+    man.parts.forEach(place);
+  };
+
+  renderer.domElement.addEventListener("pointerdown", (e) => {
+    if (!testSession || e.button !== 0) return;
+    pointerRay(e);
+    const targets = flexModel ? flexModel.panels() : [...meshes.values()];
+    const hits = raycaster.intersectObjects(targets, false);
+    const hit = hits.find((h) => h.object.userData.slide) || hits[0];
+    if (hit && testSession.begin(hit.object, hit.point, raycaster)) {
+      grabbing = true;
+      controls.enabled = false;
+      renderer.domElement.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    }
+  }, true);
+  renderer.domElement.addEventListener("pointermove", (e) => {
+    if (!grabbing || !testSession) return;
+    pointerRay(e);
+    testSession.move(raycaster);
+  });
+  const endGrab = () => {
+    if (!grabbing) return;
+    testSession?.end();
+    grabbing = false;
+    controls.enabled = true;
+  };
+  renderer.domElement.addEventListener("pointerup", endGrab);
+  renderer.domElement.addEventListener("pointercancel", endGrab);
 
   const dimGroup = new THREE.Group();
   scene.add(dimGroup);
@@ -177,13 +326,49 @@ export async function showViewer(app, id) {
   addEventListener("resize", onResize);
   const loop = () => {
     frame = requestAnimationFrame(loop);
+    if (testSession) {
+      const note = testSession.step(clock.getDelta());
+      const readout = document.getElementById("flex-readout");
+      if (readout && typeof note === "string") readout.textContent = note;
+      if (!flexModel) syncMoveReadouts();
+    }
     controls.update();
     renderer.render(scene, camera);
   };
   loop();
 
+  window.modelDeskViewer = {
+    pose: () => man.parts.map((p) => {
+      const mesh = meshes.get(p.id);
+      return mesh ? { id: p.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z } : null;
+    }),
+    clientPoint(id, along = 0) {
+      const mesh = meshes.get(id);
+      if (!mesh) return null;
+      const part = man.parts.find((p) => p.id === id);
+      const box = new THREE.Box3().setFromObject(mesh);
+      const c = box.getCenter(new THREE.Vector3());
+      if (part?.move) {
+        const axis = new THREE.Vector3(...part.move.axis);
+        const size = box.getSize(new THREE.Vector3());
+        const half = Math.abs(axis.x) * size.x / 2 + Math.abs(axis.y) * size.y / 2 + Math.abs(axis.z) * size.z / 2;
+        c.addScaledVector(axis, half * 0.92 + along);
+      }
+      c.project(camera);
+      const r = renderer.domElement.getBoundingClientRect();
+      return {
+        x: (c.x * 0.5 + 0.5) * r.width + r.left,
+        y: (-c.y * 0.5 + 0.5) * r.height + r.top,
+      };
+    },
+  };
+
   return {
     destroy() {
+      delete window.modelDeskViewer;
+      if (testSession && !flexModel) testSession.free();
+      if (flexModel) flexModel.free();
+      testSession = null;
       cancelAnimationFrame(frame);
       removeEventListener("resize", onResize);
       controls.dispose();

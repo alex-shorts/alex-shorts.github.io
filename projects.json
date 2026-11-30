@@ -8,7 +8,7 @@
     {
       "id": "model-desk",
       "name": "Model Desk",
-      "desc": "Design 3D prints for the Bambu X2D, then leave a note. No logins.",
+      "desc": "Design 3D prints for the Bambu X2D, pull the parts to test them, then leave a note.",
       "href": "projects/model-desk/",
       "image": "projects/model-desk/charging-station/renders/assembled.png",
       "lane": "personal",
