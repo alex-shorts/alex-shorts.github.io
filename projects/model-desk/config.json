@@ -1,4 +1,4 @@
 {
-  "workerUrl": "https://model-desk-doorbell.example.workers.dev",
+  "workerUrl": "https://model-desk-doorbell.alex-shorts.workers.dev",
   "note": "Replace workerUrl with the deployed Cloudflare Worker URL (name model-desk-doorbell) before comments can send. Steps are in worker/README.md. Do not put the webhook secret in this file."
 }
