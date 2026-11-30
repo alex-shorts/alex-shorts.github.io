@@ -75,6 +75,13 @@ export async function showViewer(app, id) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(125, 76, 30);
   camera.position.set(125 - 180, 76 - 320, 240);
+  if (man.camera && man.camera.target) {
+    const t = man.camera.target;
+    const span = man.camera.span || [200, 200, 120];
+    const dist = Math.max(span[0], span[1], span[2]) * 1.35;
+    controls.target.set(t[0], t[1], t[2]);
+    camera.position.set(t[0] - dist * 0.35, t[1] - dist, t[2] + dist * 0.45);
+  }
   controls.update();
   scene.add(new THREE.HemisphereLight(0xffffff, 0x99a3ad, 1.35));
   const sun = new THREE.DirectionalLight(0xffffff, 1.8);
@@ -83,6 +90,9 @@ export async function showViewer(app, id) {
   const grid = new THREE.GridHelper(400, 16, 0xb7c3cc, 0xd5dee6);
   grid.rotation.x = Math.PI / 2;
   grid.position.set(125, 70, 0);
+  if (man.camera && man.camera.target) {
+    grid.position.set(man.camera.target[0], man.camera.target[1], 0);
+  }
   scene.add(grid);
 
   const meshes = new Map();

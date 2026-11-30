@@ -58,17 +58,36 @@ def run_check(stls):
         sys.exit("mesh check failed:\n" + "\n".join(bad))
 
 
-def render(project, scad, part_preview):
+def preview_file(project, scad, manifest):
+    """Earrings and other heavy previews blow past OpenSCAD's CSG normalizer.
+
+    Those manifests set ``render`` to ``parts`` and the picture is the
+    exported STLs in their rest pose. The parametric file stays the source.
+    """
+    if manifest.get("render") != "parts":
+        return scad
+    lines = []
+    for part in manifest.get("parts", []):
+        color = part.get("color", "#888888")
+        mesh = (project / part["file"]).resolve().as_posix()
+        lines.append(f'color("{color}") import("{mesh}");')
+    dest = project / "renders" / "_preview.scad"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return dest
+
+
+def render(project, scad, part_preview, manifest):
+    preview = 9 if part_preview is None else int(part_preview)
+    source = preview_file(project, scad, manifest)
     for rel, args in RENDERS:
         dest = project / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
+        cmd_args = [f"part={preview}" if arg == "part=9" else arg for arg in args]
         cmd = wrap([
-            openscad_bin(), "--backend=manifold", *args, "-o", str(dest), str(scad),
+            openscad_bin(), "--backend=manifold", *cmd_args, "-o", str(dest), str(source),
         ])
-        if part_preview is not None and "-D" in args:
-            # assembled and top views use the preview selector from the manifest when set
-            pass
-        print("render", rel, flush=True)
+        print("render", rel, "part", preview, flush=True)
         subprocess.run(cmd, check=True)
 
 
@@ -98,7 +117,7 @@ def build_project(manifest_path):
     export_parts(str(scad), version, parts, str(outdir))
     stls = sorted(outdir.glob(f"* v{version}.stl"))
     run_check(stls)
-    render(project, scad, manifest.get("previewPart", 9))
+    render(project, scad, manifest.get("previewPart", 9), manifest)
     layout = project / manifest.get("layout", "layout.json")
     if layout.is_file():
         build_3mf(str(layout), check=True)
@@ -109,7 +128,10 @@ def main():
     manifests = sorted(ROOT.glob("*/manifest.json"))
     if not manifests:
         sys.exit(f"no manifests under {ROOT}")
+    wanted = set(sys.argv[1:])
     for path in manifests:
+        if wanted and path.parent.name not in wanted:
+            continue
         build_project(path)
 
 

@@ -1,0 +1,148 @@
+{
+  "id": "basketball-earrings",
+  "name": "Basketball Earrings",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "strength": "lean",
+  "source": "basketball-earrings.scad",
+  "previewPart": 9,
+  "summary": "A pair of hollow basketball earrings. Orange spiral ribs with black seams and a 2.4 mm loop.",
+  "updated": "2026-11-30",
+  "camera": {
+    "target": [
+      17,
+      0,
+      16
+    ],
+    "span": [
+      130,
+      170,
+      110
+    ],
+    "lift": 24
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "Orange balls",
+      "part": 0,
+      "stlName": "orange balls",
+      "file": "stl/orange balls v1.stl",
+      "color": "#ee6b1a",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lines",
+      "name": "Black seams",
+      "part": 1,
+      "stlName": "black seams",
+      "file": "stl/black seams v1.stl",
+      "color": "#1c1c1c",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        18
+      ]
+    }
+  ],
+  "plates": [],
+  "renders": [
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-11-30",
+      "note": "Imported from 3d-print/lines/basketball-earrings."
+    }
+  ],
+  "dims": [
+    {
+      "a": [
+        -13.98,
+        -22,
+        0
+      ],
+      "b": [
+        47.98,
+        -22,
+        0
+      ],
+      "tick": [
+        0,
+        1,
+        0
+      ],
+      "text": "Pair 62 mm"
+    },
+    {
+      "a": [
+        -14,
+        -22,
+        13.42
+      ],
+      "b": [
+        14,
+        -22,
+        13.42
+      ],
+      "tick": [
+        0,
+        1,
+        0
+      ],
+      "text": "Ball 28 mm"
+    },
+    {
+      "a": [
+        -22,
+        0,
+        0
+      ],
+      "b": [
+        -22,
+        0,
+        35.77
+      ],
+      "tick": [
+        1,
+        0,
+        0
+      ],
+      "text": "Height 35.8 mm"
+    }
+  ],
+  "generatedAt": "2026-11-30",
+  "render": "parts"
+}
