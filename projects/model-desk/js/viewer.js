@@ -4,6 +4,7 @@ import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { mountComments } from "./comments.js";
 import { startTest } from "./physics.js";
 import { createCrayonFlex } from "./pla-flex.js";
+import { createWebFidget } from "./web-fidget.js";
 
 export async function showViewer(app, id) {
   document.body.dataset.view = "viewer";
@@ -86,6 +87,14 @@ export async function showViewer(app, id) {
 
   const meshes = new Map();
   let flexModel = null;
+  let fidget = null;
+  if (man.sim === "web-fidget") {
+    fidget = createWebFidget(scene);
+    controls.target.set(0, 0, 32);
+    camera.position.set(78, -120, 58);
+    controls.update();
+    document.getElementById("test-hint").textContent = "Drag the teal hub up. Every arm splays with it. Let go and the speed stays in the parts until the hinges and the other arms take it out. Drag one arm and the rest of the web follows.";
+  }
   if (man.sim === "pla-flex") {
     flexModel = createCrayonFlex(scene);
     controls.target.set(49, 8, 12);
@@ -192,7 +201,18 @@ export async function showViewer(app, id) {
   };
 
   let testSession = null;
+  if (fidget) {
+    try {
+      testSession = await startTest(fidget.items);
+      document.getElementById("btn-test").textContent = "Stop test";
+      document.getElementById("btn-test").classList.add("primary");
+      document.getElementById("btn-test-reset").hidden = false;
+    } catch (err) {
+      console.error(err);
+    }
+  }
   const clock = new THREE.Clock();
+  clock.getDelta();
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   let grabbing = false;
@@ -210,6 +230,19 @@ export async function showViewer(app, id) {
       document.getElementById("btn-test").classList.add("primary");
       document.getElementById("btn-test-reset").hidden = false;
       document.getElementById("flex-readout").hidden = false;
+      clock.getDelta();
+      return;
+    }
+    if (fidget) {
+      try {
+        testSession = await startTest(fidget.items);
+      } catch (err) {
+        console.error(err);
+        return;
+      }
+      document.getElementById("btn-test").textContent = "Stop test";
+      document.getElementById("btn-test").classList.add("primary");
+      document.getElementById("btn-test-reset").hidden = false;
       clock.getDelta();
       return;
     }
@@ -261,10 +294,13 @@ export async function showViewer(app, id) {
   renderer.domElement.addEventListener("pointerdown", (e) => {
     if (!testSession || e.button !== 0) return;
     pointerRay(e);
-    const targets = flexModel ? flexModel.panels() : [...meshes.values()];
+    const targets = flexModel ? flexModel.panels() : fidget ? fidget.meshes : [...meshes.values()];
     const hits = raycaster.intersectObjects(targets, false);
-    const hit = hits.find((h) => h.object.userData.slide) || hits[0];
-    if (hit && testSession.begin(hit.object, hit.point, raycaster)) {
+    const hit = hits.find((h) => h.object.userData.kind === "hub")
+      || hits.find((h) => h.object.userData.slide)
+      || hits.find((h) => h.object.userData.kind === "arm")
+      || hits[0];
+    if (hit && testSession.begin(hit.object, hit.point, raycaster, e)) {
       grabbing = true;
       controls.enabled = false;
       renderer.domElement.setPointerCapture(e.pointerId);
@@ -274,7 +310,7 @@ export async function showViewer(app, id) {
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (!grabbing || !testSession) return;
     pointerRay(e);
-    testSession.move(raycaster);
+    testSession.move(raycaster, e);
   });
   const endGrab = () => {
     if (!grabbing) return;
@@ -330,7 +366,12 @@ export async function showViewer(app, id) {
       const note = testSession.step(clock.getDelta());
       const readout = document.getElementById("flex-readout");
       if (readout && typeof note === "string") readout.textContent = note;
-      if (!flexModel) syncMoveReadouts();
+      if (!flexModel && !fidget) syncMoveReadouts();
+      if (fidget) {
+        const s = fidget.stats();
+        const hint = document.getElementById("test-hint");
+        if (hint) hint.textContent = `Hub ${s.hub.toFixed(0)} mm up · arms reach ${s.reach.toFixed(0)} mm. Drag the hub or one arm. The speed you put in stays until the other parts take it.`;
+      }
     }
     controls.update();
     renderer.render(scene, camera);
@@ -338,6 +379,30 @@ export async function showViewer(app, id) {
   loop();
 
   window.modelDeskViewer = {
+    fidget: () => fidget?.stats() || null,
+    armPoint() {
+      const arm = fidget?.meshes?.find((m) => m.userData.kind === "arm");
+      if (!arm) return null;
+      const c = arm.userData.tip.clone().applyQuaternion(arm.quaternion).add(arm.position);
+      c.project(camera);
+      const r = renderer.domElement.getBoundingClientRect();
+      return {
+        x: (c.x * 0.5 + 0.5) * r.width + r.left,
+        y: (-c.y * 0.5 + 0.5) * r.height + r.top,
+      };
+    },
+    hubPoint(dy = 0) {
+      const hub = fidget?.meshes?.[0];
+      if (!hub) return null;
+      const c = hub.position.clone();
+      c.y += dy;
+      c.project(camera);
+      const r = renderer.domElement.getBoundingClientRect();
+      return {
+        x: (c.x * 0.5 + 0.5) * r.width + r.left,
+        y: (-c.y * 0.5 + 0.5) * r.height + r.top,
+      };
+    },
     pose: () => man.parts.map((p) => {
       const mesh = meshes.get(p.id);
       return mesh ? { id: p.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z } : null;

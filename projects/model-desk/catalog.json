@@ -6,6 +6,13 @@
       "summary": "Tablet and phone station with a drop-in lid, three dividers, and two print-in-place drawers. Fits the X2D bed.",
       "version": 15,
       "thumb": "charging-station/renders/assembled.png"
+    },
+    {
+      "id": "web-fidget",
+      "name": "Web fidget",
+      "summary": "Pull the hub and six arms splay together. Let go and the speed stays in the parts.",
+      "version": 1,
+      "thumb": "web-fidget/thumb.png"
     }
   ]
 }

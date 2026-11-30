@@ -108,6 +108,21 @@ function relieveClearance(verts, gap) {
   }
 }
 
+function addColliders(RAPIER, world, body, list, { fixed }) {
+  for (const c of list) {
+    const desc = c.kind === "cylinder"
+      ? RAPIER.ColliderDesc.cylinder(c.half, c.radius)
+      : RAPIER.ColliderDesc.cuboid(c.half[0], c.half[1], c.half[2]);
+    if (c.pos) desc.setTranslation(c.pos[0], c.pos[1], c.pos[2]);
+    if (c.rot) desc.setRotation(c.rot);
+    if (!fixed) desc.setDensity(c.density ?? 0.001);
+    desc.setFriction(c.friction ?? 0.4);
+    desc.setRestitution(c.restitution ?? 0.02);
+    if (c.groups != null) desc.setCollisionGroups(c.groups);
+    world.createCollider(desc, body);
+  }
+}
+
 function colliderFor(RAPIER, shape, { fixed }) {
   const mesh = fixed ? decimate(shape.verts, shape.indices, 4000) : shape;
   if (mesh.tris > 0 && mesh.tris <= (fixed ? 14000 : MAX_TRIMESH)) {
@@ -143,7 +158,7 @@ export async function startTest(entries) {
   const rail = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
 
   const items = entries.map(asItem);
-  const anySlide = items.some((item) => item.slide);
+  const anySlide = items.some((item) => item.slide && !item.slide.coast);
   const actors = [];
   const saved = [];
   for (const item of items) {
@@ -164,19 +179,22 @@ export async function startTest(entries) {
         axis: new THREE.Vector3(...item.slide.axis).normalize(),
         travel: item.slide.travel,
         home: new THREE.Vector3(...(item.slide.home || [pos.x, pos.y, pos.z])),
+        coast: !!item.slide.coast,
       }
       : null;
-    if (slide) relieveClearance(shape.verts, 0.25);
+    if (slide && !item.colliders) relieveClearance(shape.verts, 0.25);
     const fixed = slide ? false : (item.fixed === true || (anySlide ? true : shape.tris > MAX_TRIMESH));
     const desc = (fixed ? RAPIER.RigidBodyDesc.fixed() : RAPIER.RigidBodyDesc.dynamic())
       .setTranslation(pos.x, pos.y, pos.z)
       .setRotation({ x: quat.x, y: quat.y, z: quat.z, w: quat.w })
-      .setLinearDamping(slide ? 0 : 0.4)
-      .setAngularDamping(0.95)
-      .setGravityScale(slide ? 0 : 1)
+      .setLinearDamping(item.linearDamping ?? ((slide && !slide.coast) ? 0 : 0.4))
+      .setAngularDamping(item.angularDamping ?? 0.95)
+      .setGravityScale(item.gravity ?? (slide ? 0 : 1))
       .setCcdEnabled(!fixed);
     const body = world.createRigidBody(desc);
-    if (slide) {
+    if (item.colliders) {
+      addColliders(RAPIER, world, body, item.colliders, { fixed });
+    } else if (slide) {
       mesh.geometry.computeBoundingBox();
       const bb = mesh.geometry.boundingBox;
       const shrink = 1.2;
@@ -222,9 +240,34 @@ export async function startTest(entries) {
       joint = world.createImpulseJoint(data, rail, body, true);
       joint.setLimits(0, slide.travel);
       joint.setContactsEnabled(true);
-      joint.configureMotorPosition(0, 400, 60);
+      if (!slide.coast) joint.configureMotorPosition(0, 400, 60);
     }
-    actors.push({ mesh, body, fixed, slide, joint });
+    let linked = false;
+    if (item.hinge) {
+      const parent = actors.find((a) => a.mesh === item.hinge.parent)?.body || rail;
+      const hinge = world.createImpulseJoint(
+        RAPIER.JointData.revolute(item.hinge.anchor1, item.hinge.anchor2, item.hinge.axis),
+        parent,
+        body,
+        true
+      );
+      if (item.hinge.min != null) hinge.setLimits(item.hinge.min, item.hinge.max);
+      linked = true;
+    }
+    if (item.balls) {
+      for (const ball of item.balls) {
+        const parent = actors.find((a) => a.mesh === ball.parent)?.body;
+        if (!parent) continue;
+        world.createImpulseJoint(
+          RAPIER.JointData.spherical(ball.anchor1, ball.anchor2),
+          parent,
+          body,
+          true
+        );
+      }
+      linked = true;
+    }
+    actors.push({ mesh, body, fixed, slide, joint, linked });
   }
 
   let grab = null;
@@ -265,7 +308,7 @@ export async function startTest(entries) {
 
   function chaseSlides() {
     for (const actor of actors) {
-      if (!actor.slide || actor.command == null) continue;
+      if (!actor.slide || actor.slide.coast || actor.command == null) continue;
       const cur = actor.body.translation();
       const have = (cur.x - actor.slide.home.x) * actor.slide.axis.x
         + (cur.y - actor.slide.home.y) * actor.slide.axis.y
@@ -281,9 +324,38 @@ export async function startTest(entries) {
     }
   }
 
-  function begin(mesh, point, raycaster) {
+  function begin(mesh, point, raycaster, pointer) {
     const actor = actors.find((a) => a.mesh === mesh && !a.fixed);
     if (!actor) return false;
+    if (actor.slide?.coast) {
+      const axis = actor.slide.axis;
+      const view = raycaster.ray.direction.clone().normalize();
+      const side = new THREE.Vector3().crossVectors(axis, view);
+      if (side.lengthSq() < 1e-8) side.set(1, 0, 0);
+      side.normalize();
+      const normal = new THREE.Vector3().crossVectors(side, axis).normalize();
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, point);
+      grab = {
+        actor,
+        coast: true,
+        plane,
+        travel: slideTravel(actor, point),
+        startTravel: slideTravel(actor, point),
+        clientY: pointer?.clientY,
+        lastTime: performance.now(),
+      };
+      actor.body.wakeUp();
+      return true;
+    }
+    if (actor.linked) {
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(
+        raycaster.ray.direction.clone().normalize(),
+        point
+      );
+      grab = { actor, linked: true, plane, last: point.clone(), lastTime: performance.now() };
+      actor.body.wakeUp();
+      return true;
+    }
     if (actor.slide) {
       const axis = actor.slide.axis;
       const view = raycaster.ray.direction.clone().normalize();
@@ -325,9 +397,47 @@ export async function startTest(entries) {
     holdSlide(actor, Math.max(0, Math.min(actor.slide.travel, travel)));
   }
 
-  function move(raycaster) {
+  function move(raycaster, pointer) {
     if (!grab) return;
     const p = new THREE.Vector3();
+    if (grab.coast) {
+      const now = performance.now();
+      const dt = Math.max(0.016, (now - grab.lastTime) / 1000);
+      grab.lastTime = now;
+      let target = grab.travel;
+      if (pointer && grab.clientY == null) grab.clientY = pointer.clientY;
+      if (pointer && grab.clientY != null) {
+        const lifted = (grab.clientY - pointer.clientY) * 0.42;
+        target = Math.max(0, Math.min(grab.actor.slide.travel, grab.startTravel + lifted));
+        grab.travel = target;
+      }
+      const cur = grab.actor.body.translation();
+      const have = (cur.x - grab.actor.slide.home.x) * grab.actor.slide.axis.x
+        + (cur.y - grab.actor.slide.home.y) * grab.actor.slide.axis.y
+        + (cur.z - grab.actor.slide.home.z) * grab.actor.slide.axis.z;
+      const speed = Math.max(-1400, Math.min(1400, (target - have) * 14));
+      const axis = grab.actor.slide.axis;
+      grab.actor.body.setLinvel({ x: axis.x * speed, y: axis.y * speed, z: axis.z * speed }, true);
+      return;
+    }
+    if (grab.linked) {
+      if (!raycaster.ray.intersectPlane(grab.plane, p)) return;
+      const now = performance.now();
+      const dt = Math.max(0.016, (now - grab.lastTime) / 1000);
+      grab.lastTime = now;
+      const vel = p.clone().sub(grab.last).multiplyScalar(1 / dt);
+      grab.last.copy(p);
+      const speed = vel.length();
+      if (speed > 2000) vel.multiplyScalar(2000 / speed);
+      const mass = grab.actor.body.mass?.() || 1;
+      const scale = mass * 0.7;
+      grab.actor.body.applyImpulseAtPoint(
+        { x: vel.x * scale, y: vel.y * scale, z: vel.z * scale },
+        { x: p.x, y: p.y, z: p.z },
+        true
+      );
+      return;
+    }
     if (grab.slide) {
       if (!raycaster.ray.intersectPlane(grab.plane, p)) return;
       grab.travel = slideTravel(grab.actor, p);
@@ -351,6 +461,10 @@ export async function startTest(entries) {
     if (!grab) return;
     if (grab.slide) {
       holdSlide(grab.actor, grab.travel);
+      grab = null;
+      return;
+    }
+    if (grab.coast || grab.linked) {
       grab = null;
       return;
     }
