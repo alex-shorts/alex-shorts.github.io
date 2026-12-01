@@ -368,6 +368,57 @@ export function printable(doc) {
   return { ...arrays, volume, status: name, skippedHoles };
 }
 
+/** One world-space solid per shape. `ids` limits the list to a selection. */
+export function exportParts(doc, ids) {
+  const want = ids ? new Set(ids) : null;
+  const parts = [];
+  let skippedHoles = 0;
+  for (const shape of doc.shapes || []) {
+    if (want && !want.has(shape.id)) continue;
+    if (shape.role === "hole") {
+      skippedHoles += 1;
+      continue;
+    }
+    const m = worldManifold(shape);
+    if (!m) continue;
+    const status = statusName(m);
+    const arrays = meshArrays(m);
+    m.delete();
+    if (!status.includes("NoError")) {
+      return { error: `“${shape.name || "Part"}” is not a solid (${status})` };
+    }
+    parts.push({
+      id: shape.id,
+      name: shape.name || "Part",
+      positions: arrays.positions,
+      indices: arrays.indices,
+      filament: filamentSlot(shape.filament),
+      nozzle: shape.nozzle === "right" ? "right" : "left",
+      color: shape.filamentColor || shape.color || "#2F6FBF",
+    });
+  }
+  if (!parts.length) return { error: "Nothing to export. A hole only counts after you group it with a solid." };
+  return { parts, skippedHoles };
+}
+
+export function selectParts(parts, ids) {
+  const want = new Set((ids || []).map((id) => String(id)));
+  return (parts || []).filter((part) => want.has(String(part.id)));
+}
+
+function filamentSlot(value) {
+  const n = Math.round(Number(value) || 1);
+  if (n < 1) return 1;
+  if (n > 4) return 4;
+  return n;
+}
+
+function filamentColor(value) {
+  const hex = String(value || "").trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(hex)) return hex.toUpperCase();
+  return "#2F6FBF";
+}
+
 export function encodeSTL(positions, indices) {
   const n = indices.length / 3;
   const buf = new ArrayBuffer(84 + n * 50);
@@ -481,33 +532,86 @@ function escapeXml(s) {
   return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 }
 
-export function encode3MF(mesh, title) {
-  const { positions, indices } = mesh;
-  const verts = [];
-  for (let i = 0; i < positions.length; i += 3) {
-    verts.push(`<vertex x="${positions[i].toFixed(4)}" y="${positions[i + 1].toFixed(4)}" z="${positions[i + 2].toFixed(4)}"/>`);
-  }
-  const tris = [];
-  for (let i = 0; i < indices.length; i += 3) {
-    tris.push(`<triangle v1="${indices[i]}" v2="${indices[i + 1]}" v3="${indices[i + 2]}"/>`);
-  }
+function asParts(mesh, title) {
+  if (Array.isArray(mesh)) return mesh.map((part, i) => asPart(part, i, title));
+  if (mesh && Array.isArray(mesh.parts)) return mesh.parts.map((part, i) => asPart(part, i, title));
+  if (mesh && mesh.positions) return [asPart(mesh, 0, title)];
+  return [];
+}
+
+function asPart(part, index, title) {
+  return {
+    id: part.id || String(index + 1),
+    name: part.name || title || `Part ${index + 1}`,
+    positions: part.positions,
+    indices: part.indices,
+    filament: filamentSlot(part.filament),
+    nozzle: part.nozzle === "right" ? "right" : "left",
+    color: filamentColor(part.color || part.filamentColor),
+  };
+}
+
+export function encodePartSTL(parts, baseName = "parts") {
+  const used = new Map();
+  const files = parts.map((part) => {
+    const stem = (part.name || "part").replace(/[^\w .-]+/g, "").trim() || "part";
+    const n = (used.get(stem) || 0) + 1;
+    used.set(stem, n);
+    return {
+      name: `${stem}${n > 1 ? ` ${n}` : ""}.stl`,
+      data: new Uint8Array(encodeSTL(part.positions, part.indices)),
+    };
+  });
+  if (files.length === 1) return { filename: files[0].name, data: files[0].data.buffer, type: "model/stl" };
+  const safe = (baseName || "parts").replace(/[^\w .-]+/g, "").trim() || "parts";
+  return { filename: `${safe}-parts.zip`, data: zipStore(files), type: "application/zip" };
+}
+
+/** One 3MF object per part, with that part's AMS slot in model_settings `extruder`. */
+export function encode3MF(mesh, title = "Model Desk") {
+  const parts = asParts(mesh, title);
+  if (!parts.length) throw new Error("Nothing to export");
+  const objects = parts.map((part, i) => {
+    const verts = [];
+    for (let v = 0; v < part.positions.length; v += 3) {
+      verts.push(`<vertex x="${part.positions[v].toFixed(4)}" y="${part.positions[v + 1].toFixed(4)}" z="${part.positions[v + 2].toFixed(4)}"/>`);
+    }
+    const tris = [];
+    for (let t = 0; t < part.indices.length; t += 3) {
+      tris.push(`<triangle v1="${part.indices[t]}" v2="${part.indices[t + 1]}" v3="${part.indices[t + 2]}"/>`);
+    }
+    const id = i + 1;
+    return `    <object id="${id}" type="model" name="${escapeXml(part.name)}">
+      <mesh>
+        <vertices>${verts.join("")}</vertices>
+        <triangles>${tris.join("")}</triangles>
+      </mesh>
+    </object>`;
+  }).join("\n");
+  const items = parts.map((_, i) =>
+    `    <item objectid="${i + 1}" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1"/>`).join("\n");
   const model = `<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">
   <metadata name="Application">Model Desk</metadata>
   <metadata name="Title">${escapeXml(title)}</metadata>
   <metadata name="BambuStudio:Printer">Bambu Lab X2D</metadata>
   <resources>
-    <object id="1" type="model" name="${escapeXml(title)}">
-      <mesh>
-        <vertices>${verts.join("")}</vertices>
-        <triangles>${tris.join("")}</triangles>
-      </mesh>
-    </object>
+${objects}
   </resources>
   <build>
-    <item objectid="1" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1"/>
+${items}
   </build>
 </model>`;
+  const slotCount = Math.max(1, ...parts.map((part) => part.filament));
+  const colours = [];
+  const maps = [];
+  const typesFilament = [];
+  for (let slot = 1; slot <= slotCount; slot++) {
+    const owner = parts.find((part) => part.filament === slot);
+    colours.push(owner ? owner.color : "#C8C8C8");
+    maps.push(owner && owner.nozzle === "right" ? "2" : "1");
+    typesFilament.push("Bambu PLA Matte");
+  }
   const settings = {
     printer_settings_id: "Bambu Lab X2D 0.4 nozzle",
     print_settings_id: "0.20mm Standard @BBL X2D",
@@ -522,26 +626,37 @@ export function encode3MF(mesh, title) {
     sparse_infill_pattern: "gyroid",
     top_shell_layers: "4",
     wall_loops: "2",
+    filament_colour: colours,
+    filament_type: typesFilament,
+    filament_map: maps,
     from: "model-desk",
   };
-  const modelSettings = `<?xml version="1.0" encoding="UTF-8"?>
-<config>
-  <object id="1">
-    <metadata key="name" value="${escapeXml(title)}"/>
-    <metadata key="extruder" value="1"/>
-    <part id="1" subtype="normal_part">
-      <metadata key="name" value="${escapeXml(title)}"/>
+  const objectXml = parts.map((part, i) => {
+    const id = i + 1;
+    const slot = String(part.filament);
+    return `  <object id="${id}">
+    <metadata key="name" value="${escapeXml(part.name)}"/>
+    <metadata key="extruder" value="${slot}"/>
+    <part id="${id}" subtype="normal_part">
+      <metadata key="name" value="${escapeXml(part.name)}"/>
+      <metadata key="extruder" value="${slot}"/>
       <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>
       <mesh_stat edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>
     </part>
-  </object>
+  </object>`;
+  }).join("\n");
+  const instances = parts.map((_, i) => `    <model_instance>
+      <metadata key="object_id" value="${i + 1}"/>
+      <metadata key="instance_id" value="0"/>
+    </model_instance>`).join("\n");
+  const modelSettings = `<?xml version="1.0" encoding="UTF-8"?>
+<config>
+${objectXml}
   <plate>
     <metadata key="plater_id" value="1"/>
     <metadata key="plater_name" value="plate 1"/>
-    <model_instance>
-      <metadata key="object_id" value="1"/>
-      <metadata key="instance_id" value="0"/>
-    </model_instance>
+    <metadata key="bed_type" value="texture_plate"/>
+${instances}
   </plate>
 </config>`;
   const types = `<?xml version="1.0" encoding="UTF-8"?>

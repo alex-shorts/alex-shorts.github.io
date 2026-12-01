@@ -1,5 +1,5 @@
-import { loadConfig } from "./comments.js";
-import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js";
+import { loadConfig } from "./comments.js?v=9";
+import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js?v=9";
 
 const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
 

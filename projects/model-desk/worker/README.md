@@ -14,7 +14,7 @@ The Worker accepts `POST` JSON:
 }
 ```
 
-`author`, `image`, and `design` are optional. The body must stay under about 1.2 MB. Browsers may call it from `https://alex-shorts.github.io` and from localhost. It forwards the same fields plus `receivedAt` to `MODEL_DESK_WEBHOOK_URL` with `Authorization: Bearer <MODEL_DESK_WEBHOOK_SECRET>`.
+`author`, `image`, and `design` are optional. The body must stay under about 1.2 MB. Browsers may call it from `https://alex-shorts.github.io` and from localhost. It forwards `project`, `comment`, `text` (the same words as `comment`), `author`, `image`, `design`, and `receivedAt`. A note can also include `parts`: a list of `{ "id", "name" }` for the shapes the note is about. `kind` is still added only for an import, so a normal comment stays a comment.
 
 An import uses the same POST, with `kind` set to `import` and `url` set to a `makerworld.com/<language>/models/<id>` link:
 

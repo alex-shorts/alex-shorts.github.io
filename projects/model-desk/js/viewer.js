@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
-import { mountComments } from "./comments.js";
-import { startTest } from "./physics.js";
-import { createWebFidget } from "./web-fidget.js";
+import { mountComments } from "./comments.js?v=9";
+import { startTest } from "./physics.js?v=9";
+import { createWebFidget } from "./web-fidget.js?v=9";
 
 export async function showViewer(app, id) {
   document.body.dataset.view = "viewer";
@@ -66,7 +66,7 @@ export async function showViewer(app, id) {
     `<img src="${project}/${encodeURI(src)}" alt="">`).join("");
   if (man.origin === "makerworld" || man.kind === "mesh") {
     const hint = document.getElementById("test-hint");
-    if (hint) hint.textContent = "Imported mesh. Open it in the editor to move, cut, combine, or add shapes. No parametric sliders.";
+    if (hint) hint.textContent = "Imported mesh. Open it in the editor to move, split, scale, or set a filament per part.";
   }
   if (!(man.dims || []).length) {
     const dims = document.getElementById("show-dims");
@@ -359,6 +359,8 @@ export async function showViewer(app, id) {
     projectId: () => project,
     allowDesign: false,
     canvas: () => renderer.domElement,
+    partChoices: () => parts.map((p) => ({ id: String(p.id), name: p.name })),
+    parts: () => [],
   });
 
   function resize() {

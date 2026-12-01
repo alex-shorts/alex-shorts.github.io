@@ -50,6 +50,7 @@ export function mountComments(parent, api) {
       <label class="stack">What should change?
         <textarea id="comment-text" maxlength="4000" rows="4" placeholder="The drawer sticks on the left side"></textarea>
       </label>
+      <div id="part-tags" class="part-tags"></div>
       <div class="comment-actions">
         <button type="button" id="comment-mark">Mark the picture</button>
         <label class="check" id="include-wrap"><input type="checkbox" id="comment-include-design"> Include the shapes</label>
@@ -198,6 +199,18 @@ export function mountComments(parent, api) {
     }
   }
 
+  function renderPartTags() {
+    const host = parent.querySelector("#part-tags");
+    const choices = api.partChoices ? api.partChoices() : [];
+    const picked = new Set((api.parts ? api.parts() : []).map((part) => String(part.id)));
+    if (!choices.length) {
+      host.innerHTML = "";
+      return;
+    }
+    host.innerHTML = `<p class="hint">Tag a part</p>${choices.map((part) => `
+      <label class="check"><input type="checkbox" data-part-id="${escapeAttr(part.id)}" data-part-name="${escapeAttr(part.name)}" ${picked.has(String(part.id)) ? "checked" : ""}> ${escapeHtml(part.name)}</label>`).join("")}`;
+  }
+
   parent.querySelector("#comment-send").onclick = async () => {
     const comment = text.value.trim();
     if (!comment) {
@@ -205,16 +218,18 @@ export function mountComments(parent, api) {
       status.className = "status bad";
       return;
     }
-    const payload = {
+    const parts = [...parent.querySelectorAll("#part-tags input:checked")].map((input) => ({
+      id: input.dataset.partId,
+      name: input.dataset.partName,
+    }));
+    const payload = commentPayload({
       project: api.projectId(),
       comment,
-    };
-    const who = author.value.trim();
-    if (who) payload.author = who;
-    if (imageReady && marked) payload.image = shrinkCanvas(canvas);
-    if (include.checked && api.design) {
-      payload.design = api.design();
-    }
+      author: author.value.trim(),
+      image: imageReady && marked ? shrinkCanvas(canvas) : "",
+      design: include.checked && api.design ? api.design() : null,
+      parts,
+    });
     const body = JSON.stringify(payload);
     if (body.length > 1100000) {
       status.textContent = "That picture is still too big to send. Clear the marks or leave the shapes out.";
@@ -242,9 +257,28 @@ export function mountComments(parent, api) {
   };
 
   refreshApplied();
-  return { refreshApplied };
+  renderPartTags();
+  return { refreshApplied, refreshParts: renderPartTags };
+}
+
+export function commentPayload({ project, comment, author, image, design, parts }) {
+  const payload = {
+    project,
+    comment,
+    text: comment,
+  };
+  if (author) payload.author = author;
+  if (image) payload.image = image;
+  if (design) payload.design = design;
+  if (parts && parts.length) {
+    payload.parts = parts.map((part) => ({ id: String(part.id), name: String(part.name || "") }));
+  }
+  return payload;
 }
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function escapeAttr(s) {
+  return escapeHtml(s);
 }
