@@ -8,55 +8,44 @@
   "license": "Standard Digital File License",
   "licenseCode": "Standard Digital File License",
   "importedAt": "2026-12-01",
-  "downloads": [
-    {
-      "label": "design model",
-      "url": "https://makerworld.com/api/v1/design-service/design/1033319/model",
-      "requiresLogin": true,
-      "status": 403,
-      "message": "Please log in to download models."
-    },
-    {
-      "label": "instance 3MF",
-      "url": "https://makerworld.com/api/v1/design-service/instance/1016589/f3mf",
-      "requiresLogin": true,
-      "status": 403,
-      "message": "Please log in to download models."
-    },
-    {
-      "label": "public instance GLB",
-      "requiresLogin": false,
-      "used": true,
-      "compressType": "low_compression_glb"
-    }
-  ],
-  "mesh": "low_compression_glb",
-  "sourceFiles": [
-    {
-      "name": "Katana 14 blades.stl",
-      "type": "stl",
-      "bytes": 1527184
-    },
-    {
-      "name": "Katana 14 cap.stl",
-      "type": "stl",
-      "bytes": 80684
-    },
-    {
-      "name": "Katana 14 handle without blades.stl",
-      "type": "stl",
-      "bytes": 2614984
-    },
-    {
-      "name": "Katana 14 handle.stl",
-      "type": "stl",
-      "bytes": 4142084
-    },
-    {
-      "name": "last piece blades.stl",
-      "type": "stl",
-      "bytes": 254584
-    }
-  ],
-  "note": "Personal use only. Keep the author, license, and original link with this model."
+  "files": "logged-in creator files",
+  "mesh": "3MF objects, loose shells kept separate",
+  "note": "These are the logged-in creator files Alex downloaded from MakerWorld, not the public preview mesh. Personal use only. Keep the author, license, and original link with this model.",
+  "creatorFiles": {
+    "stl": [
+      "Katana 14 blades.stl",
+      "Katana 14 cap.stl",
+      "Katana 14 handle without blades.stl",
+      "Katana 14 handle.stl",
+      "last piece blades.stl"
+    ],
+    "threeMf": "Collapsible Katana Sword Ver 2 Slow profile print.3mf",
+    "profile": "0.2mm Arachne, 2 walls, 15% infill, extruder 1, PLA #A7A9AA"
+  },
+  "plate": {
+    "objects": 2,
+    "names": [
+      "Katana 14 handle.stl",
+      "Katana 14 cap.stl"
+    ],
+    "filaments": [
+      {
+        "id": 1,
+        "type": "PLA",
+        "color": "#A7A9AA",
+        "extruder": 1
+      }
+    ],
+    "looseShells": [
+      "Handle",
+      "Handle insert",
+      "Blade 1",
+      "Blade 2",
+      "Blade 3",
+      "Blade 4",
+      "Blade fitting",
+      "Blade pin",
+      "Cap"
+    ]
+  }
 }
