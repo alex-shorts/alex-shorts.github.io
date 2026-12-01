@@ -1,7 +1,7 @@
 {
   "id": "stainless-katana-sword-print-in-place",
   "name": "Stainless Katana Sword (Print in Place)",
-  "version": 1,
+  "version": 2,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -19,16 +19,16 @@
     "license": "Standard Digital File License",
     "licenseCode": "Standard Digital File License",
     "personalUse": true,
-    "download": "The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    "download": "These are the creator's files from a signed-in MakerWorld download. The plate is the original 3MF. Both objects use extruder 1 and PLA #A7A9AA."
   },
   "summary": "Stainless Katana Sword (Print in Place) I would like to present the folding Katana sword. In this version, I added a curved blade, and its tip is now cut at an appropriate\u2026",
   "updated": "2026-12-01",
   "parts": [
     {
-      "id": "katana-14-handle",
-      "name": "Katana 14 handle",
-      "file": "stl/katana 14 handle v1.stl",
-      "color": "#3f7fbf",
+      "id": "handle",
+      "name": "Handle",
+      "file": "stl/handle v2.stl",
+      "color": "#4a5560",
       "pos": [
         0,
         0,
@@ -42,97 +42,19 @@
       "explode": [
         0,
         0,
-        28
-      ]
+        0
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
     },
     {
-      "id": "katana-14-handle-blade-1",
-      "name": "Katana 14 handle blade 1",
-      "file": "stl/katana 14 handle blade 1 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        46
-      ]
-    },
-    {
-      "id": "katana-14-handle-blade-2",
-      "name": "Katana 14 handle blade 2",
-      "file": "stl/katana 14 handle blade 2 v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        64
-      ]
-    },
-    {
-      "id": "katana-14-handle-blade-3",
-      "name": "Katana 14 handle blade 3",
-      "file": "stl/katana 14 handle blade 3 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        82
-      ]
-    },
-    {
-      "id": "katana-14-handle-blade-4",
-      "name": "Katana 14 handle blade 4",
-      "file": "stl/katana 14 handle blade 4 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        100
-      ]
-    },
-    {
-      "id": "katana-14-handle-piece-1",
-      "name": "Katana 14 handle piece 1",
-      "file": "stl/katana 14 handle piece 1 v1.stl",
+      "id": "handle-insert",
+      "name": "Handle insert",
+      "file": "stl/handle insert v2.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -146,15 +68,21 @@
       ],
       "explode": [
         0,
-        0,
-        118
-      ]
+        -70,
+        0
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
     },
     {
-      "id": "katana-14-handle-piece-2",
-      "name": "Katana 14 handle piece 2",
-      "file": "stl/katana 14 handle piece 2 v1.stl",
-      "color": "#3f7fbf",
+      "id": "blade-1",
+      "name": "Blade 1",
+      "file": "stl/blade 1 v2.stl",
+      "color": "#8a9096",
       "pos": [
         0,
         0,
@@ -168,13 +96,100 @@
       "explode": [
         0,
         0,
-        136
-      ]
+        40
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
     },
     {
-      "id": "katana-14-handle-piece-3",
-      "name": "Katana 14 handle piece 3",
-      "file": "stl/katana 14 handle piece 3 v1.stl",
+      "id": "blade-2",
+      "name": "Blade 2",
+      "file": "stl/blade 2 v2.stl",
+      "color": "#b7bcc1",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        90
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
+    },
+    {
+      "id": "blade-3",
+      "name": "Blade 3",
+      "file": "stl/blade 3 v2.stl",
+      "color": "#6d7378",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        140
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
+    },
+    {
+      "id": "blade-4",
+      "name": "Blade 4",
+      "file": "stl/blade 4 v2.stl",
+      "color": "#d5d8db",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        190
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
+    },
+    {
+      "id": "blade-fitting",
+      "name": "Blade fitting",
+      "file": "stl/blade fitting v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -187,15 +202,21 @@
         0
       ],
       "explode": [
+        60,
         0,
-        0,
-        154
-      ]
+        20
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
     },
     {
-      "id": "katana-14-cap",
-      "name": "Katana 14 cap",
-      "file": "stl/katana 14 cap v1.stl",
+      "id": "blade-pin",
+      "name": "Blade pin",
+      "file": "stl/blade pin v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -208,27 +229,112 @@
         0
       ],
       "explode": [
+        -60,
+        0,
+        16
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 handle.stl"
+    },
+    {
+      "id": "cap",
+      "name": "Cap",
+      "file": "stl/cap v2.stl",
+      "color": "#2f6fbf",
+      "pos": [
         0,
         0,
-        172
-      ]
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        80,
+        0
+      ],
+      "plate": 1,
+      "extruder": 1,
+      "filament": 1,
+      "filamentType": "PLA",
+      "filamentColor": "#A7A9AA",
+      "sourceObject": "Katana 14 cap.stl"
     }
   ],
-  "plates": [],
+  "plates": [
+    "plates/Collapsible Katana Sword Ver 2 Slow profile print.3mf"
+  ],
+  "print": {
+    "profile": "4,7h print profile Arachne: 0.2mm layer, 2 walls, 15%",
+    "layerHeight": "0.2",
+    "walls": 2,
+    "infill": "15%",
+    "wallGenerator": "Arachne",
+    "bed": "Textured PEI Plate",
+    "profilePrinter": "Bambu Lab A1 mini",
+    "filaments": [
+      {
+        "id": 1,
+        "type": "PLA",
+        "color": "#A7A9AA",
+        "vendor": "Generic",
+        "extruder": 1,
+        "usedGrams": 118.79
+      }
+    ],
+    "plates": [
+      {
+        "index": 1,
+        "file": "plates/Collapsible Katana Sword Ver 2 Slow profile print.3mf",
+        "objects": [
+          {
+            "name": "Katana 14 handle.stl",
+            "extruder": 1,
+            "filament": 1,
+            "parts": [
+              "handle",
+              "handle-insert",
+              "blade-1",
+              "blade-2",
+              "blade-3",
+              "blade-4",
+              "blade-fitting",
+              "blade-pin"
+            ]
+          },
+          {
+            "name": "Katana 14 cap.stl",
+            "extruder": 1,
+            "filament": 1,
+            "parts": [
+              "cap"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "renders": [
     "renders/cover.jpg",
-    "renders/assembled.png",
+    "renders/plate.png",
     "renders/top.png"
   ],
   "camera": {
     "target": [
-      117.608,
-      56.95,
+      70.086,
+      87.063,
       88.5
     ],
     "span": [
-      219.215,
-      97.899,
+      95.827,
+      106.674,
       177.0
     ]
   },
@@ -237,6 +343,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Imported for personal use. The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-01",
+      "note": "Replaced the public preview with the logged-in creator files. The original 3MF is the plate. Loose shells are separate parts."
     }
   ]
 }
