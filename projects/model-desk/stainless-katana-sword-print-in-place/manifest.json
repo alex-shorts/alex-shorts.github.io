@@ -1,7 +1,7 @@
 {
   "id": "stainless-katana-sword-print-in-place",
   "name": "Stainless Katana Sword (Print in Place)",
-  "version": 2,
+  "version": 3,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -27,7 +27,7 @@
     {
       "id": "handle",
       "name": "Handle",
-      "file": "stl/handle v2.stl",
+      "file": "stl/handle v3.stl",
       "color": "#4a5560",
       "pos": [
         0,
@@ -54,7 +54,7 @@
     {
       "id": "handle-insert",
       "name": "Handle insert",
-      "file": "stl/handle insert v2.stl",
+      "file": "stl/handle insert v3.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -81,7 +81,7 @@
     {
       "id": "blade-1",
       "name": "Blade 1",
-      "file": "stl/blade 1 v2.stl",
+      "file": "stl/blade 1 v3.stl",
       "color": "#8a9096",
       "pos": [
         0,
@@ -108,7 +108,7 @@
     {
       "id": "blade-2",
       "name": "Blade 2",
-      "file": "stl/blade 2 v2.stl",
+      "file": "stl/blade 2 v3.stl",
       "color": "#b7bcc1",
       "pos": [
         0,
@@ -135,7 +135,7 @@
     {
       "id": "blade-3",
       "name": "Blade 3",
-      "file": "stl/blade 3 v2.stl",
+      "file": "stl/blade 3 v3.stl",
       "color": "#6d7378",
       "pos": [
         0,
@@ -162,7 +162,7 @@
     {
       "id": "blade-4",
       "name": "Blade 4",
-      "file": "stl/blade 4 v2.stl",
+      "file": "stl/blade 4 v3.stl",
       "color": "#d5d8db",
       "pos": [
         0,
@@ -189,7 +189,7 @@
     {
       "id": "blade-fitting",
       "name": "Blade fitting",
-      "file": "stl/blade fitting v2.stl",
+      "file": "stl/blade fitting v3.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -216,7 +216,7 @@
     {
       "id": "blade-pin",
       "name": "Blade pin",
-      "file": "stl/blade pin v2.stl",
+      "file": "stl/blade pin v3.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -243,7 +243,7 @@
     {
       "id": "cap",
       "name": "Cap",
-      "file": "stl/cap v2.stl",
+      "file": "stl/cap v3.stl",
       "color": "#2f6fbf",
       "pos": [
         0,
@@ -269,33 +269,32 @@
     }
   ],
   "plates": [
-    "plates/Collapsible Katana Sword Ver 2 Slow profile print.3mf"
+    "plates/plate 1 - screw pommel v3.3mf"
   ],
   "print": {
-    "profile": "4,7h print profile Arachne: 0.2mm layer, 2 walls, 15%",
+    "profile": "Lean X2D: 0.2 mm layer, 2 walls, 8% gyroid, supports off",
     "layerHeight": "0.2",
     "walls": 2,
-    "infill": "15%",
+    "infill": "8%",
     "wallGenerator": "Arachne",
     "bed": "Textured PEI Plate",
-    "profilePrinter": "Bambu Lab A1 mini",
+    "profilePrinter": "Bambu Lab X2D",
     "filaments": [
       {
         "id": 1,
         "type": "PLA",
         "color": "#A7A9AA",
         "vendor": "Generic",
-        "extruder": 1,
-        "usedGrams": 118.79
+        "extruder": 1
       }
     ],
     "plates": [
       {
         "index": 1,
-        "file": "plates/Collapsible Katana Sword Ver 2 Slow profile print.3mf",
+        "file": "plates/plate 1 - screw pommel v3.3mf",
         "objects": [
           {
-            "name": "Katana 14 handle.stl",
+            "name": "print in place v3.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -310,7 +309,7 @@
             ]
           },
           {
-            "name": "Katana 14 cap.stl",
+            "name": "cap v3.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -328,14 +327,14 @@
   ],
   "camera": {
     "target": [
-      70.086,
-      87.063,
-      88.5
+      67.09,
+      90.0,
+      98.5
     ],
     "span": [
-      95.827,
-      106.674,
-      177.0
+      101.83,
+      100.8,
+      197.0
     ]
   },
   "history": [
@@ -348,6 +347,11 @@
       "version": 2,
       "date": "2026-12-01",
       "note": "Replaced the public preview with the logged-in creator files. The original 3MF is the plate. Loose shells are separate parts."
+    },
+    {
+      "version": 3,
+      "date": "2026-12-01",
+      "note": "Screw-on pommel cap replaces the four-bump snap. A 4.6 mm 45-degree thread on the handle, 0.4 mm radial clearance. Blade nesting is unchanged."
     }
   ]
 }

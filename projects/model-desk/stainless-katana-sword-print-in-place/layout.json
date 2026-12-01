@@ -1,0 +1,22 @@
+{
+  "folder": "stl",
+  "out": "plates",
+  "nozzle": "0.4",
+  "part_filament": "Bambu PLA Matte",
+  "strength": "lean",
+  "plates": [
+    {
+      "name": "plate 1 - screw pommel v3",
+      "objects": {
+        "print in place v3.stl": [
+          90.0,
+          90.0
+        ],
+        "cap v3.stl": [
+          36.0,
+          89.4
+        ]
+      }
+    }
+  ]
+}
