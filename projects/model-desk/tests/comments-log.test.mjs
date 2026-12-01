@@ -8,17 +8,19 @@ import {
 
 const NOW = Date.parse("2026-12-01T18:30:00.000Z");
 
-test("today's katana note is seeded as working", () => {
+test("the katana lid note is applied", () => {
   const log = JSON.parse(fs.readFileSync(new URL("../comments/log.json", import.meta.url), "utf8"));
   const row = log["20261201t2337z-katana-lid"];
   assert.equal(row.project, "stainless-katana-sword-print-in-place");
-  assert.equal(row.status, "working");
+  assert.equal(row.status, "applied");
+  assert.equal(row.version, 3);
+  assert.equal(row.summary, "Pommel cap screws onto a 45° thread on the handle, replacing the four snap bumps.");
   assert.equal(row.comment, "a screw on lid or some design that is much stronger connection into the handle");
   assert.equal(row.author, "Alex");
   assert.equal(row.agentUrl, "https://cursor.com/agents/bc-fab4090b-f934-51e2-afdd-b64f0175d00f");
   const rows = mergeCommentFeeds([], log, []);
-  assert.equal(rows[0].status, "working");
-  assert.equal(projectBadge(rows).label, "Comment in progress");
+  assert.equal(rows[0].status, "applied");
+  assert.equal(projectBadge(rows, Date.parse(row.updatedAt)).label, "Updated just now");
 });
 
 test("chicago time is America/Chicago", () => {
