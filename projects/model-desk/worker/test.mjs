@@ -19,10 +19,12 @@ const env = {
   MODEL_DESK_WEBHOOK_SECRET: "test-secret",
 };
 
-function call(origin, payload, method = "POST") {
+function call(origin, payload, method = "POST", ip) {
+  const headers = { "content-type": "application/json", origin };
+  if (ip) headers["x-forwarded-for"] = ip;
   return worker.fetch(new Request("https://model-desk-doorbell.test/", {
     method,
-    headers: { "content-type": "application/json", origin },
+    headers,
     body: method === "POST" ? JSON.stringify(payload) : undefined,
   }), env);
 }
@@ -81,6 +83,24 @@ assert(res.status === 500, `no secret ${res.status}`);
 res = await call(page, { project: "charging-station", comment: "again" });
 assert(received.at(-1).body.image === null, "image omitted");
 assert(received.at(-1).body.kind === undefined, "comment has no kind");
+assert(received.at(-1).body.text === "again", "text mirrors comment");
+
+res = await call(page, {
+  project: "charging-station",
+  comment: "Lengthen the handle",
+  parts: [{ id: "handle", name: "Handle" }],
+}, "POST", "parts-test");
+assert(res.status === 200, `parts status ${res.status}`);
+assert(received.at(-1).body.comment === "Lengthen the handle", "parts comment");
+assert(received.at(-1).body.text === "Lengthen the handle", "parts text");
+assert(received.at(-1).body.kind === undefined, "part note is not an import");
+assert(received.at(-1).body.parts[0].id === "handle", "part id");
+assert(received.at(-1).body.parts[0].name === "Handle", "part name");
+
+res = await call(page, { project: "charging-station", text: "from text only" }, "POST", "parts-test");
+assert(res.status === 200, `text alias ${res.status}`);
+assert(received.at(-1).body.comment === "from text only", "text fills comment");
+assert(received.at(-1).body.kind === undefined, "text alias is a comment");
 
 res = await call(page, {
   project: "makerworld",

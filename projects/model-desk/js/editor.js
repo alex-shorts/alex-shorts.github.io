@@ -2,12 +2,13 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import {
-  BED, encode3MF, encodeSTL, hasSTL, initEngine, nominalExtents, previewArrays,
+  BED, encode3MF, encodePartSTL, encodeSTL, exportParts, hasSTL, initEngine, localArrays, nominalExtents, previewArrays,
   parseSTL, printable, rememberSTL, setFont,
-} from "./geom.js";
-import { mountComments } from "./comments.js";
-import { startTest } from "./physics.js";
-import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js";
+} from "./geom.js?v=9";
+import { mountComments } from "./comments.js?v=9";
+import { startTest } from "./physics.js?v=9";
+import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js?v=9";
+import { millimetersOf, planeCut, scaleForMillimeters, splitShells } from "./mesh-ops.js?v=9";
 
 const COLORS = ["#2f6fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227", "#3aa0b8", "#d06aa0"];
 const LIBRARY = [
@@ -61,6 +62,7 @@ export async function showEditor(app, hash) {
   });
 
   let selection = [];
+  let commentDesk = null;
   const undoStack = [];
   const redoStack = [];
   const meshMap = new Map();
@@ -127,6 +129,8 @@ export async function showEditor(app, hash) {
           <button type="button" id="import-json">Import JSON</button>
           <button type="button" id="export-stl" class="primary">Export STL</button>
           <button type="button" id="export-3mf" class="primary">Export 3MF</button>
+          <button type="button" id="export-sel-stl">Export selected STL</button>
+          <button type="button" id="export-sel-3mf" class="primary">Export selected 3MF</button>
           <input id="import-json-file" type="file" accept="application/json,.json" hidden>
         </div>
         <p class="hint" id="save-note"></p>
@@ -334,7 +338,7 @@ export async function showEditor(app, hash) {
     }
     if (geo) {
       const key = JSON.stringify({
-        t: shape.type, s: shape.size, m: shape.mirror, text: shape.text, stl: shape.stlKey,
+        t: shape.type, m: shape.mirror, text: shape.text, stl: shape.stlKey,
         c: shape.type === "group" ? shape.children : undefined,
       });
       if (mesh.userData.key !== key) {
@@ -349,6 +353,7 @@ export async function showEditor(app, hash) {
             const size = new THREE.Vector3();
             geometry.boundingBox.getSize(size);
             shape._base = [size.x, size.y, size.z];
+            if (shape.type === "stl" && !shape.mm) shape.mm = millimetersOf(shape._base, shape.size);
             mesh.geometry.dispose();
             mesh.geometry = geometry;
             mesh.userData.key = key;
@@ -472,6 +477,7 @@ export async function showEditor(app, hash) {
         <i class="swatch" style="background:${s.role === "hole" ? "#d64545" : s.color}"></i>
         <span>${escapeHtml(s.name)}</span>
         ${s.role === "hole" ? `<span class="badge">Hole</span>` : ""}
+        ${s.type === "stl" ? `<span class="badge">AMS ${s.filament || 1}${s.nozzle === "right" ? " R" : ""}</span>` : ""}
       </button></li>`).join("") || `<li class="hint">The bed is empty.</li>`;
     ul.querySelectorAll("button").forEach((btn) => {
       btn.onclick = (e) => {
@@ -484,6 +490,7 @@ export async function showEditor(app, hash) {
         refreshActions();
         refreshSelectionPaint();
         pokeReadout();
+        commentDesk?.refreshParts();
       };
     });
   }
@@ -525,6 +532,144 @@ export async function showEditor(app, hash) {
     });
   }
 
+  function sourceMesh(shape) {
+    try {
+      return { arrays: localArrays(shape), bakedMirror: true };
+    } catch (err) {
+      const arrays = previewArrays(shape);
+      if (!arrays) throw err;
+      return { arrays, bakedMirror: false };
+    }
+  }
+
+  function placeFrom(shape, center) {
+    const v = new THREE.Vector3(
+      center[0] * (shape.size[0] || 1),
+      center[1] * (shape.size[1] || 1),
+      center[2] * (shape.size[2] || 1),
+    ).applyQuaternion(quatOf(shape));
+    return [shape.pos[0] + v.x, shape.pos[1] + v.y, shape.pos[2] + v.z];
+  }
+
+  function replaceWithPieces(shape, pieces, bakedMirror) {
+    const list = pieces.filter(Boolean);
+    if (list.length < 2) {
+      toast("That did not make two parts.");
+      return;
+    }
+    commit(() => {
+      const idx = doc.shapes.findIndex((s) => s.id === shape.id);
+      const created = list.map((piece, i) => {
+        const key = uid("stl");
+        rememberSTL(key, piece.positions, piece.indices);
+        return {
+          id: uid(),
+          type: "stl",
+          name: `${shape.name} ${i + 1}`,
+          role: shape.role || "solid",
+          color: COLORS[(Math.max(0, COLORS.indexOf((shape.color || "").toLowerCase())) + i) % COLORS.length],
+          filament: shape.filament || 1,
+          nozzle: shape.nozzle === "right" ? "right" : "left",
+          filamentColor: shape.filamentColor || shape.color,
+          lockScale: shape.lockScale !== false,
+          stlKey: key,
+          pos: placeFrom(shape, piece.center),
+          rot: [...(shape.rot || [0, 0, 0])],
+          size: [...shape.size],
+          mirror: bakedMirror ? [1, 1, 1] : [...(shape.mirror || [1, 1, 1])],
+        };
+      });
+      doc.shapes.splice(Math.max(0, idx), 1, ...created);
+      selection = created.map((s) => s.id);
+    });
+  }
+
+  function splitSelectedShells() {
+    const shape = single();
+    if (!shape || shape.type !== "stl") return;
+    let source;
+    try { source = sourceMesh(shape); }
+    catch (err) { toast(err.message || "That mesh is not loaded"); return; }
+    const pieces = splitShells(source.arrays.positions, source.arrays.indices);
+    if (pieces.length < 2) {
+      toast("This mesh is one connected shell.");
+      return;
+    }
+    replaceWithPieces(shape, pieces, source.bakedMirror);
+  }
+
+  function cutSelected() {
+    const shape = single();
+    if (!shape || shape.type !== "stl") return;
+    const axis = Number(document.getElementById("cut-axis")?.value || 2);
+    const mm = Number(document.getElementById("cut-at")?.value || 0);
+    const local = mm / (shape.size[axis] || 1);
+    let source;
+    try { source = sourceMesh(shape); }
+    catch (err) { toast(err.message || "That mesh is not loaded"); return; }
+    const cut = planeCut(source.arrays.positions, source.arrays.indices, axis, local);
+    const pieces = [cut.negative, cut.positive].filter(Boolean);
+    if (pieces.length < 2) {
+      toast("The plane misses this part.");
+      return;
+    }
+    replaceWithPieces(shape, pieces, source.bakedMirror);
+  }
+
+  function applyMillimeters(axis, mm) {
+    const shape = single();
+    if (!shape || shape.type !== "stl") return;
+    const lock = document.getElementById("lock-scale");
+    shape.lockScale = lock ? lock.checked : shape.lockScale !== false;
+    const base = shape._base || [1, 1, 1];
+    shape.size = scaleForMillimeters(base, shape.size, axis, mm, shape.lockScale);
+    shape.mm = millimetersOf(base, shape.size);
+    syncShape(shape, false);
+    for (let i = 0; i < 3; i++) {
+      document.querySelectorAll(`[data-mm="${i}"]`).forEach((el) => {
+        if (document.activeElement === el) return;
+        el.value = shape.mm[i].toFixed(1);
+      });
+    }
+    updateWarning();
+    pokeReadout();
+  }
+
+  function stlSizeFields(shape) {
+    const base = shape._base || [1, 1, 1];
+    const mm = shape.mm || millimetersOf(base, shape.size);
+    const locked = shape.lockScale !== false;
+    return `<label class="check"><input type="checkbox" id="lock-scale" ${locked ? "checked" : ""}> Lock proportions</label>
+      <p class="hint">Size (mm)</p>
+      ${["X", "Y", "Z"].map((label, i) => {
+        const max = Math.max(40, Number(mm[i]) * 3).toFixed(1);
+        const value = Number(mm[i] || 0).toFixed(1);
+        return `<label class="dim-row">${label}
+          <input data-mm="${i}" type="range" min="0.4" max="${max}" step="0.1" value="${value}">
+          <input data-mm="${i}" type="number" min="0.4" step="0.1" value="${value}">
+        </label>`;
+      }).join("")}`;
+  }
+
+  function stlCutFields(shape) {
+    const full = fullSize(shape);
+    const half = Math.max(0.4, (full[2] || 1) / 2).toFixed(1);
+    return `<p class="hint">Split</p>
+      <button type="button" id="btn-shells">Split into shells</button>
+      <label>Cut axis
+        <select id="cut-axis">
+          <option value="0">X</option>
+          <option value="1">Y</option>
+          <option value="2" selected>Z</option>
+        </select>
+      </label>
+      <label class="dim-row">At
+        <input id="cut-at" type="range" min="-${half}" max="${half}" step="0.1" value="0">
+        <span id="cut-readout">0.0</span>
+      </label>
+      <button type="button" id="btn-cut">Cut on plane</button>`;
+  }
+
   function refreshInspector() {
     const host = document.getElementById("inspector");
     const shape = single();
@@ -551,20 +696,83 @@ export async function showEditor(app, hash) {
       <div class="grid3">
         ${["x", "y", "z"].map((a, i) => `<label>${a.toUpperCase()} <input id="rot-${a}" type="number" step="1" value="${fmt(shape.rot[i] || 0)}"></label>`).join("")}
       </div>
-      <p class="hint">Size</p>
+      <p class="hint">Filament</p>
       <div class="grid3">
-        ${labels.map((label, i) => `<label>${label} <input id="${ids[i]}" type="number" step="${shape.type === "stl" || shape.type === "group" ? "0.01" : doc.snap}" value="${fmt(shape.size[i])}"></label>`).join("")}
+        <label>AMS slot
+          <select id="filament-slot">${[1, 2, 3, 4].map((n) => `<option value="${n}" ${(shape.filament || 1) === n ? "selected" : ""}>${n}</option>`).join("")}</select>
+        </label>
+        <label>Nozzle
+          <select id="filament-nozzle">
+            <option value="left" ${shape.nozzle === "right" ? "" : "selected"}>Left</option>
+            <option value="right" ${shape.nozzle === "right" ? "selected" : ""}>Right</option>
+          </select>
+        </label>
       </div>
+      ${shape.type === "stl" ? stlSizeFields(shape) : `<p class="hint">Size</p>
+      <div class="grid3">
+        ${labels.map((label, i) => `<label>${label} <input id="${ids[i]}" type="number" step="${shape.type === "group" ? "0.01" : doc.snap}" value="${fmt(shape.size[i])}"></label>`).join("")}
+      </div>`}
+      ${shape.type === "stl" ? stlCutFields(shape) : ""}
       ${shape.type === "group" ? `<p class="hint">Inside: ${shape.children.map((c) => `${escapeHtml(c.name)}${c.role === "hole" ? " (hole)" : ""}`).join(", ")}</p>` : ""}`;
     host.querySelectorAll("[data-role]").forEach((btn) => {
       btn.onclick = () => commit(() => { shape.role = btn.dataset.role; });
     });
     host.querySelectorAll("[data-color]").forEach((btn) => {
-      btn.onclick = () => commit(() => { shape.color = btn.dataset.color; });
+      btn.onclick = () => commit(() => {
+        shape.color = btn.dataset.color;
+        shape.filamentColor = btn.dataset.color;
+      });
     });
+    const slot = host.querySelector("#filament-slot");
+    const nozzle = host.querySelector("#filament-nozzle");
+    if (slot) slot.onchange = () => commit(() => { shape.filament = Number(slot.value); });
+    if (nozzle) nozzle.onchange = () => commit(() => { shape.nozzle = nozzle.value === "right" ? "right" : "left"; });
+    const lock = host.querySelector("#lock-scale");
+    if (lock) lock.onchange = () => commit(() => { shape.lockScale = lock.checked; });
+    host.querySelectorAll("[data-mm]").forEach((input) => {
+      const axis = Number(input.dataset.mm);
+      let before = null;
+      const armDim = () => { if (!before) before = JSON.stringify(stripDoc(doc)); };
+      input.addEventListener("pointerdown", armDim);
+      input.addEventListener("focus", armDim);
+      input.addEventListener("input", () => applyMillimeters(axis, Number(input.value)));
+      input.addEventListener("change", () => {
+        applyMillimeters(axis, Number(input.value));
+        const now = JSON.stringify(stripDoc(doc));
+        if (before && before !== now) {
+          undoStack.push(before);
+          redoStack.length = 0;
+        }
+        before = null;
+        refreshList();
+        refreshInspector();
+        persist();
+      });
+    });
+    const shells = host.querySelector("#btn-shells");
+    if (shells) shells.onclick = splitSelectedShells;
+    const cutBtn = host.querySelector("#btn-cut");
+    if (cutBtn) cutBtn.onclick = cutSelected;
+    const axisSel = host.querySelector("#cut-axis");
+    if (axisSel) axisSel.onchange = () => {
+      const full = fullSize(shape);
+      const half = Math.max(0.4, (full[Number(axisSel.value)] || 1) / 2);
+      const slider = host.querySelector("#cut-at");
+      slider.min = String(-half);
+      slider.max = String(half);
+      slider.value = "0";
+      const readout = host.querySelector("#cut-readout");
+      if (readout) readout.textContent = "0.0";
+    };
+    const cutAt = host.querySelector("#cut-at");
+    if (cutAt) cutAt.oninput = () => {
+      const readout = host.querySelector("#cut-readout");
+      if (readout) readout.textContent = Number(cutAt.value).toFixed(1);
+    };
     let snapShot = null;
     const arm = () => { if (!snapShot) snapShot = JSON.stringify(stripDoc(doc)); };
     host.querySelectorAll("input").forEach((input) => {
+      if (input.dataset.mm != null || input.dataset.mmNum != null || input.id === "lock-scale" || input.id === "cut-at") return;
       input.addEventListener("focus", arm);
       input.addEventListener("input", () => applyInspector());
       input.addEventListener("change", () => {
@@ -594,18 +802,23 @@ export async function showEditor(app, hash) {
     if (name) shape.name = name.value || shape.name;
     shape.pos = [num("pos-x"), num("pos-y"), num("pos-z")];
     shape.rot = [num("rot-x"), num("rot-y"), num("rot-z")];
-    const count = sizeLabels(shape.type).length;
-    const ids = ["size-a", "size-b", "size-c"];
-    const min = shape.type === "stl" || shape.type === "group" ? 0.05 : 0.4;
-    const next = [];
-    for (let i = 0; i < count; i++) next.push(Math.max(min, num(ids[i]) || min));
-    if (shape.type === "tube" && next[1] >= next[0]) next[1] = Math.max(0.4, next[0] - 0.8);
-    if (shape.type === "torus" && next[1] >= next[0]) next[1] = Math.max(0.8, next[0] - 1);
-    shape.size = next;
+    if (shape.type !== "stl") {
+      const count = sizeLabels(shape.type).length;
+      const ids = ["size-a", "size-b", "size-c"];
+      const min = shape.type === "group" ? 0.05 : 0.4;
+      const next = [];
+      for (let i = 0; i < count; i++) next.push(Math.max(min, num(ids[i]) || min));
+      if (shape.type === "tube" && next[1] >= next[0]) next[1] = Math.max(0.4, next[0] - 0.8);
+      if (shape.type === "torus" && next[1] >= next[0]) next[1] = Math.max(0.8, next[0] - 1);
+      shape.size = next;
+    }
     const text = document.getElementById("shape-text");
     if (text) shape.text = text.value || "Hi";
     const color = document.getElementById("shape-color");
-    if (color) shape.color = color.value;
+    if (color) {
+      shape.color = color.value;
+      shape.filamentColor = color.value;
+    }
     syncShape(shape, true);
     updateWarning();
     pokeReadout();
@@ -616,6 +829,7 @@ export async function showEditor(app, hash) {
     const shape = {
       id: uid(), type, name: spec[1], role: "solid",
       color: COLORS[doc.shapes.length % COLORS.length],
+      filament: 1, nozzle: "left",
       pos: [0, 0, 0], rot: [0, 0, 0], size: [...spec[2]], mirror: [1, 1, 1],
       text: type === "text" ? "Hi" : undefined,
     };
@@ -775,9 +989,14 @@ export async function showEditor(app, hash) {
     } else if (shape.type === "text") {
       if (axis === 2) shape.size[1] = full;
       else shape.size[0] = full;
+    } else if (shape.type === "stl" && shape.lockScale !== false) {
+      const base = shape._base || [1, 1, 1];
+      shape.size = scaleForMillimeters(base, shape.size, axis, full, true);
+      shape.mm = millimetersOf(base, shape.size);
     } else {
       const base = (shape._base || [1, 1, 1])[axis] || 1;
       shape.size[axis] = Math.max(0.05, full / base);
+      if (shape.type === "stl") shape.mm = millimetersOf(shape._base || [1, 1, 1], shape.size);
     }
   }
 
@@ -844,16 +1063,35 @@ export async function showEditor(app, hash) {
     afterChange();
   }
 
-  function exportSolid(kind) {
-    const mesh = printable(doc);
-    if (mesh.error) {
-      toast(mesh.error);
+  function exportSolid(kind, selectedOnly = false) {
+    if (selectedOnly && !selection.length) {
+      toast("Select a part first.");
       return;
     }
-    if (mesh.skippedHoles) toast("Ungrouped holes were left out. Group a hole with a solid to cut it.");
     const base = safeName(doc.name);
-    if (kind === "stl") downloadBlob(encodeSTL(mesh.positions, mesh.indices), `${base}.stl`, "model/stl");
-    else downloadBlob(encode3MF(mesh, doc.name || "Model Desk"), `${base}.3mf`, "model/3mf");
+    if (kind === "stl" && !selectedOnly) {
+      const mesh = printable(doc);
+      if (mesh.error) {
+        toast(mesh.error);
+        return;
+      }
+      if (mesh.skippedHoles) toast("Ungrouped holes were left out. Group a hole with a solid to cut it.");
+      downloadBlob(encodeSTL(mesh.positions, mesh.indices), `${base}.stl`, "model/stl");
+      return;
+    }
+    const result = exportParts(doc, selectedOnly ? selection : null);
+    if (result.error) {
+      toast(result.error);
+      return;
+    }
+    if (result.skippedHoles) toast("Ungrouped holes were left out. Group a hole with a solid to cut it.");
+    if (kind === "stl") {
+      const file = encodePartSTL(result.parts, base);
+      downloadBlob(file.data, file.filename, file.type);
+    } else {
+      const suffix = selectedOnly ? "-selected" : "";
+      downloadBlob(encode3MF(result.parts, doc.name || "Model Desk"), `${base}${suffix}.3mf`, "model/3mf");
+    }
   }
 
   document.getElementById("library").onclick = (e) => {
@@ -882,6 +1120,8 @@ export async function showEditor(app, hash) {
   document.getElementById("btn-save").onclick = persist;
   document.getElementById("export-stl").onclick = () => exportSolid("stl");
   document.getElementById("export-3mf").onclick = () => exportSolid("3mf");
+  document.getElementById("export-sel-stl").onclick = () => exportSolid("stl", true);
+  document.getElementById("export-sel-3mf").onclick = () => exportSolid("3mf", true);
   document.getElementById("export-json").onclick = () => {
     downloadBlob(JSON.stringify(stripDoc(doc), null, 2), `${safeName(doc.name)}.json`, "application/json");
   };
@@ -912,20 +1152,24 @@ export async function showEditor(app, hash) {
     const shape = {
       id: uid(), type: "stl", name: file.name.replace(/\.stl$/i, ""), role: "solid",
       color: COLORS[doc.shapes.length % COLORS.length], stlKey: key,
+      filament: 1, nozzle: "left", lockScale: true,
       pos: [128, 128, parsed.size[2] / 2], rot: [0, 0, 0], size: [1, 1, 1], mirror: [1, 1, 1],
     };
     commit(() => { doc.shapes.push(shape); selection = [shape.id]; });
   };
 
   const commentHost = document.getElementById("comment-drawer");
-  mountComments(commentHost, {
+  commentDesk = mountComments(commentHost, {
     projectId: () => doc.projectId || doc.id,
     allowDesign: true,
     design: () => stripDoc(doc),
     canvas: () => renderer.domElement,
+    partChoices: () => doc.shapes.map((s) => ({ id: s.id, name: s.name })),
+    parts: () => selection.map((id) => shapeById(id)).filter(Boolean).map((s) => ({ id: s.id, name: s.name })),
   });
   document.getElementById("btn-comment").onclick = () => {
     commentHost.hidden = !commentHost.hidden;
+    if (!commentHost.hidden) commentDesk.refreshParts();
   };
 
   addEventListener("keydown", onKey);
@@ -1074,6 +1318,7 @@ export async function showEditor(app, hash) {
       refreshInspector();
       refreshActions();
       refreshSelectionPaint();
+      commentDesk?.refreshParts();
       controls.enabled = false;
       const start = planePoint(new THREE.Vector3(0, 0, 1));
       gesture = {
@@ -1161,12 +1406,15 @@ export async function showEditor(app, hash) {
       if (!p) return;
       const travel = p.clone().sub(gesture.hit0).dot(gesture.worldAxis);
       const target = snap(Math.max(0.4, gesture.oldFull + gesture.sign * travel));
+      const locked = shape.type === "stl" && shape.lockScale !== false;
       setExtent(shape, gesture.axis, target);
-      syncShape(shape, true);
-      const now = fullSize(shape)[gesture.axis];
-      const delta = now - gesture.oldFull;
-      const shift = gesture.worldAxis.clone().multiplyScalar(gesture.sign * delta / 2);
-      shape.pos = [gesture.startPos[0] + shift.x, gesture.startPos[1] + shift.y, gesture.startPos[2] + shift.z];
+      syncShape(shape, !locked);
+      if (!locked) {
+        const now = fullSize(shape)[gesture.axis];
+        const delta = now - gesture.oldFull;
+        const shift = gesture.worldAxis.clone().multiplyScalar(gesture.sign * delta / 2);
+        shape.pos = [gesture.startPos[0] + shift.x, gesture.startPos[1] + shift.y, gesture.startPos[2] + shift.z];
+      }
       syncShape(shape, false);
     }
     pokeReadout();
@@ -1297,6 +1545,10 @@ async function docFromProject(id) {
     const pos = [part.pos[0] + center.x, part.pos[1] + center.y, part.pos[2] + center.z];
     doc.shapes.push({
       id: uid(), type: "stl", name: part.name, role: "solid", color: part.color,
+      filament: part.filament || part.extruder || 1,
+      nozzle: part.nozzle === "right" ? "right" : "left",
+      filamentColor: part.filamentColor || part.color,
+      lockScale: true,
       stlKey: key, url: `${id}/${part.file}`,
       pos, rot: (part.rot || [0, 0, 0]).map((r) => r * 180 / Math.PI),
       size: [1, 1, 1], mirror: [1, 1, 1],
@@ -1338,7 +1590,7 @@ function meshNote(doc) {
   const by = credit.author || credit.license
     ? `<p class="credit">By ${escapeHtml(credit.author || "the maker")} · ${escapeHtml(credit.license || "see the model page")}${link}</p>`
     : "";
-  return `${by}<p class="hint">Imported mesh. Drag to move, group to combine, mark a shape as a hole to cut, or add a shape. No parametric sliders. Personal use — keep the author and license.</p>`;
+  return `${by}<p class="hint">Imported mesh. Drag to move it, split shells or cut on a plane, set an AMS slot, and scale X Y Z in millimeters. Personal use — keep the author and license.</p>`;
 }
 
 function escapeHtml(s) {

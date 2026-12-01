@@ -59,6 +59,23 @@ function bad(value, pattern) {
   return typeof value !== "string" || !pattern.test(value);
 }
 
+function readParts(value) {
+  if (value == null) return {};
+  if (!Array.isArray(value)) return { error: "Parts must be a list" };
+  if (value.length > 40) return { error: "Too many parts on one note" };
+  const list = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return { error: "Each part needs an id and a name" };
+    const id = String(item.id ?? "").trim();
+    const name = String(item.name ?? "").trim();
+    if (!id || id.length > 80 || /[\u0000-\u001f]/.test(id) || !name || name.length > 120 || /[\u0000-\u001f]/.test(name)) {
+      return { error: "Each part needs an id and a name" };
+    }
+    list.push({ id, name });
+  }
+  return { list };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -88,7 +105,7 @@ export default {
     }
 
     const project = String(data.project || "").trim();
-    let comment = String(data.comment || "").trim();
+    let comment = String(data.comment || data.text || "").trim();
     let kind = "comment";
     if (data.kind != null && String(data.kind).trim()) {
       kind = String(data.kind).trim();
@@ -135,14 +152,19 @@ export default {
     const secret = env.MODEL_DESK_WEBHOOK_SECRET;
     if (!url || !secret) return json(500, { error: "Webhook is not configured" }, origin);
 
+    const parts = readParts(data.parts);
+    if (parts.error) return json(400, { error: parts.error }, origin);
+
     const payload = {
       project,
       comment,
+      text: comment,
       author,
       image,
       design,
       receivedAt: new Date().toISOString(),
     };
+    if (parts.list) payload.parts = parts.list;
     if (kind === "import") {
       payload.kind = "import";
       payload.url = modelUrl;
