@@ -27,7 +27,35 @@ That exports STLs, runs `scripts/check_mesh.py`, renders previews, and rebuilds 
 
 ## Comment log
 
-Update `comments.json` for the comment you handled. Keep the existing entries. Set `status` to `applied` (or `skipped` if you did not change the model and say why) and `summary` to one line about what you changed. Set `version` and `date`.
+The desk's comment log is `projects/model-desk/comments/log.json`. It is a JSON object keyed by `commentId`. The page merges it with the notes the doorbell worker stored. When a `commentId` is in both places, this file's `status` wins.
+
+```json
+{
+  "mj0abc-k3p9qx": {
+    "commentId": "mj0abc-k3p9qx",
+    "project": "charging-station",
+    "status": "working",
+    "summary": "Raising the front lip.",
+    "version": null,
+    "pr": "",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-example",
+    "updatedAt": "2026-12-01T18:04:00.000Z",
+    "comment": "Raise the front lip",
+    "author": "Alex",
+    "parts": [{ "id": "base", "name": "Base" }],
+    "createdAt": "2026-12-01T18:04:00.000Z"
+  }
+}
+```
+
+`commentId` is the `commentId` field on the webhook body (a timestamp plus random). `status` is `working`, `applied`, `ignored`, or `failed`. `pr` is a pull request URL. `commit` is a commit URL. Set whichever URL you have. `summary` is one line. `version` is the project version after the change, or `null` while you are still working. `updatedAt` is an ISO-8601 timestamp. `comment`, `author`, `parts`, and `createdAt` are optional copies of the note so the desk can still show it when the worker is down. Do not put a screenshot in this file.
+
+When you apply a comment:
+
+1. First, before any other edit, add a `working` entry for that `commentId` and commit it to `main`. Set `agentUrl` to your agent URL (`https://cursor.com/agents/<id>`), `project` to the project id, `summary` to the change you are about to make, and `updatedAt` to now. Push that commit to `main` before you change the model, so the desk shows Comment in progress.
+2. At the end, set `status` to `applied`, `summary` to one line about what changed, and `version` to the new project version. Set `pr` or `commit` to the URL you opened. If the change cannot be made, set `status` to `failed` and put the reason in `summary`. If you leave the model unchanged on purpose, set `status` to `ignored` and say why in `summary`.
+3. Keep `<project>/comments.json` in sync for the same note. Update the entry you handled and keep the existing entries. Set `status` to `applied` (or `skipped` if you did not change the model and say why) and `summary` to one line. Set `version` and `date`.
 
 ```json
 {

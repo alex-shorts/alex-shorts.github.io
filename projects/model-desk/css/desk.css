@@ -308,6 +308,77 @@ button.primary, .btn.primary {
 .note p { margin: 0.25rem 0 0; }
 .summary { color: var(--pine-2); font-weight: 700; }
 .pill { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; background: #e5f4ea; color: var(--good); border-radius: 999px; padding: 0.1rem 0.4rem; }
+.panel-label { margin: 0.7rem 0 0.35rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.activity-slot { display: flex; }
+.activity-slot:empty { display: none; }
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  line-height: 1.2;
+}
+.activity-badge.progress {
+  background: #fff1e4;
+  color: #9a3412;
+  border: 1px solid #f0b48a;
+}
+.activity-badge.updated {
+  background: #e5f4ea;
+  color: var(--good);
+  border: 1px solid #b7e0c6;
+}
+.stage-badge {
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  z-index: 4;
+  pointer-events: none;
+}
+.spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  flex: none;
+  animation: desk-spin 0.7s linear infinite;
+}
+@keyframes desk-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; border-right-color: currentColor; }
+}
+.history-wrap {
+  margin: 1.3rem 0 0.4rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem 1rem;
+  box-shadow: var(--shadow);
+}
+.history-wrap h2 { font-family: Fraunces, Georgia, serif; margin: 0 0 0.7rem; font-size: 1.35rem; }
+.history-panel { display: grid; gap: 0.45rem; }
+.chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+  background: #f3ecdf;
+  color: var(--ink);
+}
+.chip-sent, .chip-received, .chip-working { background: #fff1e4; color: #9a3412; }
+.chip-applied { background: #e5f4ea; color: var(--good); }
+.chip-ignored { background: #eeeae4; color: var(--muted); }
+.chip-failed { background: #fde8e6; color: var(--hole); }
+.comment-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; margin-top: 0.35rem; }
+.comment-links a { color: var(--pine-2); font-weight: 700; }
+.comment-row time, .comment-project { color: var(--muted); font-size: 0.86rem; font-weight: 650; }
+.comment-row p { overflow-wrap: anywhere; }
 
 .modal[hidden] { display: none; }
 .modal {

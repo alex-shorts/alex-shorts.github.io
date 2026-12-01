@@ -30,6 +30,12 @@ An import uses the same POST, with `kind` set to `import` and `url` set to a `ma
 
 `kind` and `url` are forwarded only for an import. A normal comment is unchanged. The live Worker forwards the new fields after the next deploy. Until then the comment text still carries the link.
 
+Each accepted comment and import gets an id (a timestamp plus random). The webhook body includes that id as `commentId`. The same id is stored in the `MODEL_DESK_COMMENTS` KV namespace. The stored entry is `{ id, project, comment, author, parts, kind, url, createdAt, status: "received", hasImage }`. The screenshot is not stored. `hasImage` is true when a picture was attached. `design` is forwarded and not stored.
+
+`GET /comments` returns `{ "comments": [ ... ] }`, newest first, at most 100. `GET /comments?project=<slug>` returns that project's notes, newest first, at most 100. Browsers on `https://alex-shorts.github.io` and on localhost can read it. The page merges this list with `comments/log.json`. Until this Worker is deployed, `GET /comments` will 404 and the page shows the log file only.
+
+The binding is already in `wrangler.toml` (`MODEL_DESK_COMMENTS`, id `a7b4ff89a00b4b9e9d90234672493e04`). `npx wrangler deploy` attaches it. Do not put a new namespace id in the file.
+
 ## Deploy
 
 Do this from `projects/model-desk/worker` on a machine where you want the live bell. This repo does not deploy it.

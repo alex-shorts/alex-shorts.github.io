@@ -29,7 +29,7 @@ function cors(origin) {
   if (!originAllowed(origin)) return { Vary: "Origin" };
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -59,6 +59,73 @@ function bad(value, pattern) {
   return typeof value !== "string" || !pattern.test(value);
 }
 
+const INDEX_KEY = "comments:index";
+const MAX_INDEX = 500;
+const MAX_LIST = 100;
+
+function newCommentId() {
+  const stamp = Date.now().toString(36);
+  const bytes = new Uint8Array(4);
+  crypto.getRandomValues(bytes);
+  let rand = "";
+  for (const byte of bytes) rand += byte.toString(36).padStart(2, "0");
+  return `${stamp}-${rand}`;
+}
+
+function storedEntry({ id, project, comment, author, parts, kind, modelUrl, receivedAt, image }) {
+  return {
+    id,
+    project,
+    comment,
+    author: author || "",
+    parts: parts || [],
+    kind: kind === "import" ? "import" : "comment",
+    url: kind === "import" ? modelUrl : "",
+    createdAt: receivedAt,
+    status: "received",
+    hasImage: Boolean(image),
+  };
+}
+
+async function storeComment(kv, entry) {
+  if (!kv || typeof kv.put !== "function") return;
+  await kv.put(`comment:${entry.id}`, JSON.stringify(entry));
+  let index = [];
+  try {
+    const raw = await kv.get(INDEX_KEY);
+    if (raw) index = JSON.parse(raw);
+  } catch {
+    index = [];
+  }
+  if (!Array.isArray(index)) index = [];
+  index = index.filter((row) => row && row.id !== entry.id);
+  index.unshift(entry);
+  if (index.length > MAX_INDEX) index.length = MAX_INDEX;
+  await kv.put(INDEX_KEY, JSON.stringify(index));
+}
+
+async function listComments(url, env, origin) {
+  if (!originAllowed(origin)) return json(403, { error: "Origin not allowed" }, "");
+  const project = (url.searchParams.get("project") || "").trim();
+  if (project && bad(project, /^[\w .-]{1,80}$/)) {
+    return json(400, { error: "Unknown project" }, origin);
+  }
+  const kv = env.MODEL_DESK_COMMENTS;
+  let index = [];
+  if (kv && typeof kv.get === "function") {
+    try {
+      const raw = await kv.get(INDEX_KEY);
+      if (raw) index = JSON.parse(raw);
+    } catch {
+      index = [];
+    }
+  }
+  if (!Array.isArray(index)) index = [];
+  let rows = index.filter((row) => row && typeof row === "object" && !Array.isArray(row));
+  if (project) rows = rows.filter((row) => row.project === project);
+  return json(200, { comments: rows.slice(0, MAX_LIST) }, origin);
+}
+
 function readParts(value) {
   if (value == null) return {};
   if (!Array.isArray(value)) return { error: "Parts must be a list" };
@@ -79,9 +146,13 @@ function readParts(value) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    const requestUrl = new URL(request.url);
     if (request.method === "OPTIONS") {
       if (!originAllowed(origin)) return json(403, { error: "Origin not allowed" }, "");
       return new Response(null, { status: 204, headers: cors(origin) });
+    }
+    if (request.method === "GET" && (requestUrl.pathname === "/comments" || requestUrl.pathname === "/comments/")) {
+      return listComments(requestUrl, env, origin);
     }
     if (request.method !== "POST") return json(405, { error: "POST a comment" }, origin);
     if (!originAllowed(origin)) return json(403, { error: "Origin not allowed" }, "");
@@ -155,6 +226,19 @@ export default {
     const parts = readParts(data.parts);
     if (parts.error) return json(400, { error: parts.error }, origin);
 
+    const receivedAt = new Date().toISOString();
+    const commentId = newCommentId();
+    const entry = storedEntry({
+      id: commentId,
+      project,
+      comment,
+      author,
+      parts: parts.list || [],
+      kind,
+      modelUrl,
+      receivedAt,
+      image,
+    });
     const payload = {
       project,
       comment,
@@ -162,7 +246,8 @@ export default {
       author,
       image,
       design,
-      receivedAt: new Date().toISOString(),
+      receivedAt,
+      commentId,
     };
     if (parts.list) payload.parts = parts.list;
     if (kind === "import") {
@@ -178,6 +263,9 @@ export default {
       body: JSON.stringify(payload),
     });
     if (!forward.ok) return json(502, { error: "Webhook rejected the comment" }, origin);
-    return json(200, { ok: true, message: "Sent, Builder Bob is on it" }, origin);
+    try {
+      await storeComment(env.MODEL_DESK_COMMENTS, entry);
+    } catch { /* the note was already forwarded */ }
+    return json(200, { ok: true, message: "Sent, Builder Bob is on it", commentId }, origin);
   },
 };

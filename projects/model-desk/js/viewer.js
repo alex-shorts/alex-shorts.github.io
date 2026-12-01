@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
-import { mountComments } from "./comments.js?v=9";
-import { startTest } from "./physics.js?v=9";
-import { createWebFidget } from "./web-fidget.js?v=9";
+import { startCommentDesk } from "./comment-log.js";
+import { mountComments } from "./comments.js?v=10";
+import { startTest } from "./physics.js?v=10";
+import { createWebFidget } from "./web-fidget.js?v=10";
 
 export async function showViewer(app, id) {
   document.body.dataset.view = "viewer";
@@ -21,6 +22,9 @@ export async function showViewer(app, id) {
       <aside class="side">
         <p class="hint"><a href="#/">All designs</a></p>
         <h1>${escapeHtml(man.name)}</h1>
+        <div class="activity-slot" data-project-badge="${escapeAttr(project)}"></div>
+        <h2 class="panel-label">Comment history</h2>
+        <div class="history-panel" data-comment-history="${escapeAttr(project)}"><p class="hint">Loading comments…</p></div>
         <p class="hint">Version ${man.version} · ${escapeHtml(man.printer || "Bambu Lab X2D")} · ${escapeHtml(man.summary || "")}</p>
         ${makerCredit(man)}
         <p><a class="btn primary" href="#/edit?project=${encodeURIComponent(project)}">Open in editor</a></p>
@@ -50,6 +54,8 @@ export async function showViewer(app, id) {
         <div class="renders" id="renders"></div>
       </aside>
     </div>`;
+
+  const stopComments = startCommentDesk({ project });
 
   const toggles = document.getElementById("part-toggles");
   const parts = man.parts || [];
@@ -444,6 +450,7 @@ export async function showViewer(app, id) {
 
   return {
     destroy() {
+      stopComments();
       delete window.modelDeskViewer;
       if (testSession && !flexModel) testSession.free();
       if (flexModel) flexModel.free();
