@@ -1,11 +1,12 @@
 const app = document.getElementById("app");
 let current = null;
-const v = "9";
+const v = "10";
 
 function highlight(hash) {
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const on = (a.dataset.nav === "edit" && hash.startsWith("#/edit"))
-      || (a.dataset.nav === "home" && !hash.startsWith("#/edit") && !hash.startsWith("#/p/"));
+      || (a.dataset.nav === "comments" && hash.startsWith("#/comments"))
+      || (a.dataset.nav === "home" && !hash.startsWith("#/edit") && !hash.startsWith("#/p/") && !hash.startsWith("#/comments"));
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
@@ -21,6 +22,9 @@ async function render() {
     if (hash.startsWith("#/edit")) {
       const { showEditor } = await import(`./editor.js?v=${v}`);
       current = await showEditor(app, hash);
+    } else if (hash.startsWith("#/comments")) {
+      const { showAllComments } = await import(`./gallery.js?v=${v}`);
+      current = await showAllComments(app);
     } else if (hash.startsWith("#/p/")) {
       const { showViewer } = await import(`./viewer.js?v=${v}`);
       current = await showViewer(app, hash.slice(4));

@@ -4,11 +4,12 @@ import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import {
   BED, encode3MF, encodePartSTL, encodeSTL, exportParts, hasSTL, initEngine, localArrays, nominalExtents, previewArrays,
   parseSTL, printable, rememberSTL, setFont,
-} from "./geom.js?v=9";
-import { mountComments } from "./comments.js?v=9";
-import { startTest } from "./physics.js?v=9";
-import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js?v=9";
-import { millimetersOf, planeCut, scaleForMillimeters, splitShells } from "./mesh-ops.js?v=9";
+} from "./geom.js?v=10";
+import { startCommentDesk } from "./comment-log.js";
+import { mountComments } from "./comments.js?v=10";
+import { startTest } from "./physics.js?v=10";
+import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js?v=10";
+import { millimetersOf, planeCut, scaleForMillimeters, splitShells } from "./mesh-ops.js?v=10";
 
 const COLORS = ["#2f6fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227", "#3aa0b8", "#d06aa0"];
 const LIBRARY = [
@@ -114,10 +115,13 @@ export async function showEditor(app, hash) {
         <div class="floater" id="live-size">Nothing selected</div>
         <div class="banner" id="test-hint" hidden>Test is on. Drag a part to pull it. Let go and it keeps moving.</div>
         <div class="bed-tag">X2D bed · 256 × 256 mm</div>
+        <div class="activity-slot stage-badge" data-project-badge="${escapeAttr(doc.projectId || doc.id)}"></div>
         <div id="measure-label" class="measure-label" hidden></div>
         <div id="comment-drawer" class="panel" hidden style="position:absolute;top:58px;right:8px;width:min(380px,calc(100% - 16px));max-height:calc(100% - 70px);z-index:6;border-radius:14px;box-shadow:var(--shadow)"></div>
       </div>
       <aside class="panel right">
+        <h2 class="panel-label">Comment history</h2>
+        <div class="history-panel" data-comment-history="${escapeAttr(doc.projectId || doc.id)}"><p class="hint">Loading comments…</p></div>
         <label class="name-row">Design <input id="design-name" value="${escapeAttr(doc.name)}"></label>
         ${meshNote(doc)}
         <div id="inspector" style="margin-top:0.6rem"></div>
@@ -136,6 +140,8 @@ export async function showEditor(app, hash) {
         <p class="hint" id="save-note"></p>
       </aside>
     </div>`;
+
+  const stopComments = startCommentDesk({ project: doc.projectId || doc.id });
 
   document.getElementById("library").innerHTML = LIBRARY.map(([type, label]) =>
     `<button type="button" data-add="${type}">${ICONS[type]}<span>${label}</span></button>`).join("");
@@ -1505,6 +1511,7 @@ export async function showEditor(app, hash) {
 
   return {
     destroy() {
+      stopComments();
       if (testSession) {
         testSession.free();
         testSession = null;

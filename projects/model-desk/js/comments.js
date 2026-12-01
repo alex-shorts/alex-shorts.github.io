@@ -1,5 +1,7 @@
 /** Comment desk: optional name, red-pen markup, design JSON, applied log. */
 
+import { beginSent, dropSent, finishSent } from "./comment-log.js";
+
 let workerUrl = "";
 
 export async function loadConfig() {
@@ -238,6 +240,13 @@ export function mountComments(parent, api) {
     }
     status.textContent = "Sending…";
     status.className = "status";
+    const tempId = beginSent({
+      project: payload.project,
+      comment: payload.comment,
+      author: payload.author || "",
+      parts: payload.parts || [],
+      hasImage: Boolean(payload.image),
+    });
     try {
       const url = await loadConfig();
       const res = await fetch(url, {
@@ -246,10 +255,12 @@ export function mountComments(parent, api) {
         body,
       });
       if (!res.ok) throw new Error((await res.text()) || res.statusText);
+      await finishSent(tempId, res);
       status.textContent = "Sent, Builder Bob is on it";
       status.className = "status good";
       text.value = "";
     } catch (err) {
+      dropSent(tempId);
       status.textContent = "The desk bell did not answer. Check the worker URL in config.json.";
       status.className = "status bad";
       console.error(err);

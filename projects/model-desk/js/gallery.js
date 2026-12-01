@@ -1,7 +1,9 @@
-import { loadConfig } from "./comments.js?v=9";
-import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js?v=9";
+import { beginSent, dropSent, finishSent, startCommentDesk } from "./comment-log.js";
+import { loadConfig } from "./comments.js?v=10";
+import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js?v=10";
 
 const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
+let stopFeed = () => {};
 
 export async function showGallery(app) {
   document.body.dataset.view = "gallery";
@@ -34,6 +36,10 @@ export async function showGallery(app) {
         <p id="import-status" class="status" role="status"></p>
       </form>
       <div class="cards" id="project-cards"></div>
+      <section class="history-wrap" id="comment-history">
+        <h2>Comment history</h2>
+        <div class="history-panel" data-comment-history="*"><p class="hint">Loading comments…</p></div>
+      </section>
       <div class="local-block">
         <h2>On this laptop</h2>
         <div class="cards" id="local-cards"></div>
@@ -50,6 +56,7 @@ export async function showGallery(app) {
       <img src="${escapeAttr(p.thumb)}" alt="">
       <div class="body">
         <h2>${escapeHtml(p.name)}</h2>
+        <div class="activity-slot" data-project-badge="${escapeAttr(p.id)}"></div>
         <p>Version ${p.version}. ${escapeHtml(p.summary || "")}</p>
         ${attribution(p)}
         <div class="row">
@@ -77,7 +84,26 @@ export async function showGallery(app) {
       showGallery(app);
     };
   });
-  return { destroy() {} };
+  stopFeed();
+  stopFeed = startCommentDesk({ project: "*" });
+  return { destroy() { stopFeed(); stopFeed = () => {}; } };
+}
+
+export async function showAllComments(app) {
+  stopFeed();
+  document.body.dataset.view = "gallery";
+  document.title = "Comment history — Model Desk";
+  app.innerHTML = `
+    <div class="page">
+      <p class="hint"><a href="#/">All designs</a></p>
+      <h1>Comment history</h1>
+      <p class="lede">Every note sent to Builder Bob, newest first. Times are Chicago time.</p>
+      <section class="history-wrap" id="comment-history">
+        <div class="history-panel" data-comment-history="*"><p class="hint">Loading comments…</p></div>
+      </section>
+    </div>`;
+  stopFeed = startCommentDesk({ project: "*" });
+  return { destroy() { stopFeed(); stopFeed = () => {}; } };
 }
 
 function mountImport() {
@@ -116,6 +142,14 @@ function mountImport() {
     status.textContent = "Sending…";
     status.className = "status";
     send.disabled = true;
+    const tempId = beginSent({
+      project: "makerworld",
+      comment: payload.comment,
+      author: payload.author || "",
+      parts: [],
+      kind: "import",
+      url: link,
+    });
     try {
       const endpoint = await loadConfig();
       const res = await fetch(endpoint, {
@@ -124,10 +158,12 @@ function mountImport() {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error((await res.text()) || res.statusText);
+      await finishSent(tempId, res);
       status.textContent = "Sent - it will appear in the gallery once imported";
       status.className = "status good";
       url.value = "";
     } catch (err) {
+      dropSent(tempId);
       status.textContent = "The desk bell did not answer. Check the worker URL in config.json.";
       status.className = "status bad";
       send.disabled = false;

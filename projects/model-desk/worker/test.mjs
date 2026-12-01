@@ -19,14 +19,29 @@ const env = {
   MODEL_DESK_WEBHOOK_SECRET: "test-secret",
 };
 
-function call(origin, payload, method = "POST", ip) {
+function memoryKv() {
+  const data = new Map();
+  return {
+    async get(key) { return data.has(key) ? data.get(key) : null; },
+    async put(key, value) { data.set(key, String(value)); },
+  };
+}
+
+function call(origin, payload, method = "POST", ip, envArg = env) {
   const headers = { "content-type": "application/json", origin };
   if (ip) headers["x-forwarded-for"] = ip;
   return worker.fetch(new Request("https://model-desk-doorbell.test/", {
     method,
     headers,
     body: method === "POST" ? JSON.stringify(payload) : undefined,
-  }), env);
+  }), envArg);
+}
+
+function getComments(origin, query = "", envArg = env) {
+  return worker.fetch(new Request(`https://model-desk-doorbell.test/comments${query}`, {
+    method: "GET",
+    headers: { origin },
+  }), envArg);
 }
 
 function assert(cond, message) {
@@ -35,6 +50,12 @@ function assert(cond, message) {
     process.exitCode = 1;
   }
 }
+assert.equal = (actual, expected, message) => {
+  if (actual !== expected) {
+    console.error("FAIL", message, JSON.stringify(actual), "!==", JSON.stringify(expected));
+    process.exitCode = 1;
+  }
+};
 
 const page = "https://alex-shorts.github.io";
 let res = await call(page, {
@@ -54,6 +75,7 @@ assert(received[0].body.comment === "Make the lip taller", "comment");
 assert(received[0].body.author === "Alex", "author");
 assert(received[0].body.design.shapes.length === 0, "design");
 assert(typeof received[0].body.receivedAt === "string", "receivedAt");
+assert(/^[0-9a-z]+-[0-9a-z]+$/.test(received[0].body.commentId), `commentId ${received[0].body.commentId}`);
 
 res = await call("http://127.0.0.1:8765", { project: "charging-station", comment: "from dev" });
 assert(res.status === 200, `localhost ${res.status}`);
@@ -69,6 +91,7 @@ res = await worker.fetch(new Request("https://model-desk-doorbell.test/", {
 }), env);
 assert(res.status === 204, `options ${res.status}`);
 assert(res.headers.get("access-control-allow-origin") === page, "options cors");
+assert(res.headers.get("access-control-allow-methods").includes("GET"), "options allows GET");
 
 res = await call(page, { project: "charging-station" });
 assert(res.status === 400, `missing comment ${res.status}`);
@@ -133,6 +156,94 @@ assert(res.status === 400, `bad import url ${res.status}`);
 for (let i = 0; i < 8; i++) await call(page, { project: "charging-station", comment: `n${i}` });
 res = await call(page, { project: "charging-station", comment: "too many" });
 assert(res.status === 429, `rate limit ${res.status}`);
+
+const kv = memoryKv();
+const envKv = { ...env, MODEL_DESK_COMMENTS: kv };
+res = await getComments(page, "", envKv);
+assert(res.status === 200, `empty list ${res.status}`);
+assert(res.headers.get("access-control-allow-origin") === page, "list cors");
+let listed = await res.json();
+assert(Array.isArray(listed.comments) && listed.comments.length === 0, "empty comments");
+
+const picture = `data:image/png;base64,${"a".repeat(24)}`;
+res = await call(page, {
+  project: "charging-station",
+  comment: "Mark the lip",
+  author: "Alex",
+  image: picture,
+  parts: [{ id: "lid", name: "Lid" }],
+}, "POST", "kv-image", envKv);
+assert(res.status === 200, `stored status ${res.status}`);
+const storedReply = await res.json();
+assert(storedReply.commentId === received.at(-1).body.commentId, "response commentId");
+assert(received.at(-1).body.image === picture, "webhook still gets the picture");
+assert(!JSON.stringify(received.at(-1).body).includes("hasImage"), "webhook has no hasImage");
+
+res = await getComments(page, "", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 1, "one stored");
+assert.equal(listed.comments[0].id, storedReply.commentId, "stored id");
+assert.equal(listed.comments[0].status, "received", "stored status");
+assert.equal(listed.comments[0].comment, "Mark the lip", "stored text");
+assert.equal(listed.comments[0].author, "Alex", "stored author");
+assert.equal(listed.comments[0].parts[0].name, "Lid", "stored part");
+assert.equal(listed.comments[0].hasImage, true, "hasImage");
+assert.equal(listed.comments[0].kind, "comment", "stored kind");
+assert.equal(listed.comments[0].createdAt, received.at(-1).body.receivedAt, "createdAt");
+assert(!JSON.stringify(listed.comments[0]).includes("base64"), "picture is not stored");
+assert(!("image" in listed.comments[0]), "no image field");
+
+res = await call(page, {
+  project: "makerworld",
+  kind: "import",
+  url: "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+  author: "Alex",
+}, "POST", "kv-import", envKv);
+assert(res.status === 200, `stored import ${res.status}`);
+assert(received.at(-1).body.kind === "import", "import still forwarded");
+assert(received.at(-1).body.commentId, "import commentId");
+
+res = await getComments(page, "?project=makerworld", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 1, "import filter");
+assert.equal(listed.comments[0].kind, "import", "import kind stored");
+assert(listed.comments[0].url.endsWith("/models/13849-portable-cable-organizer-winder"), "import url stored");
+assert.equal(listed.comments[0].hasImage, false, "import has no picture");
+assert.equal(listed.comments[0].project, "makerworld", "import project stored");
+
+res = await getComments(page, "?project=charging-station", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 1, "project filter leaves the other note out");
+assert.equal(listed.comments[0].project, "charging-station", "filtered project");
+
+res = await getComments(page, "", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 2, "both notes");
+assert.equal(listed.comments[0].project, "makerworld", "newest first");
+assert.equal(listed.comments[1].project, "charging-station", "older second");
+
+for (let i = 0; i < 105; i++) {
+  res = await call(page, { project: "bulk", comment: `bulk-${i}` }, "POST", `kv-bulk-${i}`, envKv);
+  assert(res.status === 200, `bulk ${i} ${res.status}`);
+}
+res = await getComments(page, "", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 100, "latest 100");
+assert.equal(listed.comments[0].comment, "bulk-104", "newest of the hundred");
+assert.equal(listed.comments[99].comment, "bulk-5", "oldest of the hundred");
+res = await getComments(page, "?project=charging-station", envKv);
+listed = await res.json();
+assert.equal(listed.comments.length, 1, "older project still listed by slug");
+assert.equal(listed.comments[0].comment, "Mark the lip", "slug still finds the lip note");
+
+res = await getComments(page, "?project=../secret", envKv);
+assert(res.status === 400, `bad project ${res.status}`);
+res = await getComments("https://evil.example", "", envKv);
+assert(res.status === 403, `evil get ${res.status}`);
+assert(!res.headers.get("access-control-allow-origin"), "no list cors for evil");
+res = await getComments("http://127.0.0.1:8765", "", envKv);
+assert(res.status === 200, `local get ${res.status}`);
+assert(res.headers.get("access-control-allow-origin") === "http://127.0.0.1:8765", "local list cors");
 
 server.close();
 if (process.exitCode) {
