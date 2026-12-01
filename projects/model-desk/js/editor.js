@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import {
-  BED, encode3MF, encodeSTL, hasSTL, initEngine, localArrays, nominalExtents,
+  BED, encode3MF, encodeSTL, hasSTL, initEngine, nominalExtents, previewArrays,
   parseSTL, printable, rememberSTL, setFont,
 } from "./geom.js";
 import { mountComments } from "./comments.js";
@@ -117,6 +117,7 @@ export async function showEditor(app, hash) {
       </div>
       <aside class="panel right">
         <label class="name-row">Design <input id="design-name" value="${escapeAttr(doc.name)}"></label>
+        ${meshNote(doc)}
         <div id="inspector" style="margin-top:0.6rem"></div>
         <div class="actions" id="actions"></div>
         <h2 style="margin-top:0.8rem">Files</h2>
@@ -338,7 +339,7 @@ export async function showEditor(app, hash) {
       });
       if (mesh.userData.key !== key) {
         try {
-          const arrays = localArrays(shape);
+          const arrays = previewArrays(shape);
           if (arrays) {
             const geometry = new THREE.BufferGeometry();
             geometry.setAttribute("position", new THREE.BufferAttribute(arrays.positions, 3));
@@ -1277,6 +1278,15 @@ async function docFromProject(id) {
   const doc = newDesign(`${man.name} shapes`);
   doc.projectId = id;
   doc.shapes = [];
+  if (man.origin === "makerworld" || man.kind === "mesh") {
+    doc.meshImport = true;
+    const credit = man.makerworld || {};
+    doc.credit = {
+      author: credit.author || "",
+      license: credit.license || "",
+      url: credit.url || "",
+    };
+  }
   for (const part of man.parts) {
     const buf = await fetch(`${id}/${encodeURI(part.file)}`).then((r) => r.arrayBuffer());
     const parsed = parseSTL(buf);
@@ -1317,6 +1327,18 @@ function gridLines(step, color, z) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
   return new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color }));
+}
+
+function meshNote(doc) {
+  if (!doc.meshImport) return "";
+  const credit = doc.credit || {};
+  const link = /^https:\/\/(?:www\.)?makerworld\.com\//i.test(credit.url || "")
+    ? ` · <a href="${escapeAttr(credit.url)}" target="_blank" rel="noopener noreferrer">MakerWorld</a>`
+    : "";
+  const by = credit.author || credit.license
+    ? `<p class="credit">By ${escapeHtml(credit.author || "the maker")} · ${escapeHtml(credit.license || "see the model page")}${link}</p>`
+    : "";
+  return `${by}<p class="hint">Imported mesh. Drag to move, group to combine, mark a shape as a hole to cut, or add a shape. No parametric sliders. Personal use — keep the author and license.</p>`;
 }
 
 function escapeHtml(s) {

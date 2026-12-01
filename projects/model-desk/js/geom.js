@@ -310,6 +310,19 @@ function csg(children) {
   return acc;
 }
 
+/** Triangles for the editor. A preview mesh that is not a solid still draws. */
+export function previewArrays(shape) {
+  try {
+    return localArrays(shape);
+  } catch (err) {
+    if (shape.type === "stl") {
+      const data = stlData.get(shape.stlKey);
+      if (data) return { positions: data.positions, indices: data.indices, volume: 0 };
+    }
+    throw err;
+  }
+}
+
 export function localArrays(shape) {
   const m = localManifold(shape);
   if (!m) return null;

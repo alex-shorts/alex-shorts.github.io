@@ -1,6 +1,6 @@
 const app = document.getElementById("app");
 let current = null;
-const v = "7";
+const v = "8";
 
 function highlight(hash) {
   document.querySelectorAll("[data-nav]").forEach((a) => {

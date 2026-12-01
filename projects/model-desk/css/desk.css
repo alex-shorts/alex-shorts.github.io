@@ -81,6 +81,34 @@ body[data-view="viewer"] #app { overflow: hidden; }
 .card .body { padding: 0.8rem 0.9rem 0.95rem; display: grid; gap: 0.45rem; }
 .card h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 1.25rem; }
 .card p { margin: 0; color: var(--muted); }
+.card .credit, .credit { color: var(--ink); font-size: 0.92rem; }
+.credit a { color: var(--pine-2); font-weight: 700; }
+.tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #f6e4d6;
+  color: var(--clay);
+  border-radius: 999px;
+  padding: 0.08rem 0.4rem;
+  margin-right: 0.25rem;
+}
+.import-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.95rem;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 36rem;
+  box-shadow: var(--shadow);
+}
+.import-box h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; }
+.import-box label { display: grid; gap: 0.15rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.credit-block { display: grid; gap: 0.2rem; margin: 0.35rem 0 0.2rem; }
 .card .row, .row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .local-block { margin-top: 1.6rem; }
 
@@ -224,7 +252,7 @@ button.primary, .btn.primary {
 }
 
 .inspector label, .comments label { display: grid; gap: 0.15rem; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-.inspector input[type="number"], .inspector input[type="text"], .comments input, .comments textarea, .name-row input {
+.inspector input[type="number"], .inspector input[type="text"], .comments input, .comments textarea, .name-row input, .import-box input {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.4rem 0.5rem;

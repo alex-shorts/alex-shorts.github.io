@@ -100,6 +100,9 @@ def stamp(manifest_path, manifest):
 def build_project(manifest_path):
     project = manifest_path.parent
     manifest = json.loads(manifest_path.read_text())
+    if manifest.get("origin") == "makerworld" or manifest.get("kind") == "mesh":
+        print("skip imported mesh", project.name)
+        return
     if not manifest.get("source") or not manifest.get("parts"):
         print("skip", project.name)
         return

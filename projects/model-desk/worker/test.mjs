@@ -80,6 +80,35 @@ assert(res.status === 500, `no secret ${res.status}`);
 
 res = await call(page, { project: "charging-station", comment: "again" });
 assert(received.at(-1).body.image === null, "image omitted");
+assert(received.at(-1).body.kind === undefined, "comment has no kind");
+
+res = await call(page, {
+  project: "makerworld",
+  comment: "Import this MakerWorld model: https://makerworld.com/en/models/13849",
+  kind: "import",
+  url: "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+  author: "Alex",
+});
+assert(res.status === 200, `import status ${res.status}`);
+assert(received.at(-1).body.kind === "import", "import kind");
+assert(received.at(-1).body.url.endsWith("/models/13849-portable-cable-organizer-winder"), "import url");
+assert(received.at(-1).body.project === "makerworld", "import project");
+
+res = await call(page, {
+  project: "makerworld",
+  kind: "import",
+  url: "https://makerworld.com/en/models/42",
+});
+assert(res.status === 200, `import without comment ${res.status}`);
+assert(received.at(-1).body.comment.includes("makerworld.com/en/models/42"), "filled comment");
+
+res = await call(page, {
+  project: "makerworld",
+  comment: "Import this",
+  kind: "import",
+  url: "https://printables.com/model/1",
+});
+assert(res.status === 400, `bad import url ${res.status}`);
 
 for (let i = 0; i < 8; i++) await call(page, { project: "charging-station", comment: `n${i}` });
 res = await call(page, { project: "charging-station", comment: "too many" });

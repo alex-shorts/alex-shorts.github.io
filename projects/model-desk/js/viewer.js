@@ -22,6 +22,7 @@ export async function showViewer(app, id) {
         <p class="hint"><a href="#/">All designs</a></p>
         <h1>${escapeHtml(man.name)}</h1>
         <p class="hint">Version ${man.version} · ${escapeHtml(man.printer || "Bambu Lab X2D")} · ${escapeHtml(man.summary || "")}</p>
+        ${makerCredit(man)}
         <p><a class="btn primary" href="#/edit?project=${encodeURIComponent(project)}">Open in editor</a></p>
         <h2>Parts</h2>
         <div id="part-toggles"></div>
@@ -63,6 +64,14 @@ export async function showViewer(app, id) {
     || `<li>Version ${man.version}</li>`;
   document.getElementById("renders").innerHTML = (man.renders || []).map((src) =>
     `<img src="${project}/${encodeURI(src)}" alt="">`).join("");
+  if (man.origin === "makerworld" || man.kind === "mesh") {
+    const hint = document.getElementById("test-hint");
+    if (hint) hint.textContent = "Imported mesh. Open it in the editor to move, cut, combine, or add shapes. No parametric sliders.";
+  }
+  if (!(man.dims || []).length) {
+    const dims = document.getElementById("show-dims");
+    if (dims) dims.closest("label").hidden = true;
+  }
 
   const stage = document.getElementById("stage");
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -445,6 +454,24 @@ export async function showViewer(app, id) {
   };
 }
 
+function makerCredit(man) {
+  if (man.origin !== "makerworld" && !man.makerworld) return "";
+  const credit = man.makerworld || {};
+  const link = /^https:\/\/(?:www\.)?makerworld\.com\//i.test(credit.url || "")
+    ? `<p><a href="${escapeAttr(credit.url)}" target="_blank" rel="noopener noreferrer">Original on MakerWorld</a></p>`
+    : "";
+  const download = credit.download ? `<p class="hint">${escapeHtml(credit.download)}</p>` : "";
+  return `<div class="credit-block">
+    <p class="credit"><span class="tag">MakerWorld</span> By ${escapeHtml(credit.author || "the maker")} · ${escapeHtml(credit.license || "see the model page")}</p>
+    <p class="hint">Personal use. Keep the author and license with this model.</p>
+    ${link}
+    ${download}
+  </div>`;
+}
+
 function escapeHtml(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/"/g, "&quot;");
 }
