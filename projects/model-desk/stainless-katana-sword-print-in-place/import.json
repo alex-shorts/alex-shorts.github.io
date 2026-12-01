@@ -1,0 +1,62 @@
+{
+  "source": "makerworld",
+  "personalUseOnly": true,
+  "url": "https://makerworld.com/en/models/1033319-stainless-katana-sword-print-in-place",
+  "modelId": 1033319,
+  "title": "Stainless Katana Sword (Print in Place)",
+  "author": "Mr_Andre",
+  "license": "Standard Digital File License",
+  "licenseCode": "Standard Digital File License",
+  "importedAt": "2026-12-01",
+  "downloads": [
+    {
+      "label": "design model",
+      "url": "https://makerworld.com/api/v1/design-service/design/1033319/model",
+      "requiresLogin": true,
+      "status": 403,
+      "message": "Please log in to download models."
+    },
+    {
+      "label": "instance 3MF",
+      "url": "https://makerworld.com/api/v1/design-service/instance/1016589/f3mf",
+      "requiresLogin": true,
+      "status": 403,
+      "message": "Please log in to download models."
+    },
+    {
+      "label": "public instance GLB",
+      "requiresLogin": false,
+      "used": true,
+      "compressType": "low_compression_glb"
+    }
+  ],
+  "mesh": "low_compression_glb",
+  "sourceFiles": [
+    {
+      "name": "Katana 14 blades.stl",
+      "type": "stl",
+      "bytes": 1527184
+    },
+    {
+      "name": "Katana 14 cap.stl",
+      "type": "stl",
+      "bytes": 80684
+    },
+    {
+      "name": "Katana 14 handle without blades.stl",
+      "type": "stl",
+      "bytes": 2614984
+    },
+    {
+      "name": "Katana 14 handle.stl",
+      "type": "stl",
+      "bytes": 4142084
+    },
+    {
+      "name": "last piece blades.stl",
+      "type": "stl",
+      "bytes": 254584
+    }
+  ],
+  "note": "Personal use only. Keep the author, license, and original link with this model."
+}
