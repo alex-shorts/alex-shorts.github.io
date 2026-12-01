@@ -120,6 +120,17 @@ def login_note(status: int, body: bytes) -> str | None:
     return message[:300]
 
 
+def catalog_summary(raw: str, title: str) -> str:
+    text = strip_html(raw)
+    text = re.sub(r"(?is)^boost me\b.*?(?:boost!|boost\.)\s*", "", text)
+    if title and title.lower() in text.lower():
+        text = text[text.lower().find(title.lower()):]
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > 180:
+        text = text[:177].rsplit(" ", 1)[0] + "…"
+    return text or "Imported mesh from MakerWorld."
+
+
 def strip_html(value: str) -> str:
     text = re.sub(r"(?is)<(script|style).*?>.*?</\1>", " ", value or "")
     text = re.sub(r"(?s)<[^>]+>", " ", text)
@@ -571,6 +582,87 @@ def public_glb_zip(instance: dict | None) -> tuple[bytes | None, str]:
     return None, ""
 
 
+def split_loose_objects(points: np.ndarray, faces: np.ndarray, name: str, tol: float = 0.05) -> list[dict]:
+    """One part per disconnected object. A print-in-place preview often packs them into one mesh."""
+    if len(faces) == 0:
+        return []
+    welded_key = np.round(points / tol).astype(np.int64)
+    _, inverse = np.unique(welded_key, axis=0, return_inverse=True)
+    welded = inverse[faces]
+    keep = (welded[:, 0] != welded[:, 1]) & (welded[:, 1] != welded[:, 2]) & (welded[:, 0] != welded[:, 2])
+    welded = welded[keep]
+    faces = faces[keep]
+    if len(faces) == 0:
+        return []
+    count = int(inverse.max()) + 1
+    parent = np.arange(count, dtype=np.int32)
+
+    def find(node: int) -> int:
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = int(parent[node])
+        return node
+
+    def union(left: int, right: int) -> None:
+        left, right = find(left), find(right)
+        if left != right:
+            parent[right] = left
+
+    for face in welded:
+        union(int(face[0]), int(face[1]))
+        union(int(face[0]), int(face[2]))
+    groups: dict[int, list[int]] = {}
+    for index, face in enumerate(welded):
+        groups.setdefault(find(int(face[0])), []).append(index)
+    # Drop specks left by the compressed preview. Real fittings are larger than this.
+    groups = {root: indexes for root, indexes in groups.items() if len(indexes) >= 40}
+    if not groups:
+        return [{"name": name, "points": points, "faces": faces}]
+    ordered = sorted(groups, key=lambda root: -len(groups[root]))
+    parts = []
+    for root in ordered:
+        subset = faces[np.array(groups[root], dtype=np.int64)]
+        used = np.unique(subset)
+        remap = np.full(len(points), -1, dtype=np.int64)
+        remap[used] = np.arange(len(used))
+        parts.append({"name": name, "points": points[used], "faces": remap[subset]})
+    if len(parts) == 1:
+        return parts
+    blade = 1
+    piece = 1
+    for index, part in enumerate(parts):
+        if index == 0:
+            continue
+        span = part["points"].max(axis=0) - part["points"].min(axis=0)
+        ordered_span = sorted(float(value) for value in span)
+        long = ordered_span[2]
+        if long > 80 and long > 4 * max(ordered_span[0], 1e-6):
+            part["name"] = f"{name} blade {blade}"
+            blade += 1
+        else:
+            part["name"] = f"{name} piece {piece}"
+            piece += 1
+    return parts
+
+
+def listed_source_files(design: dict) -> list[dict]:
+    found = []
+
+    def walk(items) -> None:
+        for item in items or []:
+            if item.get("isDir"):
+                walk(item.get("children"))
+            elif item.get("modelName"):
+                found.append({
+                    "name": item.get("modelName"),
+                    "type": item.get("modelType") or "",
+                    "bytes": item.get("modelSize") or 0,
+                })
+
+    walk((design.get("designExtension") or {}).get("model_files"))
+    return found
+
+
 def drop_degenerate(points: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     if len(faces) == 0:
         return points, faces
@@ -789,11 +881,7 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
     author_name = author.get("name") or author.get("handle") or "MakerWorld maker"
     license_code = (design.get("license") or "").strip()
     license_text = license_label(license_code)
-    summary = strip_html(design.get("summary") or "")
-    if len(summary) > 180:
-        summary = summary[:177].rsplit(" ", 1)[0] + "…"
-    if not summary:
-        summary = "Imported mesh from MakerWorld."
+    summary = catalog_summary(design.get("summary") or "", design.get("title") or "")
     login_lines = [item for item in downloads if item.get("requiresLogin")]
     if login_lines:
         download_note = (
@@ -884,6 +972,7 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
         "importedAt": today,
         "downloads": downloads,
         "mesh": preview_kind or "public download",
+        "sourceFiles": listed_source_files(design),
         "note": "Personal use only. Keep the author, license, and original link with this model.",
     }
     (folder / "import.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
@@ -971,7 +1060,7 @@ def import_url(raw_url: str, requested_id: str | None = None) -> Path:
         points, faces = drop_degenerate(mesh["points"], mesh["faces"])
         if len(faces) == 0:
             continue
-        cleaned.append({"name": mesh["name"], "points": points, "faces": faces})
+        cleaned.extend(split_loose_objects(points, faces, mesh["name"]))
     if not cleaned:
         fail("The public mesh had no triangles.", 2)
     arrange(cleaned)

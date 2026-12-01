@@ -1,0 +1,242 @@
+{
+  "id": "stainless-katana-sword-print-in-place",
+  "name": "Stainless Katana Sword (Print in Place)",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "kind": "mesh",
+  "origin": "makerworld",
+  "makerworld": {
+    "url": "https://makerworld.com/en/models/1033319-stainless-katana-sword-print-in-place",
+    "modelId": 1033319,
+    "author": "Mr_Andre",
+    "authorHandle": "mr_andre",
+    "license": "Standard Digital File License",
+    "licenseCode": "Standard Digital File License",
+    "personalUse": true,
+    "download": "The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+  },
+  "summary": "Stainless Katana Sword (Print in Place) I would like to present the folding Katana sword. In this version, I added a curved blade, and its tip is now cut at an appropriate\u2026",
+  "updated": "2026-12-01",
+  "parts": [
+    {
+      "id": "katana-14-handle",
+      "name": "Katana 14 handle",
+      "file": "stl/katana 14 handle v1.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        28
+      ]
+    },
+    {
+      "id": "katana-14-handle-blade-1",
+      "name": "Katana 14 handle blade 1",
+      "file": "stl/katana 14 handle blade 1 v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        46
+      ]
+    },
+    {
+      "id": "katana-14-handle-blade-2",
+      "name": "Katana 14 handle blade 2",
+      "file": "stl/katana 14 handle blade 2 v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        64
+      ]
+    },
+    {
+      "id": "katana-14-handle-blade-3",
+      "name": "Katana 14 handle blade 3",
+      "file": "stl/katana 14 handle blade 3 v1.stl",
+      "color": "#d05a5a",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        82
+      ]
+    },
+    {
+      "id": "katana-14-handle-blade-4",
+      "name": "Katana 14 handle blade 4",
+      "file": "stl/katana 14 handle blade 4 v1.stl",
+      "color": "#8a6fd0",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "id": "katana-14-handle-piece-1",
+      "name": "Katana 14 handle piece 1",
+      "file": "stl/katana 14 handle piece 1 v1.stl",
+      "color": "#c9a227",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        118
+      ]
+    },
+    {
+      "id": "katana-14-handle-piece-2",
+      "name": "Katana 14 handle piece 2",
+      "file": "stl/katana 14 handle piece 2 v1.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        136
+      ]
+    },
+    {
+      "id": "katana-14-handle-piece-3",
+      "name": "Katana 14 handle piece 3",
+      "file": "stl/katana 14 handle piece 3 v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        154
+      ]
+    },
+    {
+      "id": "katana-14-cap",
+      "name": "Katana 14 cap",
+      "file": "stl/katana 14 cap v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        172
+      ]
+    }
+  ],
+  "plates": [],
+  "renders": [
+    "renders/cover.jpg",
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "camera": {
+    "target": [
+      117.608,
+      56.95,
+      88.5
+    ],
+    "span": [
+      219.215,
+      97.899,
+      177.0
+    ]
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-01",
+      "note": "Imported for personal use. The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    }
+  ]
+}
