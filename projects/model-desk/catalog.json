@@ -41,6 +41,18 @@
       "summary": "A pair of airless basketball earrings. Orange hex shells, black seams, and a HEAT wordmark.",
       "version": 1,
       "thumb": "airless-basketball-earings/renders/assembled.png"
+    },
+    {
+      "id": "portable-cable-organizer-winder",
+      "name": "Portable Cable Organizer / Winder",
+      "summary": "A portable cable organizer which is setup as an easy print-in-place and includes a knob on the side for conveniently winding up the cable when you're ready to pack it away.\u2026",
+      "version": 1,
+      "thumb": "portable-cable-organizer-winder/renders/cover.jpg",
+      "source": "makerworld",
+      "author": "squinn",
+      "license": "CC BY",
+      "url": "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+      "personalUse": true
     }
   ]
 }

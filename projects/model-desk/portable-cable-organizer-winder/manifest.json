@@ -1,0 +1,116 @@
+{
+  "id": "portable-cable-organizer-winder",
+  "name": "Portable Cable Organizer / Winder",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "kind": "mesh",
+  "origin": "makerworld",
+  "makerworld": {
+    "url": "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+    "modelId": 13849,
+    "author": "squinn",
+    "authorHandle": "squinn",
+    "license": "CC BY",
+    "licenseCode": "BY",
+    "personalUse": true,
+    "download": "The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+  },
+  "summary": "A portable cable organizer which is setup as an easy print-in-place and includes a knob on the side for conveniently winding up the cable when you're ready to pack it away.\u2026",
+  "updated": "2026-12-01",
+  "parts": [
+    {
+      "id": "portable-cable-winder-small",
+      "name": "Portable Cable Winder - Small",
+      "file": "stl/portable cable winder - small v1.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        28
+      ]
+    },
+    {
+      "id": "portable-cable-winder-medium",
+      "name": "Portable Cable Winder - Medium",
+      "file": "stl/portable cable winder - medium v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        46
+      ]
+    },
+    {
+      "id": "portable-cable-winder-large",
+      "name": "Portable Cable Winder - Large",
+      "file": "stl/portable cable winder - large v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        64
+      ]
+    }
+  ],
+  "plates": [],
+  "renders": [
+    "renders/cover.jpg",
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "camera": {
+    "target": [
+      81.0,
+      130.012,
+      16.598
+    ],
+    "span": [
+      146.0,
+      244.023,
+      33.196
+    ]
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-01",
+      "note": "Imported for personal use. The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    }
+  ]
+}

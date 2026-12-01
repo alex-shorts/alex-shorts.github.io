@@ -5,3 +5,5 @@ shapely
 scipy
 networkx
 rtree
+DracoPy
+pillow

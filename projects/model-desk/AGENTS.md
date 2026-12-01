@@ -45,6 +45,16 @@ Update `comments.json` for the comment you handled. Keep the existing entries. S
 
 `design` is a Model Desk shape tree (`shapes` with box, cylinder, hole, group, imported STL, and so on). You may add a new folder `projects/model-desk/<id>/` with a `README.md`, a `manifest.json`, and a `.scad` that rebuilds that shape in OpenSCAD. Do not dump the raw triangles in as the only source. Add the project to `catalog.json`. Leave every other project alone.
 
+## A MakerWorld import
+
+A note with `"kind": "import"`, or a comment that is a `makerworld.com/<language>/models/<id>` link, asks for a new project. From `projects/model-desk`:
+
+```bash
+python3 scripts/import_makerworld.py "<url>"
+```
+
+That writes one folder and one `catalog.json` line marked `source` `makerworld`. Leave every other project alone. The model is for personal use: keep the author, the license, and the original link on the card. If the script says the STL/3MF download needs a login, leave that note in place and keep the public mesh it saved. Do not add parametric sliders. The mesh opens in the editor for move, cut, combine, and added shapes.
+
 ## Do not
 
 - Do not put webhook secrets in the repo. `config.json` only has the public Worker URL.

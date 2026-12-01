@@ -1,0 +1,1041 @@
+#!/usr/bin/env python3
+"""Import a MakerWorld model into Model Desk for personal use.
+
+Usage, from anywhere:
+
+    python3 projects/model-desk/scripts/import_makerworld.py \\
+        https://makerworld.com/en/models/13849
+
+The link must look like makerworld.com/<language>/models/<id>. The script
+reads the public design and instance APIs, then tries the raw model download.
+MakerWorld answers that download with "Please log in" for anonymous callers.
+That is recorded on the project, and the mesh falls back to the public
+instance GLB (the same preview the model page shows), converted to STL.
+
+The new folder is a mesh project: no parametric source, so the gallery opens
+it in the editor for move, cut, combine, and added shapes. Author, license,
+and the original link are written on the catalog card. This copy is for
+personal use; leave the attribution in place.
+
+DracoPy and Pillow are listed in scripts/requirements.txt.
+"""
+from __future__ import annotations
+
+import datetime
+import html
+import io
+import json
+import re
+import struct
+import sys
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+import numpy as np
+
+try:
+    import DracoPy
+except ImportError:  # pragma: no cover
+    DracoPy = None
+
+try:
+    from PIL import Image, ImageDraw
+except ImportError:  # pragma: no cover
+    Image = None
+    ImageDraw = None
+
+ROOT = Path(__file__).resolve().parents[1]
+UA = "ModelDeskImport/1.0 (personal use)"
+MAKERWORLD_URL = re.compile(
+    r"^https?://(?:www\.)?makerworld\.com/[^/?#]+/models/(\d+)(?:-[^/?#]*)?(?:[/?#]\S*)?$",
+    re.IGNORECASE,
+)
+COLORS = ["#3f7fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227"]
+LICENSE_NAMES = {
+    "CC0": "CC0",
+    "BY": "CC BY",
+    "BY-SA": "CC BY-SA",
+    "BY-NC": "CC BY-NC",
+    "BY-ND": "CC BY-ND",
+    "BY-NC-SA": "CC BY-NC-SA",
+    "BY-NC-ND": "CC BY-NC-ND",
+    "STANDARD DIGITAL FILE LICENSE": "Standard Digital File License",
+}
+COMPONENT = {
+    5120: ("<i1", 1),
+    5121: ("<u1", 1),
+    5122: ("<i2", 2),
+    5123: ("<u2", 2),
+    5125: ("<u4", 4),
+    5126: ("<f4", 4),
+}
+ACCESSOR_WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def fail(message: str, code: int = 1) -> None:
+    print(message, file=sys.stderr)
+    raise SystemExit(code)
+
+
+def http_get(url: str, accept: str = "*/*") -> tuple[int, str, bytes]:
+    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            return response.status, response.headers.get("content-type", ""), response.read()
+    except urllib.error.HTTPError as error:
+        body = error.read() if error.fp else b""
+        ctype = error.headers.get("content-type", "") if error.headers else ""
+        return error.code, ctype, body
+
+
+def parse_model_url(raw: str) -> tuple[str, str]:
+    text = (raw or "").strip()
+    match = MAKERWORLD_URL.match(text)
+    if not match or len(text) > 500:
+        fail(
+            "Link must look like https://makerworld.com/en/models/12345 "
+            "(makerworld.com/<language>/models/<id>)."
+        )
+    return text, match.group(1)
+
+
+def login_note(status: int, body: bytes) -> str | None:
+    text = body.decode("utf-8", "replace").strip()
+    lowered = text.lower()
+    if status not in (401, 403) and "log in" not in lowered and "missing_cookie" not in lowered:
+        return None
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        payload = None
+    if isinstance(payload, dict):
+        message = payload.get("error") or payload.get("message") or text
+    else:
+        message = text or f"HTTP {status}"
+    message = re.sub(r"\s+", " ", str(message)).strip()
+    if not message:
+        message = f"HTTP {status}"
+    return message[:300]
+
+
+def strip_html(value: str) -> str:
+    text = re.sub(r"(?is)<(script|style).*?>.*?</\1>", " ", value or "")
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = html.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def license_label(code: str) -> str:
+    raw = (code or "").strip()
+    if not raw:
+        return "See the MakerWorld page"
+    mapped = LICENSE_NAMES.get(raw.upper())
+    if mapped:
+        return mapped
+    if raw.upper().startswith("CC"):
+        return raw
+    return raw
+
+
+def slugify(title: str, model_id: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", (title or "").lower()).strip("-")
+    slug = slug[:48].strip("-")
+    return slug or f"makerworld-{model_id}"
+
+
+def safe_stem(name: str) -> str:
+    stem = re.sub(r"\.(stl|3mf|glb)$", "", name or "", flags=re.IGNORECASE)
+    stem = re.sub(r"[^\w .+-]+", " ", stem)
+    stem = re.sub(r"\s+", " ", stem).strip(" .")
+    return stem[:70] or "part"
+
+
+def design_url(model_id: str) -> str:
+    return f"https://makerworld.com/api/v1/design-service/design/{model_id}"
+
+
+def load_design(model_id: str) -> dict:
+    status, _, body = http_get(design_url(model_id), "application/json")
+    if status != 200:
+        fail(f"MakerWorld design API returned HTTP {status} for model {model_id}.")
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError:
+        fail("MakerWorld design API did not return JSON.")
+    if not isinstance(data, dict) or not data.get("title"):
+        fail("MakerWorld design API returned no model.")
+    return data
+
+
+def choose_instance(design: dict) -> dict | None:
+    instances = design.get("instances") or []
+    if not instances:
+        return None
+    wanted = design.get("defaultInstanceId")
+    for instance in instances:
+        if instance.get("isDefault") or instance.get("id") == wanted:
+            return instance
+    return instances[0]
+
+
+def attempt_raw_downloads(model_id: str, instance: dict | None) -> tuple[bytes | None, list[dict]]:
+    """Try the public STL/3MF downloads. Anonymous calls are usually login-walled."""
+    notes = []
+    targets = [(f"{design_url(model_id)}/model", "design model")]
+    if instance and instance.get("id"):
+        targets.append(
+            (
+                f"https://makerworld.com/api/v1/design-service/instance/{instance['id']}/f3mf",
+                "instance 3MF",
+            )
+        )
+    payload = None
+    for url, label in targets:
+        status, ctype, body = http_get(url)
+        locked = login_note(status, body)
+        if locked:
+            notes.append({
+                "label": label,
+                "url": url,
+                "requiresLogin": True,
+                "status": status,
+                "message": locked,
+            })
+            print(f"{label}: login required ({locked})")
+            continue
+        if status == 200 and body and not body.lstrip().startswith(b"{") and sniff(body) != "unknown":
+            notes.append({
+                "label": label,
+                "url": url,
+                "requiresLogin": False,
+                "status": status,
+                "contentType": ctype,
+                "bytes": len(body),
+            })
+            payload = body
+            print(f"{label}: public file, {len(body)} bytes")
+            break
+        notes.append({
+            "label": label,
+            "url": url,
+            "requiresLogin": False,
+            "status": status,
+            "message": f"No mesh (HTTP {status})",
+        })
+        print(f"{label}: HTTP {status}, not a mesh")
+    return payload, notes
+
+
+def sniff(data: bytes) -> str:
+    if len(data) >= 84:
+        count = struct.unpack_from("<I", data, 80)[0]
+        if count and 84 + 50 * count == len(data):
+            return "stl"
+    if data[:5].lower() == b"solid" and b"facet" in data[:2000].lower():
+        return "stl"
+    if data[:4] == b"glTF":
+        return "glb"
+    if data[:2] == b"PK":
+        return "zip"
+    return "unknown"
+
+
+def as_faces(faces) -> np.ndarray:
+    array = np.asarray(faces)
+    if array.size == 0:
+        return np.zeros((0, 3), dtype=np.int64)
+    if array.ndim == 2 and array.shape[1] == 3:
+        return array.astype(np.int64, copy=False)
+    return array.reshape(-1, 3).astype(np.int64, copy=False)
+
+
+def as_points(points) -> np.ndarray:
+    array = np.asarray(points, dtype=np.float64)
+    if array.size == 0:
+        return np.zeros((0, 3), dtype=np.float64)
+    return array.reshape(-1, 3)
+
+
+def read_accessor(gltf: dict, blob: bytes, index: int) -> np.ndarray:
+    accessor = gltf["accessors"][index]
+    view = gltf["bufferViews"][accessor["bufferView"]]
+    dtype, width = COMPONENT[accessor["componentType"]]
+    comps = ACCESSOR_WIDTH[accessor["type"]]
+    count = accessor["count"]
+    stride = view.get("byteStride") or width * comps
+    start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+    if stride == width * comps:
+        raw = blob[start:start + count * stride]
+        array = np.frombuffer(raw, dtype=np.dtype(dtype)).reshape(count, comps)
+        return array.astype(np.float64, copy=False)
+    out = np.empty((count, comps), dtype=np.float64)
+    for i in range(count):
+        offset = start + i * stride
+        out[i] = np.frombuffer(blob[offset:offset + width * comps], dtype=np.dtype(dtype), count=comps)
+    return out
+
+
+def matrix_of(node: dict) -> np.ndarray:
+    if "matrix" in node:
+        return np.array(node["matrix"], dtype=np.float64).reshape(4, 4).T
+    translation = node.get("translation") or [0, 0, 0]
+    rotation = node.get("rotation") or [0, 0, 0, 1]
+    scale = node.get("scale") or [1, 1, 1]
+    x, y, z, w = rotation
+    rot = np.array([
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+    ], dtype=np.float64)
+    mat = np.eye(4)
+    mat[:3, :3] = rot * np.array(scale, dtype=np.float64)
+    mat[:3, 3] = translation
+    return mat
+
+
+def transform_points(points: np.ndarray, matrix: np.ndarray) -> np.ndarray:
+    ones = np.ones((len(points), 1), dtype=np.float64)
+    return np.concatenate([points, ones], axis=1) @ matrix.T[:, :3]
+
+
+def decode_primitive(gltf: dict, blob: bytes, primitive: dict) -> tuple[np.ndarray, np.ndarray]:
+    draco = (primitive.get("extensions") or {}).get("KHR_draco_mesh_compression")
+    if draco:
+        if DracoPy is None:
+            fail("This mesh is Draco-compressed. Install DracoPy: python3 -m pip install DracoPy")
+        view = gltf["bufferViews"][draco["bufferView"]]
+        start = view.get("byteOffset", 0)
+        chunk = blob[start:start + view["byteLength"]]
+        decoded = DracoPy.decode(bytes(chunk))
+        return as_points(decoded.points), as_faces(decoded.faces)
+    attributes = primitive.get("attributes") or {}
+    if "POSITION" not in attributes:
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64)
+    points = read_accessor(gltf, blob, attributes["POSITION"])[:, :3]
+    if "indices" in primitive:
+        faces = as_faces(read_accessor(gltf, blob, primitive["indices"]))
+    else:
+        faces = np.arange(len(points), dtype=np.int64).reshape(-1, 3)
+    return points, faces
+
+
+def glb_chunks(data: bytes) -> tuple[dict, bytes]:
+    if data[:4] != b"glTF":
+        fail("Public preview was not a GLB file.")
+    offset = 12
+    js = None
+    blob = b""
+    while offset + 8 <= len(data):
+        length, kind = struct.unpack_from("<I4s", data, offset)
+        chunk = data[offset + 8:offset + 8 + length]
+        offset += 8 + length
+        if kind == b"JSON":
+            js = json.loads(chunk)
+        elif kind == b"BIN\x00":
+            blob = chunk
+    if js is None:
+        fail("GLB had no JSON chunk.")
+    return js, blob
+
+
+def to_millimeters(points: np.ndarray, extras: dict | None) -> np.ndarray:
+    """glTF positions are meters. Trust dimensions_mm when the file is already millimeters."""
+    if len(points) == 0:
+        return points
+    extent = points.max(axis=0) - points.min(axis=0)
+    dims = None
+    if extras and isinstance(extras.get("dimensions_mm"), dict):
+        box = extras["dimensions_mm"]
+        dims = np.array([float(box.get("x", 0)), float(box.get("y", 0)), float(box.get("z", 0))])
+    if dims is not None and np.all(dims > 0):
+        as_mm = np.sort(extent * 1000.0)
+        as_is = np.sort(extent)
+        target = np.sort(dims)
+        if np.abs(as_is - target).sum() + 1e-3 < np.abs(as_mm - target).sum():
+            return points
+    return points * 1000.0
+
+
+def yup_to_zup(points: np.ndarray) -> np.ndarray:
+    if len(points) == 0:
+        return points
+    return np.column_stack([points[:, 0], -points[:, 2], points[:, 1]])
+
+
+def meshes_from_glb(data: bytes, name: str) -> list[dict]:
+    gltf, blob = glb_chunks(data)
+    extras = (gltf.get("asset") or {}).get("extras") or {}
+    nodes = gltf.get("nodes") or []
+    meshes = []
+
+    def walk(index: int, parent: np.ndarray) -> None:
+        node = nodes[index]
+        world = parent @ matrix_of(node)
+        mesh_index = node.get("mesh")
+        if mesh_index is not None:
+            parts = []
+            for primitive in gltf["meshes"][mesh_index].get("primitives") or []:
+                points, faces = decode_primitive(gltf, blob, primitive)
+                if len(points) and len(faces):
+                    parts.append((points, faces))
+            if parts:
+                points = np.concatenate([item[0] for item in parts], axis=0)
+                faces = []
+                cursor = 0
+                for item_points, item_faces in parts:
+                    faces.append(item_faces + cursor)
+                    cursor += len(item_points)
+                meshes.append({
+                    "name": node.get("name") or name,
+                    "points": transform_points(points, world),
+                    "faces": np.concatenate(faces, axis=0),
+                })
+        for child in node.get("children") or []:
+            walk(child, world)
+
+    scene = (gltf.get("scenes") or [{}])[gltf.get("scene") or 0]
+    root = np.eye(4)
+    for index in scene.get("nodes") or []:
+        walk(index, root)
+    up = str(extras.get("up_axis") or "y").lower()
+    for mesh in meshes:
+        mesh["points"] = to_millimeters(mesh["points"], extras)
+        if up != "z":
+            mesh["points"] = yup_to_zup(mesh["points"])
+        mesh["name"] = clean_mesh_name(mesh["name"] or name)
+    return [mesh for mesh in meshes if len(mesh["faces"])]
+
+
+def clean_mesh_name(name: str) -> str:
+    name = re.sub(r"_fil\d+$", "", name.strip())
+    name = re.sub(r"\.(stl|3mf|glb)$", "", name, flags=re.IGNORECASE)
+    return safe_stem(name)
+
+
+def read_stl_bytes(data: bytes, name: str) -> list[dict]:
+    if len(data) >= 84:
+        count = struct.unpack_from("<I", data, 80)[0]
+        if count and 84 + 50 * count == len(data):
+            record = np.dtype([("n", "<f4", (3,)), ("v", "<f4", (3, 3)), ("a", "<u2")])
+            rows = np.frombuffer(data, dtype=record, count=count, offset=84)
+            points = rows["v"].reshape(-1, 3).astype(np.float64)
+            faces = np.arange(count * 3, dtype=np.int64).reshape(-1, 3)
+            return [{"name": name, "points": points, "faces": faces}]
+    text = data.decode("utf-8", "replace")
+    nums = re.findall(r"vertex\s+(\S+)\s+(\S+)\s+(\S+)", text, flags=re.IGNORECASE)
+    if not nums:
+        return []
+    points = np.array([[float(a), float(b), float(c)] for a, b, c in nums], dtype=np.float64)
+    faces = np.arange(len(points), dtype=np.int64).reshape(-1, 3)
+    return [{"name": name, "points": points, "faces": faces}]
+
+
+def read_3mf_bytes(data: bytes, name: str) -> list[dict]:
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        models = [item for item in archive.namelist() if item.lower().endswith(".model")]
+        found = []
+        for item in models:
+            found.extend(read_3mf_xml(archive.read(item), Path(item).stem or name))
+        if found:
+            return found
+        meshes = []
+        for item in archive.namelist():
+            if item.lower().endswith(".stl"):
+                meshes.extend(read_stl_bytes(archive.read(item), Path(item).stem))
+        return meshes
+
+
+def read_3mf_xml(data: bytes, name: str) -> list[dict]:
+    import xml.etree.ElementTree as ET
+
+    root = ET.fromstring(data)
+    unit = (root.attrib.get("unit") or "millimeter").lower()
+    scale = {"micron": 0.001, "millimeter": 1.0, "centimeter": 10.0, "meter": 1000.0, "inch": 25.4, "foot": 304.8}.get(unit, 1.0)
+    objects = {}
+    for element in root.iter():
+        if element.tag.rsplit("}", 1)[-1] != "object":
+            continue
+        mesh = None
+        for child in element.iter():
+            if child.tag.rsplit("}", 1)[-1] == "mesh":
+                mesh = child
+                break
+        if mesh is None:
+            continue
+        points = []
+        faces = []
+        for child in mesh:
+            kind = child.tag.rsplit("}", 1)[-1]
+            if kind == "vertices":
+                for vertex in child:
+                    if vertex.tag.rsplit("}", 1)[-1] != "vertex":
+                        continue
+                    points.append([
+                        float(vertex.attrib.get("x", 0)),
+                        float(vertex.attrib.get("y", 0)),
+                        float(vertex.attrib.get("z", 0)),
+                    ])
+            elif kind == "triangles":
+                for tri in child:
+                    if tri.tag.rsplit("}", 1)[-1] != "triangle":
+                        continue
+                    faces.append([
+                        int(tri.attrib.get("v1", 0)),
+                        int(tri.attrib.get("v2", 0)),
+                        int(tri.attrib.get("v3", 0)),
+                    ])
+        if points and faces:
+            objects[element.attrib.get("id") or str(len(objects))] = (
+                np.array(points, dtype=np.float64) * scale,
+                np.array(faces, dtype=np.int64),
+            )
+    if not objects:
+        return []
+    meshes = []
+    builds = [element for element in root.iter() if element.tag.rsplit("}", 1)[-1] == "item"]
+    used = set()
+    for item in builds:
+        key = item.attrib.get("objectid")
+        if key not in objects:
+            continue
+        points, faces = objects[key]
+        used.add(key)
+        meshes.append({"name": f"{name} {key}".strip(), "points": apply_3mf_transform(points, item.attrib.get("transform")), "faces": faces})
+    for key, (points, faces) in objects.items():
+        if key not in used:
+            meshes.append({"name": f"{name} {key}".strip(), "points": points, "faces": faces})
+    return meshes
+
+
+def apply_3mf_transform(points: np.ndarray, raw: str | None) -> np.ndarray:
+    if not raw:
+        return points
+    nums = [float(part) for part in raw.split()]
+    if len(nums) != 12:
+        return points
+    # 3MF writes a 3×4 row-major matrix: rotation, then translation.
+    matrix = np.eye(4)
+    matrix[0] = [nums[0], nums[1], nums[2], nums[9]]
+    matrix[1] = [nums[3], nums[4], nums[5], nums[10]]
+    matrix[2] = [nums[6], nums[7], nums[8], nums[11]]
+    return transform_points(points, matrix)
+
+
+def meshes_from_bytes(data: bytes, name: str) -> list[dict]:
+    kind = sniff(data)
+    if kind == "stl":
+        return read_stl_bytes(data, name)
+    if kind == "glb":
+        return meshes_from_glb(data, name)
+    if kind == "zip":
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            names = archive.namelist()
+            glbs = [item for item in names if item.lower().endswith(".glb")]
+            if glbs:
+                meshes = []
+                for item in glbs:
+                    meshes.extend(meshes_from_glb(archive.read(item), Path(item).stem))
+                return meshes
+            if any(item.lower().endswith(".model") for item in names):
+                return read_3mf_bytes(data, name)
+            meshes = []
+            for item in names:
+                if item.lower().endswith(".stl"):
+                    meshes.extend(read_stl_bytes(archive.read(item), Path(item).stem))
+            if meshes:
+                return meshes
+            if any(item.lower().endswith(".3mf") for item in names):
+                nested = []
+                for item in names:
+                    if item.lower().endswith(".3mf"):
+                        nested.extend(read_3mf_bytes(archive.read(item), Path(item).stem))
+                return nested
+    return []
+
+
+def public_glb_zip(instance: dict | None) -> tuple[bytes | None, str]:
+    files = ((instance or {}).get("extention") or {}).get("extensionModelFileList") or []
+    ranked = sorted(files, key=lambda item: 0 if item.get("compressType") == "low_compression_glb" else 1)
+    for item in ranked:
+        url = item.get("modelFile") or ""
+        if not url.startswith("https://"):
+            continue
+        status, _, body = http_get(url)
+        if status == 200 and body:
+            label = item.get("compressType") or "public glb"
+            print(f"public preview: {label}, {len(body)} bytes")
+            return body, label
+        print(f"public preview HTTP {status}")
+    return None, ""
+
+
+def drop_degenerate(points: np.ndarray, faces: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    if len(faces) == 0:
+        return points, faces
+    tris = points[faces]
+    area = np.linalg.norm(np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]), axis=1)
+    keep = area > 1e-8
+    faces = faces[keep]
+    if len(faces) == 0:
+        return np.zeros((0, 3)), faces
+    used = np.unique(faces.reshape(-1))
+    remap = np.full(len(points), -1, dtype=np.int64)
+    remap[used] = np.arange(len(used))
+    return points[used], remap[faces]
+
+
+def lay_long_side_on_x(points: np.ndarray) -> np.ndarray:
+    """Turn the part so a shelf row stays shallow enough for the 256 mm bed."""
+    span = points.max(axis=0) - points.min(axis=0)
+    if span[1] <= span[0]:
+        return points
+    turned = points.copy()
+    turned[:, 0] = -points[:, 1]
+    turned[:, 1] = points[:, 0]
+    return turned
+
+
+def arrange(parts: list[dict], bed: float = 256.0, gap: float = 8.0) -> None:
+    cursor_x = gap
+    cursor_y = gap
+    row_depth = 0.0
+    for part in parts:
+        points = lay_long_side_on_x(part["points"])
+        minimum = points.min(axis=0)
+        maximum = points.max(axis=0)
+        width = float(maximum[0] - minimum[0])
+        depth = float(maximum[1] - minimum[1])
+        if cursor_x + width > bed - gap and cursor_x > gap:
+            cursor_y += row_depth + gap
+            cursor_x = gap
+            row_depth = 0.0
+        shifted = points.copy()
+        shifted[:, 0] += cursor_x - minimum[0]
+        shifted[:, 1] += cursor_y - minimum[1]
+        shifted[:, 2] -= shifted[:, 2].min()
+        part["points"] = shifted
+        cursor_x += width + gap
+        row_depth = max(row_depth, depth)
+
+
+def write_stl(path: Path, points: np.ndarray, faces: np.ndarray) -> None:
+    triangles = points[faces].astype("<f4")
+    edge_a = triangles[:, 1] - triangles[:, 0]
+    edge_b = triangles[:, 2] - triangles[:, 0]
+    normal = np.cross(edge_a, edge_b)
+    length = np.linalg.norm(normal, axis=1)
+    normal = normal / np.maximum(length[:, None], 1e-12)
+    count = len(triangles)
+    record = np.zeros(count, dtype=[("n", "<f4", (3,)), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    record["n"] = normal.astype("<f4")
+    record["v"] = triangles
+    header = b"Model Desk personal-use import".ljust(80, b"\0")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as handle:
+        handle.write(header)
+        handle.write(struct.pack("<I", count))
+        handle.write(record.tobytes())
+
+
+def image_extension(data: bytes, content_type: str) -> str:
+    if data.startswith(b"\xff\xd8"):
+        return ".jpg"
+    if data.startswith(b"\x89PNG"):
+        return ".png"
+    if data.startswith(b"RIFF") and b"WEBP" in data[:16]:
+        return ".webp"
+    lowered = content_type.lower()
+    if "png" in lowered:
+        return ".png"
+    if "jpeg" in lowered or "jpg" in lowered:
+        return ".jpg"
+    if "webp" in lowered:
+        return ".webp"
+    return ".img"
+
+
+def shrink_cover(data: bytes) -> tuple[bytes, str]:
+    if Image is None:
+        return data, image_extension(data, "")
+    image = Image.open(io.BytesIO(data))
+    image = image.convert("RGB")
+    image.thumbnail((1400, 1400))
+    out = io.BytesIO()
+    image.save(out, "JPEG", quality=82, optimize=True)
+    return out.getvalue(), ".jpg"
+
+
+def save_cover(design: dict, folder: Path) -> str | None:
+    url = design.get("coverUrl") or ""
+    if not url.startswith("https://"):
+        pictures = ((design.get("designExtension") or {}).get("design_pictures") or [])
+        if pictures:
+            url = pictures[0].get("url") or ""
+    if not url.startswith("https://"):
+        return None
+    status, ctype, body = http_get(url)
+    if status != 200 or not body:
+        print(f"cover image HTTP {status}")
+        return None
+    body, extension = shrink_cover(body) if Image is not None else (body, image_extension(body, ctype))
+    relative = f"renders/cover{extension}"
+    dest = folder / relative
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    for old in dest.parent.glob("cover.*"):
+        if old != dest:
+            old.unlink()
+    dest.write_bytes(body)
+    return relative
+
+
+def render_previews(parts: list[dict], folder: Path) -> list[str]:
+    if Image is None:
+        print("Pillow is not installed, so no shaded preview was drawn.")
+        return []
+    written = []
+    for view, relative in (("iso", "renders/assembled.png"), ("top", "renders/top.png")):
+        image = paint(parts, view)
+        dest = folder / relative
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        image.save(dest, "PNG")
+        written.append(relative)
+    return written
+
+
+def paint(parts: list[dict], view: str) -> "Image.Image":
+    """Painter's preview. The STL the viewer loads stays full resolution."""
+    width, height = 960, 640
+    image = Image.new("RGB", (width, height), (243, 236, 223))
+    draw = ImageDraw.Draw(image)
+    light = np.array([0.2, -0.35, 0.91]) if view == "top" else np.array([0.35, -0.45, 0.82])
+    light = light / np.linalg.norm(light)
+    clouds = []
+    for part in parts:
+        points = part["points"]
+        faces = part["faces"]
+        if len(faces) > 18000:
+            faces = faces[:: int(np.ceil(len(faces) / 18000))]
+        if view == "top":
+            screen = np.column_stack([points[:, 0], -points[:, 1]])
+            depth = points[:, 2]
+        else:
+            yaw, pitch = np.deg2rad(32), np.deg2rad(28)
+            cy, sy, cp, sp = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
+            x, y, z = points[:, 0], points[:, 1], points[:, 2]
+            xr = cy * x + sy * y
+            yr = -sy * x + cy * y
+            screen = np.column_stack([xr, -(cp * yr - sp * z)])
+            depth = sp * yr + cp * z
+        clouds.append((screen, depth, faces))
+    stacked = np.concatenate([item[0] for item in clouds], axis=0)
+    minimum = stacked.min(axis=0)
+    maximum = stacked.max(axis=0)
+    span = np.maximum(maximum - minimum, 1e-6)
+    scale = min((width - 56) / span[0], (height - 56) / span[1])
+    origin = np.array([(width - span[0] * scale) / 2, (height - span[1] * scale) / 2])
+    batch = []
+    for index, part in enumerate(parts):
+        screen, depth, faces = clouds[index]
+        pixels = (screen - minimum) * scale + origin
+        color = hex_rgb(COLORS[index % len(COLORS)])
+        tris = part["points"][faces]
+        normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+        lengths = np.linalg.norm(normals, axis=1)
+        normals = normals / np.maximum(lengths[:, None], 1e-12)
+        tone = 0.42 + 0.58 * np.abs(normals @ light)
+        flat = pixels[faces]
+        mean_depth = depth[faces].mean(axis=1)
+        for i in range(len(faces)):
+            shade = tone[i]
+            rgb = tuple(int(channel * shade) for channel in color)
+            poly = [(float(flat[i, k, 0]), float(flat[i, k, 1])) for k in range(3)]
+            batch.append((float(mean_depth[i]), rgb, poly))
+    batch.sort(key=lambda item: item[0])
+    for _, rgb, poly in batch:
+        draw.polygon(poly, fill=rgb)
+    return image
+
+
+def hex_rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def part_id(name: str, used: set[str]) -> str:
+    base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "part"
+    base = base[:40].strip("-") or "part"
+    candidate = base
+    number = 2
+    while candidate in used:
+        candidate = f"{base}-{number}"
+        number += 1
+    used.add(candidate)
+    return candidate
+
+
+def bounds(parts: list[dict]) -> tuple[list[float], list[float]]:
+    cloud = np.concatenate([part["points"] for part in parts], axis=0)
+    minimum = cloud.min(axis=0)
+    maximum = cloud.max(axis=0)
+    center = ((minimum + maximum) / 2).round(3).tolist()
+    span = (maximum - minimum).round(3).tolist()
+    return center, span
+
+
+def write_project(folder: Path, design: dict, page_url: str, model_id: str, parts: list[dict], downloads: list[dict], preview_kind: str) -> dict:
+    author = (design.get("designCreator") or {})
+    author_name = author.get("name") or author.get("handle") or "MakerWorld maker"
+    license_code = (design.get("license") or "").strip()
+    license_text = license_label(license_code)
+    summary = strip_html(design.get("summary") or "")
+    if len(summary) > 180:
+        summary = summary[:177].rsplit(" ", 1)[0] + "…"
+    if not summary:
+        summary = "Imported mesh from MakerWorld."
+    login_lines = [item for item in downloads if item.get("requiresLogin")]
+    if login_lines:
+        download_note = (
+            "The STL/3MF download needs a MakerWorld login ("
+            + "; ".join(f"{item['label']}: {item['message']}" for item in login_lines)
+            + "). This file is the public preview mesh, converted to STL."
+        )
+    elif preview_kind:
+        download_note = f"Mesh came from the public {preview_kind}."
+    else:
+        download_note = "Mesh came from the public model download."
+    today = datetime.date.today().isoformat()
+    cover = save_cover(design, folder)
+    renders = []
+    if cover:
+        renders.append(cover)
+    renders.extend(render_previews(parts, folder))
+    used_ids = set()
+    used_files = set()
+    manifest_parts = []
+    stl_dir = folder / "stl"
+    if stl_dir.exists():
+        for old in stl_dir.glob("*.stl"):
+            old.unlink()
+    for part in parts:
+        name = part["name"]
+        ident = part_id(name, used_ids)
+        stem = safe_stem(name).lower()
+        filename = f"{stem} v1.stl"
+        suffix = 2
+        while filename in used_files:
+            filename = f"{stem} {suffix} v1.stl"
+            suffix += 1
+        used_files.add(filename)
+        relative = f"stl/{filename}"
+        write_stl(folder / relative, part["points"], part["faces"])
+        manifest_parts.append({
+            "id": ident,
+            "name": name,
+            "file": relative,
+            "color": COLORS[len(manifest_parts) % len(COLORS)],
+            "pos": [0, 0, 0],
+            "rot": [0, 0, 0],
+            "explode": [0, 0, 28 + 18 * len(manifest_parts)],
+        })
+    center, span = bounds(parts) if parts else ([0, 0, 0], [1, 1, 1])
+    manifest = {
+        "id": folder.name,
+        "name": design.get("title") or folder.name,
+        "version": 1,
+        "printer": "Bambu Lab X2D",
+        "nozzle": "0.4",
+        "bed": [256, 256, 261],
+        "kind": "mesh",
+        "origin": "makerworld",
+        "makerworld": {
+            "url": page_url.split("?")[0],
+            "modelId": int(model_id),
+            "author": author_name,
+            "authorHandle": author.get("handle") or "",
+            "license": license_text,
+            "licenseCode": license_code,
+            "personalUse": True,
+            "download": download_note,
+        },
+        "summary": summary,
+        "updated": today,
+        "parts": manifest_parts,
+        "plates": [],
+        "renders": renders,
+        "camera": {"target": center, "span": span},
+        "history": [{
+            "version": 1,
+            "date": today,
+            "note": "Imported for personal use. " + download_note,
+        }],
+    }
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    record = {
+        "source": "makerworld",
+        "personalUseOnly": True,
+        "url": page_url.split("?")[0],
+        "modelId": int(model_id),
+        "title": manifest["name"],
+        "author": author_name,
+        "license": license_text,
+        "licenseCode": license_code,
+        "importedAt": today,
+        "downloads": downloads,
+        "mesh": preview_kind or "public download",
+        "note": "Personal use only. Keep the author, license, and original link with this model.",
+    }
+    (folder / "import.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    readme = f"""# {manifest['name']}
+
+Imported from MakerWorld for personal use. This is a mesh, not a parametric model. Open it in the Model Desk editor to move, cut, combine, or add shapes. There are no parametric sliders.
+
+- Maker: {author_name}
+- License: {license_text}
+- Link: {record['url']}
+
+{download_note}
+
+Keep this attribution with the model. Do not drop the author or the license.
+"""
+    (folder / "README.md").write_text(readme, encoding="utf-8")
+    return {
+        "id": folder.name,
+        "name": manifest["name"],
+        "summary": summary,
+        "version": 1,
+        "thumb": f"{folder.name}/{renders[0]}" if renders else "",
+        "source": "makerworld",
+        "author": author_name,
+        "license": license_text,
+        "url": record["url"],
+        "personalUse": True,
+    }
+
+
+def update_catalog(entry: dict) -> None:
+    path = ROOT / "catalog.json"
+    catalog = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"projects": []}
+    projects = [item for item in catalog.get("projects") or [] if item.get("id") != entry["id"]]
+    projects.append(entry)
+    catalog["projects"] = projects
+    path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+
+
+def pick_folder(title: str, model_id: str, requested: str | None) -> Path:
+    slug = requested or slugify(title, model_id)
+    slug = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-")
+    if not slug:
+        slug = f"makerworld-{model_id}"
+    folder = ROOT / slug
+    marker = folder / "import.json"
+    if folder.exists() and marker.exists():
+        try:
+            previous = json.loads(marker.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous = {}
+        if str(previous.get("modelId")) not in ("", str(int(model_id))):
+            folder = ROOT / f"{slug}-{model_id}"
+    elif folder.exists() and not marker.exists():
+        folder = ROOT / f"{slug}-{model_id}"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def import_url(raw_url: str, requested_id: str | None = None) -> Path:
+    page_url, model_id = parse_model_url(raw_url)
+    design = load_design(model_id)
+    instance = choose_instance(design)
+    raw, notes = attempt_raw_downloads(model_id, instance)
+    preview_kind = ""
+    meshes: list[dict] = []
+    if raw:
+        meshes = meshes_from_bytes(raw, safe_stem(design.get("title") or "model"))
+        preview_kind = "public STL/3MF download"
+    if not meshes:
+        blob, kind = public_glb_zip(instance)
+        if blob:
+            meshes = meshes_from_bytes(blob, safe_stem(design.get("title") or "model"))
+            preview_kind = kind or "public glb"
+            notes.append({
+                "label": "public instance GLB",
+                "requiresLogin": False,
+                "used": True,
+                "compressType": kind,
+            })
+    if not meshes:
+        fail("No public mesh was available, and the STL/3MF download needs a login.", 2)
+    cleaned = []
+    for mesh in meshes:
+        points, faces = drop_degenerate(mesh["points"], mesh["faces"])
+        if len(faces) == 0:
+            continue
+        cleaned.append({"name": mesh["name"], "points": points, "faces": faces})
+    if not cleaned:
+        fail("The public mesh had no triangles.", 2)
+    arrange(cleaned)
+    folder = pick_folder(design.get("title") or "", model_id, requested_id)
+    entry = write_project(folder, design, page_url, model_id, cleaned, notes, preview_kind)
+    update_catalog(entry)
+    login = [item["message"] for item in notes if item.get("requiresLogin")]
+    print(f"Imported {entry['name']}")
+    print(f"  {entry['url']}")
+    print(f"  {entry['license']} · {entry['author']}")
+    print(f"  parts: {len(cleaned)}")
+    if login:
+        print("  STL/3MF download needed login: " + "; ".join(login))
+    else:
+        print("  STL/3MF download was public")
+    print(f"  folder: {folder.relative_to(ROOT)}")
+    return folder
+
+
+def run_checks() -> None:
+    good = [
+        "https://makerworld.com/en/models/13849",
+        "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
+        "https://www.makerworld.com/zh/models/1123776?from=search",
+        "http://makerworld.com/de/models/7/",
+    ]
+    bad = [
+        "https://makerworld.com/models/13849",
+        "https://printables.com/model/13849",
+        "https://evil.example/en/models/13849",
+        "https://makerworld.com.evil/en/models/13849",
+        "https://user:pass@makerworld.com/en/models/13849",
+        "javascript:alert(1)",
+        "",
+    ]
+    for url in good:
+        match = MAKERWORLD_URL.match(url)
+        if not match:
+            fail(f"expected to accept {url}")
+    for url in bad:
+        if MAKERWORLD_URL.match(url or ""):
+            fail(f"expected to reject {url}")
+    print("url checks ok")
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    if not args or args[0] in {"-h", "--help"}:
+        print(__doc__.strip())
+        raise SystemExit(0 if args else 1)
+    if args[0] == "--check":
+        run_checks()
+        return
+    requested = None
+    if "--id" in args:
+        index = args.index("--id")
+        if index + 1 >= len(args):
+            fail("--id needs a folder name")
+        requested = args[index + 1]
+        args = args[:index] + args[index + 2:]
+    if len(args) != 1:
+        fail("Pass one MakerWorld model URL.")
+    import_url(args[0], requested)
+
+
+if __name__ == "__main__":
+    main()

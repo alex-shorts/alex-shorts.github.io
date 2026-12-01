@@ -5,6 +5,7 @@
  */
 
 const PAGE_ORIGIN = "https://alex-shorts.github.io";
+const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
 const MAX_BODY = 1_200_000;
 const MAX_IMAGE = 1_000_000;
 const MAX_DESIGN = 800_000;
@@ -87,7 +88,24 @@ export default {
     }
 
     const project = String(data.project || "").trim();
-    const comment = String(data.comment || "").trim();
+    let comment = String(data.comment || "").trim();
+    let kind = "comment";
+    if (data.kind != null && String(data.kind).trim()) {
+      kind = String(data.kind).trim();
+      if (kind !== "comment" && kind !== "import") {
+        return json(400, { error: "kind must be comment or import" }, origin);
+      }
+    }
+    let modelUrl = "";
+    if (kind === "import" || (data.url != null && String(data.url).trim())) {
+      modelUrl = String(data.url || "").trim();
+      if (!MAKERWORLD_URL.test(modelUrl)) {
+        return json(400, { error: "Link must be a makerworld.com model, like makerworld.com/en/models/12345" }, origin);
+      }
+    }
+    if (kind === "import" && !comment) {
+      comment = `Import this MakerWorld model: ${modelUrl}`;
+    }
     if (bad(project, /^[\w .-]{1,80}$/) || bad(comment, /^[\s\S]{1,4000}$/)) {
       return json(400, { error: "Need a project name and a comment" }, origin);
     }
@@ -117,20 +135,25 @@ export default {
     const secret = env.MODEL_DESK_WEBHOOK_SECRET;
     if (!url || !secret) return json(500, { error: "Webhook is not configured" }, origin);
 
+    const payload = {
+      project,
+      comment,
+      author,
+      image,
+      design,
+      receivedAt: new Date().toISOString(),
+    };
+    if (kind === "import") {
+      payload.kind = "import";
+      payload.url = modelUrl;
+    }
     const forward = await fetch(url, {
       method: "POST",
       headers: {
         "content-type": "application/json",
         authorization: `Bearer ${secret}`,
       },
-      body: JSON.stringify({
-        project,
-        comment,
-        author,
-        image,
-        design,
-        receivedAt: new Date().toISOString(),
-      }),
+      body: JSON.stringify(payload),
     });
     if (!forward.ok) return json(502, { error: "Webhook rejected the comment" }, origin);
     return json(200, { ok: true, message: "Sent, Builder Bob is on it" }, origin);

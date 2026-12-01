@@ -16,6 +16,20 @@ The Worker accepts `POST` JSON:
 
 `author`, `image`, and `design` are optional. The body must stay under about 1.2 MB. Browsers may call it from `https://alex-shorts.github.io` and from localhost. It forwards the same fields plus `receivedAt` to `MODEL_DESK_WEBHOOK_URL` with `Authorization: Bearer <MODEL_DESK_WEBHOOK_SECRET>`.
 
+An import uses the same POST, with `kind` set to `import` and `url` set to a `makerworld.com/<language>/models/<id>` link:
+
+```json
+{
+  "project": "makerworld",
+  "comment": "Import this MakerWorld model: https://makerworld.com/en/models/13849",
+  "kind": "import",
+  "url": "https://makerworld.com/en/models/13849",
+  "author": "Alex"
+}
+```
+
+`kind` and `url` are forwarded only for an import. A normal comment is unchanged. The live Worker forwards the new fields after the next deploy. Until then the comment text still carries the link.
+
 ## Deploy
 
 Do this from `projects/model-desk/worker` on a machine where you want the live bell. This repo does not deploy it.

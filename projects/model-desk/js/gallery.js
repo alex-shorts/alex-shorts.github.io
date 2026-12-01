@@ -1,4 +1,7 @@
+import { loadConfig } from "./comments.js";
 import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js";
+
+const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
 
 export async function showGallery(app) {
   document.body.dataset.view = "gallery";
@@ -15,7 +18,21 @@ export async function showGallery(app) {
       <p class="lede">Design a print for the Bambu Lab X2D, pull the parts to see if they move, and leave a note. No logins. Each laptop keeps its own shapes until you export them or send a comment.</p>
       <div class="row" style="margin-bottom:1rem">
         <a class="btn primary" href="#/edit" id="new-design">New shape</a>
+        <button type="button" id="import-mw">Import from MakerWorld</button>
       </div>
+      <form class="import-box" id="import-box" hidden>
+        <h2>Import from MakerWorld</h2>
+        <p class="hint">Paste a model link. No password. Builder Bob picks it up and adds it here. Personal use only — the author and license stay on the card.</p>
+        <label>MakerWorld link
+          <input id="import-url" type="url" inputmode="url" placeholder="https://makerworld.com/en/models/12345" autocomplete="off">
+        </label>
+        <label>Name <input id="import-author" maxlength="80" placeholder="Optional" autocomplete="nickname"></label>
+        <div class="row">
+          <button type="submit" class="primary" id="import-send">Send</button>
+          <button type="button" id="import-cancel">Cancel</button>
+        </div>
+        <p id="import-status" class="status" role="status"></p>
+      </form>
       <div class="cards" id="project-cards"></div>
       <div class="local-block">
         <h2>On this laptop</h2>
@@ -34,12 +51,14 @@ export async function showGallery(app) {
       <div class="body">
         <h2>${escapeHtml(p.name)}</h2>
         <p>Version ${p.version}. ${escapeHtml(p.summary || "")}</p>
+        ${attribution(p)}
         <div class="row">
           <a class="btn primary" href="#/p/${encodeURIComponent(p.id)}">Open</a>
           <a class="btn" href="#/edit?project=${encodeURIComponent(p.id)}">Open in editor</a>
         </div>
       </div>
     </article>`).join("") || `<p class="hint">No projects yet.</p>`;
+  mountImport();
   const host = document.getElementById("local-cards");
   host.innerHTML = local.map((d) => `
     <article class="card">
@@ -59,6 +78,73 @@ export async function showGallery(app) {
     };
   });
   return { destroy() {} };
+}
+
+function mountImport() {
+  const box = document.getElementById("import-box");
+  const url = document.getElementById("import-url");
+  const author = document.getElementById("import-author");
+  const status = document.getElementById("import-status");
+  const send = document.getElementById("import-send");
+  document.getElementById("import-mw").onclick = () => {
+    box.hidden = false;
+    send.disabled = false;
+    status.textContent = "";
+    status.className = "status";
+    url.focus();
+  };
+  document.getElementById("import-cancel").onclick = () => {
+    box.hidden = true;
+    status.textContent = "";
+  };
+  box.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const link = url.value.trim();
+    if (!MAKERWORLD_URL.test(link)) {
+      status.textContent = "That link needs to look like makerworld.com/en/models/12345.";
+      status.className = "status bad";
+      return;
+    }
+    const payload = {
+      project: "makerworld",
+      comment: `Import this MakerWorld model: ${link}`,
+      kind: "import",
+      url: link,
+    };
+    const who = author.value.trim();
+    if (who) payload.author = who;
+    status.textContent = "Sending…";
+    status.className = "status";
+    send.disabled = true;
+    try {
+      const endpoint = await loadConfig();
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error((await res.text()) || res.statusText);
+      status.textContent = "Sent - it will appear in the gallery once imported";
+      status.className = "status good";
+      url.value = "";
+    } catch (err) {
+      status.textContent = "The desk bell did not answer. Check the worker URL in config.json.";
+      status.className = "status bad";
+      send.disabled = false;
+      console.error(err);
+    }
+  });
+}
+
+function attribution(project) {
+  if (project.source !== "makerworld" && !project.author && !project.license) return "";
+  const who = escapeHtml(project.author || "the maker");
+  const license = escapeHtml(project.license || "see the model page");
+  const link = /^https:\/\/(?:www\.)?makerworld\.com\//i.test(project.url || "")
+    ? ` · <a href="${escapeAttr(project.url)}" target="_blank" rel="noopener noreferrer">MakerWorld</a>`
+    : "";
+  return `<p class="credit"><span class="tag">MakerWorld</span> By ${who} · ${license}${link}</p>
+    <p class="hint">Personal use. Keep the author and license with this model.</p>`;
 }
 
 function escapeHtml(s) {
