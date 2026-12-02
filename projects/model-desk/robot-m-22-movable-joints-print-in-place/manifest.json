@@ -1,7 +1,7 @@
 {
   "id": "robot-m-22-movable-joints-print-in-place",
   "name": "Robot M (22 Movable Joints, Print-In-Place)",
-  "version": 1,
+  "version": 2,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -19,15 +19,15 @@
     "license": "Standard Digital File License",
     "licenseCode": "Standard Digital File License",
     "personalUse": true,
-    "download": "The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    "download": "These are the creator's files. The original 3MF is the downloadable plate."
   },
   "summary": "This time, the robot M combines the features of models C and E. The number of joints has been increased to 22 and it has been redesigned. Meanwhile, it still maintains the\u2026",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "parts": [
     {
       "id": "m",
       "name": "M",
-      "file": "stl/m v1.stl",
+      "file": "stl/m v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -47,8 +47,8 @@
     },
     {
       "id": "m-2",
-      "name": "M",
-      "file": "stl/m 2 v1.stl",
+      "name": "M 2",
+      "file": "stl/m 2 v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -68,8 +68,8 @@
     },
     {
       "id": "m-3",
-      "name": "M",
-      "file": "stl/m 3 v1.stl",
+      "name": "M 3",
+      "file": "stl/m 3 v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -89,8 +89,8 @@
     },
     {
       "id": "m-4",
-      "name": "M",
-      "file": "stl/m 4 v1.stl",
+      "name": "M 4",
+      "file": "stl/m 4 v2.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -110,8 +110,8 @@
     },
     {
       "id": "m-5",
-      "name": "M",
-      "file": "stl/m 5 v1.stl",
+      "name": "M 5",
+      "file": "stl/m 5 v2.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -131,8 +131,8 @@
     },
     {
       "id": "m-6",
-      "name": "M",
-      "file": "stl/m 6 v1.stl",
+      "name": "M 6",
+      "file": "stl/m 6 v2.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -152,8 +152,8 @@
     },
     {
       "id": "m-7",
-      "name": "M",
-      "file": "stl/m 7 v1.stl",
+      "name": "M 7",
+      "file": "stl/m 7 v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -173,8 +173,8 @@
     },
     {
       "id": "m-8",
-      "name": "M",
-      "file": "stl/m 8 v1.stl",
+      "name": "M 8",
+      "file": "stl/m 8 v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -194,8 +194,8 @@
     },
     {
       "id": "m-9",
-      "name": "M",
-      "file": "stl/m 9 v1.stl",
+      "name": "M 9",
+      "file": "stl/m 9 v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -215,8 +215,8 @@
     },
     {
       "id": "m-10",
-      "name": "M",
-      "file": "stl/m 10 v1.stl",
+      "name": "M 10",
+      "file": "stl/m 10 v2.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -236,8 +236,8 @@
     },
     {
       "id": "m-11",
-      "name": "M",
-      "file": "stl/m 11 v1.stl",
+      "name": "M 11",
+      "file": "stl/m 11 v2.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -257,8 +257,8 @@
     },
     {
       "id": "m-12",
-      "name": "M",
-      "file": "stl/m 12 v1.stl",
+      "name": "M 12",
+      "file": "stl/m 12 v2.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -278,8 +278,8 @@
     },
     {
       "id": "m-13",
-      "name": "M",
-      "file": "stl/m 13 v1.stl",
+      "name": "M 13",
+      "file": "stl/m 13 v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -299,8 +299,8 @@
     },
     {
       "id": "m-14",
-      "name": "M",
-      "file": "stl/m 14 v1.stl",
+      "name": "M 14",
+      "file": "stl/m 14 v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -320,8 +320,8 @@
     },
     {
       "id": "m-15",
-      "name": "M",
-      "file": "stl/m 15 v1.stl",
+      "name": "M 15",
+      "file": "stl/m 15 v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -341,8 +341,8 @@
     },
     {
       "id": "m-16",
-      "name": "M",
-      "file": "stl/m 16 v1.stl",
+      "name": "M 16",
+      "file": "stl/m 16 v2.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -362,8 +362,8 @@
     },
     {
       "id": "m-17",
-      "name": "M",
-      "file": "stl/m 17 v1.stl",
+      "name": "M 17",
+      "file": "stl/m 17 v2.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -383,8 +383,8 @@
     },
     {
       "id": "m-18",
-      "name": "M",
-      "file": "stl/m 18 v1.stl",
+      "name": "M 18",
+      "file": "stl/m 18 v2.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -404,8 +404,8 @@
     },
     {
       "id": "m-19",
-      "name": "M",
-      "file": "stl/m 19 v1.stl",
+      "name": "M 19",
+      "file": "stl/m 19 v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -425,8 +425,8 @@
     },
     {
       "id": "m-20",
-      "name": "M",
-      "file": "stl/m 20 v1.stl",
+      "name": "M 20",
+      "file": "stl/m 20 v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -446,8 +446,8 @@
     },
     {
       "id": "m-21",
-      "name": "M",
-      "file": "stl/m 21 v1.stl",
+      "name": "M 21",
+      "file": "stl/m 21 v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -467,8 +467,8 @@
     },
     {
       "id": "m-22",
-      "name": "M",
-      "file": "stl/m 22 v1.stl",
+      "name": "M 22",
+      "file": "stl/m 22 v2.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -488,8 +488,8 @@
     },
     {
       "id": "m-23",
-      "name": "M",
-      "file": "stl/m 23 v1.stl",
+      "name": "M 23",
+      "file": "stl/m 23 v2.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -506,282 +506,11 @@
         0,
         424
       ]
-    },
-    {
-      "id": "m-24",
-      "name": "M",
-      "file": "stl/m 24 v1.stl",
-      "color": "#c9a227",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        442
-      ]
-    },
-    {
-      "id": "m-25",
-      "name": "M",
-      "file": "stl/m 25 v1.stl",
-      "color": "#3f7fbf",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        460
-      ]
-    },
-    {
-      "id": "m-26",
-      "name": "M",
-      "file": "stl/m 26 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        478
-      ]
-    },
-    {
-      "id": "m-27",
-      "name": "M",
-      "file": "stl/m 27 v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        496
-      ]
-    },
-    {
-      "id": "m-28",
-      "name": "M",
-      "file": "stl/m 28 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        514
-      ]
-    },
-    {
-      "id": "m-29",
-      "name": "M",
-      "file": "stl/m 29 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        532
-      ]
-    },
-    {
-      "id": "m-30",
-      "name": "M",
-      "file": "stl/m 30 v1.stl",
-      "color": "#c9a227",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        550
-      ]
-    },
-    {
-      "id": "blade",
-      "name": "blade",
-      "file": "stl/blade v1.stl",
-      "color": "#3f7fbf",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        568
-      ]
-    },
-    {
-      "id": "blade-2",
-      "name": "blade",
-      "file": "stl/blade 2 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        586
-      ]
-    },
-    {
-      "id": "bracket",
-      "name": "bracket",
-      "file": "stl/bracket v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        604
-      ]
-    },
-    {
-      "id": "bracket-2",
-      "name": "bracket",
-      "file": "stl/bracket 2 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        622
-      ]
-    },
-    {
-      "id": "blade-3",
-      "name": "blade",
-      "file": "stl/blade 3 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        640
-      ]
-    },
-    {
-      "id": "blade-4",
-      "name": "blade",
-      "file": "stl/blade 4 v1.stl",
-      "color": "#c9a227",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        658
-      ]
     }
   ],
-  "plates": [],
+  "plates": [
+    "plates/robot+M.3mf"
+  ],
   "renders": [
     "renders/cover.jpg",
     "renders/assembled.png",
@@ -789,13 +518,13 @@
   ],
   "camera": {
     "target": [
-      127.956,
-      54.853,
+      127.894,
+      42.601,
       8.1
     ],
     "span": [
-      239.912,
-      93.705,
+      239.788,
+      69.202,
       16.2
     ]
   },
@@ -804,6 +533,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Imported for personal use. The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-02",
+      "note": "Replaced the public preview with the creator's files. These are the creator's files. The original 3MF is the downloadable plate."
     }
   ]
 }
