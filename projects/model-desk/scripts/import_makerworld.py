@@ -448,12 +448,51 @@ def read_stl_bytes(data: bytes, name: str) -> list[dict]:
     return [{"name": name, "points": points, "faces": faces}]
 
 
+def read_3mf_settings_names(archive: zipfile.ZipFile) -> dict[str, str]:
+    """Map object id -> display name from Bambu model_settings.config when present."""
+    names: dict[str, str] = {}
+    for item in archive.namelist():
+        if not item.lower().endswith("model_settings.config"):
+            continue
+        import xml.etree.ElementTree as ET
+
+        try:
+            root = ET.fromstring(archive.read(item))
+        except ET.ParseError:
+            continue
+        for element in root.iter():
+            if local_tag(element) != "object":
+                continue
+            oid = element.attrib.get("id")
+            if not oid:
+                continue
+            for meta in element:
+                if local_tag(meta) == "metadata" and meta.attrib.get("key") == "name":
+                    label = (meta.attrib.get("value") or "").strip()
+                    if label:
+                        names[oid] = safe_stem(Path(label).stem if "." in label else label)
+                    break
+    return names
+
+
 def read_3mf_bytes(data: bytes, name: str) -> list[dict]:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        settings_names = read_3mf_settings_names(archive)
         models = [item for item in archive.namelist() if item.lower().endswith(".model")]
+        # The root model lists the build items; object meshes may live in 3D/Objects/*.model.
+        roots = [item for item in models if Path(item).name.lower() == "3dmodel.model"]
         found = []
-        for item in models:
-            found.extend(read_3mf_xml(archive.read(item), Path(item).stem or name))
+        if roots:
+            for item in roots:
+                found.extend(read_3mf_xml(
+                    archive.read(item),
+                    Path(item).stem or name,
+                    archive=archive,
+                    settings_names=settings_names,
+                ))
+        else:
+            for item in models:
+                found.extend(read_3mf_xml(archive.read(item), Path(item).stem or name, settings_names=settings_names))
         if found:
             return found
         meshes = []
@@ -513,7 +552,7 @@ def mesh_arrays(mesh, scale: float) -> tuple[np.ndarray, np.ndarray]:
     return np.array(points, dtype=np.float64) * scale, np.array(faces, dtype=np.int64)
 
 
-def read_3mf_xml(data: bytes, name: str) -> list[dict]:
+def read_3mf_xml(data: bytes, name: str, archive: zipfile.ZipFile | None = None, settings_names: dict[str, str] | None = None) -> list[dict]:
     """One mesh per 3MF object. Component objects expand to the meshes they reference."""
     import xml.etree.ElementTree as ET
 
@@ -521,31 +560,45 @@ def read_3mf_xml(data: bytes, name: str) -> list[dict]:
     unit = (root.attrib.get("unit") or "millimeter").lower()
     scale = {"micron": 0.001, "millimeter": 1.0, "centimeter": 10.0, "meter": 1000.0, "inch": 25.4, "foot": 304.8}.get(unit, 1.0)
     objects = {}
-    for element in root.iter():
-        if local_tag(element) != "object":
-            continue
-        points = None
-        faces = None
-        components = []
-        for child in list(element):
-            kind = local_tag(child)
-            if kind == "mesh":
-                parsed_points, parsed_faces = mesh_arrays(child, scale)
-                if len(parsed_faces):
-                    points, faces = parsed_points, parsed_faces
-            elif kind == "components":
-                for comp in child:
-                    if local_tag(comp) != "component":
-                        continue
-                    cid = comp.attrib.get("objectid")
-                    if cid:
-                        components.append((cid, matrix_from_3mf(comp.attrib.get("transform"))))
-        objects[element.attrib.get("id") or str(len(objects))] = {
-            "name": (element.attrib.get("name") or "").strip(),
-            "points": points,
-            "faces": faces,
-            "components": components,
-        }
+    settings_names = settings_names or {}
+
+    def ingest(blob: bytes) -> None:
+        piece = ET.fromstring(blob)
+        piece_unit = (piece.attrib.get("unit") or unit).lower()
+        piece_scale = {"micron": 0.001, "millimeter": 1.0, "centimeter": 10.0, "meter": 1000.0, "inch": 25.4, "foot": 304.8}.get(piece_unit, scale)
+        for element in piece.iter():
+            if local_tag(element) != "object":
+                continue
+            oid = element.attrib.get("id") or str(len(objects))
+            points = None
+            faces = None
+            components = []
+            for child in list(element):
+                kind = local_tag(child)
+                if kind == "mesh":
+                    parsed_points, parsed_faces = mesh_arrays(child, piece_scale)
+                    if len(parsed_faces):
+                        points, faces = parsed_points, parsed_faces
+                elif kind == "components":
+                    for comp in child:
+                        if local_tag(comp) != "component":
+                            continue
+                        cid = comp.attrib.get("objectid")
+                        if cid:
+                            components.append((cid, matrix_from_3mf(comp.attrib.get("transform"))))
+            label = (element.attrib.get("name") or "").strip() or settings_names.get(oid, "")
+            objects[oid] = {
+                "name": label,
+                "points": points,
+                "faces": faces,
+                "components": components,
+            }
+
+    ingest(data)
+    if archive is not None:
+        for item in archive.namelist():
+            if item.lower().endswith(".model") and Path(item).name.lower() != "3dmodel.model":
+                ingest(archive.read(item))
     if not objects:
         return []
     items = []
@@ -560,7 +613,7 @@ def read_3mf_xml(data: bytes, name: str) -> list[dict]:
             return
         obj = objects[oid]
         seen.add(oid)
-        label = obj["name"] or inherited or name
+        label = obj["name"] or settings_names.get(oid) or inherited or name
         if obj["points"] is not None:
             meshes.append({
                 "name": clean_mesh_name(label),
@@ -1105,9 +1158,10 @@ def copy_plates(folder: Path, plates: list[tuple[str, bytes]]) -> list[str]:
     return relative
 
 
-def cli_options(args: list[str]) -> tuple[str | None, str | None, list[str]]:
+def cli_options(args: list[str]) -> tuple[str | None, str | None, bool, list[str]]:
     requested = None
     files_dir = None
+    stl_palette = False
     positional = []
     index = 0
     while index < len(args):
@@ -1124,28 +1178,60 @@ def cli_options(args: list[str]) -> tuple[str | None, str | None, list[str]]:
             files_dir = args[index + 1]
             index += 2
             continue
+        if token == "--stl-palette":
+            stl_palette = True
+            index += 1
+            continue
         if token.startswith("--"):
             fail(f"Unknown option {token}")
         positional.append(token)
         index += 1
-    return requested, files_dir, positional
+    return requested, files_dir, stl_palette, positional
 
 
-def write_project(folder: Path, design: dict, page_url: str, model_id: str, parts: list[dict], downloads: list[dict], preview_kind: str, files_source: str = "preview", files_source_reason: str = "", plate_blobs: list | None = None) -> dict:
+def write_project(folder: Path, design: dict, page_url: str, model_id: str, parts: list[dict], downloads: list[dict], preview_kind: str, files_source: str = "preview", files_source_reason: str = "", plate_blobs: list | None = None, previous: dict | None = None) -> dict:
     author = (design.get("designCreator") or {})
-    author_name = author.get("name") or author.get("handle") or "MakerWorld maker"
-    license_code = (design.get("license") or "").strip()
-    license_text = license_label(license_code)
-    summary = catalog_summary(design.get("summary") or "", design.get("title") or "")
+    previous = previous or {}
+    previous_manifest = previous.get("manifest") or {}
+    previous_import = previous.get("import") or {}
+    previous_credit = previous_manifest.get("makerworld") or {}
+    author_name = (
+        previous_credit.get("author")
+        or previous_import.get("author")
+        or author.get("name")
+        or author.get("handle")
+        or "MakerWorld maker"
+    )
+    author_handle = previous_credit.get("authorHandle") or author.get("handle") or ""
+    license_code = (
+        previous_credit.get("licenseCode")
+        or previous_import.get("licenseCode")
+        or (design.get("license") or "")
+    ).strip()
+    license_text = (
+        previous_credit.get("license")
+        or previous_import.get("license")
+        or license_label(license_code)
+    )
+    summary = previous_manifest.get("summary") or catalog_summary(design.get("summary") or "", design.get("title") or "")
+    title = previous_manifest.get("name") or design.get("title") or folder.name
+    page = (previous_credit.get("url") or previous_import.get("url") or page_url).split("?")[0]
     plate_blobs = plate_blobs or []
     has_plate = files_source == "creator" and bool(plate_blobs)
     download_note = mesh_download_note(files_source, downloads, preview_kind, has_plate)
     today = datetime.date.today().isoformat()
+    version = int(previous_manifest.get("version") or 0) + 1
     cover = save_cover(design, folder)
     renders = []
     if cover:
         renders.append(cover)
-    renders.extend(render_previews(parts, folder))
+    # Keep a previous cover if MakerWorld did not return one this time.
+    if not renders:
+        for old in sorted((folder / "renders").glob("cover.*")) if (folder / "renders").exists() else []:
+            renders.append(f"renders/{old.name}")
+            break
+    painted = render_previews(parts, folder)
+    renders = [item for item in renders if not item.endswith(("/assembled.png", "/top.png"))] + painted
     used_ids = set()
     used_files = set()
     manifest_parts = []
@@ -1157,10 +1243,10 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
         name = part["name"]
         ident = part_id(name, used_ids)
         stem = safe_stem(name).lower()
-        filename = f"{stem} v1.stl"
+        filename = f"{stem} v{version}.stl"
         suffix = 2
         while filename in used_files:
-            filename = f"{stem} {suffix} v1.stl"
+            filename = f"{stem} {suffix} v{version}.stl"
             suffix += 1
         used_files.add(filename)
         relative = f"stl/{filename}"
@@ -1175,20 +1261,27 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
             "explode": [0, 0, 28 + 18 * len(manifest_parts)],
         })
     center, span = bounds(parts) if parts else ([0, 0, 0], [1, 1, 1])
+    history = list(previous_manifest.get("history") or [])
+    history_note = (
+        "Replaced the public preview with the creator's files. " + download_note
+        if previous_manifest and files_source == "creator"
+        else "Imported for personal use. " + download_note
+    )
+    history.append({"version": version, "date": today, "note": history_note})
     manifest = {
         "id": folder.name,
-        "name": design.get("title") or folder.name,
-        "version": 1,
-        "printer": "Bambu Lab X2D",
-        "nozzle": "0.4",
-        "bed": [256, 256, 261],
+        "name": title,
+        "version": version,
+        "printer": previous_manifest.get("printer") or "Bambu Lab X2D",
+        "nozzle": previous_manifest.get("nozzle") or "0.4",
+        "bed": previous_manifest.get("bed") or [256, 256, 261],
         "kind": "mesh",
         "origin": "makerworld",
         "makerworld": {
-            "url": page_url.split("?")[0],
+            "url": page,
             "modelId": int(model_id),
             "author": author_name,
-            "authorHandle": author.get("handle") or "",
+            "authorHandle": author_handle,
             "license": license_text,
             "licenseCode": license_code,
             "personalUse": True,
@@ -1200,30 +1293,27 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
         "plates": copy_plates(folder, plate_blobs) if files_source == "creator" else [],
         "renders": renders,
         "camera": {"target": center, "span": span},
-        "history": [{
-            "version": 1,
-            "date": today,
-            "note": "Imported for personal use. " + download_note,
-        }],
+        "history": history,
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     record = {
         "source": "makerworld",
         "personalUseOnly": True,
-        "url": page_url.split("?")[0],
+        "url": page,
         "modelId": int(model_id),
         "title": manifest["name"],
         "author": author_name,
         "license": license_text,
         "licenseCode": license_code,
-        "importedAt": today,
-        "downloads": downloads,
+        "importedAt": previous_import.get("importedAt") or today,
+        "updatedAt": today,
+        "downloads": downloads or previous_import.get("downloads") or [],
         "mesh": mesh_label_for(files_source, preview_kind, has_plate),
         "filesSource": files_source,
     }
     if files_source == "preview":
         record["filesSourceReason"] = files_source_reason
-    record["sourceFiles"] = listed_source_files(design)
+    record["sourceFiles"] = listed_source_files(design) or previous_import.get("sourceFiles") or []
     record["note"] = PERSONAL_USE_NOTE
     (folder / "import.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     readme = f"""# {manifest['name']}
@@ -1243,7 +1333,7 @@ Keep this attribution with the model. Do not drop the author or the license.
         "id": folder.name,
         "name": manifest["name"],
         "summary": summary,
-        "version": 1,
+        "version": version,
         "thumb": f"{folder.name}/{renders[0]}" if renders else "",
         "source": "makerworld",
         "author": author_name,
@@ -1282,7 +1372,33 @@ def pick_folder(title: str, model_id: str, requested: str | None) -> Path:
     return folder
 
 
-def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | None = None) -> Path:
+def load_stl_palette(directory: Path) -> tuple[list[dict], list[tuple[str, bytes]], str]:
+    """Keep each STL as one selectable size. Still ship any 3MF as the plate."""
+    directory = Path(directory)
+    if not directory.is_dir():
+        return [], [], f"Creator files directory is missing: {directory}"
+    payloads, errors = collect_payloads(directory)
+    plates = [(name, data) for name, suffix, data in payloads if suffix == ".3mf"]
+    meshes = []
+    for name, suffix, data in payloads:
+        if suffix != ".stl":
+            continue
+        found, error = meshes_from_payload(name, suffix, data)
+        if found:
+            # One selectable part per size file. Do not split print-in-place shells here.
+            for mesh in found:
+                points, faces = drop_degenerate(mesh["points"], mesh["faces"])
+                if len(faces):
+                    meshes.append({"name": mesh["name"], "points": points, "faces": faces})
+        elif error:
+            errors.append(error)
+    if meshes:
+        return meshes, plates, ""
+    detail = "; ".join(errors) or "no STL could be read"
+    return [], plates, f"Creator STL palette failed to parse ({detail})."
+
+
+def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | None = None, stl_palette: bool = False) -> Path:
     page_url, model_id = parse_model_url(raw_url)
     design = load_design(model_id)
     instance = choose_instance(design)
@@ -1291,7 +1407,10 @@ def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | 
     plate_blobs: list[tuple[str, bytes]] = []
     creator_error = ""
     if files_dir is not None:
-        creator_meshes, plate_blobs, creator_error = load_creator_files(files_dir)
+        if stl_palette:
+            creator_meshes, plate_blobs, creator_error = load_stl_palette(files_dir)
+        else:
+            creator_meshes, plate_blobs, creator_error = load_creator_files(files_dir)
     files_source, reason = choose_files_source(files_dir, creator_meshes, creator_error)
     preview_kind = ""
     if files_source == "creator":
@@ -1316,11 +1435,22 @@ def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | 
     if not meshes:
         detail = f" {reason}" if reason else ""
         fail("No public mesh was available, and the STL/3MF download needs a login." + detail, 2)
-    cleaned = clean_meshes(meshes, files_source)
+    cleaned = meshes if (files_source == "creator" and stl_palette) else clean_meshes(meshes, files_source)
     if not cleaned:
         fail("The mesh had no triangles.", 2)
     arrange(cleaned)
     folder = pick_folder(design.get("title") or "", model_id, requested_id)
+    previous = {}
+    if (folder / "manifest.json").exists():
+        try:
+            previous["manifest"] = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous["manifest"] = {}
+    if (folder / "import.json").exists():
+        try:
+            previous["import"] = json.loads((folder / "import.json").read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            previous["import"] = {}
     entry = write_project(
         folder,
         design,
@@ -1332,6 +1462,7 @@ def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | 
         files_source,
         reason,
         plate_blobs,
+        previous,
     )
     update_catalog(entry)
     login = [item["message"] for item in notes if item.get("requiresLogin")]
@@ -1384,10 +1515,10 @@ def main() -> None:
     if args[0] == "--check":
         run_checks()
         return
-    requested, files_dir, positional = cli_options(args)
+    requested, files_dir, stl_palette, positional = cli_options(args)
     if len(positional) != 1:
         fail("Pass one MakerWorld model URL.")
-    import_url(positional[0], requested, Path(files_dir) if files_dir else None)
+    import_url(positional[0], requested, Path(files_dir) if files_dir else None, stl_palette=stl_palette)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "id": "spherical-airless-basketball",
   "name": "Spherical Airless Basketball",
-  "version": 1,
+  "version": 2,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -19,15 +19,15 @@
     "license": "Standard Digital File License",
     "licenseCode": "Standard Digital File License",
     "personalUse": true,
-    "download": "The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    "download": "These are the creator's files. The original 3MF is the downloadable plate."
   },
   "summary": "Wanna sell my models?\u2b07\ufe0f Membership Click Join to get a commercial license! Boost Me Support Me TESTED WITH BAMBU FILAMENT TPU 95A HF See the Usage Scenarios:\u2026",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "parts": [
     {
-      "id": "nba-ball2",
-      "name": "NBA+Ball2",
-      "file": "stl/nba+ball2 v1.stl",
+      "id": "airless-basketball-v1",
+      "name": "AIRLESS BASKETBALL V1",
+      "file": "stl/airless basketball v1 v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -44,345 +44,11 @@
         0,
         28
       ]
-    },
-    {
-      "id": "nba-ball2-piece-1",
-      "name": "NBA+Ball2 piece 1",
-      "file": "stl/nba+ball2 piece 1 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        46
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-2",
-      "name": "NBA+Ball2 piece 2",
-      "file": "stl/nba+ball2 piece 2 v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        64
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-3",
-      "name": "NBA+Ball2 piece 3",
-      "file": "stl/nba+ball2 piece 3 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        82
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-4",
-      "name": "NBA+Ball2 piece 4",
-      "file": "stl/nba+ball2 piece 4 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        100
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-5",
-      "name": "NBA+Ball2 piece 5",
-      "file": "stl/nba+ball2 piece 5 v1.stl",
-      "color": "#c9a227",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        118
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-6",
-      "name": "NBA+Ball2 piece 6",
-      "file": "stl/nba+ball2 piece 6 v1.stl",
-      "color": "#3f7fbf",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        136
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-7",
-      "name": "NBA+Ball2 piece 7",
-      "file": "stl/nba+ball2 piece 7 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        154
-      ]
-    },
-    {
-      "id": "nba-ball2-2",
-      "name": "NBA+Ball2",
-      "file": "stl/nba+ball2 2 v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        172
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-1-2",
-      "name": "NBA+Ball2 piece 1",
-      "file": "stl/nba+ball2 piece 1 2 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        190
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-2-2",
-      "name": "NBA+Ball2 piece 2",
-      "file": "stl/nba+ball2 piece 2 2 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        208
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-3-2",
-      "name": "NBA+Ball2 piece 3",
-      "file": "stl/nba+ball2 piece 3 2 v1.stl",
-      "color": "#c9a227",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        226
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-4-2",
-      "name": "NBA+Ball2 piece 4",
-      "file": "stl/nba+ball2 piece 4 2 v1.stl",
-      "color": "#3f7fbf",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        244
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-5-2",
-      "name": "NBA+Ball2 piece 5",
-      "file": "stl/nba+ball2 piece 5 2 v1.stl",
-      "color": "#e07a3d",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        262
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-6-2",
-      "name": "NBA+Ball2 piece 6",
-      "file": "stl/nba+ball2 piece 6 2 v1.stl",
-      "color": "#3aa36b",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        280
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-7-2",
-      "name": "NBA+Ball2 piece 7",
-      "file": "stl/nba+ball2 piece 7 2 v1.stl",
-      "color": "#d05a5a",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        298
-      ]
-    },
-    {
-      "id": "nba-ball2-piece-8",
-      "name": "NBA+Ball2 piece 8",
-      "file": "stl/nba+ball2 piece 8 v1.stl",
-      "color": "#8a6fd0",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "explode": [
-        0,
-        0,
-        316
-      ]
     }
   ],
-  "plates": [],
+  "plates": [
+    "plates/NBA+Ball_V1.3mf"
+  ],
   "renders": [
     "renders/cover.jpg",
     "renders/assembled.png",
@@ -390,14 +56,14 @@
   ],
   "camera": {
     "target": [
-      129.145,
-      138.374,
-      120.805
+      128.739,
+      128.739,
+      120.739
     ],
     "span": [
-      242.291,
-      260.749,
-      241.61
+      241.478,
+      241.478,
+      241.478
     ]
   },
   "history": [
@@ -405,6 +71,11 @@
       "version": 1,
       "date": "2026-12-01",
       "note": "Imported for personal use. The STL/3MF download needs a MakerWorld login (design model: Please log in to download models.; instance 3MF: Please log in to download models.). This file is the public preview mesh, converted to STL."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-02",
+      "note": "Replaced the public preview with the creator's files. These are the creator's files. The original 3MF is the downloadable plate."
     }
   ]
 }
