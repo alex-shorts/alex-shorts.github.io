@@ -3,7 +3,7 @@
     "commentId": "20261201t2337z-katana-lid",
     "project": "stainless-katana-sword-print-in-place",
     "status": "applied",
-    "summary": "Pommel cap screws onto a 45° thread on the handle, replacing the four snap bumps.",
+    "summary": "Pommel cap screws onto a 45\u00b0 thread on the handle, replacing the four snap bumps.",
     "version": 3,
     "pr": "https://github.com/alex-shorts/alex-shorts.github.io/pull/13",
     "commit": "",
@@ -27,6 +27,21 @@
     "createdAt": "2026-12-01T23:38:00.000Z",
     "comment": "Import this MakerWorld model: https://makerworld.com/en/models/1342778-robot-m-22-movable-joints-print-in-place (profileId 1383707).",
     "author": "M22 Robot",
+    "parts": []
+  },
+  "mx5dt74s-6s1j4p3k": {
+    "commentId": "mx5dt74s-6s1j4p3k",
+    "project": "robot-m-22-movable-joints-print-in-place",
+    "status": "working",
+    "summary": "Restyling Robot M with blocky samurai armor cues while keeping the robot joint aesthetic.",
+    "version": null,
+    "pr": "",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-a3d9a0d1-77c9-5d42-a345-9cc94bb9bd4b",
+    "updatedAt": "2026-12-02T00:24:54.000Z",
+    "createdAt": "2026-12-02T00:24:54.000Z",
+    "comment": "make this look like a samurai warrior in this robot aethetic",
+    "author": "",
     "parts": []
   }
 }
