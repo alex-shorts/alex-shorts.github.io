@@ -58,5 +58,20 @@
     "comment": "Import this MakerWorld model: https://makerworld.com/en/models/2604419-micro-gyro-fidget-spinner",
     "author": "",
     "parts": []
+  },
+  "mx5fbhu3-4x4u4x3i": {
+    "commentId": "mx5fbhu3-4x4u4x3i",
+    "project": "stainless-katana-sword-print-in-place",
+    "status": "working",
+    "summary": "Opening a through-bore in the screw pommel so the blades pass with the cap off.",
+    "version": null,
+    "pr": "",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-e19afe00-3cb8-54f8-bc25-d1fc1fab59cf",
+    "updatedAt": "2026-12-02T01:05:30.000Z",
+    "createdAt": "2026-12-02T01:05:30.000Z",
+    "comment": "The blade needs to fit through the handle with the cap off. Not possible currently",
+    "author": "",
+    "parts": []
   }
 }
