@@ -1,0 +1,139 @@
+{
+  "id": "micro-gyro-fidget-spinner",
+  "name": "Micro Gyro Fidget Spinner",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "kind": "mesh",
+  "origin": "makerworld",
+  "makerworld": {
+    "url": "https://makerworld.com/en/models/2604419-micro-gyro-fidget-spinner",
+    "modelId": 2604419,
+    "author": "Ghost Wolff Lab",
+    "authorHandle": "GHOSTWOLFF",
+    "license": "Standard Digital File License",
+    "licenseCode": "Standard Digital File License",
+    "personalUse": true,
+    "download": "These are the creator's files. The original 3MF is the downloadable plate."
+  },
+  "summary": "Boost Me \ud83d\udc49 Try my new Impossible Spinner (30mm): https://makerworld.com/models/2658756?appSharePlatform=copy Micro Gyro Fidget \ud83c\udf00 Ultra-tiny 25mm gyro fidget with smooth\u2026",
+  "updated": "2026-12-02",
+  "parts": [
+    {
+      "id": "object-1",
+      "name": "object_1",
+      "file": "stl/object_1 v1.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        28
+      ]
+    },
+    {
+      "id": "object-1-2",
+      "name": "object_1 2",
+      "file": "stl/object_1 2 v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        46
+      ]
+    },
+    {
+      "id": "object-1-3",
+      "name": "object_1 3",
+      "file": "stl/object_1 3 v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        64
+      ]
+    },
+    {
+      "id": "object-1-4",
+      "name": "object_1 4",
+      "file": "stl/object_1 4 v1.stl",
+      "color": "#d05a5a",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        82
+      ]
+    }
+  ],
+  "plates": [
+    "plates/gyro.3mf"
+  ],
+  "renders": [
+    "renders/cover.jpg",
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "camera": {
+    "target": [
+      56.196,
+      11.0,
+      12.798
+    ],
+    "span": [
+      96.392,
+      6.0,
+      25.597
+    ]
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-02",
+      "note": "Imported for personal use. These are the creator's files. The original 3MF is the downloadable plate."
+    }
+  ]
+}
