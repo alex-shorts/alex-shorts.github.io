@@ -222,13 +222,15 @@ class CreatorFileTests(unittest.TestCase):
         )
 
     def test_cli_accepts_files_dir(self):
-        requested, files_dir, positional = mod.cli_options([
+        requested, files_dir, stl_palette, positional = mod.cli_options([
             "--files-dir", "/tmp/makerworld-13849",
             "https://makerworld.com/en/models/13849",
             "--id", "cable",
+            "--stl-palette",
         ])
         self.assertEqual(files_dir, "/tmp/makerworld-13849")
         self.assertEqual(requested, "cable")
+        self.assertTrue(stl_palette)
         self.assertEqual(positional, ["https://makerworld.com/en/models/13849"])
         with self.assertRaises(SystemExit):
             mod.cli_options(["--files-dir"])

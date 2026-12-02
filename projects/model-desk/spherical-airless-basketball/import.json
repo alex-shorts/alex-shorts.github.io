@@ -8,6 +8,7 @@
   "license": "Standard Digital File License",
   "licenseCode": "Standard Digital File License",
   "importedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "downloads": [
     {
       "label": "design model",
@@ -22,15 +23,10 @@
       "requiresLogin": true,
       "status": 403,
       "message": "Please log in to download models."
-    },
-    {
-      "label": "public instance GLB",
-      "requiresLogin": false,
-      "used": true,
-      "compressType": "low_compression_glb"
     }
   ],
-  "mesh": "low_compression_glb",
+  "mesh": "creator 3MF",
+  "filesSource": "creator",
   "sourceFiles": [
     {
       "name": "AIRLESS BASKETBALL V1.stl",
