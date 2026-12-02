@@ -1,7 +1,7 @@
 {
   "id": "stainless-katana-sword-print-in-place",
   "name": "Stainless Katana Sword (Print in Place)",
-  "version": 3,
+  "version": 4,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -22,12 +22,12 @@
     "download": "These are the creator's files from a signed-in MakerWorld download. The plate is the original 3MF. Both objects use extruder 1 and PLA #A7A9AA."
   },
   "summary": "Stainless Katana Sword (Print in Place) I would like to present the folding Katana sword. In this version, I added a curved blade, and its tip is now cut at an appropriate\u2026",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "parts": [
     {
       "id": "handle",
       "name": "Handle",
-      "file": "stl/handle v3.stl",
+      "file": "stl/handle v4.stl",
       "color": "#4a5560",
       "pos": [
         0,
@@ -54,7 +54,7 @@
     {
       "id": "handle-insert",
       "name": "Handle insert",
-      "file": "stl/handle insert v3.stl",
+      "file": "stl/handle insert v4.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -81,7 +81,7 @@
     {
       "id": "blade-1",
       "name": "Blade 1",
-      "file": "stl/blade 1 v3.stl",
+      "file": "stl/blade 1 v4.stl",
       "color": "#8a9096",
       "pos": [
         0,
@@ -108,7 +108,7 @@
     {
       "id": "blade-2",
       "name": "Blade 2",
-      "file": "stl/blade 2 v3.stl",
+      "file": "stl/blade 2 v4.stl",
       "color": "#b7bcc1",
       "pos": [
         0,
@@ -135,7 +135,7 @@
     {
       "id": "blade-3",
       "name": "Blade 3",
-      "file": "stl/blade 3 v3.stl",
+      "file": "stl/blade 3 v4.stl",
       "color": "#6d7378",
       "pos": [
         0,
@@ -162,7 +162,7 @@
     {
       "id": "blade-4",
       "name": "Blade 4",
-      "file": "stl/blade 4 v3.stl",
+      "file": "stl/blade 4 v4.stl",
       "color": "#d5d8db",
       "pos": [
         0,
@@ -189,7 +189,7 @@
     {
       "id": "blade-fitting",
       "name": "Blade fitting",
-      "file": "stl/blade fitting v3.stl",
+      "file": "stl/blade fitting v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -216,7 +216,7 @@
     {
       "id": "blade-pin",
       "name": "Blade pin",
-      "file": "stl/blade pin v3.stl",
+      "file": "stl/blade pin v4.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -243,7 +243,7 @@
     {
       "id": "cap",
       "name": "Cap",
-      "file": "stl/cap v3.stl",
+      "file": "stl/cap v4.stl",
       "color": "#2f6fbf",
       "pos": [
         0,
@@ -269,7 +269,7 @@
     }
   ],
   "plates": [
-    "plates/plate 1 - screw pommel v3.3mf"
+    "plates/plate 1 - screw pommel v4.3mf"
   ],
   "print": {
     "profile": "Lean X2D: 0.2 mm layer, 2 walls, 8% gyroid, supports off",
@@ -291,10 +291,10 @@
     "plates": [
       {
         "index": 1,
-        "file": "plates/plate 1 - screw pommel v3.3mf",
+        "file": "plates/plate 1 - screw pommel v4.3mf",
         "objects": [
           {
-            "name": "print in place v3.stl",
+            "name": "print in place v4.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -309,7 +309,7 @@
             ]
           },
           {
-            "name": "cap v3.stl",
+            "name": "cap v4.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -352,6 +352,11 @@
       "version": 3,
       "date": "2026-12-01",
       "note": "Screw-on pommel cap replaces the four-bump snap. A 4.6 mm 45-degree thread on the handle, 0.4 mm radial clearance. Blade nesting is unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-02",
+      "note": "Open through-bore in the screw pommel so the blades pass with the cap off. Thread and blade meshes unchanged."
     }
   ]
 }

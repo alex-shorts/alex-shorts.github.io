@@ -1,6 +1,6 @@
 # Stainless Katana Sword (Print in Place)
 
-Imported from MakerWorld for personal use. The blades are the creator's files from a signed-in download, not the public preview mesh. Version 3 changes only the pommel joint.
+Imported from MakerWorld for personal use. The blades are the creator's files from a signed-in download, not the public preview mesh. Version 4 keeps the screw pommel and opens the bore so the blades can pass with the cap off.
 
 - Maker: Mr_Andre
 - License: Standard Digital File License
@@ -17,11 +17,11 @@ Keep this attribution with the model. Do not drop the author or the license.
 | Process | `0.20mm Standard @BBL X2D`, **lean** (8% gyroid, 2 walls) |
 | Always | no brim, flat face on the bed, supports off |
 
-The handle stands on the guard. The cap prints mouth-up beside it. The plate is `plates/plate 1 - screw pommel v3.3mf`. `stl/print in place v3.stl` is that same nest packed as one mesh so the blades stay inside the handle. It is not an extra part.
+The handle stands on the guard. The cap prints mouth-up beside it. The plate is `plates/plate 1 - screw pommel v4.3mf`. `stl/print in place v4.stl` is that same nest packed as one mesh so the blades stay inside the handle. It is not an extra part.
 
-## Pommel thread (v3)
+## Pommel thread (v3+)
 
-The old cap snapped on with four bumps. That joint is now a screw.
+The old cap snapped on with four bumps. That joint is a screw.
 
 | Name | mm | Why |
 |---|---|---|
@@ -32,10 +32,14 @@ The old cap snapped on with four bumps. That joint is now a screw.
 | Flanks | 45° | Prints without supports |
 | Turns | 12 mm of thread | About two and a half |
 
-The male thread is on the pommel, above the blades. The bore closes on a 45° roof so there is no bridge. The cap screws on and stops on the round shoulder. Twelve shallow grooves are for fingers.
+The male thread is on the pommel, above the blades. The cap screws on and stops on the round shoulder. Twelve shallow grooves are for fingers.
+
+## Through-bore (v4)
+
+v3 closed the stud on a 45° roof, so the blades could not pass with the cap off. v4 cuts the same stadium void straight through the stud. The screwed-on cap is what closes the end and holds the stack.
 
 ## Left alone
 
-The telescoping blades, the handle insert, the blade fitting, and the pin are the imported meshes. Their nesting and clearances are unchanged. Do not resize them to "match" the new cap.
+The telescoping blades, the handle insert, the blade fitting, and the pin are the imported meshes. Their nesting and clearances are unchanged. The screw pitch, depth, and clearance are unchanged from v3.
 
 `screw_cap.py` is the joint. It reads `stl/handle v2.stl` from git history if the pommel has to be rebuilt.
