@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """Import a MakerWorld model into Model Desk for personal use.
 
-Usage, from anywhere:
+Creator files are the default for every import. From anywhere:
 
     python3 projects/model-desk/scripts/import_makerworld.py \\
-        https://makerworld.com/en/models/13849
+        https://makerworld.com/en/models/13849 \\
+        --files-dir /path/to/makerworld-13849
 
-The link must look like makerworld.com/<language>/models/<id>. The script
-reads the public design and instance APIs, then tries the raw model download.
-MakerWorld answers that download with "Please log in" for anonymous callers.
-That is recorded on the project, and the mesh falls back to the public
-instance GLB (the same preview the model page shows), converted to STL.
+The link must look like makerworld.com/<language>/models/<id>. --files-dir
+is the folder of creator 3MF, STL, and STEP files from a signed-in download.
+This script does not log in. It prefers the 3MF objects, keeps each object or
+loose shell as its own part, and copies the original 3MF in as the
+downloadable plate. import.json records filesSource "creator".
 
-The new folder is a mesh project: no parametric source, so the gallery opens
-it in the editor for move, cut, combine, and added shapes. Author, license,
-and the original link are written on the catalog card. This copy is for
-personal use; leave the attribution in place.
+The public preview GLB is only a fallback. It is used when --files-dir is
+omitted or those files do not parse. import.json then records filesSource
+"preview" and the reason, and the project page flags the mesh.
+
+Author, license, and the personal-use note are written on the project either
+way. Leave that attribution in place.
 
 DracoPy and Pillow are listed in scripts/requirements.txt.
 """
@@ -53,6 +56,8 @@ MAKERWORLD_URL = re.compile(
     re.IGNORECASE,
 )
 COLORS = ["#3f7fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227"]
+PERSONAL_USE_NOTE = "Personal use only. Keep the author, license, and original link with this model."
+MESH_SUFFIXES = {".3mf", ".stl", ".step", ".stp"}
 LICENSE_NAMES = {
     "CC0": "CC0",
     "BY": "CC BY",
@@ -458,7 +463,58 @@ def read_3mf_bytes(data: bytes, name: str) -> list[dict]:
         return meshes
 
 
+def local_tag(element) -> str:
+    return element.tag.rsplit("}", 1)[-1]
+
+
+def matrix_from_3mf(raw: str | None) -> np.ndarray:
+    """3MF writes a 3×4 row-major matrix: nine rotation values, then translation."""
+    matrix = np.eye(4)
+    if not raw:
+        return matrix
+    nums = [float(part) for part in raw.split()]
+    if len(nums) != 12:
+        return matrix
+    matrix[0] = [nums[0], nums[1], nums[2], nums[9]]
+    matrix[1] = [nums[3], nums[4], nums[5], nums[10]]
+    matrix[2] = [nums[6], nums[7], nums[8], nums[11]]
+    return matrix
+
+
+def apply_3mf_transform(points: np.ndarray, raw: str | None) -> np.ndarray:
+    return transform_points(points, matrix_from_3mf(raw))
+
+
+def mesh_arrays(mesh, scale: float) -> tuple[np.ndarray, np.ndarray]:
+    points = []
+    faces = []
+    for child in mesh:
+        kind = local_tag(child)
+        if kind == "vertices":
+            for vertex in child:
+                if local_tag(vertex) != "vertex":
+                    continue
+                points.append([
+                    float(vertex.attrib.get("x", 0)),
+                    float(vertex.attrib.get("y", 0)),
+                    float(vertex.attrib.get("z", 0)),
+                ])
+        elif kind == "triangles":
+            for tri in child:
+                if local_tag(tri) != "triangle":
+                    continue
+                faces.append([
+                    int(tri.attrib.get("v1", 0)),
+                    int(tri.attrib.get("v2", 0)),
+                    int(tri.attrib.get("v3", 0)),
+                ])
+    if not points or not faces:
+        return np.zeros((0, 3)), np.zeros((0, 3), dtype=np.int64)
+    return np.array(points, dtype=np.float64) * scale, np.array(faces, dtype=np.int64)
+
+
 def read_3mf_xml(data: bytes, name: str) -> list[dict]:
+    """One mesh per 3MF object. Component objects expand to the meshes they reference."""
     import xml.etree.ElementTree as ET
 
     root = ET.fromstring(data)
@@ -466,72 +522,66 @@ def read_3mf_xml(data: bytes, name: str) -> list[dict]:
     scale = {"micron": 0.001, "millimeter": 1.0, "centimeter": 10.0, "meter": 1000.0, "inch": 25.4, "foot": 304.8}.get(unit, 1.0)
     objects = {}
     for element in root.iter():
-        if element.tag.rsplit("}", 1)[-1] != "object":
+        if local_tag(element) != "object":
             continue
-        mesh = None
-        for child in element.iter():
-            if child.tag.rsplit("}", 1)[-1] == "mesh":
-                mesh = child
-                break
-        if mesh is None:
-            continue
-        points = []
-        faces = []
-        for child in mesh:
-            kind = child.tag.rsplit("}", 1)[-1]
-            if kind == "vertices":
-                for vertex in child:
-                    if vertex.tag.rsplit("}", 1)[-1] != "vertex":
+        points = None
+        faces = None
+        components = []
+        for child in list(element):
+            kind = local_tag(child)
+            if kind == "mesh":
+                parsed_points, parsed_faces = mesh_arrays(child, scale)
+                if len(parsed_faces):
+                    points, faces = parsed_points, parsed_faces
+            elif kind == "components":
+                for comp in child:
+                    if local_tag(comp) != "component":
                         continue
-                    points.append([
-                        float(vertex.attrib.get("x", 0)),
-                        float(vertex.attrib.get("y", 0)),
-                        float(vertex.attrib.get("z", 0)),
-                    ])
-            elif kind == "triangles":
-                for tri in child:
-                    if tri.tag.rsplit("}", 1)[-1] != "triangle":
-                        continue
-                    faces.append([
-                        int(tri.attrib.get("v1", 0)),
-                        int(tri.attrib.get("v2", 0)),
-                        int(tri.attrib.get("v3", 0)),
-                    ])
-        if points and faces:
-            objects[element.attrib.get("id") or str(len(objects))] = (
-                np.array(points, dtype=np.float64) * scale,
-                np.array(faces, dtype=np.int64),
-            )
+                    cid = comp.attrib.get("objectid")
+                    if cid:
+                        components.append((cid, matrix_from_3mf(comp.attrib.get("transform"))))
+        objects[element.attrib.get("id") or str(len(objects))] = {
+            "name": (element.attrib.get("name") or "").strip(),
+            "points": points,
+            "faces": faces,
+            "components": components,
+        }
     if not objects:
         return []
+    items = []
+    for element in root.iter():
+        if local_tag(element) == "item" and element.attrib.get("objectid"):
+            items.append((element.attrib["objectid"], matrix_from_3mf(element.attrib.get("transform"))))
     meshes = []
-    builds = [element for element in root.iter() if element.tag.rsplit("}", 1)[-1] == "item"]
-    used = set()
-    for item in builds:
-        key = item.attrib.get("objectid")
-        if key not in objects:
-            continue
-        points, faces = objects[key]
-        used.add(key)
-        meshes.append({"name": f"{name} {key}".strip(), "points": apply_3mf_transform(points, item.attrib.get("transform")), "faces": faces})
-    for key, (points, faces) in objects.items():
-        if key not in used:
-            meshes.append({"name": f"{name} {key}".strip(), "points": points, "faces": faces})
+    seen: set[str] = set()
+
+    def emit(oid: str, parent: np.ndarray, inherited: str, stack: frozenset[str]) -> None:
+        if oid in stack or oid not in objects:
+            return
+        obj = objects[oid]
+        seen.add(oid)
+        label = obj["name"] or inherited or name
+        if obj["points"] is not None:
+            meshes.append({
+                "name": clean_mesh_name(label),
+                "points": transform_points(obj["points"], parent),
+                "faces": obj["faces"],
+            })
+        nxt = stack | {oid}
+        for cid, local in obj["components"]:
+            emit(cid, parent @ local, label, nxt)
+
+    if items:
+        for oid, matrix in items:
+            emit(oid, matrix, name, frozenset())
+        for oid, obj in objects.items():
+            if oid not in seen and obj["points"] is not None:
+                emit(oid, np.eye(4), name, frozenset())
+    else:
+        for oid, obj in objects.items():
+            if obj["points"] is not None:
+                emit(oid, np.eye(4), name, frozenset())
     return meshes
-
-
-def apply_3mf_transform(points: np.ndarray, raw: str | None) -> np.ndarray:
-    if not raw:
-        return points
-    nums = [float(part) for part in raw.split()]
-    if len(nums) != 12:
-        return points
-    # 3MF writes a 3×4 row-major matrix: rotation, then translation.
-    matrix = np.eye(4)
-    matrix[0] = [nums[0], nums[1], nums[2], nums[9]]
-    matrix[1] = [nums[3], nums[4], nums[5], nums[10]]
-    matrix[2] = [nums[6], nums[7], nums[8], nums[11]]
-    return transform_points(points, matrix)
 
 
 def meshes_from_bytes(data: bytes, name: str) -> list[dict]:
@@ -582,7 +632,7 @@ def public_glb_zip(instance: dict | None) -> tuple[bytes | None, str]:
     return None, ""
 
 
-def split_loose_objects(points: np.ndarray, faces: np.ndarray, name: str, tol: float = 0.05) -> list[dict]:
+def split_loose_objects(points: np.ndarray, faces: np.ndarray, name: str, tol: float = 0.05, min_faces: int = 40, number_shells: bool = False) -> list[dict]:
     """One part per disconnected object. A print-in-place preview often packs them into one mesh."""
     if len(faces) == 0:
         return []
@@ -614,8 +664,8 @@ def split_loose_objects(points: np.ndarray, faces: np.ndarray, name: str, tol: f
     groups: dict[int, list[int]] = {}
     for index, face in enumerate(welded):
         groups.setdefault(find(int(face[0])), []).append(index)
-    # Drop specks left by the compressed preview. Real fittings are larger than this.
-    groups = {root: indexes for root, indexes in groups.items() if len(indexes) >= 40}
+    # The compressed preview leaves specks. Creator files keep every shell.
+    groups = {root: indexes for root, indexes in groups.items() if len(indexes) >= min_faces}
     if not groups:
         return [{"name": name, "points": points, "faces": faces}]
     ordered = sorted(groups, key=lambda root: -len(groups[root]))
@@ -627,6 +677,11 @@ def split_loose_objects(points: np.ndarray, faces: np.ndarray, name: str, tol: f
         remap[used] = np.arange(len(used))
         parts.append({"name": name, "points": points[used], "faces": remap[subset]})
     if len(parts) == 1:
+        return parts
+    if number_shells:
+        for index, part in enumerate(parts):
+            if index:
+                part["name"] = f"{name} {index + 1}"
         return parts
     blade = 1
     piece = 1
@@ -876,23 +931,215 @@ def bounds(parts: list[dict]) -> tuple[list[float], list[float]]:
     return center, span
 
 
-def write_project(folder: Path, design: dict, page_url: str, model_id: str, parts: list[dict], downloads: list[dict], preview_kind: str) -> dict:
+def clean_meshes(meshes: list[dict], files_source: str) -> list[dict]:
+    cleaned = []
+    creator = files_source == "creator"
+    for mesh in meshes:
+        points, faces = drop_degenerate(mesh["points"], mesh["faces"])
+        if len(faces) == 0:
+            continue
+        cleaned.extend(split_loose_objects(
+            points,
+            faces,
+            mesh["name"],
+            min_faces=1 if creator else 40,
+            number_shells=creator,
+        ))
+    return cleaned
+
+
+def zip_payloads(data: bytes) -> list[tuple[str, str, bytes]]:
+    found = []
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            parts = [part for part in info.filename.split("/") if part]
+            if not parts or parts[0] == "__MACOSX":
+                continue
+            name = parts[-1]
+            if name.startswith(".") or name.startswith("._"):
+                continue
+            suffix = Path(name).suffix.lower()
+            if suffix in MESH_SUFFIXES:
+                found.append((name, suffix, archive.read(info)))
+    return found
+
+
+def collect_payloads(directory: Path) -> tuple[list[tuple[str, str, bytes]], list[str]]:
+    found = []
+    errors = []
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        suffix = path.suffix.lower()
+        if suffix in MESH_SUFFIXES:
+            found.append((path.name, suffix, path.read_bytes()))
+        elif suffix == ".zip":
+            try:
+                found.extend(zip_payloads(path.read_bytes()))
+            except zipfile.BadZipFile:
+                errors.append(f"{path.name}: BadZipFile")
+    found.sort(key=lambda item: item[0].lower())
+    return found, errors
+
+
+def meshes_from_payload(name: str, suffix: str, data: bytes) -> tuple[list[dict], str]:
+    stem = safe_stem(Path(name).stem)
+    if suffix in {".step", ".stp"}:
+        return [], f"{name}: STEP is not parsed"
+    try:
+        if suffix == ".3mf":
+            meshes = read_3mf_bytes(data, stem)
+        elif suffix == ".stl":
+            meshes = read_stl_bytes(data, stem)
+        else:
+            return [], f"{name}: unsupported file"
+    except Exception as exc:
+        return [], f"{name}: {exc.__class__.__name__}"
+    if not meshes:
+        return [], f"{name}: no mesh objects"
+    return meshes, ""
+
+
+def load_creator_files(directory: Path) -> tuple[list[dict], list[tuple[str, bytes]], str]:
+    """Read creator 3MF, STL, and STEP files. 3MF objects win over loose STL and STEP."""
+    directory = Path(directory)
+    if not directory.is_dir():
+        return [], [], f"Creator files directory is missing: {directory}"
+    try:
+        payloads, errors = collect_payloads(directory)
+    except OSError as exc:
+        return [], [], f"Creator files failed to parse ({exc})."
+    if not payloads and not errors:
+        return [], [], "Creator files directory has no 3MF, STL, or STEP files."
+    meshes: list[dict] = []
+    plates: list[tuple[str, bytes]] = []
+    for name, suffix, data in payloads:
+        if suffix != ".3mf":
+            continue
+        found, error = meshes_from_payload(name, suffix, data)
+        if found:
+            meshes.extend(found)
+            plates.append((name, data))
+        elif error:
+            errors.append(error)
+    if meshes:
+        return meshes, plates, ""
+    for name, suffix, data in payloads:
+        if suffix != ".stl":
+            continue
+        found, error = meshes_from_payload(name, suffix, data)
+        if found:
+            meshes.extend(found)
+        elif error:
+            errors.append(error)
+    if meshes:
+        return meshes, [], ""
+    for name, suffix, data in payloads:
+        if suffix not in {".step", ".stp"}:
+            continue
+        _, error = meshes_from_payload(name, suffix, data)
+        if error:
+            errors.append(error)
+    detail = "; ".join(errors) or "no mesh could be read"
+    return [], [], f"Creator files failed to parse ({detail})."
+
+
+def choose_files_source(files_dir: Path | None, creator_meshes: list, creator_error: str) -> tuple[str, str]:
+    """Creator files are the default. The public preview is the flagged fallback.
+
+    Returns (filesSource, reason). The reason is empty for creator files.
+    """
+    if creator_meshes:
+        return "creator", ""
+    if files_dir is None:
+        return "preview", "No creator files directory was given."
+    return "preview", creator_error or "Creator files failed to parse."
+
+
+def mesh_download_note(files_source: str, downloads: list[dict], preview_kind: str, has_plate: bool) -> str:
+    if files_source == "creator":
+        if has_plate:
+            return "These are the creator's files. The original 3MF is the downloadable plate."
+        return "These are the creator's files."
+    login_lines = [item for item in downloads if item.get("requiresLogin")]
+    if login_lines:
+        return (
+            "The STL/3MF download needs a MakerWorld login ("
+            + "; ".join(f"{item['label']}: {item['message']}" for item in login_lines)
+            + "). This file is the public preview mesh, converted to STL."
+        )
+    if preview_kind:
+        return f"Mesh came from the public {preview_kind}."
+    return "Mesh came from the public model download."
+
+
+def mesh_label_for(files_source: str, preview_kind: str, has_plate: bool) -> str:
+    if files_source == "creator":
+        return "creator 3MF" if has_plate else "creator STL"
+    return preview_kind or "public download"
+
+
+def copy_plates(folder: Path, plates: list[tuple[str, bytes]]) -> list[str]:
+    dest_dir = folder / "plates"
+    if dest_dir.exists():
+        for old in dest_dir.glob("*.3mf"):
+            old.unlink()
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    used: set[str] = set()
+    relative = []
+    for name, data in plates:
+        filename = Path(name).name or "plate.3mf"
+        filename = re.sub(r"[^\w. +-]+", " ", filename).strip() or "plate.3mf"
+        if not filename.lower().endswith(".3mf"):
+            filename += ".3mf"
+        candidate = filename
+        number = 2
+        while candidate.lower() in used:
+            candidate = f"{filename[:-4]} {number}.3mf"
+            number += 1
+        used.add(candidate.lower())
+        (dest_dir / candidate).write_bytes(data)
+        relative.append(f"plates/{candidate}")
+    return relative
+
+
+def cli_options(args: list[str]) -> tuple[str | None, str | None, list[str]]:
+    requested = None
+    files_dir = None
+    positional = []
+    index = 0
+    while index < len(args):
+        token = args[index]
+        if token == "--id":
+            if index + 1 >= len(args):
+                fail("--id needs a folder name")
+            requested = args[index + 1]
+            index += 2
+            continue
+        if token == "--files-dir":
+            if index + 1 >= len(args):
+                fail("--files-dir needs a directory of creator 3MF, STL, or STEP files")
+            files_dir = args[index + 1]
+            index += 2
+            continue
+        if token.startswith("--"):
+            fail(f"Unknown option {token}")
+        positional.append(token)
+        index += 1
+    return requested, files_dir, positional
+
+
+def write_project(folder: Path, design: dict, page_url: str, model_id: str, parts: list[dict], downloads: list[dict], preview_kind: str, files_source: str = "preview", files_source_reason: str = "", plate_blobs: list | None = None) -> dict:
     author = (design.get("designCreator") or {})
     author_name = author.get("name") or author.get("handle") or "MakerWorld maker"
     license_code = (design.get("license") or "").strip()
     license_text = license_label(license_code)
     summary = catalog_summary(design.get("summary") or "", design.get("title") or "")
-    login_lines = [item for item in downloads if item.get("requiresLogin")]
-    if login_lines:
-        download_note = (
-            "The STL/3MF download needs a MakerWorld login ("
-            + "; ".join(f"{item['label']}: {item['message']}" for item in login_lines)
-            + "). This file is the public preview mesh, converted to STL."
-        )
-    elif preview_kind:
-        download_note = f"Mesh came from the public {preview_kind}."
-    else:
-        download_note = "Mesh came from the public model download."
+    plate_blobs = plate_blobs or []
+    has_plate = files_source == "creator" and bool(plate_blobs)
+    download_note = mesh_download_note(files_source, downloads, preview_kind, has_plate)
     today = datetime.date.today().isoformat()
     cover = save_cover(design, folder)
     renders = []
@@ -950,7 +1197,7 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
         "summary": summary,
         "updated": today,
         "parts": manifest_parts,
-        "plates": [],
+        "plates": copy_plates(folder, plate_blobs) if files_source == "creator" else [],
         "renders": renders,
         "camera": {"target": center, "span": span},
         "history": [{
@@ -971,10 +1218,13 @@ def write_project(folder: Path, design: dict, page_url: str, model_id: str, part
         "licenseCode": license_code,
         "importedAt": today,
         "downloads": downloads,
-        "mesh": preview_kind or "public download",
-        "sourceFiles": listed_source_files(design),
-        "note": "Personal use only. Keep the author, license, and original link with this model.",
+        "mesh": mesh_label_for(files_source, preview_kind, has_plate),
+        "filesSource": files_source,
     }
+    if files_source == "preview":
+        record["filesSourceReason"] = files_source_reason
+    record["sourceFiles"] = listed_source_files(design)
+    record["note"] = PERSONAL_USE_NOTE
     (folder / "import.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     readme = f"""# {manifest['name']}
 
@@ -1032,17 +1282,23 @@ def pick_folder(title: str, model_id: str, requested: str | None) -> Path:
     return folder
 
 
-def import_url(raw_url: str, requested_id: str | None = None) -> Path:
+def import_url(raw_url: str, requested_id: str | None = None, files_dir: Path | None = None) -> Path:
     page_url, model_id = parse_model_url(raw_url)
     design = load_design(model_id)
     instance = choose_instance(design)
     raw, notes = attempt_raw_downloads(model_id, instance)
+    creator_meshes: list[dict] = []
+    plate_blobs: list[tuple[str, bytes]] = []
+    creator_error = ""
+    if files_dir is not None:
+        creator_meshes, plate_blobs, creator_error = load_creator_files(files_dir)
+    files_source, reason = choose_files_source(files_dir, creator_meshes, creator_error)
     preview_kind = ""
-    meshes: list[dict] = []
-    if raw:
-        meshes = meshes_from_bytes(raw, safe_stem(design.get("title") or "model"))
-        preview_kind = "public STL/3MF download"
-    if not meshes:
+    if files_source == "creator":
+        meshes = creator_meshes
+    else:
+        meshes = []
+        plate_blobs = []
         blob, kind = public_glb_zip(instance)
         if blob:
             meshes = meshes_from_bytes(blob, safe_stem(design.get("title") or "model"))
@@ -1053,25 +1309,39 @@ def import_url(raw_url: str, requested_id: str | None = None) -> Path:
                 "used": True,
                 "compressType": kind,
             })
+        if not meshes and raw:
+            meshes = meshes_from_bytes(raw, safe_stem(design.get("title") or "model"))
+            if meshes:
+                preview_kind = "public STL/3MF download"
     if not meshes:
-        fail("No public mesh was available, and the STL/3MF download needs a login.", 2)
-    cleaned = []
-    for mesh in meshes:
-        points, faces = drop_degenerate(mesh["points"], mesh["faces"])
-        if len(faces) == 0:
-            continue
-        cleaned.extend(split_loose_objects(points, faces, mesh["name"]))
+        detail = f" {reason}" if reason else ""
+        fail("No public mesh was available, and the STL/3MF download needs a login." + detail, 2)
+    cleaned = clean_meshes(meshes, files_source)
     if not cleaned:
-        fail("The public mesh had no triangles.", 2)
+        fail("The mesh had no triangles.", 2)
     arrange(cleaned)
     folder = pick_folder(design.get("title") or "", model_id, requested_id)
-    entry = write_project(folder, design, page_url, model_id, cleaned, notes, preview_kind)
+    entry = write_project(
+        folder,
+        design,
+        page_url,
+        model_id,
+        cleaned,
+        notes,
+        preview_kind,
+        files_source,
+        reason,
+        plate_blobs,
+    )
     update_catalog(entry)
     login = [item["message"] for item in notes if item.get("requiresLogin")]
     print(f"Imported {entry['name']}")
     print(f"  {entry['url']}")
     print(f"  {entry['license']} · {entry['author']}")
     print(f"  parts: {len(cleaned)}")
+    print(f"  filesSource: {files_source}")
+    if reason:
+        print(f"  reason: {reason}")
     if login:
         print("  STL/3MF download needed login: " + "; ".join(login))
     else:
@@ -1114,16 +1384,10 @@ def main() -> None:
     if args[0] == "--check":
         run_checks()
         return
-    requested = None
-    if "--id" in args:
-        index = args.index("--id")
-        if index + 1 >= len(args):
-            fail("--id needs a folder name")
-        requested = args[index + 1]
-        args = args[:index] + args[index + 2:]
-    if len(args) != 1:
+    requested, files_dir, positional = cli_options(args)
+    if len(positional) != 1:
         fail("Pass one MakerWorld model URL.")
-    import_url(args[0], requested)
+    import_url(positional[0], requested, Path(files_dir) if files_dir else None)
 
 
 if __name__ == "__main__":
