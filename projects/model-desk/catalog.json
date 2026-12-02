@@ -77,6 +77,18 @@
       "license": "Standard Digital File License",
       "url": "https://makerworld.com/en/models/141620-spherical-airless-basketball",
       "personalUse": true
+    },
+    {
+      "id": "robot-m-22-movable-joints-print-in-place",
+      "name": "Robot M (22 Movable Joints, Print-In-Place)",
+      "summary": "This time, the robot M combines the features of models C and E. The number of joints has been increased to 22 and it has been redesigned. Meanwhile, it still maintains the\u2026",
+      "version": 1,
+      "thumb": "robot-m-22-movable-joints-print-in-place/renders/cover.jpg",
+      "source": "makerworld",
+      "author": "DDWMAKER",
+      "license": "Standard Digital File License",
+      "url": "https://makerworld.com/en/models/1342778-robot-m-22-movable-joints-print-in-place",
+      "personalUse": true
     }
   ]
 }
