@@ -6,13 +6,13 @@
   "strength": "lean",
   "plates": [
     {
-      "name": "plate 1 - screw pommel v3",
+      "name": "plate 1 - screw pommel v4",
       "objects": {
-        "print in place v3.stl": [
+        "print in place v4.stl": [
           90.0,
           90.0
         ],
-        "cap v3.stl": [
+        "cap v4.stl": [
           36.0,
           89.4
         ]

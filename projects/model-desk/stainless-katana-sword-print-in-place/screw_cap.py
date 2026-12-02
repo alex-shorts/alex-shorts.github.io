@@ -6,6 +6,9 @@ joint with a coarse 45-degree thread so the cap screws onto the handle and
 holds the blade stack in. The telescoping blades, pin, fitting, and handle
 insert are not resized.
 
+v4 keeps that screw joint and opens a through-bore in the stud so the
+blades can pass with the cap off. v3 closed the bore on a 45-degree roof.
+
 Print rules (Bambu Lab X2D, 0.4 mm nozzle):
   flat face on the bed, supports off, overhangs at 45 degrees,
   0.4 mm radial clearance on the thread (sliding fit).
@@ -22,6 +25,8 @@ from collections import defaultdict
 import numpy as np
 import trimesh
 import manifold3d as m3d
+
+VERSION = 4
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STL = os.path.join(HERE, "stl")
@@ -132,21 +137,19 @@ def extrude_poly(pts, z0, z1):
 
 
 def flare_land_void():
-    """45-degree flare up to a round shoulder. The bore closes on a 45-degree roof.
+    """45-degree flare up to a round shoulder. Through-bore stays open past the tip.
 
-    The roof is returned separately so it is cut out of the stud as well.
-    A flat ceiling across the bore would be a bridge.
+    v3 closed this on a 45-degree roof so the stud was solid. That blocked the
+    blades with the cap off. v4 cuts the same stadium void straight through the
+    stud so the stack can pass; the screwed-on cap is what closes the end.
     """
     bottom = np.column_stack([studio_points(R0, SPAN0), np.full(N_STADIUM * 2, Z_FLARE0)])
     top = ring_points(R_SHOULDER, Z_FLARE1)
     flare = hull_pts(np.vstack([bottom, top]))
     land = m3d.Manifold.cylinder(LAND, R_SHOULDER, R_SHOULDER, N_CIRCLE).translate([CX, CY, Z_FLARE1])
-    void_lo = extrude_poly(studio_points(VOID_R, VOID_SPAN), 170.0, 175.40)
-    half_len = VOID_R + VOID_SPAN
-    mouth = np.column_stack([studio_points(VOID_R, VOID_SPAN), np.full(N_STADIUM * 2, 175.30)])
-    apex = np.array([[CX, CY, 175.30 + half_len]])
-    roof = hull_pts(np.vstack([mouth, apex]))
-    return flare, land, batch_add([void_lo, roof])
+    # Open stadium from below the flare through past the tip. No roof.
+    void = extrude_poly(studio_points(VOID_R, VOID_SPAN), 170.0, Z_TIP + 1.0)
+    return flare, land, void
 
 
 def thread_ridge(z0, z1, r_root, r_crest, inward=False):
@@ -340,7 +343,9 @@ def rebuild_handle(shells):
     flare, land, void = flare_land_void()
     added = batch_add([flare, land, male_stud()]) - void
     # The new solid must not eat the blades. Checked by the caller via intersection.
-    pommel = pommel + added
+    # repair_handle() closes the import's open top so the shell is manifold; cut
+    # the same through-void out of the union so that cap does not block the bore.
+    pommel = (pommel + added) - void
     if pommel.status().name != "NoError":
         raise RuntimeError(f"pommel union {pommel.status().name}")
     whole = batch_add([pommel, *others])
@@ -375,13 +380,36 @@ def intersection_volume(a, b):
     return float(both.volume())
 
 
+def through_bore_blocked_volume(handle_mesh):
+    """Probe the new stud bore (above the old rim). Near-zero means it is open."""
+    # Stay inside the void and above the import's old top so wall bite is ignored.
+    probe = extrude_poly(studio_points(VOID_R - 1.0, VOID_SPAN - 0.5), 178.0, Z_TIP + 0.5)
+    man = as_manifold(handle_mesh)
+    if man is None:
+        raise RuntimeError("handle not manifold for bore check")
+    both = m3d.Manifold.batch_boolean([man, probe], m3d.OpType.Intersect)
+    if both.status().name != "NoError":
+        raise RuntimeError(f"bore probe {both.status().name}")
+    return float(both.volume())
+
+
+def pack_print_in_place(names, dest):
+    """Nest the handle + internal parts as one mesh for the plate object."""
+    meshes = [trimesh.load(os.path.join(STL, name), force="mesh") for name in names]
+    packed = trimesh.util.concatenate(meshes)
+    packed.export(dest)
+    return packed
+
+
 def main():
     print("flare", round(Z_FLARE0, 2), "->", round(Z_FLARE1, 2),
           "seat", round(Z_SEAT, 2),
           "male thread", round(MALE_Z0, 2), "->", round(MALE_Z1, 2),
           "tip", round(Z_TIP, 2))
     print("cap height", round(CAP_H, 2), "outer r", round(CAP_OUTER, 2),
-          "pitch", PITCH, "clear", CLEAR)
+          "pitch", PITCH, "clear", CLEAR, "version", VERSION)
+    if not os.path.isfile(SRC):
+        raise RuntimeError(f"missing {SRC}; restore handle v2.stl from git history")
     shells = repair_handle(SRC)
     print(f"handle shells kept {len(shells)}")
     handle, added = rebuild_handle(shells)
@@ -389,7 +417,7 @@ def main():
     print("handle", handle.bounds[1][2], "faces", len(handle.faces), "vol", round(handle.volume))
     print("cap", cap.extents.round(2), "vol", round(cap.volume))
 
-    # Blades must not meet the new pommel.
+    # Blades must not meet the new pommel solid (the void is open around them).
     for name in ["blade 1 v2.stl", "blade 2 v2.stl", "blade 3 v2.stl", "blade 4 v2.stl",
                  "handle insert v2.stl", "blade fitting v2.stl", "blade pin v2.stl"]:
         other = trimesh.load(os.path.join(STL, name), force="mesh")
@@ -397,6 +425,11 @@ def main():
         print(f"  intersect {name}: {vol:.2f} mm3")
         if vol > 1.0:
             raise RuntimeError(f"new pommel hits {name}")
+
+    blocked = through_bore_blocked_volume(handle)
+    print(f"through-bore probe intersection {blocked:.2f} mm3")
+    if blocked > 5.0:
+        raise RuntimeError("pommel bore is still blocked")
 
     # Fit: spin the seated cap until the thread flanks clear.
     seated = placed_cap_on_stud(cap)
@@ -416,27 +449,41 @@ def main():
     if best[0] > 30:
         raise RuntimeError("cap does not clear the male thread")
 
-    # Version the files. Unchanged parts are copied. The old names go away.
+    # Version the files. Unchanged parts are copied from the v2 sources.
+    v = VERSION
     mapping = {
         "handle v2.stl": None,
         "cap v2.stl": None,
-        "blade 1 v2.stl": "blade 1 v3.stl",
-        "blade 2 v2.stl": "blade 2 v3.stl",
-        "blade 3 v2.stl": "blade 3 v3.stl",
-        "blade 4 v2.stl": "blade 4 v3.stl",
-        "blade fitting v2.stl": "blade fitting v3.stl",
-        "blade pin v2.stl": "blade pin v3.stl",
-        "handle insert v2.stl": "handle insert v3.stl",
+        "blade 1 v2.stl": f"blade 1 v{v}.stl",
+        "blade 2 v2.stl": f"blade 2 v{v}.stl",
+        "blade 3 v2.stl": f"blade 3 v{v}.stl",
+        "blade 4 v2.stl": f"blade 4 v{v}.stl",
+        "blade fitting v2.stl": f"blade fitting v{v}.stl",
+        "blade pin v2.stl": f"blade pin v{v}.stl",
+        "handle insert v2.stl": f"handle insert v{v}.stl",
     }
-    handle.export(os.path.join(STL, "handle v3.stl"))
-    cap.export(os.path.join(STL, "cap v3.stl"))
+    handle_name = f"handle v{v}.stl"
+    cap_name = f"cap v{v}.stl"
+    handle.export(os.path.join(STL, handle_name))
+    cap.export(os.path.join(STL, cap_name))
     for old, new in mapping.items():
         src = os.path.join(STL, old)
         if new:
             shutil.copyfile(src, os.path.join(STL, new))
         if os.path.exists(src):
             os.remove(src)
-    print("wrote v3 STLs")
+    nest = [
+        handle_name,
+        f"handle insert v{v}.stl",
+        f"blade 1 v{v}.stl",
+        f"blade 2 v{v}.stl",
+        f"blade 3 v{v}.stl",
+        f"blade 4 v{v}.stl",
+        f"blade fitting v{v}.stl",
+        f"blade pin v{v}.stl",
+    ]
+    pack_print_in_place(nest, os.path.join(STL, f"print in place v{v}.stl"))
+    print(f"wrote v{v} STLs")
 
 
 if __name__ == "__main__":

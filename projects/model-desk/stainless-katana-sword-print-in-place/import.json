@@ -11,7 +11,7 @@
   "files": "logged-in creator files",
   "filesSource": "creator",
   "mesh": "3MF objects, loose shells kept separate",
-  "note": "These are the logged-in creator files Alex downloaded from MakerWorld, not the public preview mesh. Personal use only. Keep the author, license, and original link with this model. Version 3 replaces the snap pommel cap with a screw-on lid. The blade meshes are unchanged.",
+  "note": "These are the logged-in creator files Alex downloaded from MakerWorld, not the public preview mesh. Personal use only. Keep the author, license, and original link with this model. Version 4 opens a through-bore in the screw pommel so the blades pass with the cap off. The blade meshes are unchanged.",
   "creatorFiles": {
     "stl": [
       "Katana 14 blades.stl",
