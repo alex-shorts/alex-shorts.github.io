@@ -8,6 +8,7 @@
   "license": "Standard Digital File License",
   "licenseCode": "Standard Digital File License",
   "importedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "downloads": [
     {
       "label": "design model",
@@ -18,19 +19,14 @@
     },
     {
       "label": "instance 3MF",
-      "url": "https://makerworld.com/api/v1/design-service/instance/1383707/f3mf",
+      "url": "https://makerworld.com/api/v1/design-service/instance/1383664/f3mf",
       "requiresLogin": true,
       "status": 403,
       "message": "Please log in to download models."
-    },
-    {
-      "label": "public instance GLB",
-      "requiresLogin": false,
-      "used": true,
-      "compressType": "low_compression_glb"
     }
   ],
-  "mesh": "low_compression_glb",
+  "mesh": "creator 3MF",
+  "filesSource": "creator",
   "sourceFiles": [],
   "note": "Personal use only. Keep the author, license, and original link with this model."
 }
