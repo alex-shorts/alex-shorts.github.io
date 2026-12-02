@@ -170,6 +170,26 @@ class CreatorFileTests(unittest.TestCase):
         self.assertEqual([mesh["name"] for mesh in meshes], ["Clip body", "Clip pair"])
         self.assertEqual(plates[0][1], plate)
 
+    def test_stl_palette_keeps_each_size_and_dedupes_zip_copies(self):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder, True)
+        plate = two_object_3mf()
+        (folder / "Medium.3mf").write_bytes(plate)
+        for label in ("Small", "Medium", "Large"):
+            mod.write_stl(folder / f"Winder - {label}.stl", *box_arrays((0, 0, 0), 4 + len(label)))
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as archive:
+            for path in folder.glob("*.stl"):
+                archive.writestr(path.name, path.read_bytes())
+        (folder / "all.zip").write_bytes(buf.getvalue())
+        meshes, plates, error = mod.load_stl_palette(folder)
+        self.assertEqual(error, "")
+        self.assertEqual(plates[0][0], "Medium.3mf")
+        self.assertEqual(
+            [mesh["name"] for mesh in meshes],
+            ["Winder - Large", "Winder - Medium", "Winder - Small"],
+        )
+
     def test_stl_only_folder_is_still_creator_files(self):
         folder = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, folder, True)

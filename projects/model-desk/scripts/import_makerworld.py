@@ -1020,21 +1020,27 @@ def zip_payloads(data: bytes) -> list[tuple[str, str, bytes]]:
 
 
 def collect_payloads(directory: Path) -> tuple[list[tuple[str, str, bytes]], list[str]]:
-    found = []
+    """Collect mesh files once. Loose files win over the same name inside a zip."""
+    found: dict[str, tuple[str, str, bytes]] = {}
     errors = []
     for path in sorted(directory.rglob("*")):
         if not path.is_file() or path.name.startswith("."):
             continue
         suffix = path.suffix.lower()
         if suffix in MESH_SUFFIXES:
-            found.append((path.name, suffix, path.read_bytes()))
+            key = path.name.lower()
+            if key not in found:
+                found[key] = (path.name, suffix, path.read_bytes())
         elif suffix == ".zip":
             try:
-                found.extend(zip_payloads(path.read_bytes()))
+                for name, item_suffix, data in zip_payloads(path.read_bytes()):
+                    key = name.lower()
+                    if key not in found:
+                        found[key] = (name, item_suffix, data)
             except zipfile.BadZipFile:
                 errors.append(f"{path.name}: BadZipFile")
-    found.sort(key=lambda item: item[0].lower())
-    return found, errors
+    payloads = sorted(found.values(), key=lambda item: item[0].lower())
+    return payloads, errors
 
 
 def meshes_from_payload(name: str, suffix: str, data: bytes) -> tuple[list[dict], str]:
