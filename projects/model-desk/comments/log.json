@@ -88,5 +88,20 @@
     "comment": "Shrink this down and make it into an earing",
     "author": "",
     "parts": []
+  },
+  "mx5f6trv-485w2d3c": {
+    "commentId": "mx5f6trv-485w2d3c",
+    "project": "robot-m-22-movable-joints-print-in-place",
+    "status": "working",
+    "summary": "Restoring assembled print-in-place pose for preview and plate.",
+    "version": null,
+    "pr": "",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-56fabddc-552f-5e08-bbaa-9b013fe1a627",
+    "updatedAt": "2026-12-02T01:06:52.000Z",
+    "createdAt": "2026-12-02T01:06:52.000Z",
+    "comment": "This should be shown as assembled, not as exploded. It should also be printed as one unit",
+    "author": "",
+    "parts": []
   }
 }
