@@ -7,5 +7,14 @@
     "summary": "Imported creator gyro.3mf (0.2mm / 2 walls / 15% infill) as four loose shells. Card shows Ghost Wolff Lab, Standard Digital File License, and the MakerWorld link.",
     "version": 1,
     "date": "2026-12-02"
+  },
+  {
+    "id": "mx5k2jq4-6y16592a",
+    "author": "",
+    "comment": "Rings should be taller and rounder. Still keep its function. Show them printed in place",
+    "status": "applied",
+    "summary": "Rings are 9.5 mm tall with rounder capsule profiles, nested print-in-place, 0.4 mm sliding clearance kept.",
+    "version": 2,
+    "date": "2026-12-02"
   }
 ]

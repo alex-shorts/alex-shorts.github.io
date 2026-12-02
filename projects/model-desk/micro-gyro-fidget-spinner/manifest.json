@@ -1,7 +1,7 @@
 {
   "id": "micro-gyro-fidget-spinner",
   "name": "Micro Gyro Fidget Spinner",
-  "version": 1,
+  "version": 2,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -19,15 +19,15 @@
     "license": "Standard Digital File License",
     "licenseCode": "Standard Digital File License",
     "personalUse": true,
-    "download": "These are the creator's files. The original 3MF is the downloadable plate."
+    "download": "Personal-use edit of the creator files. plates/gyro nested v2.3mf is the printable nested plate; plates/gyro.3mf is the original."
   },
-  "summary": "Boost Me \ud83d\udc49 Try my new Impossible Spinner (30mm): https://makerworld.com/models/2658756?appSharePlatform=copy Micro Gyro Fidget \ud83c\udf00 Ultra-tiny 25mm gyro fidget with smooth\u2026",
+  "summary": "Print-in-place micro gyro with taller, rounder nested rings and 0.4 mm sliding clearances. Personal-use mesh from Ghost Wolff Lab.",
   "updated": "2026-12-02",
   "parts": [
     {
-      "id": "object-1",
+      "id": "object_1",
       "name": "object_1",
-      "file": "stl/object_1 v1.stl",
+      "file": "stl/object_1 v2.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -42,13 +42,13 @@
       "explode": [
         0,
         0,
-        28
+        10
       ]
     },
     {
-      "id": "object-1-2",
+      "id": "object_1-2",
       "name": "object_1 2",
-      "file": "stl/object_1 2 v1.stl",
+      "file": "stl/object_1 2 v2.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -63,13 +63,13 @@
       "explode": [
         0,
         0,
-        46
+        18
       ]
     },
     {
-      "id": "object-1-3",
+      "id": "object_1-3",
       "name": "object_1 3",
-      "file": "stl/object_1 3 v1.stl",
+      "file": "stl/object_1 3 v2.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -84,13 +84,13 @@
       "explode": [
         0,
         0,
-        64
+        26
       ]
     },
     {
-      "id": "object-1-4",
+      "id": "object_1-4",
       "name": "object_1 4",
-      "file": "stl/object_1 4 v1.stl",
+      "file": "stl/object_1 4 v2.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -105,12 +105,13 @@
       "explode": [
         0,
         0,
-        82
+        34
       ]
     }
   ],
   "plates": [
-    "plates/gyro.3mf"
+    "plates/gyro.3mf",
+    "plates/gyro nested v2.3mf"
   ],
   "renders": [
     "renders/cover.jpg",
@@ -119,14 +120,14 @@
   ],
   "camera": {
     "target": [
-      56.196,
-      11.0,
-      12.798
+      0.0,
+      0.0,
+      4.748
     ],
     "span": [
-      96.392,
-      6.0,
-      25.597
+      31.316,
+      31.316,
+      11.396
     ]
   },
   "history": [
@@ -134,6 +135,11 @@
       "version": 1,
       "date": "2026-12-02",
       "note": "Imported for personal use. These are the creator's files. The original 3MF is the downloadable plate."
+    },
+    {
+      "version": 2,
+      "date": "2026-12-02",
+      "note": "Rings rebuilt 9.5 mm tall with rounder capsule profiles, 0.4 mm clearances, nested print-in-place pose."
     }
   ]
 }
