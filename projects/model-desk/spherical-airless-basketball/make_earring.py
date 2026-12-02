@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Scale the spherical airless basketball to earring size and add a hang loop.
+"""Scale the spherical airless basketball to earring size and add a hang bail.
 
-MakerWorld mesh edit (v3). Source of truth stays the exported STL; this script
+MakerWorld mesh edit. Source of truth stays the exported STL; this script
 is how the edit is rebuilt. Target: ~28 mm ball (matches the desk's other
 basketball earrings), 2.4 mm loop hole, flat foot on the bed, lean / 0.4 mm
 nozzle. The lattice stays open so the earring stays light.
+
+v4: raise the ball on a taller pedestal so tree supports break off cleaner,
+and replace the bolted-on cap with a flared, fluted bail that reads as part
+of the sphere.
 """
 
 from __future__ import annotations
@@ -21,21 +25,38 @@ from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 STL = HERE / "stl"
 SRC_NAME = "airless basketball v1 v2.stl"
-OUT_NAME = "airless basketball v1 v3.stl"
-VERSION = 3
+OUT_NAME = "airless basketball v1 v4.stl"
+VERSION = 4
+COMMENT_ID = "mx5k0tep-2j660m4s"
+PREV_COMMENT_ID = "mx5f9tmr-4c045p27"
 
 # Match basketball-earrings / airless-basketball-earings.
 BALL_D = 28.0
 LOOP_HOLE = 2.4
-LOOP_WIRE = 1.8
-CAP_R = 4.4
-CAP_H = 2.8
-CAP_SINK = 1.0
-NECK_R = 1.6
-NECK_H = 1.4
-NECK_OVERLAP = 0.35
-FLAT_D = 7.5
-FOOT_H = 0.9
+LOOP_WIRE = 1.9
+
+# Fancy integrated bail — wide crown sunk into the lattice, petal collar,
+# sculpted stem into an elegant torus.
+CROWN_R = 6.6
+CROWN_TOP_R = 2.4
+CROWN_H = 4.0
+CROWN_SINK = 2.6
+PETAL_N = 6
+PETAL_LEN = 3.2
+PETAL_W = 1.55
+PETAL_H = 2.4
+STEM_R0 = 2.45
+STEM_R1 = 1.5
+STEM_H = 3.4
+STEM_OVERLAP = 0.55
+BAIL_MAJOR_EXTRA = 0.4  # slightly taller oval feel via raised center
+
+# Raise the ball: tall pedestal so supports under the lattice snap cleanly.
+PEDESTAL_H = 5.2
+PEDESTAL_TOP_R = 3.4
+PEDESTAL_MID_R = 2.6
+FOOT_R = 4.0
+FOOT_H = 1.0
 N = 48
 
 
@@ -67,35 +88,95 @@ def torus(major: float, minor: float, seg: int = N) -> m3d.Manifold:
     return m3d.Manifold.batch_boolean(parts, m3d.OpType.Add)
 
 
+def petal(ang: float, z0: float) -> m3d.Manifold:
+    """Elongated lobe that flares from the crown down into the lattice."""
+    # Hull of three spheres: root on the crown, tip lower and outward.
+    c = np.cos(ang)
+    s = np.sin(ang)
+    root_r = CROWN_R - 1.1
+    tip_r = CROWN_R + PETAL_LEN * 0.55
+    pts = [
+        [root_r * c, root_r * s, z0 + CROWN_H * 0.55],
+        [(root_r + tip_r) / 2 * c, (root_r + tip_r) / 2 * s, z0 + CROWN_H * 0.22],
+        [tip_r * c, tip_r * s, z0 - 0.4],
+    ]
+    blobs = []
+    radii = [PETAL_W * 0.95, PETAL_W, PETAL_W * 0.7]
+    for (x, y, z), r in zip(pts, radii):
+        blobs.append(
+            m3d.Manifold.sphere(r, max(N // 2, 24))
+            .scale([1.15, 1.15, PETAL_H / (2 * r)])
+            .translate([x, y, z])
+        )
+    return m3d.Manifold.batch_boolean(blobs, m3d.OpType.Add)
+
+
 def loop_solid(north_z: float) -> m3d.Manifold:
-    """Cap + neck + torus sitting on the ball's north pole (z = north_z)."""
-    major = LOOP_HOLE / 2 + LOOP_WIRE / 2
+    """Flared petal crown + sculpted stem + bail growing from the north pole."""
+    major = LOOP_HOLE / 2 + LOOP_WIRE / 2 + BAIL_MAJOR_EXTRA
     minor = LOOP_WIRE / 2
-    cap_z = north_z - CAP_SINK
-    cap = (
-        m3d.Manifold.cylinder(CAP_H, CAP_R, CAP_R * 0.72, N)
-        .translate([0.0, 0.0, cap_z])
+    crown_z = north_z - CROWN_SINK
+
+    # Soft cone sunk into the ball so the bail reads as part of the sphere.
+    crown = (
+        m3d.Manifold.cylinder(CROWN_H, CROWN_R, CROWN_TOP_R, N)
+        .translate([0.0, 0.0, crown_z])
     )
-    neck = (
-        m3d.Manifold.cylinder(NECK_H, NECK_R, NECK_R, N)
-        .translate([0.0, 0.0, cap_z + CAP_H - NECK_OVERLAP])
+    # Inner dome that fills the crown so the transition feels solid, not a hat.
+    dome = (
+        m3d.Manifold.sphere(CROWN_TOP_R + 0.9, N)
+        .scale([1.35, 1.35, 0.85])
+        .translate([0.0, 0.0, crown_z + CROWN_H * 0.55])
     )
-    loop_z = cap_z + CAP_H - NECK_OVERLAP + NECK_H + major
-    # Torus already has its hole along +Y for a fishhook finding.
+
+    petals = [petal(2 * np.pi * i / PETAL_N, crown_z) for i in range(PETAL_N)]
+
+    # Tapered stem that flares from the crown into the bail.
+    stem_z = crown_z + CROWN_H - STEM_OVERLAP
+    stem = (
+        m3d.Manifold.cylinder(STEM_H, STEM_R0, STEM_R1, N)
+        .translate([0.0, 0.0, stem_z])
+    )
+    # Beaded shoulder so the torus meets a finished jewelry edge.
+    shoulder = (
+        m3d.Manifold.sphere(STEM_R1 + 0.65, N)
+        .scale([1.05, 1.05, 0.72])
+        .translate([0.0, 0.0, stem_z + STEM_H - 0.15])
+    )
+    # Small decorative collar ring under the shoulder.
+    collar = (
+        m3d.Manifold.cylinder(0.7, STEM_R0 * 0.95, STEM_R1 + 0.35, N)
+        .translate([0.0, 0.0, stem_z + STEM_H * 0.35])
+    )
+
+    loop_z = stem_z + STEM_H + major * 0.5
     loop = torus(major, minor).translate([0.0, 0.0, loop_z])
-    return m3d.Manifold.batch_boolean([cap, neck, loop], m3d.OpType.Add)
+
+    parts = [crown, dome, stem, shoulder, collar, loop, *petals]
+    return m3d.Manifold.batch_boolean(parts, m3d.OpType.Add)
 
 
 def foot_solid() -> m3d.Manifold:
-    return m3d.Manifold.cylinder(FOOT_H, FLAT_D / 2 - 0.3, FLAT_D / 2 - 0.3, N)
+    """Tall pedestal + flat bed disk. Raises the ball so supports snap cleanly."""
+    foot = m3d.Manifold.cylinder(FOOT_H, FOOT_R, FOOT_R * 0.95, N)
+    # Two-step taper: mid waist then flare into the south pole.
+    mid = (
+        m3d.Manifold.cylinder(PEDESTAL_H * 0.55, FOOT_R * 0.72, PEDESTAL_MID_R, N)
+        .translate([0.0, 0.0, FOOT_H - 0.15])
+    )
+    top = (
+        m3d.Manifold.cylinder(PEDESTAL_H * 0.55, PEDESTAL_MID_R, PEDESTAL_TOP_R, N)
+        .translate([0.0, 0.0, FOOT_H + PEDESTAL_H * 0.45])
+    )
+    return m3d.Manifold.batch_boolean([foot, mid, top], m3d.OpType.Add)
 
 
-def scale_ball(mesh: trimesh.Trimesh, target_d: float) -> trimesh.Trimesh:
+def scale_ball(mesh: trimesh.Trimesh, target_d: float):
     extents = mesh.extents
     scale = target_d / float(max(extents))
     verts = np.asarray(mesh.vertices, dtype=np.float64) * scale
     out = trimesh.Trimesh(vertices=verts, faces=mesh.faces.copy(), process=False)
-    # Center XY on origin; sit flat on z = 0.
+    # Center XY on origin; sit flat on z = 0 for now (pedestal lifts later).
     bounds = out.bounds
     center_xy = (bounds[0, :2] + bounds[1, :2]) / 2
     out.vertices[:, 0] -= center_xy[0]
@@ -109,11 +190,11 @@ def paint_previews(mesh: trimesh.Trimesh, color: str = "#e07a3d") -> None:
     width, height = 960, 640
     points = np.asarray(mesh.vertices, dtype=np.float64)
     faces = np.asarray(mesh.faces, dtype=np.int64)
-    # Keep every face that touches the hang loop / foot so the earring
+    # Keep every face that touches the hang bail / pedestal so the earring
     # attachment stays visible after the lattice is thinned for the PNG.
     z = points[:, 2]
     zmax = float(z.max())
-    keep = (z[faces].max(axis=1) > zmax - 8.0) | (z[faces].min(axis=1) < 1.2)
+    keep = (z[faces].max(axis=1) > zmax - 12.0) | (z[faces].min(axis=1) < 7.0)
     if len(faces) > 18000:
         stride = int(np.ceil((~keep).sum() / max(18000 - int(keep.sum()), 1)))
         body = np.where(~keep)[0][:: max(stride, 1)]
@@ -164,7 +245,6 @@ def paint_previews(mesh: trimesh.Trimesh, color: str = "#e07a3d") -> None:
     dest.mkdir(parents=True, exist_ok=True)
     paint("iso").save(dest / "assembled.png", "PNG")
     paint("top").save(dest / "top.png", "PNG")
-    # Cover stays a small JPEG for the gallery card.
     cover = paint("iso").resize((640, 427), Image.Resampling.LANCZOS)
     cover.convert("RGB").save(dest / "cover.jpg", "JPEG", quality=85)
 
@@ -175,8 +255,8 @@ def update_manifest(ball_r: float, height: float, span: list[float]) -> None:
     manifest["version"] = VERSION
     manifest["updated"] = "2026-12-02"
     manifest["summary"] = (
-        "Earring-size spherical airless basketball with a 2.4 mm hang loop. "
-        "Personal-use mesh from 3DXAV's MakerWorld model."
+        "Earring-size spherical airless basketball on a raised pedestal with a "
+        "flared fluted hang bail. Personal-use mesh from 3DXAV's MakerWorld model."
     )
     manifest["parts"] = [
         {
@@ -208,15 +288,16 @@ def update_manifest(ball_r: float, height: float, span: list[float]) -> None:
             "version": VERSION,
             "date": "2026-12-02",
             "note": (
-                f"Scaled the creator mesh to a {BALL_D:.0f} mm earring, added a "
-                f"{LOOP_HOLE} mm hang loop and a flat bed foot. Lightweight lattice kept."
+                f"Raised the ball on a {PEDESTAL_H + FOOT_H:.1f} mm pedestal for "
+                f"cleaner support breakoff, and replaced the plain loop with a "
+                f"flared fluted bail that sinks into the sphere."
             ),
         })
     manifest["history"] = history
     manifest["dims"] = [
         {
-            "a": [-ball_r, -ball_r - 4, ball_r],
-            "b": [ball_r, -ball_r - 4, ball_r],
+            "a": [-ball_r, -ball_r - 4, ball_r + PEDESTAL_H],
+            "b": [ball_r, -ball_r - 4, ball_r + PEDESTAL_H],
             "tick": [0, 1, 0],
             "text": f"Ball {BALL_D:.0f} mm",
         },
@@ -253,24 +334,49 @@ def write_layout(stl_name: str) -> Path:
 
 def write_comments() -> None:
     path = HERE / "comments.json"
-    entry = {
-        "id": "mx5f9tmr-4c045p27",
-        "author": "",
-        "comment": "Shrink this down and make it into an earing",
-        "status": "applied",
-        "summary": (
-            f"Scaled to a {BALL_D:.0f} mm earring with a {LOOP_HOLE} mm hang loop "
-            "and a flat bed foot; lattice kept for weight."
-        ),
-        "version": VERSION,
-        "date": "2026-12-02",
-    }
+    entries = [
+        {
+            "id": PREV_COMMENT_ID,
+            "author": "",
+            "comment": "Shrink this down and make it into an earing",
+            "status": "applied",
+            "summary": (
+                f"Scaled to a {BALL_D:.0f} mm earring with a {LOOP_HOLE} mm hang "
+                "loop and a flat bed foot; lattice kept for weight."
+            ),
+            "version": 3,
+            "date": "2026-12-02",
+        },
+        {
+            "id": COMMENT_ID,
+            "author": "",
+            "comment": (
+                "Raise it up higher so that the supports break off easier. "
+                "The hook on top needs to feel more fancy and more integrated "
+                "into the ball."
+            ),
+            "status": "applied",
+            "summary": (
+                f"Raised the ball on a {PEDESTAL_H + FOOT_H:.1f} mm pedestal and "
+                "replaced the plain loop with a flared fluted bail sunk into the sphere."
+            ),
+            "version": VERSION,
+            "date": "2026-12-02",
+        },
+    ]
     existing = []
     if path.is_file():
         existing = json.loads(path.read_text())
     by_id = {c.get("id"): c for c in existing}
-    by_id[entry["id"]] = entry
-    path.write_text(json.dumps(list(by_id.values()), indent=2) + "\n")
+    for entry in entries:
+        by_id[entry["id"]] = entry
+    # Stable order: previous first, then this comment, then any others.
+    ordered = []
+    for key in (PREV_COMMENT_ID, COMMENT_ID):
+        if key in by_id:
+            ordered.append(by_id.pop(key))
+    ordered.extend(by_id.values())
+    path.write_text(json.dumps(ordered, indent=2) + "\n")
 
 
 def main() -> int:
@@ -280,26 +386,34 @@ def main() -> int:
     print(f"load {src.name}", flush=True)
     raw = trimesh.load(src, force="mesh")
     ball, scale = scale_ball(raw, BALL_D)
+    # Lift the ball onto the pedestal before attaching the bail.
+    lift = PEDESTAL_H + FOOT_H - 0.35  # slight sink into pedestal top
+    ball.vertices[:, 2] += lift
     ball_r = float(ball.extents.max()) / 2
     north_z = float(ball.bounds[1][2])
     print(
-        f"scale {scale:.5f}  ball_r {ball_r:.3f}  north_z {north_z:.3f}  "
-        f"extents {ball.extents}",
+        f"scale {scale:.5f}  ball_r {ball_r:.3f}  lift {lift:.3f}  "
+        f"north_z {north_z:.3f}  extents {ball.extents}",
         flush=True,
     )
 
     loop = to_trimesh(loop_solid(north_z))
     foot = to_trimesh(foot_solid())
-    # Keep the lattice open: append the solid loop and foot (no boolean subtract).
+    # Keep the lattice open: append the solid bail and pedestal (no boolean subtract).
     combined = trimesh.util.concatenate([ball, loop, foot])
     verts = np.asarray(combined.vertices, dtype=np.float64)
     verts[:, 2] -= verts[:, 2].min()
     combined = trimesh.Trimesh(vertices=verts, faces=combined.faces, process=False)
 
     out = STL / OUT_NAME
-    # Drop the previous versioned STL name so the plate only ships the earring.
     combined.export(out)
     print(f"wrote {out.name}  extents {combined.extents}  faces {len(combined.faces)}", flush=True)
+
+    # Drop the previous earring STL so the plate only ships the current cut.
+    old = STL / "airless basketball v1 v3.stl"
+    if old.is_file() and old != out:
+        old.unlink()
+        print(f"removed {old.name}", flush=True)
 
     paint_previews(combined)
     print("wrote renders", flush=True)
@@ -312,38 +426,42 @@ def main() -> int:
     write_comments()
     layout = write_layout(OUT_NAME)
 
-    # Rebuild the earring plate via make_3mf.
     sys.path.insert(0, str(HERE.parent / "scripts"))
     from make_3mf import build as build_3mf
 
     build_3mf(str(layout))
     print("wrote 3mf plate", flush=True)
 
-    # Keep the creator 3MF as reference; do not delete it.
+    # Remove previous earring plate if present.
+    old_plate = HERE / "plates" / "earring v3.3mf"
+    if old_plate.is_file():
+        old_plate.unlink()
+        print(f"removed {old_plate.name}", flush=True)
+
     catalog = HERE.parent / "catalog.json"
     data = json.loads(catalog.read_text())
     for project in data.get("projects", []):
         if project.get("id") == "spherical-airless-basketball":
             project["version"] = VERSION
             project["summary"] = (
-                "Earring-size spherical airless basketball with a hang loop. "
-                "Personal-use mesh from 3DXAV."
+                "Earring-size spherical airless basketball on a raised pedestal "
+                "with a flared fluted hang bail. Personal-use mesh from 3DXAV."
             )
             project["thumb"] = "spherical-airless-basketball/renders/cover.jpg"
             break
     catalog.write_text(json.dumps(data, indent=2) + "\n")
 
-    # README note for the earring pass.
     readme = HERE / "README.md"
     text = readme.read_text()
     note = (
-        "\n## Earring pass (v3)\n\n"
-        f"Scaled the creator mesh to a {BALL_D:.0f} mm earring and added a "
-        f"{LOOP_HOLE} mm hang loop with a flat bed foot. "
+        f"\n## Raised bail pass (v{VERSION})\n\n"
+        f"Raised the ball on a {PEDESTAL_H + FOOT_H:.1f} mm pedestal so supports "
+        f"break off cleaner, and replaced the plain hang loop with a flared "
+        f"fluted bail that sinks into the sphere. "
         "`make_earring.py` rebuilds the STL, previews, and plate. "
         "Keep the MakerWorld attribution above.\n"
     )
-    if "## Earring pass" not in text:
+    if "## Raised bail pass" not in text:
         readme.write_text(text.rstrip() + "\n" + note)
 
     return 0
