@@ -9,6 +9,10 @@ insert are not resized.
 v4 keeps that screw joint and opens a through-bore in the stud so the
 blades can pass with the cap off. v3 closed the bore on a 45-degree roof.
 
+v5 enlarges the circular stud so the stadium through-bore no longer shears
+the male thread. In v4 the void reached Y = 17.5 while the thread only
+lived at r = 15.4..16.9, so the long-axis tips cut the helix away.
+
 Print rules (Bambu Lab X2D, 0.4 mm nozzle):
   flat face on the bed, supports off, overhangs at 45 degrees,
   0.4 mm radial clearance on the thread (sliding fit).
@@ -25,8 +29,9 @@ from collections import defaultdict
 import numpy as np
 import trimesh
 import manifold3d as m3d
+from PIL import Image, ImageDraw
 
-VERSION = 4
+VERSION = 5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STL = os.path.join(HERE, "stl")
@@ -45,9 +50,11 @@ R0 = OUTER_R - BITE
 SPAN0 = OUTER_SPAN
 VOID_R = INNER_R + 0.15
 VOID_SPAN = OUTER_SPAN
+# Long-axis tip of the blade through-bore. Threads must sit outside this.
+VOID_Y = VOID_R + VOID_SPAN  # 17.50
 
-# Shoulder must clear the oval tips (half-length 19.05) and the cap.
-R_SHOULDER = 21.00
+# Shoulder must clear the oval tips (half-length 19.05) and the larger cap.
+R_SHOULDER = 24.00
 Z_FLARE0 = 171.20        # grip shells end at 171.0
 FLARE_H = R_SHOULDER - R0  # 45 degrees on the narrow sides
 Z_FLARE1 = Z_FLARE0 + FLARE_H
@@ -55,7 +62,8 @@ LAND = 1.0
 Z_SEAT = Z_FLARE1 + LAND
 
 # Thread. 45-degree flanks, crest and root wide enough for a 0.4 mm nozzle.
-R_MINOR = 15.40
+# Root clears VOID_Y by ~0.9 mm so two 0.4 mm walls remain at the Y tips.
+R_MINOR = 18.40
 DEPTH = 1.50
 R_MAJOR = R_MINOR + DEPTH
 CREST = 0.80
@@ -401,13 +409,138 @@ def pack_print_in_place(names, dest):
     return packed
 
 
+def thread_ridge_cut_volume():
+    """How much of the male helix the stadium void eats. Must stay near zero."""
+    ridge = thread_ridge(MALE_Z0, MALE_Z1, R_MINOR, R_MAJOR, inward=False)
+    _, _, void = flare_land_void()
+    both = m3d.Manifold.batch_boolean([ridge, void], m3d.OpType.Intersect)
+    if both.status().name != "NoError":
+        raise RuntimeError(f"ridge/void probe {both.status().name}")
+    return float(both.volume())
+
+
+def full_thread_angles(handle_mesh, samples=36):
+    """Count compass bearings that see a near-major crest somewhere on the stud.
+
+    A helix only shows the crest at one angle per z, so search the whole
+    full-depth band (past the fade-in/out) rather than a thin slice.
+    """
+    z0 = MALE_Z0 + DEPTH + 0.2
+    z1 = MALE_Z1 - DEPTH - 0.2
+    band = handle_mesh.vertices[
+        (handle_mesh.vertices[:, 2] > z0) & (handle_mesh.vertices[:, 2] < z1)
+    ]
+    if len(band) == 0:
+        return 0
+    dx = band[:, 0] - CX
+    dy = band[:, 1] - CY
+    r = np.sqrt(dx * dx + dy * dy)
+    ang = np.arctan2(dy, dx)
+    hit = 0
+    for i in range(samples):
+        a0 = -math.pi + 2 * math.pi * i / samples
+        a1 = a0 + 2 * math.pi / samples
+        if a1 <= math.pi:
+            mask = (ang >= a0) & (ang < a1)
+        else:
+            mask = (ang >= a0) | (ang < (a1 - 2 * math.pi))
+        if mask.any() and float(r[mask].max()) >= R_MAJOR - 0.15:
+            hit += 1
+    return hit
+
+
+def paint_previews(handle_mesh, cap_mesh):
+    """Shaded cover / plate / top previews for the project page."""
+    colors = ["#4a5560", "#2f6fbf"]
+    meshes = [handle_mesh, cap_mesh]
+    width, height = 960, 640
+
+    def paint(view):
+        image = Image.new("RGB", (width, height), (243, 236, 223))
+        draw = ImageDraw.Draw(image)
+        light = np.array([0.2, -0.35, 0.91]) if view == "top" else np.array([0.35, -0.45, 0.82])
+        light = light / np.linalg.norm(light)
+        clouds = []
+        for mesh in meshes:
+            points = np.asarray(mesh.vertices, dtype=np.float64)
+            faces = np.asarray(mesh.faces, dtype=np.int64)
+            if len(faces) > 18000:
+                faces = faces[:: int(np.ceil(len(faces) / 18000))]
+            if view == "top":
+                screen = np.column_stack([points[:, 0], -points[:, 1]])
+                depth = points[:, 2]
+            else:
+                yaw, pitch = np.deg2rad(32), np.deg2rad(28)
+                cy, sy, cp, sp = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
+                x, y, z = points[:, 0], points[:, 1], points[:, 2]
+                xr = cy * x + sy * y
+                yr = -sy * x + cy * y
+                screen = np.column_stack([xr, -(cp * yr - sp * z)])
+                depth = sp * yr + cp * z
+            clouds.append((screen, depth, faces, points))
+        stacked = np.concatenate([c[0] for c in clouds], axis=0)
+        minimum = stacked.min(axis=0)
+        maximum = stacked.max(axis=0)
+        span = np.maximum(maximum - minimum, 1e-6)
+        scale = min((width - 56) / span[0], (height - 56) / span[1])
+        origin = np.array([(width - span[0] * scale) / 2, (height - span[1] * scale) / 2])
+        batch = []
+        for index, (screen, depth, faces, points) in enumerate(clouds):
+            pixels = (screen - minimum) * scale + origin
+            color = tuple(int(colors[index].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+            tris = points[faces]
+            normals = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+            lengths = np.linalg.norm(normals, axis=1)
+            normals = normals / np.maximum(lengths[:, None], 1e-12)
+            tone = 0.42 + 0.58 * np.abs(normals @ light)
+            flat = pixels[faces]
+            mean_depth = depth[faces].mean(axis=1)
+            for i in range(len(faces)):
+                shade = tone[i]
+                rgb = tuple(int(channel * shade) for channel in color)
+                poly = [(float(flat[i, k, 0]), float(flat[i, k, 1])) for k in range(3)]
+                batch.append((float(mean_depth[i]), rgb, poly))
+        batch.sort(key=lambda item: item[0])
+        for _, rgb, poly in batch:
+            draw.polygon(poly, fill=rgb)
+        return image
+
+    dest = os.path.join(HERE, "renders")
+    os.makedirs(dest, exist_ok=True)
+    iso = paint("iso")
+    top = paint("top")
+    iso.save(os.path.join(dest, "plate.png"), "PNG")
+    top.save(os.path.join(dest, "top.png"), "PNG")
+    cover = iso.resize((640, 427), Image.Resampling.LANCZOS)
+    cover.convert("RGB").save(os.path.join(dest, "cover.jpg"), "JPEG", quality=85)
+
+
+def clear_old_versioned_files(keep_version):
+    """Drop prior versioned STLs and plates so only the new build ships."""
+    for name in os.listdir(STL):
+        if not name.endswith(".stl"):
+            continue
+        if f" v{keep_version}.stl" in name:
+            continue
+        if " v" in name:
+            os.remove(os.path.join(STL, name))
+    plates = os.path.join(HERE, "plates")
+    if os.path.isdir(plates):
+        for name in os.listdir(plates):
+            if name.endswith(".3mf") and f" v{keep_version}." not in name:
+                os.remove(os.path.join(plates, name))
+
+
 def main():
     print("flare", round(Z_FLARE0, 2), "->", round(Z_FLARE1, 2),
           "seat", round(Z_SEAT, 2),
           "male thread", round(MALE_Z0, 2), "->", round(MALE_Z1, 2),
           "tip", round(Z_TIP, 2))
     print("cap height", round(CAP_H, 2), "outer r", round(CAP_OUTER, 2),
-          "pitch", PITCH, "clear", CLEAR, "version", VERSION)
+          "pitch", PITCH, "clear", CLEAR,
+          "R_MINOR", R_MINOR, "void_y", VOID_Y, "version", VERSION)
+    if R_MINOR < VOID_Y + 0.8:
+        raise RuntimeError(f"R_MINOR {R_MINOR} too close to void tip {VOID_Y}")
     if not os.path.isfile(SRC):
         raise RuntimeError(f"missing {SRC}; restore handle v2.stl from git history")
     shells = repair_handle(SRC)
@@ -416,6 +549,16 @@ def main():
     cap = to_trimesh(cap_solid())
     print("handle", handle.bounds[1][2], "faces", len(handle.faces), "vol", round(handle.volume))
     print("cap", cap.extents.round(2), "vol", round(cap.volume))
+
+    cut = thread_ridge_cut_volume()
+    print(f"male ridge ∩ stadium void {cut:.2f} mm3")
+    if cut > 1.0:
+        raise RuntimeError("stadium void is still trimming the male thread")
+
+    hit = full_thread_angles(handle)
+    print(f"full-depth thread sectors {hit}/36")
+    if hit < 34:
+        raise RuntimeError("male thread is still missing around the stud")
 
     # Blades must not meet the new pommel solid (the void is open around them).
     for name in ["blade 1 v2.stl", "blade 2 v2.stl", "blade 3 v2.stl", "blade 4 v2.stl",
@@ -483,7 +626,9 @@ def main():
         f"blade pin v{v}.stl",
     ]
     pack_print_in_place(nest, os.path.join(STL, f"print in place v{v}.stl"))
-    print(f"wrote v{v} STLs")
+    clear_old_versioned_files(v)
+    paint_previews(handle, cap)
+    print(f"wrote v{v} STLs and previews")
 
 
 if __name__ == "__main__":

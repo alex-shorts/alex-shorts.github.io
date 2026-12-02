@@ -1,7 +1,7 @@
 {
   "id": "stainless-katana-sword-print-in-place",
   "name": "Stainless Katana Sword (Print in Place)",
-  "version": 4,
+  "version": 5,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -27,7 +27,7 @@
     {
       "id": "handle",
       "name": "Handle",
-      "file": "stl/handle v4.stl",
+      "file": "stl/handle v5.stl",
       "color": "#4a5560",
       "pos": [
         0,
@@ -54,7 +54,7 @@
     {
       "id": "handle-insert",
       "name": "Handle insert",
-      "file": "stl/handle insert v4.stl",
+      "file": "stl/handle insert v5.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -81,7 +81,7 @@
     {
       "id": "blade-1",
       "name": "Blade 1",
-      "file": "stl/blade 1 v4.stl",
+      "file": "stl/blade 1 v5.stl",
       "color": "#8a9096",
       "pos": [
         0,
@@ -108,7 +108,7 @@
     {
       "id": "blade-2",
       "name": "Blade 2",
-      "file": "stl/blade 2 v4.stl",
+      "file": "stl/blade 2 v5.stl",
       "color": "#b7bcc1",
       "pos": [
         0,
@@ -135,7 +135,7 @@
     {
       "id": "blade-3",
       "name": "Blade 3",
-      "file": "stl/blade 3 v4.stl",
+      "file": "stl/blade 3 v5.stl",
       "color": "#6d7378",
       "pos": [
         0,
@@ -162,7 +162,7 @@
     {
       "id": "blade-4",
       "name": "Blade 4",
-      "file": "stl/blade 4 v4.stl",
+      "file": "stl/blade 4 v5.stl",
       "color": "#d5d8db",
       "pos": [
         0,
@@ -189,7 +189,7 @@
     {
       "id": "blade-fitting",
       "name": "Blade fitting",
-      "file": "stl/blade fitting v4.stl",
+      "file": "stl/blade fitting v5.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -216,7 +216,7 @@
     {
       "id": "blade-pin",
       "name": "Blade pin",
-      "file": "stl/blade pin v4.stl",
+      "file": "stl/blade pin v5.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -243,7 +243,7 @@
     {
       "id": "cap",
       "name": "Cap",
-      "file": "stl/cap v4.stl",
+      "file": "stl/cap v5.stl",
       "color": "#2f6fbf",
       "pos": [
         0,
@@ -269,7 +269,7 @@
     }
   ],
   "plates": [
-    "plates/plate 1 - screw pommel v4.3mf"
+    "plates/plate 1 - screw pommel v5.3mf"
   ],
   "print": {
     "profile": "Lean X2D: 0.2 mm layer, 2 walls, 8% gyroid, supports off",
@@ -291,10 +291,10 @@
     "plates": [
       {
         "index": 1,
-        "file": "plates/plate 1 - screw pommel v4.3mf",
+        "file": "plates/plate 1 - screw pommel v5.3mf",
         "objects": [
           {
-            "name": "print in place v4.stl",
+            "name": "print in place v5.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -309,7 +309,7 @@
             ]
           },
           {
-            "name": "cap v4.stl",
+            "name": "cap v5.stl",
             "extruder": 1,
             "filament": 1,
             "parts": [
@@ -327,14 +327,14 @@
   ],
   "camera": {
     "target": [
-      67.09,
+      65.581,
       90.0,
-      98.5
+      100.0
     ],
     "span": [
-      101.83,
+      104.838,
       100.8,
-      197.0
+      200.0
     ]
   },
   "history": [
@@ -357,6 +357,11 @@
       "version": 4,
       "date": "2026-12-02",
       "note": "Open through-bore in the screw pommel so the blades pass with the cap off. Thread and blade meshes unchanged."
+    },
+    {
+      "version": 5,
+      "date": "2026-12-02",
+      "note": "Enlarged screw stud so the stadium through-bore no longer trims the male thread. Full 360\u00b0 helix restored; pitch and clearance unchanged."
     }
   ]
 }
