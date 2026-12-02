@@ -12,9 +12,9 @@
     "id": "mx5dt74s-6s1j4p3k",
     "author": "",
     "comment": "make this look like a samurai warrior in this robot aethetic",
-    "status": "working",
-    "summary": "Restyling Robot M with blocky samurai armor cues while keeping the robot joint aesthetic.",
-    "version": null,
+    "status": "applied",
+    "summary": "Kabuto crest and shikoro on the head, sode on the limbs, do/kusazuri on the torso, and a katana with a tsuba.",
+    "version": 3,
     "date": "2026-12-02"
   }
 ]
