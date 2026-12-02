@@ -6,15 +6,15 @@
   "strength": "lean",
   "plates": [
     {
-      "name": "plate 1 - samurai pip v4",
+      "name": "plate 1 - samurai pip v5",
       "objects": {
-        "print in place v4.stl": [
+        "print in place v5.stl": [
           110.72,
-          92.67
+          92.72
         ],
-        "katana v4.stl": [
-          184.3,
-          64.89
+        "katana v5.stl": [
+          184.9,
+          64.99
         ]
       }
     }

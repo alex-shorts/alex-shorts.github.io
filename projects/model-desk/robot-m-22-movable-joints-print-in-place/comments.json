@@ -25,5 +25,14 @@
     "summary": "Preview and plate restored to the nested print-in-place pose; one robot unit plus the katana.",
     "version": 4,
     "date": "2026-12-02"
+  },
+  {
+    "id": "mx5gaplu-5s021158",
+    "author": "",
+    "comment": "Doesn't really look like a samurai. Try again. Make it kind of look like a robotic samurai that is a transformer cuz that's kind of what it looks like right now. But the samurai portions are not coming out clean. Lots of extra plastic and strange places",
+    "status": "applied",
+    "summary": "Bold kabuto/sode/kusazuri with solid 45\u00b0 wedges; removed knife-edge scraps; PIP joints kept (v5).",
+    "version": 5,
+    "date": "2026-12-02"
   }
 ]

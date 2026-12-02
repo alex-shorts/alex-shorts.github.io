@@ -1,7 +1,7 @@
 {
   "id": "robot-m-22-movable-joints-print-in-place",
   "name": "Robot M (22 Movable Joints, Print-In-Place)",
-  "version": 4,
+  "version": 5,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -21,13 +21,13 @@
     "personalUse": true,
     "download": "These are the creator's files. The original 3MF is the downloadable plate."
   },
-  "summary": "Assembled print-in-place Robot M with samurai armor: kabuto, sode, do/kusazuri, tabi feet, and a katana accessory. Preview and plate show the nested unit.",
+  "summary": "Assembled print-in-place Robot M restyled as a clean robotic samurai: bold kabuto with kuwagata crest, sode plates, do/kusazuri, tabi feet, and a katana with tsuba \u2014 no floating scraps.",
   "updated": "2026-12-02",
   "parts": [
     {
       "id": "m",
       "name": "M",
-      "file": "stl/m v4.stl",
+      "file": "stl/m v5.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -48,7 +48,7 @@
     {
       "id": "m-2",
       "name": "M 2",
-      "file": "stl/m 2 v4.stl",
+      "file": "stl/m 2 v5.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -69,7 +69,7 @@
     {
       "id": "m-3",
       "name": "M 3",
-      "file": "stl/m 3 v4.stl",
+      "file": "stl/m 3 v5.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -90,7 +90,7 @@
     {
       "id": "m-4",
       "name": "M 4",
-      "file": "stl/m 4 v4.stl",
+      "file": "stl/m 4 v5.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -111,7 +111,7 @@
     {
       "id": "m-5",
       "name": "M 5",
-      "file": "stl/m 5 v4.stl",
+      "file": "stl/m 5 v5.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -132,7 +132,7 @@
     {
       "id": "m-6",
       "name": "M 6",
-      "file": "stl/m 6 v4.stl",
+      "file": "stl/m 6 v5.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -153,7 +153,7 @@
     {
       "id": "m-7",
       "name": "M 7",
-      "file": "stl/m 7 v4.stl",
+      "file": "stl/m 7 v5.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -174,7 +174,7 @@
     {
       "id": "m-8",
       "name": "M 8",
-      "file": "stl/m 8 v4.stl",
+      "file": "stl/m 8 v5.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -195,7 +195,7 @@
     {
       "id": "m-9",
       "name": "M 9",
-      "file": "stl/m 9 v4.stl",
+      "file": "stl/m 9 v5.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -216,7 +216,7 @@
     {
       "id": "m-10",
       "name": "M 10",
-      "file": "stl/m 10 v4.stl",
+      "file": "stl/m 10 v5.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -237,7 +237,7 @@
     {
       "id": "m-11",
       "name": "M 11",
-      "file": "stl/m 11 v4.stl",
+      "file": "stl/m 11 v5.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -258,7 +258,7 @@
     {
       "id": "m-12",
       "name": "M 12",
-      "file": "stl/m 12 v4.stl",
+      "file": "stl/m 12 v5.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -279,7 +279,7 @@
     {
       "id": "m-13",
       "name": "M 13",
-      "file": "stl/m 13 v4.stl",
+      "file": "stl/m 13 v5.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -300,7 +300,7 @@
     {
       "id": "m-14",
       "name": "M 14",
-      "file": "stl/m 14 v4.stl",
+      "file": "stl/m 14 v5.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -321,7 +321,7 @@
     {
       "id": "m-15",
       "name": "M 15",
-      "file": "stl/m 15 v4.stl",
+      "file": "stl/m 15 v5.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -342,7 +342,7 @@
     {
       "id": "m-16",
       "name": "M 16",
-      "file": "stl/m 16 v4.stl",
+      "file": "stl/m 16 v5.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -363,7 +363,7 @@
     {
       "id": "m-17",
       "name": "M 17",
-      "file": "stl/m 17 v4.stl",
+      "file": "stl/m 17 v5.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -384,7 +384,7 @@
     {
       "id": "m-18",
       "name": "M 18",
-      "file": "stl/m 18 v4.stl",
+      "file": "stl/m 18 v5.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -405,7 +405,7 @@
     {
       "id": "m-19",
       "name": "M 19",
-      "file": "stl/m 19 v4.stl",
+      "file": "stl/m 19 v5.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -426,7 +426,7 @@
     {
       "id": "m-20",
       "name": "M 20",
-      "file": "stl/m 20 v4.stl",
+      "file": "stl/m 20 v5.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -447,7 +447,7 @@
     {
       "id": "m-21",
       "name": "M 21",
-      "file": "stl/m 21 v4.stl",
+      "file": "stl/m 21 v5.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -468,7 +468,7 @@
     {
       "id": "m-22",
       "name": "M 22",
-      "file": "stl/m 22 v4.stl",
+      "file": "stl/m 22 v5.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -489,7 +489,7 @@
     {
       "id": "m-23",
       "name": "M 23",
-      "file": "stl/m 23 v4.stl",
+      "file": "stl/m 23 v5.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -510,7 +510,7 @@
     {
       "id": "katana",
       "name": "Katana",
-      "file": "stl/katana v4.stl",
+      "file": "stl/katana v5.stl",
       "color": "#8a9096",
       "pos": [
         0,
@@ -531,7 +531,7 @@
   ],
   "plates": [
     "plates/robot+M.3mf",
-    "plates/plate 1 - samurai pip v4.3mf"
+    "plates/plate 1 - samurai pip v5.3mf"
   ],
   "renders": [
     "renders/cover.jpg",
@@ -540,14 +540,14 @@
   ],
   "camera": {
     "target": [
-      110.725,
-      92.674,
-      8.9
+      137.725,
+      92.724,
+      13.15
     ],
     "span": [
-      86.758,
-      73.377,
-      17.8
+      140.758,
+      73.477,
+      26.3
     ]
   },
   "history": [
@@ -570,6 +570,11 @@
       "version": 4,
       "date": "2026-12-02",
       "note": "Restored the creator assembled print-in-place pose. Samurai armor is unioned onto the nested shells; the plate is one robot unit plus the katana beside it."
+    },
+    {
+      "version": 5,
+      "date": "2026-12-02",
+      "note": "Cleaner robotic-samurai pass: thicker kuwagata kabuto, stair-stepped sode with 45\u00b0 braces, five-panel kusazuri, solid pauldrons, and scrap-free unions. Print-in-place joints kept; plate is one robot unit plus katana."
     }
   ],
   "layout": "layout.json",

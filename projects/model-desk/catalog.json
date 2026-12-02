@@ -93,8 +93,8 @@
     {
       "id": "robot-m-22-movable-joints-print-in-place",
       "name": "Robot M (22 Movable Joints, Print-In-Place)",
-      "summary": "Robot M with blocky samurai armor: kabuto crest and shikoro on the head, sode plates on the limbs, do ridges and kusazuri on the torso, tabi feet, and a katana accessory with a tsuba.",
-      "version": 3,
+      "summary": "Assembled print-in-place Robot M restyled as a clean robotic samurai: bold kabuto with kuwagata crest, sode plates, do/kusazuri, tabi feet, and a katana with tsuba \u2014 no floating scraps.",
+      "version": 5,
       "thumb": "robot-m-22-movable-joints-print-in-place/renders/assembled.png",
       "source": "makerworld",
       "author": "DDWMAKER",

@@ -6,9 +6,9 @@ Imported from MakerWorld for personal use. This is a mesh, not a parametric mode
 - License: Standard Digital File License
 - Link: https://makerworld.com/en/models/1342778-robot-m-22-movable-joints-print-in-place
 
-These are the creator's files. The original 3MF is kept as reference; `plates/plate 1 - samurai pip v4.3mf` is the edited plate.
+These are the creator's files. The original 3MF is kept as reference; `plates/plate 1 - samurai pip v5.3mf` is the edited plate.
 
-v4 puts the samurai robot back in the creator's assembled print-in-place pose. Armor (kabuto, sode, do/kusazuri, tabi) is unioned onto the nested shells so the joints stay open. The plate is one robot unit (`print in place v4.stl`) with the katana beside it. `samurai_armor.py` rebuilds that from `plates/robot+M.3mf`.
+v5 keeps the nested print-in-place pose and restyles the robot as a clean robotic samurai: bold kabuto with kuwagata crest and shikoro, stair-stepped sode, do ridges and kusazuri, tabi feet, and a katana with tsuba. Armor is solid boxes and full 45° wedges only — no knife-edge hulls or floating scraps. `samurai_armor.py` rebuilds that from `plates/robot+M.3mf`.
 
 Printer: Bambu Lab X2D, 0.4 mm nozzle, 256 × 256 mm bed. Flat face on the bed. Overhangs at 45°.
 
