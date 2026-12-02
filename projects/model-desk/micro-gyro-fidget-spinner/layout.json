@@ -1,0 +1,30 @@
+{
+  "folder": "stl",
+  "out": "plates",
+  "nozzle": "0.4",
+  "part_filament": "Bambu PLA Matte",
+  "strength": "lean",
+  "plates": [
+    {
+      "name": "gyro nested v2",
+      "objects": {
+        "object_1 v2.stl": [
+          128.0,
+          128.0
+        ],
+        "object_1 2 v2.stl": [
+          128.0,
+          128.0
+        ],
+        "object_1 3 v2.stl": [
+          128.0,
+          128.0
+        ],
+        "object_1 4 v2.stl": [
+          128.0,
+          128.0
+        ]
+      }
+    }
+  ]
+}
