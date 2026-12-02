@@ -43,18 +43,6 @@
       "thumb": "airless-basketball-earings/renders/assembled.png"
     },
     {
-      "id": "portable-cable-organizer-winder",
-      "name": "Portable Cable Organizer / Winder",
-      "summary": "A portable cable organizer which is setup as an easy print-in-place and includes a knob on the side for conveniently winding up the cable when you're ready to pack it away.\u2026",
-      "version": 1,
-      "thumb": "portable-cable-organizer-winder/renders/cover.jpg",
-      "source": "makerworld",
-      "author": "squinn",
-      "license": "CC BY",
-      "url": "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
-      "personalUse": true
-    },
-    {
       "id": "stainless-katana-sword-print-in-place",
       "name": "Stainless Katana Sword (Print in Place)",
       "summary": "Stainless Katana Sword (Print in Place) I would like to present the folding Katana sword. In this version, I added a curved blade, and its tip is now cut at an appropriate\u2026",
@@ -88,6 +76,18 @@
       "author": "3DXAV",
       "license": "Standard Digital File License",
       "url": "https://makerworld.com/en/models/141620-spherical-airless-basketball",
+      "personalUse": true
+    },
+    {
+      "id": "portable-cable-organizer-winder",
+      "name": "Portable Cable Organizer / Winder",
+      "summary": "A portable cable organizer which is setup as an easy print-in-place and includes a knob on the side for conveniently winding up the cable when you're ready to pack it away.\u2026",
+      "version": 3,
+      "thumb": "portable-cable-organizer-winder/renders/cover.jpg",
+      "source": "makerworld",
+      "author": "squinn",
+      "license": "CC BY",
+      "url": "https://makerworld.com/en/models/13849-portable-cable-organizer-winder",
       "personalUse": true
     }
   ]

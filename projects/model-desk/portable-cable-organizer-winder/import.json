@@ -8,6 +8,7 @@
   "license": "CC BY",
   "licenseCode": "BY",
   "importedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "downloads": [
     {
       "label": "design model",
@@ -22,14 +23,41 @@
       "requiresLogin": true,
       "status": 403,
       "message": "Please log in to download models."
-    },
-    {
-      "label": "public instance GLB",
-      "requiresLogin": false,
-      "used": true,
-      "compressType": "low_compression_glb"
     }
   ],
-  "mesh": "low_compression_glb",
+  "mesh": "creator 3MF",
+  "filesSource": "creator",
+  "sourceFiles": [
+    {
+      "name": "Portable Cable Winder - Small.stl",
+      "type": "stl",
+      "bytes": 1462584
+    },
+    {
+      "name": "Portable Cable Winder - Medium.stl",
+      "type": "stl",
+      "bytes": 1500584
+    },
+    {
+      "name": "Portable Cable Winder - Large.stl",
+      "type": "stl",
+      "bytes": 1599784
+    },
+    {
+      "name": "Portable Cable Winder Smooth - Small.stl",
+      "type": "stl",
+      "bytes": 1243584
+    },
+    {
+      "name": "Portable Cable Winder Smooth - Medium.stl",
+      "type": "stl",
+      "bytes": 1245084
+    },
+    {
+      "name": "Portable Cable Winder Smooth - Large.stl",
+      "type": "stl",
+      "bytes": 1297284
+    }
+  ],
   "note": "Personal use only. Keep the author, license, and original link with this model."
 }
