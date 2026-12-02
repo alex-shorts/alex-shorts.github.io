@@ -13,5 +13,20 @@
     "comment": "a screw on lid or some design that is much stronger connection into the handle",
     "author": "Alex",
     "parts": []
+  },
+  "20261201t2338z-robot-m22": {
+    "commentId": "20261201t2338z-robot-m22",
+    "project": "robot-m-22-movable-joints-print-in-place",
+    "status": "applied",
+    "summary": "Imported the multicolor profile as a personal-use mesh. The card shows DDWMAKER, the Standard Digital File License, and the MakerWorld link.",
+    "version": 1,
+    "pr": "https://github.com/alex-shorts/alex-shorts.github.io/pull/15",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-74a6331f-f322-5f11-bccf-a9d05f6d628a",
+    "updatedAt": "2026-12-02T00:10:00.000Z",
+    "createdAt": "2026-12-01T23:38:00.000Z",
+    "comment": "Import this MakerWorld model: https://makerworld.com/en/models/1342778-robot-m-22-movable-joints-print-in-place (profileId 1383707).",
+    "author": "M22 Robot",
+    "parts": []
   }
 }
