@@ -75,13 +75,19 @@ When you apply a comment:
 
 ## A MakerWorld import
 
-A note with `"kind": "import"`, or a comment that is a `makerworld.com/<language>/models/<id>` link, asks for a new project. From `projects/model-desk`:
+A note with `"kind": "import"`, or a comment that is a `makerworld.com/<language>/models/<id>` link, asks for a new project. Creator files are the default for every import. The public preview mesh is only a fallback, and the project page flags it.
+
+From `projects/model-desk`:
 
 ```bash
-python3 scripts/import_makerworld.py "<url>"
+python3 scripts/import_makerworld.py "<url>" --files-dir /path/to/makerworld-<modelId>
 ```
 
-That writes one folder and one `catalog.json` line marked `source` `makerworld`. Leave every other project alone. The model is for personal use: keep the author, the license, and the original link on the card. If the script says the STL/3MF download needs a login, leave that note in place and keep the public mesh it saved. Do not add parametric sliders. The mesh opens in the editor for move, cut, combine, and added shapes.
+`--files-dir` is the folder of creator 3MF, STL, and STEP files. The script prefers the 3MF objects, keeps each object or loose shell as its own part, and copies the original 3MF in as the downloadable plate. `import.json` records `filesSource` `creator`.
+
+Do not log in. Alex downloads those files in the browser. If `--files-dir` is missing, or the files do not parse, the script uses the public preview GLB and records `filesSource` `preview` with a reason. Leave that warning in place.
+
+That writes one folder and one `catalog.json` line marked `source` `makerworld`. Leave every other project alone. The model is for personal use: keep the author, the license, and the personal-use note. Do not add parametric sliders. The mesh opens in the editor for move, cut, combine, and added shapes.
 
 ## Do not
 

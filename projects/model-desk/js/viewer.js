@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { startCommentDesk } from "./comment-log.js";
+import { filesSourceMarkup } from "./files-source.js?v=11";
 import { mountComments } from "./comments.js?v=10";
 import { startTest } from "./physics.js?v=10";
 import { createWebFidget } from "./web-fidget.js?v=10";
@@ -16,6 +17,13 @@ export async function showViewer(app, id) {
     return { destroy() {} };
   }
   const man = await res.json();
+  let imported = null;
+  if (man.origin === "makerworld" || man.makerworld) {
+    try {
+      const extra = await fetch(`${encodeURIComponent(project)}/import.json`, { cache: "no-store" });
+      if (extra.ok) imported = await extra.json();
+    } catch { /* the credit still shows */ }
+  }
   document.title = `${man.name} — Model Desk`;
   app.innerHTML = `
     <div class="viewer">
@@ -26,7 +34,7 @@ export async function showViewer(app, id) {
         <h2 class="panel-label">Comment history</h2>
         <div class="history-panel" data-comment-history="${escapeAttr(project)}"><p class="hint">Loading comments…</p></div>
         <p class="hint">Version ${man.version} · ${escapeHtml(man.printer || "Bambu Lab X2D")} · ${escapeHtml(man.summary || "")}</p>
-        ${makerCredit(man)}
+        ${makerCredit(man, imported)}
         <p><a class="btn primary" href="#/edit?project=${encodeURIComponent(project)}">Open in editor</a></p>
         <h2>Parts</h2>
         <div id="part-toggles"></div>
@@ -463,7 +471,7 @@ export async function showViewer(app, id) {
   };
 }
 
-function makerCredit(man) {
+function makerCredit(man, imported) {
   if (man.origin !== "makerworld" && !man.makerworld) return "";
   const credit = man.makerworld || {};
   const link = /^https:\/\/(?:www\.)?makerworld\.com\//i.test(credit.url || "")
@@ -473,6 +481,7 @@ function makerCredit(man) {
   return `<div class="credit-block">
     <p class="credit"><span class="tag">MakerWorld</span> By ${escapeHtml(credit.author || "the maker")} · ${escapeHtml(credit.license || "see the model page")}</p>
     <p class="hint">Personal use. Keep the author and license with this model.</p>
+    ${filesSourceMarkup(imported)}
     ${link}
     ${download}
   </div>`;

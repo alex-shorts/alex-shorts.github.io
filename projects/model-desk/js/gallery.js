@@ -1,5 +1,6 @@
 import { beginSent, dropSent, finishSent, startCommentDesk } from "./comment-log.js";
 import { loadConfig } from "./comments.js?v=10";
+import { filesSourceMarkup } from "./files-source.js?v=11";
 import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js?v=10";
 
 const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
@@ -14,6 +15,14 @@ export async function showGallery(app) {
     catalog = await fetch("catalog.json", { cache: "no-store" }).then((r) => r.json());
   } catch { /* empty catalog still shows local designs */ }
   const local = listDesigns().sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+  const imports = new Map();
+  await Promise.all((catalog.projects || []).map(async (project) => {
+    if (project.source !== "makerworld") return;
+    try {
+      const res = await fetch(`${encodeURIComponent(project.id)}/import.json`, { cache: "no-store" });
+      if (res.ok) imports.set(project.id, await res.json());
+    } catch { /* the card still opens */ }
+  }));
   app.innerHTML = `
     <div class="page">
       <h1>Model Desk</h1>
@@ -59,6 +68,7 @@ export async function showGallery(app) {
         <div class="activity-slot" data-project-badge="${escapeAttr(p.id)}"></div>
         <p>Version ${p.version}. ${escapeHtml(p.summary || "")}</p>
         ${attribution(p)}
+        ${filesSourceMarkup(imports.get(p.id))}
         <div class="row">
           <a class="btn primary" href="#/p/${encodeURIComponent(p.id)}">Open</a>
           <a class="btn" href="#/edit?project=${encodeURIComponent(p.id)}">Open in editor</a>
