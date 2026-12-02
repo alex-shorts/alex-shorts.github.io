@@ -16,5 +16,14 @@
     "summary": "Kabuto crest and shikoro on the head, sode on the limbs, do/kusazuri on the torso, and a katana with a tsuba.",
     "version": 3,
     "date": "2026-12-02"
+  },
+  {
+    "id": "mx5f6trv-485w2d3c",
+    "author": "",
+    "comment": "This should be shown as assembled, not as exploded. It should also be printed as one unit",
+    "status": "applied",
+    "summary": "Preview and plate restored to the nested print-in-place pose; one robot unit plus the katana.",
+    "version": 4,
+    "date": "2026-12-02"
   }
 ]

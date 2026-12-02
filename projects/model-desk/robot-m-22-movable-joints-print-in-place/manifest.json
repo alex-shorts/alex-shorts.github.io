@@ -1,7 +1,7 @@
 {
   "id": "robot-m-22-movable-joints-print-in-place",
   "name": "Robot M (22 Movable Joints, Print-In-Place)",
-  "version": 3,
+  "version": 4,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -21,13 +21,13 @@
     "personalUse": true,
     "download": "These are the creator's files. The original 3MF is the downloadable plate."
   },
-  "summary": "Robot M with blocky samurai armor: kabuto crest and shikoro on the head, sode plates on the limbs, do ridges and kusazuri on the torso, tabi feet, and a katana accessory with a tsuba.",
+  "summary": "Assembled print-in-place Robot M with samurai armor: kabuto, sode, do/kusazuri, tabi feet, and a katana accessory. Preview and plate show the nested unit.",
   "updated": "2026-12-02",
   "parts": [
     {
       "id": "m",
       "name": "M",
-      "file": "stl/m v3.stl",
+      "file": "stl/m v4.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -42,13 +42,13 @@
       "explode": [
         0,
         0,
-        28
+        0
       ]
     },
     {
       "id": "m-2",
       "name": "M 2",
-      "file": "stl/m 2 v3.stl",
+      "file": "stl/m 2 v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -63,13 +63,13 @@
       "explode": [
         0,
         0,
-        46
+        0
       ]
     },
     {
       "id": "m-3",
       "name": "M 3",
-      "file": "stl/m 3 v3.stl",
+      "file": "stl/m 3 v4.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -84,13 +84,13 @@
       "explode": [
         0,
         0,
-        64
+        0
       ]
     },
     {
       "id": "m-4",
       "name": "M 4",
-      "file": "stl/m 4 v3.stl",
+      "file": "stl/m 4 v4.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -105,13 +105,13 @@
       "explode": [
         0,
         0,
-        82
+        0
       ]
     },
     {
       "id": "m-5",
       "name": "M 5",
-      "file": "stl/m 5 v3.stl",
+      "file": "stl/m 5 v4.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -126,13 +126,13 @@
       "explode": [
         0,
         0,
-        100
+        0
       ]
     },
     {
       "id": "m-6",
       "name": "M 6",
-      "file": "stl/m 6 v3.stl",
+      "file": "stl/m 6 v4.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -147,13 +147,13 @@
       "explode": [
         0,
         0,
-        118
+        0
       ]
     },
     {
       "id": "m-7",
       "name": "M 7",
-      "file": "stl/m 7 v3.stl",
+      "file": "stl/m 7 v4.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -168,13 +168,13 @@
       "explode": [
         0,
         0,
-        136
+        0
       ]
     },
     {
       "id": "m-8",
       "name": "M 8",
-      "file": "stl/m 8 v3.stl",
+      "file": "stl/m 8 v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -189,13 +189,13 @@
       "explode": [
         0,
         0,
-        154
+        0
       ]
     },
     {
       "id": "m-9",
       "name": "M 9",
-      "file": "stl/m 9 v3.stl",
+      "file": "stl/m 9 v4.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -210,13 +210,13 @@
       "explode": [
         0,
         0,
-        172
+        0
       ]
     },
     {
       "id": "m-10",
       "name": "M 10",
-      "file": "stl/m 10 v3.stl",
+      "file": "stl/m 10 v4.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -231,13 +231,13 @@
       "explode": [
         0,
         0,
-        190
+        0
       ]
     },
     {
       "id": "m-11",
       "name": "M 11",
-      "file": "stl/m 11 v3.stl",
+      "file": "stl/m 11 v4.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -252,13 +252,13 @@
       "explode": [
         0,
         0,
-        208
+        0
       ]
     },
     {
       "id": "m-12",
       "name": "M 12",
-      "file": "stl/m 12 v3.stl",
+      "file": "stl/m 12 v4.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -273,13 +273,13 @@
       "explode": [
         0,
         0,
-        226
+        0
       ]
     },
     {
       "id": "m-13",
       "name": "M 13",
-      "file": "stl/m 13 v3.stl",
+      "file": "stl/m 13 v4.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -294,13 +294,13 @@
       "explode": [
         0,
         0,
-        244
+        0
       ]
     },
     {
       "id": "m-14",
       "name": "M 14",
-      "file": "stl/m 14 v3.stl",
+      "file": "stl/m 14 v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -315,13 +315,13 @@
       "explode": [
         0,
         0,
-        262
+        0
       ]
     },
     {
       "id": "m-15",
       "name": "M 15",
-      "file": "stl/m 15 v3.stl",
+      "file": "stl/m 15 v4.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -336,13 +336,13 @@
       "explode": [
         0,
         0,
-        280
+        0
       ]
     },
     {
       "id": "m-16",
       "name": "M 16",
-      "file": "stl/m 16 v3.stl",
+      "file": "stl/m 16 v4.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -357,13 +357,13 @@
       "explode": [
         0,
         0,
-        298
+        0
       ]
     },
     {
       "id": "m-17",
       "name": "M 17",
-      "file": "stl/m 17 v3.stl",
+      "file": "stl/m 17 v4.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -378,13 +378,13 @@
       "explode": [
         0,
         0,
-        316
+        0
       ]
     },
     {
       "id": "m-18",
       "name": "M 18",
-      "file": "stl/m 18 v3.stl",
+      "file": "stl/m 18 v4.stl",
       "color": "#c9a227",
       "pos": [
         0,
@@ -399,13 +399,13 @@
       "explode": [
         0,
         0,
-        334
+        0
       ]
     },
     {
       "id": "m-19",
       "name": "M 19",
-      "file": "stl/m 19 v3.stl",
+      "file": "stl/m 19 v4.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -420,13 +420,13 @@
       "explode": [
         0,
         0,
-        352
+        0
       ]
     },
     {
       "id": "m-20",
       "name": "M 20",
-      "file": "stl/m 20 v3.stl",
+      "file": "stl/m 20 v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -441,13 +441,13 @@
       "explode": [
         0,
         0,
-        370
+        0
       ]
     },
     {
       "id": "m-21",
       "name": "M 21",
-      "file": "stl/m 21 v3.stl",
+      "file": "stl/m 21 v4.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -462,13 +462,13 @@
       "explode": [
         0,
         0,
-        388
+        0
       ]
     },
     {
       "id": "m-22",
       "name": "M 22",
-      "file": "stl/m 22 v3.stl",
+      "file": "stl/m 22 v4.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -483,13 +483,13 @@
       "explode": [
         0,
         0,
-        406
+        0
       ]
     },
     {
       "id": "m-23",
       "name": "M 23",
-      "file": "stl/m 23 v3.stl",
+      "file": "stl/m 23 v4.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -504,13 +504,13 @@
       "explode": [
         0,
         0,
-        424
+        0
       ]
     },
     {
       "id": "katana",
       "name": "Katana",
-      "file": "stl/katana v3.stl",
+      "file": "stl/katana v4.stl",
       "color": "#8a9096",
       "pos": [
         0,
@@ -525,13 +525,13 @@
       "explode": [
         0,
         0,
-        442
+        0
       ]
     }
   ],
   "plates": [
     "plates/robot+M.3mf",
-    "plates/plate 1 - samurai v3.3mf"
+    "plates/plate 1 - samurai pip v4.3mf"
   ],
   "renders": [
     "renders/cover.jpg",
@@ -540,14 +540,14 @@
   ],
   "camera": {
     "target": [
-      126.844,
-      48.05,
-      8.25
+      110.725,
+      92.674,
+      8.9
     ],
     "span": [
-      241.888,
-      80.9,
-      16.5
+      86.758,
+      73.377,
+      17.8
     ]
   },
   "history": [
@@ -565,7 +565,13 @@
       "version": 3,
       "date": "2026-12-02",
       "note": "Samurai warrior pass: kabuto head with maedate and shikoro, sode on limbs, do/kusazuri torso, tabi feet, and a katana with tsuba. Remade non-manifold shells; armor union on manifold m 11."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-02",
+      "note": "Restored the creator assembled print-in-place pose. Samurai armor is unioned onto the nested shells; the plate is one robot unit plus the katana beside it."
     }
   ],
-  "layout": "layout.json"
+  "layout": "layout.json",
+  "generatedAt": "2026-12-02"
 }
