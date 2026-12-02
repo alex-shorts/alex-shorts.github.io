@@ -148,5 +148,20 @@
     "comment": "Rings should be taller and rounder. Still keep its function. Show them printed in place",
     "author": "",
     "parts": []
+  },
+  "mx5n6sbp-4a705m5w": {
+    "commentId": "mx5n6sbp-4a705m5w",
+    "project": "stainless-katana-sword-print-in-place",
+    "status": "working",
+    "summary": "Enlarge pommel stud so the through-bore no longer trims the screw threads.",
+    "version": null,
+    "pr": "",
+    "commit": "",
+    "agentUrl": "https://cursor.com/agents/bc-c5190485-810f-5f18-b346-71b30b6e52d2",
+    "updatedAt": "2026-12-02T04:45:53.000Z",
+    "createdAt": "2026-12-02T04:45:53.000Z",
+    "comment": "The threads got trimmed and will no long provide the strength that is needed. Update handle geometry to have the full threads",
+    "author": "",
+    "parts": []
   }
 }
