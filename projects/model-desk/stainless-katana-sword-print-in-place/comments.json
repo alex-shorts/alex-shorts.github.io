@@ -16,5 +16,14 @@
     "summary": "Pommel stud is hollow; blades pass through with the cap off. Screw thread unchanged.",
     "version": 4,
     "date": "2026-12-02"
+  },
+  {
+    "id": "mx5n6sbp-4a705m5w",
+    "author": "",
+    "comment": "The threads got trimmed and will no long provide the strength that is needed. Update handle geometry to have the full threads",
+    "status": "applied",
+    "summary": "Stud minor radius 18.4 mm so the stadium bore no longer shears the male helix; full 360\u00b0 threads restored.",
+    "version": 5,
+    "date": "2026-12-02"
   }
 ]
