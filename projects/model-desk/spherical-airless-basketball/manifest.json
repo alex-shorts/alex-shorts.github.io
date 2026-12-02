@@ -1,7 +1,7 @@
 {
   "id": "spherical-airless-basketball",
   "name": "Spherical Airless Basketball",
-  "version": 3,
+  "version": 4,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -21,13 +21,13 @@
     "personalUse": true,
     "download": "These are the creator's files. The original 3MF is the downloadable plate."
   },
-  "summary": "Earring-size spherical airless basketball with a 2.4 mm hang loop. Personal-use mesh from 3DXAV's MakerWorld model.",
+  "summary": "Earring-size spherical airless basketball on a raised pedestal with a flared fluted hang bail. Personal-use mesh from 3DXAV's MakerWorld model.",
   "updated": "2026-12-02",
   "parts": [
     {
       "id": "airless-basketball-v1",
       "name": "AIRLESS BASKETBALL V1",
-      "file": "stl/airless basketball v1 v3.stl",
+      "file": "stl/airless basketball v1 v4.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -48,7 +48,7 @@
   ],
   "plates": [
     "plates/NBA+Ball_V1.3mf",
-    "plates/earring v3.3mf"
+    "plates/earring v4.3mf"
   ],
   "renders": [
     "renders/cover.jpg",
@@ -59,12 +59,12 @@
     "target": [
       0.0,
       0.0,
-      17.525
+      20.962
     ],
     "span": [
       37.8,
       37.8,
-      47.317
+      56.599
     ]
   },
   "history": [
@@ -82,6 +82,11 @@
       "version": 3,
       "date": "2026-12-02",
       "note": "Scaled the creator mesh to a 28 mm earring, added a 2.4 mm hang loop and a flat bed foot. Lightweight lattice kept."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-02",
+      "note": "Raised the ball on a 6.2 mm pedestal for cleaner support breakoff, and replaced the plain loop with a flared fluted bail that sinks into the sphere."
     }
   ],
   "dims": [
@@ -89,12 +94,12 @@
       "a": [
         -14.0,
         -18.0,
-        14.0
+        19.2
       ],
       "b": [
         14.0,
         -18.0,
-        14.0
+        19.2
       ],
       "tick": [
         0,
@@ -112,14 +117,14 @@
       "b": [
         -18.0,
         0,
-        35.04999923706055
+        41.92499923706055
       ],
       "tick": [
         1,
         0,
         0
       ],
-      "text": "Height 35.0 mm"
+      "text": "Height 41.9 mm"
     }
   ]
 }
