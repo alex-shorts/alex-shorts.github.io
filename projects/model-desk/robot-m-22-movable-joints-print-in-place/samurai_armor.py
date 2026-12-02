@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Assembled print-in-place samurai pass for Robot M (v4).
+"""Assembled print-in-place robotic-samurai pass for Robot M (v5).
 
 Restores the creator's nested bed pose from plates/robot+M.3mf, then unions
-blocky samurai armor onto the head, torso, limb, foot, and chest shells so the
-print-in-place joint gaps stay open. Writes one selectable STL per shell plus a
-combined print-in-place mesh for the plate.
+clean blocky samurai armor onto the head, torso, limb, foot, and chest shells
+so the print-in-place joint gaps stay open. Armor is solid boxes and full
+45-degree wedges only — no knife-edge hulls or floating scraps.
 
 Print rules (Bambu Lab X2D, 0.4 mm nozzle):
     flat face on the bed, overhangs at 45 degrees, lean profile.
@@ -22,7 +22,7 @@ import trimesh
 HERE = Path(__file__).resolve().parent
 STL = HERE / "stl"
 PLATES = HERE / "plates"
-VERSION = 4
+VERSION = 5
 N = 48
 
 # Creator shell index in robot+M.3mf -> part stem used by the desk.
@@ -52,8 +52,6 @@ SHELL_NAMES = {
     12: "m 23",
 }
 
-COLORS = ["#3f7fbf", "#e07a3d", "#3aa36b", "#d05a5a", "#8a6fd0", "#c9a227", "#8a9096"]
-
 
 def box(size, center):
     return m3d.Manifold.cube(list(size), True).translate(list(center))
@@ -62,6 +60,19 @@ def box(size, center):
 def batch_add(parts):
     parts = [p for p in parts if p is not None and not p.is_empty()]
     return m3d.Manifold.batch_boolean(parts, m3d.OpType.Add)
+
+
+def wedge45(x0, x1, y0, y1, z0, z1, flare_y=0.0, flare_x=0.0):
+    """Solid 45° flare with a full rectangular top face (never a knife edge)."""
+    top_y0 = y0 - flare_y
+    top_y1 = y1 + flare_y
+    top_x0 = x0 - flare_x
+    top_x1 = x1 + flare_x
+    return m3d.Manifold.hull_points(np.array([
+        [x0, y0, z0], [x1, y0, z0], [x0, y1, z0], [x1, y1, z0],
+        [top_x0, top_y0, z1], [top_x1, top_y0, z1],
+        [top_x0, top_y1, z1], [top_x1, top_y1, z1],
+    ], dtype=np.float64))
 
 
 def as_manifold(mesh: trimesh.Trimesh) -> m3d.Manifold:
@@ -91,134 +102,202 @@ def write_mesh(path: Path, mesh: trimesh.Trimesh) -> None:
 
 
 def kabuto_extras(bounds) -> m3d.Manifold:
-    """Crest, brow, and shikoro grown off the original head shell."""
+    """Kabuto: bold kuwagata crest, menpo, fukigaeshi, stepped shikoro."""
     (x0, y0, _z0), (x1, y1, z1) = bounds
     cx = (x0 + x1) / 2
     cy = (y0 + y1) / 2
-    brow = box([x1 - x0 - 2.0, 3.0, 2.6], [cx, y0 + 2.2, z1 - 1.4])
-    crest = []
+    w = x1 - x0
+
+    crown = box([w + 2.5, y1 - y0 + 0.5, 4.0], [cx, cy, z1 - 0.2])
+    brow = box([w + 0.5, 3.6, 3.4], [cx, y0 + 1.8, z1 - 0.6])
+    face = box([w - 2.0, 2.8, 5.5], [cx, y0 + 1.2, 5.5])
+    visor = box([9.0, 1.8, 2.0], [cx, y0 + 0.6, 6.5])
+
+    # Bold kuwagata: stair out ≤ rise so overhangs stay ≤45°.
+    post = box([3.0, 3.0, 9.0], [cx, y0 + 1.6, z1 + 3.2])
+    horns = []
     for sign in (-1.0, 1.0):
-        crest.append(m3d.Manifold.hull_points(np.array([
-            [cx + sign * 0.2, y0 + 0.8, z1 - 1.0], [cx + sign * 1.4, y0 + 0.8, z1 - 1.0],
-            [cx + sign * 0.2, y0 + 2.4, z1 - 1.0], [cx + sign * 1.4, y0 + 2.4, z1 - 1.0],
-            [cx + sign * 4.2, y0 + 0.8, z1 + 5.0], [cx + sign * 5.4, y0 + 0.8, z1 + 5.0],
-            [cx + sign * 4.2, y0 + 2.4, z1 + 5.0], [cx + sign * 5.4, y0 + 2.4, z1 + 5.0],
+        for ox, oz, h in [
+            (2.2, 0.8, 4.0),
+            (4.4, 3.3, 4.0),
+            (6.6, 5.8, 4.0),
+            (8.4, 8.3, 3.5),
+        ]:
+            horns.append(box([2.6, 2.8, h], [cx + sign * ox, y0 + 1.6, z1 + oz + h / 2]))
+        horns.append(m3d.Manifold.hull_points(np.array([
+            [cx + sign * 7.1, y0 + 0.2, z1 + 11.0], [cx + sign * 9.7, y0 + 0.2, z1 + 11.0],
+            [cx + sign * 7.1, y0 + 3.0, z1 + 11.0], [cx + sign * 9.7, y0 + 3.0, z1 + 11.0],
+            [cx + sign * 8.0, y0 - 1.5, z1 + 13.5], [cx + sign * 10.6, y0 - 1.5, z1 + 13.5],
+            [cx + sign * 8.0, y0 + 1.5, z1 + 13.5], [cx + sign * 10.6, y0 + 1.5, z1 + 13.5],
         ], dtype=np.float64)))
-    crest.append(box([2.0, 2.0, 5.5], [cx, y0 + 1.6, z1 + 2.0]))
+
     flaps = []
-    for sx in (x0 - 1.2, x1 - 1.8):
-        flaps.append(box([3.0, 6.5, 5.5], [sx + 1.5, cy + 0.8, z1 - 2.0]))
+    for sign in (-1.0, 1.0):
+        sx = cx + sign * ((w / 2) + 1.5)
+        flaps.append(box([3.6, 8.0, 7.0], [sx, cy + 0.2, z1 - 1.5]))
+        flaps.append(box([2.8, 4.5, 3.5], [sx, cy + 2.2, z1 + 2.0]))
+        fx0 = sx - 1.8 if sign < 0 else sx + 0.2
+        fx1 = sx - 0.2 if sign < 0 else sx + 1.8
+        flaps.append(wedge45(fx0, fx1, cy - 3.5, cy + 3.5, z1 - 5.0, z1 - 1.5, flare_x=1.5))
+
     shikoro = []
-    for i, (dy, h) in enumerate([(y1 + 0.2, 3.6), (y1 + 1.6, 2.8), (y1 + 3.0, 2.0)]):
-        w = (x1 - x0) + i * 2.0
-        shikoro.append(box([w, 1.8, h], [cx, dy, h / 2]))
-        shikoro.append(m3d.Manifold.hull_points(np.array([
-            [cx - w / 2, dy - 0.9, h], [cx + w / 2, dy - 0.9, h],
-            [cx - w / 2, dy + 0.9, h], [cx + w / 2, dy + 0.9, h],
-            [cx - w / 2 - 1.2, dy - 0.9, h + 1.2], [cx + w / 2 + 1.2, dy - 0.9, h + 1.2],
-            [cx - w / 2 - 1.2, dy + 0.9, h + 1.2], [cx + w / 2 + 1.2, dy + 0.9, h + 1.2],
-        ], dtype=np.float64)))
-    return batch_add([brow, *crest, *flaps, *shikoro])
+    for dy, h, dw in [
+        (y1 - 0.8, 4.5, 1.0),
+        (y1 + 1.0, 3.6, 3.0),
+        (y1 + 2.6, 2.8, 5.0),
+    ]:
+        ww = w + dw
+        shikoro.append(box([ww, 2.8, h], [cx, dy, h / 2]))
+        shikoro.append(wedge45(
+            cx - ww / 2, cx + ww / 2,
+            dy - 1.4, dy + 1.4,
+            h, h + 1.6,
+            flare_x=1.5,
+        ))
+    shikoro.append(box([w + 0.5, 4.5, 5.5], [cx, y1 - 1.2, z1 - 2.0]))
+
+    return batch_add([crown, brow, face, visor, post, *horns, *flaps, *shikoro])
 
 
 def torso_extras(bounds) -> m3d.Manifold:
+    """Do chest ridges, shoulder shelf, and kusazuri skirt plates."""
     (x0, y0, _z0), (x1, y1, z1) = bounds
     cx = (x0 + x1) / 2
-    cy = (y0 + y1) / 2
-    ridges = [box([x1 - x0 - 4.0, 1.8, 1.2], [cx, y0 + 1.2, z]) for z in (3.0, 5.0, 7.0, 9.0)]
+    w = x1 - x0
+
+    ridges = [box([w - 2.5, 2.2, 1.5], [cx, y0 + 1.2, z]) for z in (2.5, 4.8, 7.1, 9.4)]
+    shoulders = box([w + 3.0, 8.0, 4.0], [cx, y0 + 3.5, z1 + 0.2])
+    shoulders_brace = wedge45(
+        cx - (w + 3.0) / 2, cx + (w + 3.0) / 2,
+        y0 - 0.2, y0 + 7.0,
+        z1 - 3.5, z1 - 0.5,
+    )
+
     skirts = []
-    for x in (cx - 8.0, cx - 2.7, cx + 2.7, cx + 8.0):
-        skirts.append(box([4.2, 3.6, 5.5], [x, y1 - 2.0, 2.8]))
-        skirts.append(m3d.Manifold.hull_points(np.array([
-            [x - 2.1, y1 - 4.0, 5.5], [x + 2.1, y1 - 4.0, 5.5],
-            [x - 2.1, y1 - 0.4, 5.5], [x + 2.1, y1 - 0.4, 5.5],
-            [x - 2.1, y1 - 4.0, 6.8], [x + 2.1, y1 - 4.0, 6.8],
-            [x - 2.1, y1 + 0.8, 6.8], [x + 2.1, y1 + 0.8, 6.8],
-        ], dtype=np.float64)))
-    shoulders = box([x1 - x0 + 1.5, 8.0, 3.5], [cx, y0 + 4.0, z1 - 0.4])
-    return batch_add([*ridges, *skirts, shoulders])
+    span = w - 1.0
+    for x in [cx + span * t for t in (-0.40, -0.20, 0.0, 0.20, 0.40)]:
+        pw = 4.2
+        skirts.append(box([pw, 4.5, 7.0], [x, y1 - 1.2, 3.5]))
+        skirts.append(wedge45(
+            x - pw / 2, x + pw / 2,
+            y1 - 3.4, y1 + 1.0,
+            7.0, 8.8,
+            flare_y=1.6,
+        ))
+
+    return batch_add([*ridges, shoulders, shoulders_brace, *skirts])
 
 
 def sode_extras(bounds, outward: str) -> m3d.Manifold:
+    """Large rectangular sode — stair-stepped ≤45°, no knife tips."""
     (x0, y0, _z0), (x1, y1, z1) = bounds
     cy = (y0 + y1) / 2
+    depth = y1 - y0
     plates = []
-    # Anchor a plate that overlaps the limb shell, then stack outward sode layers.
+    steps = [(0.0, 0.0, 5.0), (2.2, 2.5, 5.0), (4.4, 5.0, 5.5)]
+
     if outward == "+x":
-        plates.append(box([3.0, y1 - y0 - 1.2, 4.0], [x1 - 1.0, cy, 4.0]))
-        base = x1 - 1.2
-        for i, (dx, z, h) in enumerate([(0.0, 0.2, 3.8), (1.6, 3.6, 3.8), (3.2, 7.0, 4.2)]):
-            w = (y1 - y0) - 1.0 - i * 0.4
-            plates.append(box([2.0, w, h], [base + dx + 1.0, cy, z + h / 2]))
-        # Tip overlaps the top plate (ends ~11.2) so it stays one body.
-        plates.append(m3d.Manifold.hull_points(np.array([
-            [base + 3.0, cy - 2.8, 10.4], [base + 5.0, cy - 2.8, 10.4],
-            [base + 3.0, cy + 2.8, 10.4], [base + 5.0, cy + 2.8, 10.4],
-            [base + 3.0, cy - 2.8, z1 + 1.0], [base + 3.0, cy + 2.8, z1 + 1.0],
-        ], dtype=np.float64)))
+        plates.append(box([3.5, depth - 0.4, 5.5], [x1 - 0.4, cy, 3.5]))
+        for i, (dx, z, h) in enumerate(steps):
+            ww = depth - 0.2 - i * 0.4
+            plates.append(box([2.6, ww, h], [x1 + 1.2 + dx, cy, z + h / 2]))
+            plates.append(wedge45(
+                x1 + 0.2 + dx, x1 + 2.5 + dx,
+                cy - ww / 2, cy + ww / 2,
+                max(0.0, z - 2.2), z + 0.2,
+            ))
+        plates.append(wedge45(
+            x1 + 4.5, x1 + 7.0,
+            cy - 3.2, cy + 3.2,
+            9.5, z1 + 2.0,
+        ))
     else:
-        plates.append(box([3.0, y1 - y0 - 1.2, 4.0], [x0 + 1.0, cy, 4.0]))
-        base = x0 + 1.2
-        for i, (dx, z, h) in enumerate([(0.0, 0.2, 3.8), (-1.6, 3.6, 3.8), (-3.2, 7.0, 4.2)]):
-            w = (y1 - y0) - 1.0 - i * 0.4
-            plates.append(box([2.0, w, h], [base + dx - 1.0, cy, z + h / 2]))
-        plates.append(m3d.Manifold.hull_points(np.array([
-            [base - 5.0, cy - 2.8, 10.4], [base - 3.0, cy - 2.8, 10.4],
-            [base - 5.0, cy + 2.8, 10.4], [base - 3.0, cy + 2.8, 10.4],
-            [base - 3.0, cy - 2.8, z1 + 1.0], [base - 3.0, cy + 2.8, z1 + 1.0],
-        ], dtype=np.float64)))
+        plates.append(box([3.5, depth - 0.4, 5.5], [x0 + 0.4, cy, 3.5]))
+        for i, (dx, z, h) in enumerate(steps):
+            ww = depth - 0.2 - i * 0.4
+            plates.append(box([2.6, ww, h], [x0 - 1.2 - dx, cy, z + h / 2]))
+            plates.append(wedge45(
+                x0 - 2.5 - dx, x0 - 0.2 - dx,
+                cy - ww / 2, cy + ww / 2,
+                max(0.0, z - 2.2), z + 0.2,
+            ))
+        plates.append(wedge45(
+            x0 - 7.0, x0 - 4.5,
+            cy - 3.2, cy + 3.2,
+            9.5, z1 + 2.0,
+        ))
     return batch_add(plates)
 
 
 def foot_extras(bounds, mirror: bool) -> m3d.Manifold:
+    """Tabi-style toe and side plates — solid, overlapping the foot shell."""
     (x0, y0, _z0), (x1, y1, _z1) = bounds
     cx = (x0 + x1) / 2
     cy = (y0 + y1) / 2
-    toe_y = y1 - 1.6 if not mirror else y0 + 1.6
-    toe = box([x1 - x0 - 4.0, 3.0, 3.4], [cx, toe_y, 2.8])
+    toe_y = y1 - 1.4 if not mirror else y0 + 1.4
+    toe = box([x1 - x0 - 3.5, 3.2, 3.6], [cx, toe_y, 2.8])
     sides = batch_add([
-        box([1.8, y1 - y0 - 6.0, 4.5], [x0 + 1.2, cy, 4.0]),
-        box([1.8, y1 - y0 - 6.0, 4.5], [x1 - 1.2, cy, 4.0]),
+        box([2.0, y1 - y0 - 5.0, 4.8], [x0 + 1.2, cy, 4.0]),
+        box([2.0, y1 - y0 - 5.0, 4.8], [x1 - 1.2, cy, 4.0]),
     ])
-    ridge = box([x1 - x0 - 3.0, 1.4, 1.4], [cx, cy, 3.2])
+    ridge = box([x1 - x0 - 2.5, 1.6, 1.6], [cx, cy, 3.4])
     return batch_add([toe, sides, ridge])
 
 
 def chest_extras(bounds) -> m3d.Manifold:
+    """Do plate and solid pauldron blocks — no tapering tips."""
     (x0, y0, _z0), (x1, y1, z1) = bounds
     cx = (x0 + x1) / 2
     cy = (y0 + y1) / 2
     return batch_add([
-        box([12.0, 2.2, 7.5], [cx, y0 + 0.9, 4.8]),
-        box([3.2, 4.5, 3.6], [x0 + 2.0, cy, z1 - 0.2]),
-        box([3.2, 4.5, 3.6], [x1 - 2.0, cy, z1 - 0.2]),
-        m3d.Manifold.hull_points(np.array([
-            [x0 + 0.4, cy - 2.2, z1 + 0.8], [x0 + 3.6, cy - 2.2, z1 + 0.8],
-            [x0 + 0.4, cy + 2.2, z1 + 0.8], [x0 + 3.6, cy + 2.2, z1 + 0.8],
-            [x0 + 0.4, cy - 2.2, z1 + 3.0], [x0 + 0.4, cy + 2.2, z1 + 3.0],
-        ], dtype=np.float64)),
-        m3d.Manifold.hull_points(np.array([
-            [x1 - 3.6, cy - 2.2, z1 + 0.8], [x1 - 0.4, cy - 2.2, z1 + 0.8],
-            [x1 - 3.6, cy + 2.2, z1 + 0.8], [x1 - 0.4, cy + 2.2, z1 + 0.8],
-            [x1 - 0.4, cy - 2.2, z1 + 3.0], [x1 - 0.4, cy + 2.2, z1 + 3.0],
-        ], dtype=np.float64)),
+        box([12.5, 2.4, 8.0], [cx, y0 + 1.0, 5.0]),
+        box([3.6, 5.0, 4.0], [x0 + 2.0, cy, z1 - 0.2]),
+        box([3.6, 5.0, 4.0], [x1 - 2.0, cy, z1 - 0.2]),
+        box([3.6, 5.0, 2.8], [x0 + 2.0, cy, z1 + 2.0]),
+        box([3.6, 5.0, 2.8], [x1 - 2.0, cy, z1 + 2.0]),
     ])
 
 
 def katana_blade(x0, y0) -> m3d.Manifold:
-    length = 44.45
-    thick = 1.8
-    body = box([36.0, thick, 3.2], [x0 + 18.0, y0 + thick / 2, 1.6])
+    """Katana with a clear square tsuba, thicker blade, and clean tip."""
+    length = 46.0
+    thick = 2.0
+    body = box([36.0, thick, 3.4], [x0 + 18.0, y0 + thick / 2, 1.7])
     tip = m3d.Manifold.hull_points(np.array([
         [x0 + 36.0, y0, 0.0], [x0 + 36.0, y0 + thick, 0.0],
-        [x0 + 36.0, y0, 3.2], [x0 + 36.0, y0 + thick, 3.2],
+        [x0 + 36.0, y0, 3.4], [x0 + 36.0, y0 + thick, 3.4],
         [x0 + length, y0, 0.0], [x0 + length, y0 + thick, 0.0],
-        [x0 + length, y0 + thick / 2, 1.5],
+        [x0 + length, y0, 1.2], [x0 + length, y0 + thick, 1.2],
     ], dtype=np.float64))
-    spine = box([34.0, 0.7, 0.8], [x0 + 18.0, y0 + thick / 2, 3.2])
-    tsuba = box([2.6, 5.2, 5.0], [x0 + 3.2, y0 + thick / 2, 2.5])
-    hilt = box([6.5, thick + 0.6, 2.6], [x0 + 3.2, y0 + thick / 2, 1.3])
-    return batch_add([body, tip, spine, tsuba, hilt])
+    spine = box([34.0, 0.8, 0.9], [x0 + 18.0, y0 + thick / 2, 3.4])
+    tsuba = box([2.8, 7.0, 6.0], [x0 + 3.4, y0 + thick / 2, 3.0])
+    hilt = box([7.0, thick + 0.8, 2.8], [x0 + 3.4, y0 + thick / 2, 1.4])
+    pommel = box([2.0, thick + 1.2, 3.2], [x0 + 0.6, y0 + thick / 2, 1.6])
+    return batch_add([body, tip, spine, tsuba, hilt, pommel])
+
+
+def drop_scraps(mesh: trimesh.Trimesh, min_volume: float = 20.0) -> trimesh.Trimesh:
+    """Remove boolean dust so the plate has no floating plastic flecks.
+
+    Keep the mesh manifold: do not strip near-zero faces (that breaks
+    manifold3d). Drop only separate components with negligible volume.
+    """
+    parts = list(mesh.split(only_watertight=False))
+    if len(parts) <= 1:
+        return mesh
+    keep = []
+    for part in parts:
+        try:
+            volume = float(part.volume) if part.is_volume else 0.0
+        except Exception:  # noqa: BLE001
+            volume = 0.0
+        if volume >= min_volume:
+            keep.append(part)
+    if not keep:
+        keep = [max(parts, key=lambda part: len(part.faces))]
+    if len(keep) == 1:
+        return keep[0]
+    return trimesh.util.concatenate(keep)
 
 
 def armor_union(base: m3d.Manifold, extras: m3d.Manifold, label: str) -> m3d.Manifold:
@@ -261,9 +340,8 @@ def main():
             man = armor_union(man, foot_extras(bounds, mirror=True), name)
         elif name == "m 11":
             man = armor_union(man, chest_extras(bounds), name)
-        armored[name] = to_trimesh(man)
+        armored[name] = drop_scraps(to_trimesh(man))
 
-    # Katana sits beside the assembled robot, still on the bed.
     robot_hi = np.max([m.bounds[1] for m in armored.values()], axis=0)
     robot_lo = np.min([m.bounds[0] for m in armored.values()], axis=0)
     katana = to_trimesh(katana_blade(float(robot_hi[0] + 8.0), float(robot_lo[1] + 8.0)))
@@ -280,9 +358,9 @@ def main():
         write_mesh(dest, armored[name])
         written.append(dest)
         b = armored[name].bounds
-        print(f"wrote {dest.name}  ext={(b[1]-b[0]).round(2).tolist()}  c={((b[0]+b[1])/2).round(2).tolist()}")
+        print(f"wrote {dest.name}  ext={(b[1]-b[0]).round(2).tolist()}  "
+              f"c={((b[0]+b[1])/2).round(2).tolist()}")
 
-    # One print-in-place mesh: robot shells only (joints stay open). Katana is separate.
     robot_meshes = [armored[name] for name in order if name != "katana"]
     combined = trimesh.util.concatenate(robot_meshes)
     pip_path = STL / f"print in place v{VERSION}.stl"
