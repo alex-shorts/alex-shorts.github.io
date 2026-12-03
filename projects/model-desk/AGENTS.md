@@ -6,7 +6,7 @@ You handle one comment at a time for a project under `projects/model-desk/`. Kee
 
 The comment names a project id (`charging-station`, or a new id). Work only in `projects/model-desk/<project>/`. Do not edit other projects on the site (family-kitchen, family-tree, bible-worksheets, and the rest).
 
-Read that project's `README.md` before changing a dimension. It lists the printer, the frozen mating sizes, and the part selector. `scripts/SKILL.md` and `scripts/reference.md` are the longer Bambu notes those rules come from.
+Read that project's `README.md` before changing a dimension. It lists the printer, the frozen mating sizes, and the part selector. `scripts/SKILL.md` and `scripts/reference.md` are the longer Bambu notes those rules come from. `cad-iteration-quality/SKILL.md` is the visual-quality gate. Follow it on every prompted 3D change, before you mark a comment applied.
 
 ## Edit the model
 
@@ -23,7 +23,20 @@ From `projects/model-desk`:
 python3 scripts/build_projects.py
 ```
 
-That exports STLs, runs `scripts/check_mesh.py`, renders previews, and rebuilds 3MF plates. A mesh that is not manifold, sticks off the bed, or starts below z = -0.05 does not ship. Stair-step bare regions every 0.5 mm are expected.
+That exports STLs, runs `scripts/check_mesh.py`, renders previews, and rebuilds 3MF plates. A mesh that is not manifold, sticks off the bed, or starts below z = -0.05 does not ship. Stair-step bare regions every 0.5 mm are expected. Passing that mesh check is required and is not enough to ship.
+
+## Visual quality gate
+
+Before you mark a comment applied or merge, follow `cad-iteration-quality/SKILL.md`. A manifold mesh that sits on the bed can still look broken.
+
+- Split the prompt into **Change** and **Keep** before editing, and keep both lists with the edit. Change is only what the prompt asks to alter. Keep is the silhouette, decorative lobes that are part of the outline, bearings, finger bores, mating sizes, print-in-place gaps, and every other size. "Remove the texture" means the surface pattern, not the outline. Do not flatten scallops, lobes, or the outer profile unless the prompt says to change the shape.
+- If the project has a parametric `.scad`, edit that file. It stays the source of truth. Do not replace it with an exported mesh.
+- If the source is an imported mesh, do not rebuild the object from scratch. Write a small OpenSCAD edit file that `import()`s the previous STL and applies only the requested cut or addition with clean primitives. Keep that edit file so the next iteration starts from a script. Do not delete an outer skin and union a new revolved shell onto a sliced core. That replacement turns a clean surface into facets, speckles, and torn rims.
+- Render the previous version and the new version from the same cameras: isometric, top, and a close-up of the edited feature. Look at both sets.
+- Boolean-diff the previous STL and the new STL both ways (previous minus new, and new minus previous). The difference should be only the requested change. If material disappeared from a rim, a bearing, or a face on the Keep list, the edit is not done.
+- Do not ship, do not mark the comment applied, and do not merge when the surface is speckled, crumpled, or faceted, when a rim is torn or jagged, when seams or leftover cuts sit on a wall that should be one smooth face, or when a kept feature changed. Fix the model and run the gate again. If it cannot be fixed, set `status` to `failed` and put the reason in `summary`.
+
+Manifold, watertight, expected body count, and on-bed stay required. They do not replace this gate.
 
 ## Comment log
 
@@ -54,8 +67,9 @@ The desk's comment log is `projects/model-desk/comments/log.json`. It is a JSON 
 When you apply a comment:
 
 1. First, before any other edit, add a `working` entry for that `commentId` and commit it to `main`. Set `agentUrl` to your agent URL (`https://cursor.com/agents/<id>`), `project` to the project id, `summary` to the change you are about to make, and `updatedAt` to now. Push that commit to `main` before you change the model, so the desk shows Comment in progress.
-2. At the end, set `status` to `applied`, `summary` to one line about what changed, and `version` to the new project version. Set `pr` or `commit` to the URL you opened. If the change cannot be made, set `status` to `failed` and put the reason in `summary`. If you leave the model unchanged on purpose, set `status` to `ignored` and say why in `summary`.
-3. Keep `<project>/comments.json` in sync for the same note. Update the entry you handled and keep the existing entries. Set `status` to `applied` (or `skipped` if you did not change the model and say why) and `summary` to one line. Set `version` and `date`.
+2. Before you treat the iteration as done, follow `cad-iteration-quality/SKILL.md`. Split the prompt into Change and Keep. Edit the parametric `.scad` when one exists. For an imported mesh, prefer an OpenSCAD import-and-boolean edit file over replacing an outer skin with a new revolved shell. Render the previous version and the new version from the same isometric, top, and close-up cameras. Boolean-diff both ways. If the surface is speckled, faceted, or torn, or a kept feature changed, the iteration is not ready: do not set `applied` and do not merge.
+3. At the end, only after that gate passes and the mesh check passes, set `status` to `applied`, `summary` to one line about what changed, and `version` to the new project version. Set `pr` or `commit` to the URL you opened. If the change cannot be made, set `status` to `failed` and put the reason in `summary`. If you leave the model unchanged on purpose, set `status` to `ignored` and say why in `summary`.
+4. Keep `<project>/comments.json` in sync for the same note. Update the entry you handled and keep the existing entries. Set `status` to `applied` (or `skipped` if you did not change the model and say why) and `summary` to one line. Set `version` and `date`. Only set `applied` here after the visual quality gate passes.
 
 ```json
 {
@@ -94,3 +108,4 @@ That writes one folder and one `catalog.json` line marked `source` `makerworld`.
 - Do not put webhook secrets in the repo. `config.json` only has the public Worker URL.
 - Do not deploy the Cloudflare Worker unless Alex asked.
 - Do not widen the edit to unrelated parts, plates, or site pages.
+- Do not mark a comment applied or merge a mesh that fails `cad-iteration-quality/SKILL.md`, including when `check_mesh.py` says it is manifold and on the bed.
