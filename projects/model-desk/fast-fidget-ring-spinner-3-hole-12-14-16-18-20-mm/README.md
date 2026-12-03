@@ -6,6 +6,6 @@ Imported from MakerWorld for personal use. This is a mesh, not a parametric mode
 - License: Standard Digital File License
 - Link: https://makerworld.com/en/models/865564-fast-fidget-ring-spinner-3-hole-12-14-16-18-20-mm
 
-These are the creator's files. The original 3MF is the downloadable plate.
+v2 smooths the outer diamond/knurl texture off all five sizes. The inner bearing teeth and print-in-place spin are unchanged. The downloadable plate is the smoothed 16 mm model.
 
 Keep this attribution with the model. Do not drop the author or the license.
