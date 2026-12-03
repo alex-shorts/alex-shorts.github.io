@@ -1,7 +1,7 @@
 {
   "id": "fast-fidget-ring-spinner-3-hole-12-14-16-18-20-mm",
   "name": "Fast Fidget Ring Spinner: 3 hole 12/14/16/18/20 mm",
-  "version": 2,
+  "version": 3,
   "printer": "Bambu Lab X2D",
   "nozzle": "0.4",
   "bed": [
@@ -19,15 +19,15 @@
     "license": "Standard Digital File License",
     "licenseCode": "Standard Digital File License",
     "personalUse": true,
-    "download": "These are the creator's files, with the outer diamond texture smoothed off. The downloadable plate is the smoothed 16 mm model."
+    "download": "Creator files with a smooth notched outer wall and rounded finger-hole edges. The downloadable plate is the 16 mm model."
   },
-  "summary": "Fast Fidget Ring Spinner with the outer diamond/knurl texture removed for a smooth outside wall. Five finger sizes; print-in-place bearing kept. Personal-use mesh from Mr_Andre.",
+  "summary": "Fast Fidget Ring Spinner with a smooth circular outer wall, rounded spin notches for grip, and filleted finger-hole edges for comfort. Five sizes; print-in-place bearing kept. Personal-use mesh from Mr_Andre.",
   "updated": "2026-12-03",
   "parts": [
     {
       "id": "spinner-ver3-12mm",
       "name": "spinner ver3 12mm",
-      "file": "stl/spinner ver3 12mm v2.stl",
+      "file": "stl/spinner ver3 12mm v3.stl",
       "color": "#3f7fbf",
       "pos": [
         0,
@@ -48,7 +48,7 @@
     {
       "id": "spinner-ver3-14mm",
       "name": "spinner ver3 14mm",
-      "file": "stl/spinner ver3 14mm v2.stl",
+      "file": "stl/spinner ver3 14mm v3.stl",
       "color": "#e07a3d",
       "pos": [
         0,
@@ -69,7 +69,7 @@
     {
       "id": "spinner-ver3-16mm",
       "name": "spinner ver3 16mm",
-      "file": "stl/spinner ver3 16mm v2.stl",
+      "file": "stl/spinner ver3 16mm v3.stl",
       "color": "#3aa36b",
       "pos": [
         0,
@@ -90,7 +90,7 @@
     {
       "id": "spinner-ver3-18mm",
       "name": "spinner ver3 18mm",
-      "file": "stl/spinner ver3 18mm v2.stl",
+      "file": "stl/spinner ver3 18mm v3.stl",
       "color": "#d05a5a",
       "pos": [
         0,
@@ -111,7 +111,7 @@
     {
       "id": "spinner-ver3-20mm",
       "name": "spinner ver3 20mm",
-      "file": "stl/spinner ver3 20mm v2.stl",
+      "file": "stl/spinner ver3 20mm v3.stl",
       "color": "#8a6fd0",
       "pos": [
         0,
@@ -131,7 +131,7 @@
     }
   ],
   "plates": [
-    "plates/Spinner ver3 16mm smooth v2.3mf"
+    "plates/Spinner ver3 16mm smooth notches v3.3mf"
   ],
   "renders": [
     "renders/cover.jpg",
@@ -140,14 +140,14 @@
   ],
   "camera": {
     "target": [
-      87.363,
-      22.702,
+      87.476,
+      22.748,
       5.0
     ],
     "span": [
-      158.726,
-      29.403,
-      10.0
+      181.984,
+      33.567,
+      11.5
     ]
   },
   "history": [
@@ -160,6 +160,11 @@
       "version": 2,
       "date": "2026-12-03",
       "note": "Removed the outer diamond/knurl lattice (and the scalloped outer lobes that were part of that exterior profile) on all five sizes. Inner bearing teeth and print-in-place spin kept. Downloadable plate rebuilt from the smoothed 16 mm mesh."
+    },
+    {
+      "version": 3,
+      "date": "2026-12-03",
+      "note": "Circular smooth outer wall with 10 rounded spin notches; finger-hole top/bottom rims filleted for wear comfort. Print-in-place bearing core unchanged. Plate is the 16 mm mesh."
     }
   ]
 }
