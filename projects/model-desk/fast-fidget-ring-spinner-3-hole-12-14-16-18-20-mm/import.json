@@ -1,0 +1,58 @@
+{
+  "source": "makerworld",
+  "personalUseOnly": true,
+  "url": "https://makerworld.com/en/models/865564-fast-fidget-ring-spinner-3-hole-12-14-16-18-20-mm",
+  "modelId": 865564,
+  "title": "Fast Fidget Ring Spinner: 3 hole 12/14/16/18/20 mm",
+  "author": "Mr_Andre",
+  "license": "Standard Digital File License",
+  "licenseCode": "Standard Digital File License",
+  "importedAt": "2026-12-03",
+  "updatedAt": "2026-12-03",
+  "downloads": [
+    {
+      "label": "design model",
+      "url": "https://makerworld.com/api/v1/design-service/design/865564/model",
+      "requiresLogin": true,
+      "status": 403,
+      "message": "Please log in to download models."
+    },
+    {
+      "label": "instance 3MF",
+      "url": "https://makerworld.com/api/v1/design-service/instance/816738/f3mf",
+      "requiresLogin": true,
+      "status": 403,
+      "message": "Please log in to download models."
+    }
+  ],
+  "mesh": "creator 3MF",
+  "filesSource": "creator",
+  "sourceFiles": [
+    {
+      "name": "spinner ver3 12mm.stl.stl",
+      "type": "stl",
+      "bytes": 965384
+    },
+    {
+      "name": "spinner ver3 14mm.stl.stl",
+      "type": "stl",
+      "bytes": 1013684
+    },
+    {
+      "name": "spinner ver3 16mm.stl.stl",
+      "type": "stl",
+      "bytes": 1109484
+    },
+    {
+      "name": "spinner ver3 18mm.stl.stl",
+      "type": "stl",
+      "bytes": 1213584
+    },
+    {
+      "name": "spinner ver3 20mm.stl.stl",
+      "type": "stl",
+      "bytes": 1241684
+    }
+  ],
+  "note": "Personal use only. Keep the author, license, and original link with this model."
+}

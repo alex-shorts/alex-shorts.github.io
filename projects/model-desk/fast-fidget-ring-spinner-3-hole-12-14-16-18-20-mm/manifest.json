@@ -1,0 +1,160 @@
+{
+  "id": "fast-fidget-ring-spinner-3-hole-12-14-16-18-20-mm",
+  "name": "Fast Fidget Ring Spinner: 3 hole 12/14/16/18/20 mm",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "kind": "mesh",
+  "origin": "makerworld",
+  "makerworld": {
+    "url": "https://makerworld.com/en/models/865564-fast-fidget-ring-spinner-3-hole-12-14-16-18-20-mm",
+    "modelId": 865564,
+    "author": "Mr_Andre",
+    "authorHandle": "mr_andre",
+    "license": "Standard Digital File License",
+    "licenseCode": "Standard Digital File License",
+    "personalUse": true,
+    "download": "These are the creator's files. The original 3MF is the downloadable plate."
+  },
+  "summary": "Your contribution would mean a lot to me. \ud83d\ude0a This is third version of my Fast Fidget Ring Spinner After printing Spin the spinner hard for 2 minutes to loosen all the locks,\u2026",
+  "updated": "2026-12-03",
+  "parts": [
+    {
+      "id": "spinner-ver3-12mm",
+      "name": "spinner ver3 12mm",
+      "file": "stl/spinner ver3 12mm v1.stl",
+      "color": "#3f7fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        28
+      ]
+    },
+    {
+      "id": "spinner-ver3-14mm",
+      "name": "spinner ver3 14mm",
+      "file": "stl/spinner ver3 14mm v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        46
+      ]
+    },
+    {
+      "id": "spinner-ver3-16mm",
+      "name": "spinner ver3 16mm",
+      "file": "stl/spinner ver3 16mm v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        64
+      ]
+    },
+    {
+      "id": "spinner-ver3-18mm",
+      "name": "spinner ver3 18mm",
+      "file": "stl/spinner ver3 18mm v1.stl",
+      "color": "#d05a5a",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        82
+      ]
+    },
+    {
+      "id": "spinner-ver3-20mm",
+      "name": "spinner ver3 20mm",
+      "file": "stl/spinner ver3 20mm v1.stl",
+      "color": "#8a6fd0",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        100
+      ]
+    }
+  ],
+  "plates": [
+    "plates/Spinner ver3 16mm.3mf"
+  ],
+  "renders": [
+    "renders/cover.jpg",
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "camera": {
+    "target": [
+      87.363,
+      22.702,
+      5.0
+    ],
+    "span": [
+      158.726,
+      29.403,
+      10.0
+    ]
+  },
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-03",
+      "note": "Imported for personal use. These are the creator's files. The original 3MF is the downloadable plate."
+    }
+  ]
+}
