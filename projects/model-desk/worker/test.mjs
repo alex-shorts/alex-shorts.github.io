@@ -120,6 +120,24 @@ assert(received.at(-1).body.kind === undefined, "part note is not an import");
 assert(received.at(-1).body.parts[0].id === "handle", "part id");
 assert(received.at(-1).body.parts[0].name === "Handle", "part name");
 
+res = await call(page, {
+  project: "charging-station",
+  comment: "Raise this corner",
+  pins: [{ n: 1, pos: [10.25, 20.5, 3], partId: "base", partName: "Base", label: "corner" }],
+}, "POST", "pins-test");
+assert(res.status === 200, `pins status ${res.status}`);
+assert(received.at(-1).body.pins[0].n === 1, "pin n");
+assert(received.at(-1).body.pins[0].pos[0] === 10.3, "pin x rounded");
+assert(received.at(-1).body.pins[0].label === "corner", "pin label");
+assert(received.at(-1).body.kind === undefined, "pin note is not an import");
+
+res = await call(page, {
+  project: "charging-station",
+  comment: "plain note",
+}, "POST", "no-pins");
+assert(res.status === 200, `no pins ${res.status}`);
+assert(received.at(-1).body.pins === undefined, "pins omitted when absent");
+
 res = await call(page, { project: "charging-station", text: "from text only" }, "POST", "parts-test");
 assert(res.status === 200, `text alias ${res.status}`);
 assert(received.at(-1).body.comment === "from text only", "text fills comment");

@@ -1,0 +1,20 @@
+{
+  "folder": "stl",
+  "out": "plates",
+  "nozzle": "0.4",
+  "part_filament": "Bambu PLA Matte",
+  "support_filament": "Bambu Support For PLA/PETG",
+  "strength": "lean",
+  "plates": [
+    {
+      "name": "plate 1 - features",
+      "objects": [
+        "box v1.stl",
+        "lid v1.stl",
+        "hinge left v1.stl",
+        "hinge right v1.stl",
+        "screw panel v1.stl"
+      ]
+    }
+  ]
+}

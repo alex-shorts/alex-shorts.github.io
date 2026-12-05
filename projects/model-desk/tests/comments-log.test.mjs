@@ -116,13 +116,14 @@ test("badges: in progress beats a recent apply, old applies stay quiet", () => {
   assert.equal(projectBadge(both, NOW).kind, "progress");
 });
 
-test("history markup lists chicago time, parts, status, summary, and links", () => {
+test("history markup lists chicago time, parts, pins, status, summary, and links", () => {
   const html = historyMarkup({
     status: "applied",
     author: "Alex",
     comment: "Raise the <lip>",
     createdAt: "2026-12-01T18:00:00.000Z",
     parts: [{ id: "base", name: "Base" }, { id: "lid", name: "Lid" }],
+    pins: [{ n: 1, pos: [10, 20, 3], partName: "Base", label: "lip" }],
     summary: "Front lip is taller.",
     version: 16,
     agentUrl: "https://cursor.com/agents/bc-1",
@@ -136,6 +137,7 @@ test("history markup lists chicago time, parts, status, summary, and links", () 
   assert.match(html, /Raise the &lt;lip&gt;/);
   assert.doesNotMatch(html, /<lip>/);
   assert.match(html, /Tagged parts: Base, Lid/);
+  assert.match(html, /Pins: #1 “lip” on Base @ 10\.0, 20\.0, 3\.0 mm/);
   assert.match(html, /chip-applied/);
   assert.match(html, /Applied/);
   assert.match(html, /Front lip is taller/);

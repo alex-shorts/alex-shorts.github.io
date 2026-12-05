@@ -320,6 +320,70 @@ button.primary, .btn.primary {
 .comments h2, .comments h3 { font-family: Fraunces, Georgia, serif; margin: 0.2rem 0; }
 .comments { display: grid; gap: 0.45rem; }
 .comment-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.pin-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.15rem 0; }
+.pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  font-weight: 700;
+}
+.pin-btn[aria-pressed="true"] {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--clay-ink);
+}
+.pin-ico { display: inline-flex; }
+.pin-hint {
+  margin: 0;
+  background: #fff1e4;
+  color: #9a3412;
+  border: 1px solid #f0b48a;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.pin-list { display: grid; gap: 0.35rem; margin: 0.2rem 0 0.35rem; }
+.pin-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.35rem 0.55rem;
+  align-items: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.45rem 0.55rem;
+}
+.pin-num {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #e10600;
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+}
+.pin-label-edit { grid-column: 1 / -1; margin: 0; }
+.stage.pin-mode canvas { cursor: crosshair; }
+.stage.pin-mode::after {
+  content: "Tap where you want the change";
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(36, 28, 22, 0.88);
+  color: #fff8f3;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  pointer-events: none;
+  max-width: min(420px, calc(100% - 1.5rem));
+  text-align: center;
+}
 .status { min-height: 1.3em; margin: 0; font-weight: 700; }
 .status.good { color: var(--good); }
 .status.bad { color: var(--hole); }

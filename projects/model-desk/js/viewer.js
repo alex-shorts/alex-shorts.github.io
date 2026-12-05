@@ -1,9 +1,10 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
-import { startCommentDesk } from "./comment-log.js";
+import { startCommentDesk } from "./comment-log.js?v=12";
 import { filesSourceMarkup } from "./files-source.js?v=11";
-import { mountComments } from "./comments.js?v=10";
+import { mountComments } from "./comments.js?v=12";
+import { createPinLayer } from "./pins.js?v=12";
 import { startTest } from "./physics.js?v=10";
 import { createWebFidget } from "./web-fidget.js?v=10";
 
@@ -121,6 +122,9 @@ export async function showViewer(app, id) {
   const meshes = new Map();
   let flexModel = null;
   let fidget = null;
+  let pinMode = false;
+  let pinPick = null;
+  const pinLayer = createPinLayer(scene);
   if (man.sim === "web-fidget") {
     fidget = createWebFidget(scene);
     controls.target.set(0, 0, 32);
@@ -318,8 +322,27 @@ export async function showViewer(app, id) {
   };
 
   renderer.domElement.addEventListener("pointerdown", (e) => {
-    if (!testSession || e.button !== 0) return;
+    if (e.button !== 0) return;
     pointerRay(e);
+    if (pinMode && pinPick) {
+      const targets = flexModel ? flexModel.panels() : fidget ? fidget.meshes : [...meshes.values()].filter((m) => m.visible);
+      const hit = raycaster.intersectObjects(targets, false)[0];
+      if (hit) {
+        const part = parts.find((p) => p.id === hit.object.userData.partId)
+          || parts.find((p) => meshes.get(p.id) === hit.object);
+        pinPick({
+          pos: [hit.point.x, hit.point.y, hit.point.z],
+          partId: part?.id || hit.object.userData.partId || "",
+          partName: part?.name || "",
+        });
+        controls.enabled = false;
+        grabbing = true;
+        renderer.domElement.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+      return;
+    }
+    if (!testSession) return;
     const targets = flexModel ? flexModel.panels() : fidget ? fidget.meshes : [...meshes.values()];
     const hits = raycaster.intersectObjects(targets, false);
     const hit = hits.find((h) => h.object.userData.kind === "hub")
@@ -369,12 +392,20 @@ export async function showViewer(app, id) {
 
   const commentMount = document.createElement("div");
   document.getElementById("viewer-comments").appendChild(commentMount);
-  mountComments(commentMount, {
+  const commentDesk = mountComments(commentMount, {
     projectId: () => project,
     allowDesign: false,
     canvas: () => renderer.domElement,
     partChoices: () => parts.map((p) => ({ id: String(p.id), name: p.name })),
     parts: () => [],
+    pickPoint: true,
+    setPinMode: (on) => {
+      pinMode = Boolean(on);
+      stage.classList.toggle("pin-mode", pinMode);
+      if (pinMode && testSession) stopTest();
+    },
+    setPins: (pins) => pinLayer.set(pins || []),
+    onPickPoint: (cb) => { pinPick = cb; },
   });
 
   function resize() {
@@ -459,6 +490,8 @@ export async function showViewer(app, id) {
   return {
     destroy() {
       stopComments();
+      commentDesk?.destroy?.();
+      pinLayer?.dispose();
       delete window.modelDeskViewer;
       if (testSession && !flexModel) testSession.free();
       if (flexModel) flexModel.free();

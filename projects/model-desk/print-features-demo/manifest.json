@@ -1,0 +1,162 @@
+{
+  "id": "print-features-demo",
+  "name": "Print Features Demo",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [
+    256,
+    256,
+    261
+  ],
+  "strength": "lean",
+  "source": "features.scad",
+  "layout": "layout.json",
+  "previewPart": 9,
+  "summary": "Ready-made printable bits: a small box with a drop-in lid, a filament-pin hinge, and a panel with screw holes, a heat-set insert pocket, and a magnet seat.",
+  "updated": "2026-12-05",
+  "parts": [
+    {
+      "id": "box",
+      "name": "Box",
+      "part": 0,
+      "stlName": "box",
+      "file": "stl/box v1.stl",
+      "color": "#2f6fbf",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lid",
+      "name": "Lid",
+      "part": 1,
+      "stlName": "lid",
+      "file": "stl/lid v1.stl",
+      "color": "#e07a3d",
+      "pos": [
+        0,
+        0,
+        19.01
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        0,
+        0,
+        40
+      ]
+    },
+    {
+      "id": "hinge-left",
+      "name": "Hinge left",
+      "part": 2,
+      "stlName": "hinge left",
+      "file": "stl/hinge left v1.stl",
+      "color": "#3aa36b",
+      "pos": [
+        70,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        40,
+        -20,
+        0
+      ]
+    },
+    {
+      "id": "hinge-right",
+      "name": "Hinge right",
+      "part": 3,
+      "stlName": "hinge right",
+      "file": "stl/hinge right v1.stl",
+      "color": "#2d8a5a",
+      "pos": [
+        70,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        40,
+        20,
+        0
+      ]
+    },
+    {
+      "id": "screw-panel",
+      "name": "Screw panel",
+      "part": 4,
+      "stlName": "screw panel",
+      "file": "stl/screw panel v1.stl",
+      "color": "#8a6fd0",
+      "pos": [
+        70,
+        50,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "explode": [
+        40,
+        40,
+        0
+      ]
+    }
+  ],
+  "plates": [
+    "plates/plate 1 - features.3mf"
+  ],
+  "renders": [
+    "renders/assembled.png",
+    "renders/top.png"
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-05",
+      "note": "First demo of lid, hinge, screw hole, insert pocket, and magnet seat with print-friendly clearances."
+    }
+  ],
+  "camera": {
+    "target": [
+      40,
+      25,
+      12
+    ],
+    "span": [
+      160,
+      120,
+      50
+    ]
+  },
+  "generatedAt": "2026-12-05"
+}

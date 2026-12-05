@@ -51,6 +51,7 @@ export function mergeCommentFeeds(kvList, logObject, pending = []) {
       comment: prev.comment || item.comment || "",
       author: prev.author || item.author || "",
       parts: prev.parts && prev.parts.length ? prev.parts : (item.parts || []),
+      pins: prev.pins && prev.pins.length ? prev.pins : (item.pins || []),
       kind: prev.kind || item.kind || "",
       url: prev.url || item.url || "",
       createdAt: prev.createdAt || item.createdAt || item.updatedAt || "",
@@ -102,6 +103,13 @@ export function historyMarkup(row, options = {}) {
   const when = formatChicago(row.createdAt || row.updatedAt);
   const iso = escapeAttr(row.createdAt || row.updatedAt || "");
   const names = (row.parts || []).map((part) => part && (part.name || part.id)).filter(Boolean);
+  const pinLines = (row.pins || []).map((pin) => {
+    if (!pin || !Array.isArray(pin.pos)) return "";
+    const label = pin.label ? ` “${pin.label}”` : "";
+    const part = pin.partName || pin.partId || "";
+    const on = part ? ` on ${part}` : "";
+    return `#${pin.n || "?"}${label}${on} @ ${pin.pos.map((n) => Number(n).toFixed(1)).join(", ")} mm`;
+  }).filter(Boolean);
   const links = [
     link(row.agentUrl, "Agent"),
     link(row.pr, "Pull request"),
@@ -121,6 +129,7 @@ export function historyMarkup(row, options = {}) {
     </header>
     <p>${escapeHtml(row.comment || "")}</p>
     ${names.length ? `<p class="hint">Tagged parts: ${escapeHtml(names.join(", "))}</p>` : ""}
+    ${pinLines.length ? `<p class="hint">Pins: ${escapeHtml(pinLines.join("; "))}</p>` : ""}
     ${row.hasImage ? `<p class="hint">Picture attached</p>` : ""}
     ${row.summary ? `<p class="summary">${escapeHtml(row.summary)}</p>` : ""}
     ${links.length ? `<p class="comment-links">${links.join("")}</p>` : ""}
@@ -212,6 +221,7 @@ function noteSent(entry) {
     comment: String(entry.comment || ""),
     author: String(entry.author || ""),
     parts: Array.isArray(entry.parts) ? entry.parts : [],
+    pins: Array.isArray(entry.pins) ? entry.pins : [],
     createdAt: entry.createdAt || new Date().toISOString(),
     hasImage: Boolean(entry.hasImage),
     kind: entry.kind || "",
@@ -306,6 +316,7 @@ function normalizeKv(row) {
     comment: String(row.comment || row.text || ""),
     author: String(row.author || ""),
     parts: Array.isArray(row.parts) ? row.parts : [],
+    pins: Array.isArray(row.pins) ? row.pins : [],
     kind: row.kind || "",
     url: row.url || "",
     createdAt: row.createdAt || "",

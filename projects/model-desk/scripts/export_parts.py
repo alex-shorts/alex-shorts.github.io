@@ -31,12 +31,21 @@ def wrap(cmd):
     return ["xvfb-run", "-a", *cmd]
 
 
+def _supports_manifold(binary):
+    proc = subprocess.run([binary, "--help"], capture_output=True, text=True)
+    text = (proc.stdout or "") + (proc.stderr or "")
+    return "--backend" in text
+
+
 def export_one(scad, part, name, version, outdir):
     os.makedirs(outdir, exist_ok=True)
     dest = os.path.join(outdir, f"{name} v{version}.stl")
+    binary = openscad_bin()
+    base = [binary]
+    if _supports_manifold(binary):
+        base.append("--backend=manifold")
     cmd = wrap([
-        openscad_bin(),
-        "--backend=manifold",
+        *base,
         "-D", f"part={int(part)}",
         "--export-format=binstl",
         "-o", dest,

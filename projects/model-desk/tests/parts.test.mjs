@@ -145,6 +145,23 @@ test("comment payload tags part id and name and keeps the comment text", () => {
   assert.equal(plain.text, "The lip");
 });
 
+test("comment payload carries numbered 3D pins in mm", () => {
+  const payload = commentPayload({
+    project: "print-features-demo",
+    comment: "Make this taller",
+    pins: [{ n: 1, pos: [10.24, 2, 3.01], partId: "box", partName: "Box", label: "lip" }],
+  });
+  assert.deepEqual(payload.pins, [{
+    n: 1,
+    pos: [10.2, 2, 3],
+    partId: "box",
+    partName: "Box",
+    label: "lip",
+  }]);
+  const plain = commentPayload({ project: "print-features-demo", comment: "Hi" });
+  assert.equal(plain.pins, undefined);
+});
+
 test("selection export keeps only the chosen parts as separate objects", () => {
   const blade = { id: "blade", name: "blade", ...box(0, 0, 0, 8, 2, 40), filament: 1, nozzle: "left", color: "#9AA6B2" };
   const handle = { id: "handle", name: "handle", ...box(0, 0, -30, 6, 6, 16), filament: 2, nozzle: "left", color: "#1A1A1A" };

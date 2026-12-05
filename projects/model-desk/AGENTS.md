@@ -57,12 +57,23 @@ The desk's comment log is `projects/model-desk/comments/log.json`. It is a JSON 
     "comment": "Raise the front lip",
     "author": "Alex",
     "parts": [{ "id": "base", "name": "Base" }],
+    "pins": [
+      {
+        "n": 1,
+        "pos": [120.5, 64.0, 42.6],
+        "partId": "base",
+        "partName": "Base",
+        "label": "front lip"
+      }
+    ],
     "createdAt": "2026-12-01T18:04:00.000Z"
   }
 }
 ```
 
-`commentId` is the `commentId` field on the webhook body (a timestamp plus random). `status` is `working`, `applied`, `ignored`, or `failed`. `pr` is a pull request URL. `commit` is a commit URL. Set whichever URL you have. `summary` is one line. `version` is the project version after the change, or `null` while you are still working. `updatedAt` is an ISO-8601 timestamp. `comment`, `author`, `parts`, and `createdAt` are optional copies of the note so the desk can still show it when the worker is down. Do not put a screenshot in this file.
+`commentId` is the `commentId` field on the webhook body (a timestamp plus random). `status` is `working`, `applied`, `ignored`, or `failed`. `pr` is a pull request URL. `commit` is a commit URL. Set whichever URL you have. `summary` is one line. `version` is the project version after the change, or `null` while you are still working. `updatedAt` is an ISO-8601 timestamp. `comment`, `author`, `parts`, `pins`, and `createdAt` are optional copies of the note so the desk can still show it when the worker is down. Do not put a screenshot in this file.
+
+When the webhook body includes `pins`, treat them as the exact spots the person meant. Each pin has `n` (1-based), `pos` `[x, y, z]` in model millimeters, and may include `partId`, `partName`, and a short `label` (for example `"hinge pin"`). Prefer the pin coordinates over guessing from a marked screenshot. Screenshot markup and part tags still work when pins are absent.
 
 When you apply a comment:
 

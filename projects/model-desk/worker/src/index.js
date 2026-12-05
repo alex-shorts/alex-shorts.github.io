@@ -72,13 +72,14 @@ function newCommentId() {
   return `${stamp}-${rand}`;
 }
 
-function storedEntry({ id, project, comment, author, parts, kind, modelUrl, receivedAt, image }) {
+function storedEntry({ id, project, comment, author, parts, pins, kind, modelUrl, receivedAt, image }) {
   return {
     id,
     project,
     comment,
     author: author || "",
     parts: parts || [],
+    pins: pins || [],
     kind: kind === "import" ? "import" : "comment",
     url: kind === "import" ? modelUrl : "",
     createdAt: receivedAt,
@@ -139,6 +140,49 @@ function readParts(value) {
       return { error: "Each part needs an id and a name" };
     }
     list.push({ id, name });
+  }
+  return { list };
+}
+
+function readPins(value) {
+  if (value == null) return {};
+  if (!Array.isArray(value)) return { error: "Pins must be a list" };
+  if (value.length > 20) return { error: "Too many pins on one note" };
+  const list = [];
+  for (let i = 0; i < value.length; i++) {
+    const item = value[i];
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      return { error: "Each pin needs a position" };
+    }
+    const raw = item.pos || item.position;
+    if (!Array.isArray(raw) || raw.length < 3) return { error: "Each pin needs x, y, z in mm" };
+    const x = Number(raw[0]);
+    const y = Number(raw[1]);
+    const z = Number(raw[2]);
+    if (![x, y, z].every(Number.isFinite)) return { error: "Pin positions must be numbers" };
+    if (Math.abs(x) > 2000 || Math.abs(y) > 2000 || Math.abs(z) > 2000) {
+      return { error: "Pin is too far from the model" };
+    }
+    const pin = {
+      n: Number.isFinite(Number(item.n)) ? Math.round(Number(item.n)) : i + 1,
+      pos: [Math.round(x * 10) / 10, Math.round(y * 10) / 10, Math.round(z * 10) / 10],
+    };
+    if (item.partId != null && String(item.partId).trim()) {
+      const id = String(item.partId).trim();
+      if (id.length > 80 || /[\u0000-\u001f]/.test(id)) return { error: "Pin part id is invalid" };
+      pin.partId = id;
+    }
+    if (item.partName != null && String(item.partName).trim()) {
+      const name = String(item.partName).trim();
+      if (name.length > 120 || /[\u0000-\u001f]/.test(name)) return { error: "Pin part name is invalid" };
+      pin.partName = name;
+    }
+    if (item.label != null && String(item.label).trim()) {
+      const label = String(item.label).trim();
+      if (label.length > 40 || /[\u0000-\u001f]/.test(label)) return { error: "Pin label is too long" };
+      pin.label = label;
+    }
+    list.push(pin);
   }
   return { list };
 }
@@ -225,6 +269,8 @@ export default {
 
     const parts = readParts(data.parts);
     if (parts.error) return json(400, { error: parts.error }, origin);
+    const pins = readPins(data.pins);
+    if (pins.error) return json(400, { error: pins.error }, origin);
 
     const receivedAt = new Date().toISOString();
     const commentId = newCommentId();
@@ -234,6 +280,7 @@ export default {
       comment,
       author,
       parts: parts.list || [],
+      pins: pins.list || [],
       kind,
       modelUrl,
       receivedAt,
@@ -250,6 +297,7 @@ export default {
       commentId,
     };
     if (parts.list) payload.parts = parts.list;
+    if (pins.list && pins.list.length) payload.pins = pins.list;
     if (kind === "import") {
       payload.kind = "import";
       payload.url = modelUrl;

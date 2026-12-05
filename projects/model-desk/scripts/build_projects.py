@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from export_parts import export_parts, openscad_bin, wrap  # noqa: E402
+from export_parts import _supports_manifold, export_parts, openscad_bin, wrap  # noqa: E402
 from make_3mf import build as build_3mf  # noqa: E402
 
 
@@ -84,8 +84,12 @@ def render(project, scad, part_preview, manifest):
         dest = project / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         cmd_args = [f"part={preview}" if arg == "part=9" else arg for arg in args]
+        binary = openscad_bin()
+        base = [binary]
+        if _supports_manifold(binary):
+            base.append("--backend=manifold")
         cmd = wrap([
-            openscad_bin(), "--backend=manifold", *cmd_args, "-o", str(dest), str(source),
+            *base, *cmd_args, "-o", str(dest), str(source),
         ])
         print("render", rel, "part", preview, flush=True)
         subprocess.run(cmd, check=True)
