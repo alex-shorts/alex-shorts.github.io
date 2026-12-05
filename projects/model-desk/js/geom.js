@@ -120,9 +120,118 @@ function primitive(shape) {
       return wedge(s[0], s[1], s[2]);
     case "pyramid":
       return pyramid(s[0], s[1], s[2]);
+    case "lid":
+      return dropInLid(s[0], s[1], s[2]);
+    case "hinge":
+      return filamentHinge(s[0], s[1], s[2]);
+    case "screw_hole":
+      return teardropHole(s[0], s[1], seg);
+    case "magnet":
+      return Manifold.cylinder(s[1], s[0] / 2, s[0] / 2, seg, true);
     default:
       return Manifold.cube([10, 10, 10], true);
   }
+}
+
+/** Drop-in lid plate: 45° bed chamfer via stepped rim, finger scoop on one edge. */
+function dropInLid(w, d, t) {
+  const thick = Math.max(1.6, t);
+  const chamfer = Math.min(0.6, thick * 0.4, w * 0.08, d * 0.08);
+  const steps = 3;
+  let acc = null;
+  for (let i = 0; i < steps; i++) {
+    const k = i / (steps - 1);
+    const inset = chamfer * (1 - k);
+    const zw = thick / steps;
+    const layer = Manifold.cube(
+      [Math.max(1, w - 2 * inset), Math.max(1, d - 2 * inset), zw + 0.02],
+      true
+    ).translate([0, 0, -thick / 2 + zw * (i + 0.5)]);
+    if (!acc) acc = layer;
+    else {
+      const next = acc.add(layer);
+      acc.delete();
+      layer.delete();
+      acc = next;
+    }
+  }
+  const scoopR = Math.min(7, w * 0.16, d * 0.3);
+  const scoop = Manifold.cylinder(thick + 2, scoopR, scoopR, 28, true)
+    .rotate(90, 0, 0)
+    .translate([0, d / 2 + scoopR * 0.25, thick * 0.2]);
+  const out = acc.subtract(scoop);
+  acc.delete();
+  scoop.delete();
+  return out;
+}
+
+/** Round hole with a 45° teardrop tip on +Z (print-friendly when the axis is horizontal). */
+function teardropHole(diameter, depth, seg = 48) {
+  const r = Math.max(0.4, diameter / 2);
+  const h = Math.max(0.8, depth);
+  const cyl = Manifold.cylinder(h, r, r, seg, true);
+  // Square diamond sitting on the circle gives a printable pointed top.
+  const tip = Manifold.cube([r * Math.SQRT2, r * Math.SQRT2, h], true)
+    .rotate(0, 0, 45)
+    .translate([0, 0, r * 0.5]);
+  const out = cyl.add(tip);
+  cyl.delete();
+  tip.delete();
+  return out;
+}
+
+/**
+ * Filament-pin hinge on the bed.
+ * Two leaves, interleaved knuckles, 0.3 mm knuckle gap, teardrop holes for 1.75 mm filament.
+ * size = [length along pin, leaf depth, leaf thickness]
+ */
+function filamentHinge(length, leafDepth, thickness) {
+  const L = Math.max(18, length);
+  const leaf = Math.max(8, leafDepth);
+  const t = Math.max(2.4, thickness);
+  const knuckleOd = Math.max(5.5, t * 1.85);
+  const knuckleR = knuckleOd / 2;
+  const holeR = (1.75 + 0.35) / 2;
+  const gap = 0.3;
+  const knuckles = 5;
+  const pitch = L / knuckles;
+  const knuckleLen = Math.max(1.2, pitch - gap);
+
+  function leafSolid(side) {
+    const plateX = side * (leaf / 2 + 0.4);
+    let acc = Manifold.cube([leaf, L, t], true).translate([plateX, 0, 0]);
+    for (let i = 0; i < knuckles; i++) {
+      const mine = side < 0 ? i % 2 === 0 : i % 2 === 1;
+      if (!mine) continue;
+      const y = -L / 2 + pitch * i + pitch / 2;
+      const barrel = Manifold.cylinder(knuckleLen, knuckleR, knuckleR, 28, true)
+        .rotate(90, 0, 0)
+        .translate([0, y, knuckleR - t / 2]);
+      const bridge = Manifold.cube([knuckleR + 1.2, knuckleLen * 0.9, t], true)
+        .translate([side * (knuckleR * 0.55), y, 0]);
+      const kn = barrel.add(bridge);
+      barrel.delete();
+      bridge.delete();
+      const next = acc.add(kn);
+      acc.delete();
+      kn.delete();
+      acc = next;
+    }
+    const bore = teardropHole(holeR * 2, L + 4, 28)
+      .rotate(90, 0, 0)
+      .translate([0, 0, knuckleR - t / 2]);
+    const cut = acc.subtract(bore);
+    acc.delete();
+    bore.delete();
+    return cut;
+  }
+
+  const left = leafSolid(-1);
+  const right = leafSolid(1);
+  const both = left.add(right);
+  left.delete();
+  right.delete();
+  return both;
 }
 
 function wedge(w, d, h) {
@@ -747,7 +856,12 @@ export function nominalExtents(shape) {
     case "box":
     case "wedge":
     case "pyramid":
+    case "lid":
       return [s[0], s[1], s[2]];
+    case "hinge": {
+      const knuckle = Math.max(5.5, s[2] * 1.85);
+      return [s[1] * 2 + knuckle * 0.3, s[0], Math.max(s[2], knuckle)];
+    }
     case "cylinder":
     case "cone":
       return [s[0], s[0], s[1]];
@@ -757,6 +871,9 @@ export function nominalExtents(shape) {
       return [s[0] + s[1], s[0] + s[1], s[1]];
     case "tube":
       return [s[0], s[0], s[2]];
+    case "screw_hole":
+    case "magnet":
+      return [s[0], s[0], s[1]];
     case "text":
       return [Math.max(s[0], (shape.text || "Hi").length * s[0] * 0.55), s[0], s[1]];
     default:

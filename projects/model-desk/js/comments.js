@@ -1,8 +1,10 @@
-/** Comment desk: optional name, red-pen markup, design JSON, applied log. */
+/** Comment desk: optional name, 3D pins, red-pen markup, design JSON, applied log. */
 
 import { beginSent, dropSent, finishSent } from "./comment-log.js";
+import { pinSummary, readPins } from "./pins-data.js?v=12";
 
 let workerUrl = "";
+const HINT_KEY = "model-desk-pin-hint-v1";
 
 export async function loadConfig() {
   if (workerUrl) return workerUrl;
@@ -47,12 +49,22 @@ export function mountComments(parent, api) {
   parent.innerHTML = `
     <section class="comments" id="comment-desk">
       <h2>Tell Builder Bob</h2>
-      <p class="hint">No password. A name is optional. Mark the picture if a spot is hard to describe.</p>
+      <p class="hint">No password. Tap a spot on the model, write what should change, then Send.</p>
       <label>Name <input id="comment-author" maxlength="80" placeholder="Optional" autocomplete="nickname"></label>
       <label class="stack">What should change?
-        <textarea id="comment-text" maxlength="4000" rows="4" placeholder="The drawer sticks on the left side"></textarea>
+        <textarea id="comment-text" maxlength="4000" rows="4" placeholder="Make this edge taller"></textarea>
       </label>
       <div id="part-tags" class="part-tags"></div>
+      <div class="pin-tools">
+        <button type="button" id="comment-pin" class="pin-btn" aria-pressed="false">
+          <span class="pin-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span>
+          Tap the model
+        </button>
+        <button type="button" id="pin-undo" disabled>Undo pin</button>
+        <button type="button" id="pin-clear" disabled>Clear pins</button>
+      </div>
+      <p id="pin-hint" class="pin-hint" hidden>Tap where you want the change. A red number drops on that spot.</p>
+      <div id="pin-list" class="pin-list" hidden></div>
       <div class="comment-actions">
         <button type="button" id="comment-mark">Mark the picture</button>
         <label class="check" id="include-wrap"><input type="checkbox" id="comment-include-design"> Include the shapes</label>
@@ -81,12 +93,24 @@ export function mountComments(parent, api) {
   const panel = parent.querySelector("#markup-panel");
   const canvas = parent.querySelector("#markup-canvas");
   const ctx = canvas.getContext("2d");
+  const pinBtn = parent.querySelector("#comment-pin");
+  const pinUndo = parent.querySelector("#pin-undo");
+  const pinClear = parent.querySelector("#pin-clear");
+  const pinHint = parent.querySelector("#pin-hint");
+  const pinList = parent.querySelector("#pin-list");
   let marked = null;
   let imageReady = false;
   let tool = "pen";
   let drawing = null;
+  let pins = [];
+  let pinMode = false;
 
   if (!api.allowDesign) includeWrap.hidden = true;
+  if (!api.pickPoint) {
+    pinBtn.hidden = true;
+    pinUndo.hidden = true;
+    pinClear.hidden = true;
+  }
 
   function setTool(next) {
     tool = next;
@@ -94,6 +118,96 @@ export function mountComments(parent, api) {
     parent.querySelector("#tool-pen").classList.toggle("primary", next === "pen");
     parent.querySelector("#tool-circle").setAttribute("aria-pressed", String(next === "circle"));
     parent.querySelector("#tool-circle").classList.toggle("primary", next === "circle");
+  }
+
+  function showPinHintOnce() {
+    try {
+      if (localStorage.getItem(HINT_KEY)) return;
+      localStorage.setItem(HINT_KEY, "1");
+    } catch { /* private mode */ }
+    pinHint.hidden = false;
+  }
+
+  function setPinMode(on) {
+    pinMode = Boolean(on);
+    pinBtn.setAttribute("aria-pressed", String(pinMode));
+    pinBtn.classList.toggle("primary", pinMode);
+    if (pinMode) {
+      showPinHintOnce();
+      pinHint.hidden = false;
+      status.textContent = "Tap where you want the change";
+      status.className = "status";
+    } else {
+      pinHint.hidden = true;
+    }
+    api.setPinMode?.(pinMode);
+  }
+
+  function refreshPins() {
+    pinUndo.disabled = !pins.length;
+    pinClear.disabled = !pins.length;
+    pinList.hidden = !pins.length;
+    if (!pins.length) {
+      pinList.innerHTML = "";
+    } else {
+      pinList.innerHTML = pins.map((pin) => {
+        const part = pin.partName || pin.partId || "model";
+        const label = pin.label ? ` · ${escapeHtml(pin.label)}` : "";
+        return `<div class="pin-row">
+          <span class="pin-num">${pin.n}</span>
+          <span>${escapeHtml(part)}${label}<br><span class="hint">${pin.pos.map((n) => n.toFixed(1)).join(", ")} mm</span></span>
+          <label class="pin-label-edit">Name
+            <input data-pin-n="${pin.n}" maxlength="40" placeholder="hinge pin" value="${escapeAttr(pin.label || "")}">
+          </label>
+        </div>`;
+      }).join("");
+      pinList.querySelectorAll("input[data-pin-n]").forEach((input) => {
+        input.onchange = () => {
+          const pin = pins.find((p) => p.n === Number(input.dataset.pinN));
+          if (!pin) return;
+          const label = input.value.trim();
+          if (label) pin.label = label;
+          else delete pin.label;
+          api.setPins?.(pins);
+        };
+      });
+    }
+    api.setPins?.(pins);
+  }
+
+  function addPin(hit) {
+    if (!hit || !Array.isArray(hit.pos)) return;
+    const pin = {
+      n: pins.length + 1,
+      pos: hit.pos.map((n) => Math.round(Number(n) * 10) / 10),
+    };
+    if (hit.partId) pin.partId = String(hit.partId);
+    if (hit.partName) pin.partName = String(hit.partName);
+    pins = [...pins, pin];
+    refreshPins();
+    status.textContent = `Pin ${pin.n} placed`;
+    status.className = "status good";
+  }
+
+  pinBtn.onclick = () => setPinMode(!pinMode);
+  pinUndo.onclick = () => {
+    pins = pins.slice(0, -1).map((pin, i) => ({ ...pin, n: i + 1 }));
+    refreshPins();
+    status.textContent = pins.length ? "Pin removed" : "Pins cleared";
+    status.className = "status";
+  };
+  pinClear.onclick = () => {
+    pins = [];
+    refreshPins();
+    status.textContent = "Pins cleared";
+    status.className = "status";
+  };
+
+  if (api.pickPoint) {
+    api.onPickPoint?.((hit) => {
+      if (!pinMode) return;
+      addPin(hit);
+    });
   }
 
   parent.querySelector("#tool-pen").onclick = () => setTool("pen");
@@ -106,6 +220,7 @@ export function mountComments(parent, api) {
   };
 
   parent.querySelector("#comment-mark").onclick = () => {
+    setPinMode(false);
     const src = api.canvas();
     if (!src) {
       status.textContent = "The picture is not ready yet.";
@@ -220,6 +335,7 @@ export function mountComments(parent, api) {
       status.className = "status bad";
       return;
     }
+    setPinMode(false);
     const parts = [...parent.querySelectorAll("#part-tags input:checked")].map((input) => ({
       id: input.dataset.partId,
       name: input.dataset.partName,
@@ -231,6 +347,7 @@ export function mountComments(parent, api) {
       image: imageReady && marked ? shrinkCanvas(canvas) : "",
       design: include.checked && api.design ? api.design() : null,
       parts,
+      pins,
     });
     const body = JSON.stringify(payload);
     if (body.length > 1100000) {
@@ -245,6 +362,7 @@ export function mountComments(parent, api) {
       comment: payload.comment,
       author: payload.author || "",
       parts: payload.parts || [],
+      pins: payload.pins || [],
       hasImage: Boolean(payload.image),
     });
     try {
@@ -256,9 +374,15 @@ export function mountComments(parent, api) {
       });
       if (!res.ok) throw new Error((await res.text()) || res.statusText);
       await finishSent(tempId, res);
-      status.textContent = "Sent, Builder Bob is on it";
+      status.textContent = pins.length
+        ? `Sent with ${pins.length} pin${pins.length === 1 ? "" : "s"} — Builder Bob is on it`
+        : "Sent, Builder Bob is on it";
       status.className = "status good";
       text.value = "";
+      pins = [];
+      refreshPins();
+      imageReady = false;
+      panel.hidden = true;
     } catch (err) {
       dropSent(tempId);
       status.textContent = "The desk bell did not answer. Check the worker URL in config.json.";
@@ -269,10 +393,19 @@ export function mountComments(parent, api) {
 
   refreshApplied();
   renderPartTags();
-  return { refreshApplied, refreshParts: renderPartTags };
+  refreshPins();
+  return {
+    refreshApplied,
+    refreshParts: renderPartTags,
+    destroy() {
+      setPinMode(false);
+      pins = [];
+      api.setPins?.([]);
+    },
+  };
 }
 
-export function commentPayload({ project, comment, author, image, design, parts }) {
+export function commentPayload({ project, comment, author, image, design, parts, pins }) {
   const payload = {
     project,
     comment,
@@ -284,8 +417,12 @@ export function commentPayload({ project, comment, author, image, design, parts 
   if (parts && parts.length) {
     payload.parts = parts.map((part) => ({ id: String(part.id), name: String(part.name || "") }));
   }
+  const parsed = readPins(pins);
+  if (parsed.list && parsed.list.length) payload.pins = parsed.list;
   return payload;
 }
+
+export { pinSummary };
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

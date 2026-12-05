@@ -1,6 +1,13 @@
 {
   "projects": [
     {
+      "id": "print-features-demo",
+      "name": "Print Features Demo",
+      "summary": "Ready-made printable bits: drop-in lid, filament-pin hinge, screw holes, insert pocket, and magnet seat.",
+      "version": 1,
+      "thumb": "print-features-demo/renders/assembled.png"
+    },
+    {
       "id": "charging-station",
       "name": "Charging Station",
       "summary": "Tablet and phone station with a drop-in lid, three dividers, and two print-in-place drawers. Fits the X2D bed.",

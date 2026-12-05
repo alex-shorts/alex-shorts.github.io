@@ -4,9 +4,10 @@ import { FontLoader } from "three/addons/loaders/FontLoader.js";
 import {
   BED, encode3MF, encodePartSTL, encodeSTL, exportParts, hasSTL, initEngine, localArrays, nominalExtents, previewArrays,
   parseSTL, printable, rememberSTL, setFont,
-} from "./geom.js?v=10";
-import { startCommentDesk } from "./comment-log.js";
-import { mountComments } from "./comments.js?v=10";
+} from "./geom.js?v=12";
+import { startCommentDesk } from "./comment-log.js?v=12";
+import { mountComments } from "./comments.js?v=12";
+import { createPinLayer } from "./pins.js?v=12";
 import { startTest } from "./physics.js?v=10";
 import { downloadBlob, getDesign, listDesigns, newDesign, safeName, saveDesign, stripDoc, uid } from "./store.js?v=10";
 import { millimetersOf, planeCut, scaleForMillimeters, splitShells } from "./mesh-ops.js?v=10";
@@ -22,6 +23,10 @@ const LIBRARY = [
   ["pyramid", "Pyramid", [28, 28, 22]],
   ["tube", "Tube", [24, 12, 18]],
   ["text", "Text", [16, 4]],
+  ["lid", "Lid", [39.4, 29.4, 3]],
+  ["hinge", "Hinge", [40, 14, 3]],
+  ["screw_hole", "Screw hole", [3.4, 10]],
+  ["magnet", "Magnet", [6.2, 2.2]],
 ];
 const ICONS = {
   box: `<svg viewBox="0 0 32 32"><path fill="currentColor" d="M6 12 16 7l10 5v10L16 27 6 22Z"/><path fill="none" stroke="#fff" stroke-width="1.4" d="M6 12 16 17 26 12M16 17v10"/></svg>`,
@@ -33,6 +38,10 @@ const ICONS = {
   pyramid: `<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 5 28 25H4Z"/></svg>`,
   tube: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="16" cy="16" r="3" fill="var(--paper)"/></svg>`,
   text: `<svg viewBox="0 0 32 32"><text x="6" y="23" font-size="16" font-family="Georgia" fill="currentColor">T</text></svg>`,
+  lid: `<svg viewBox="0 0 32 32"><path fill="currentColor" d="M5 12h22v10H5z"/><path fill="none" stroke="#fff" stroke-width="1.6" d="M9 17h14"/></svg>`,
+  hinge: `<svg viewBox="0 0 32 32"><path fill="currentColor" d="M4 18h10v8H4zm14 0h10v8H18z"/><circle cx="16" cy="14" r="4" fill="currentColor"/><circle cx="16" cy="14" r="1.6" fill="var(--paper)"/></svg>`,
+  screw_hole: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/></svg>`,
+  magnet: `<svg viewBox="0 0 32 32"><path fill="currentColor" d="M8 6h6v20H8a6 6 0 0 1 0-12h2V10H8a10 10 0 0 0 0 16h6V6zm10 0h6v20h-6a6 6 0 0 0 0-12h-2V10h2a10 10 0 0 1 0 16h-6V6z"/></svg>`,
 };
 
 const rad = (d) => d * Math.PI / 180;
@@ -71,6 +80,9 @@ export async function showEditor(app, hash) {
   const measurePts = [];
   let testSession = null;
   const clock = new THREE.Clock();
+  let pinMode = false;
+  let pinPick = null;
+  let pinLayer = null;
 
   app.innerHTML = `
     <div class="desk">
@@ -81,7 +93,7 @@ export async function showEditor(app, hash) {
           <button type="button" id="import-stl">Import STL</button>
           <input id="import-stl-file" type="file" accept=".stl" hidden>
         </div>
-        <p class="hint">Tap a shape. It lands on the bed. Drag it, then pull the colored dots to resize.</p>
+        <p class="hint">Tap a shape. It lands on the bed. Print parts (lid, hinge, screw hole) already use printer-friendly gaps.</p>
         <h2>On the bed</h2>
         <ul class="shape-list" id="shape-list"></ul>
       </aside>
@@ -183,6 +195,7 @@ export async function showEditor(app, hash) {
   );
   measureLine.visible = false;
   scene.add(measureLine);
+  pinLayer = createPinLayer(scene);
 
   const raycaster = new THREE.Raycaster();
   const bedPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
@@ -470,6 +483,10 @@ export async function showEditor(app, hash) {
       case "torus": return ["Ring diameter", "Tube"];
       case "tube": return ["Outer diameter", "Inner diameter", "Height"];
       case "text": return ["Letter size", "Thickness"];
+      case "lid": return ["Width", "Depth", "Thickness"];
+      case "hinge": return ["Length", "Leaf depth", "Thickness"];
+      case "screw_hole":
+      case "magnet": return ["Diameter", "Depth"];
       case "stl":
       case "group": return ["Scale X", "Scale Y", "Scale Z"];
       default: return ["Width", "Depth", "Height"];
@@ -832,8 +849,9 @@ export async function showEditor(app, hash) {
 
   function addShape(type) {
     const spec = LIBRARY.find((row) => row[0] === type);
+    const holeType = type === "screw_hole" || type === "magnet";
     const shape = {
-      id: uid(), type, name: spec[1], role: "solid",
+      id: uid(), type, name: spec[1], role: holeType ? "hole" : "solid",
       color: COLORS[doc.shapes.length % COLORS.length],
       filament: 1, nozzle: "left",
       pos: [0, 0, 0], rot: [0, 0, 0], size: [...spec[2]], mirror: [1, 1, 1],
@@ -981,8 +999,9 @@ export async function showEditor(app, hash) {
   function setExtent(shape, axis, full) {
     const min = 0.4;
     full = Math.max(min, full);
-    if (shape.type === "box" || shape.type === "wedge" || shape.type === "pyramid") shape.size[axis] = full;
-    else if (shape.type === "cylinder" || shape.type === "cone") {
+    if (shape.type === "box" || shape.type === "wedge" || shape.type === "pyramid" || shape.type === "lid" || shape.type === "hinge") {
+      shape.size[axis] = full;
+    } else if (shape.type === "cylinder" || shape.type === "cone") {
       if (axis === 2) shape.size[1] = full;
       else shape.size[0] = full;
     } else if (shape.type === "sphere") shape.size[0] = full;
@@ -992,6 +1011,9 @@ export async function showEditor(app, hash) {
     } else if (shape.type === "tube") {
       if (axis === 2) shape.size[2] = full;
       else shape.size[0] = Math.max(shape.size[1] + 0.8, full);
+    } else if (shape.type === "screw_hole" || shape.type === "magnet") {
+      if (axis === 2) shape.size[1] = full;
+      else shape.size[0] = full;
     } else if (shape.type === "text") {
       if (axis === 2) shape.size[1] = full;
       else shape.size[0] = full;
@@ -1172,6 +1194,19 @@ export async function showEditor(app, hash) {
     canvas: () => renderer.domElement,
     partChoices: () => doc.shapes.map((s) => ({ id: s.id, name: s.name })),
     parts: () => selection.map((id) => shapeById(id)).filter(Boolean).map((s) => ({ id: s.id, name: s.name })),
+    pickPoint: true,
+    setPinMode: (on) => {
+      pinMode = Boolean(on);
+      stage.classList.toggle("pin-mode", pinMode);
+      if (pinMode) {
+        commentHost.hidden = false;
+        stopTest();
+        measureOn = false;
+        document.getElementById("btn-measure").classList.remove("primary");
+      }
+    },
+    setPins: (pins) => pinLayer.set(pins || []),
+    onPickPoint: (cb) => { pinPick = cb; },
   });
   document.getElementById("btn-comment").onclick = () => {
     commentHost.hidden = !commentHost.hidden;
@@ -1253,6 +1288,25 @@ export async function showEditor(app, hash) {
   renderer.domElement.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     pointerRay(e);
+    if (pinMode && pinPick) {
+      const hit = raycaster.intersectObjects(
+        [...meshMap.values()].filter((m) => m.userData.role !== "hole" && m.visible),
+        false
+      )[0];
+      if (hit) {
+        const shape = shapeById(hit.object.userData.shapeId);
+        pinPick({
+          pos: [hit.point.x, hit.point.y, hit.point.z],
+          partId: shape?.id || hit.object.userData.shapeId || "",
+          partName: shape?.name || "",
+        });
+        controls.enabled = false;
+        gesture = { kind: "pin" };
+        renderer.domElement.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+      return;
+    }
     if (testSession) {
       const hit = raycaster.intersectObjects(
         [...meshMap.values()].filter((m) => m.userData.role !== "hole"),
@@ -1352,7 +1406,7 @@ export async function showEditor(app, hash) {
       testSession?.move(raycaster);
       return;
     }
-    if (!gesture || gesture.kind === "measure") return;
+    if (!gesture || gesture.kind === "measure" || gesture.kind === "pin") return;
     pointerRay(e);
     const shape = shapeById(gesture.shapeId);
     if (gesture.kind === "move") {
@@ -1512,6 +1566,8 @@ export async function showEditor(app, hash) {
   return {
     destroy() {
       stopComments();
+      commentDesk?.destroy?.();
+      pinLayer?.dispose();
       if (testSession) {
         testSession.free();
         testSession = null;
