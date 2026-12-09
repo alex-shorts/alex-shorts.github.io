@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import { startCommentDesk } from "./comment-log.js?v=12";
 import { filesSourceMarkup } from "./files-source.js?v=11";
+import { downloadsMarkup } from "./downloads.js?v=1";
 import { mountComments } from "./comments.js?v=12";
 import { createPinLayer } from "./pins.js?v=12";
 import { startTest } from "./physics.js?v=10";
@@ -70,10 +71,7 @@ export async function showViewer(app, id) {
   const parts = man.parts || [];
   toggles.innerHTML = parts.map((p) => `
     <label class="check"><input type="checkbox" data-part="${p.id}" checked> ${escapeHtml(p.name)}</label>`).join("");
-  document.getElementById("downloads").innerHTML = [
-    ...parts.map((p) => `<a class="btn" href="${project}/${encodeURI(p.file)}" download>STL · ${escapeHtml(p.name)}</a>`),
-    ...(man.plates || []).map((p) => `<a class="btn" href="${project}/${encodeURI(p)}">3MF · ${escapeHtml(p.split("/").pop())}</a>`),
-  ].join("");
+  document.getElementById("downloads").innerHTML = downloadsMarkup(project, man);
   document.getElementById("history").innerHTML = (man.history || []).map((h) =>
     `<li><strong>v${h.version}</strong> · ${escapeHtml(h.date || "")}<br>${escapeHtml(h.note || "")}</li>`).join("")
     || `<li>Version ${man.version}</li>`;

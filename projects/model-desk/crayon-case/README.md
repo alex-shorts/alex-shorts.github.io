@@ -42,3 +42,17 @@ The carton is a Crayola 24-count tuck box. Clearance is what the case was built 
 | 9 | Folded case. Desk preview |
 
 Ridges are 2 mm on a 6 mm grid and stand 1.2 mm proud. The hinge groove is 45° each side so a panel can fold 90°. The next shipped change is v2.
+
+## build123d rebuild demo (Dec 9 2026)
+
+Path A band-stack rebuild lives next to these files (originals kept):
+
+| File | Role |
+|---|---|
+| `crayon_case_param.py` | Named-parameter build123d script |
+| `crayon_profiles.json` | Measured bands from `closed case v1.stl` |
+| `rebuild/crayon_case_rebuild.{stl,3mf,step}` | Exports |
+| `rebuild/crayon_case_rebuild_overlay_heatmap_iso.png` | Same-camera overlay + deviation heatmap |
+| `rebuild/crayon_case_rebuild_deviation.json` | Metrics |
+
+Two-way Hausdorff ≈ **0.32 mm** (latch 45° faces become band steps; ≥99.99 % within 0.1 mm). The rebuild **gate is not passed**, so the OpenSCAD STL stays the print file. See `../cad/REBUILD_PLAYBOOK.md`.

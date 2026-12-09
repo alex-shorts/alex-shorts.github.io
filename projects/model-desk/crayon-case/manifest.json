@@ -55,13 +55,35 @@
   "plates": [],
   "renders": [
     "renders/assembled.png",
-    "renders/top.png"
+    "renders/top.png",
+    "rebuild/crayon_case_rebuild_overlay_heatmap_iso.png"
+  ],
+  "rebuilds": [
+    {
+      "name": "Closed case rebuild",
+      "stl": "rebuild/crayon_case_rebuild.stl",
+      "threeMf": "rebuild/crayon_case_rebuild.3mf",
+      "step": "rebuild/crayon_case_rebuild.step",
+      "from": "STL",
+      "matchMm": 0.32,
+      "gatePass": false,
+      "script": "crayon_case_param.py",
+      "profiles": "crayon_profiles.json",
+      "deviation": "rebuild/crayon_case_rebuild_deviation.json",
+      "overlay": "rebuild/crayon_case_rebuild_overlay_heatmap_iso.png",
+      "note": "Path A band stack. Hausdorff 0.32 mm (latch 45° faces become steps). Gate not passed — original STL stays the print file."
+    }
   ],
   "history": [
     {
       "version": 1,
       "date": "2026-11-30",
       "note": "Imported from 3d-print/lines/crayon-case. The desk shows the folded case."
+    },
+    {
+      "version": 1,
+      "date": "2026-12-09",
+      "note": "Added build123d Path A rebuild demo (STEP/STL/3MF + overlay). Original OpenSCAD files unchanged."
     }
   ],
   "dims": [

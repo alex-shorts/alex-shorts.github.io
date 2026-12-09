@@ -115,6 +115,15 @@ body[data-view="viewer"] #app { overflow: hidden; }
   line-height: 1.35;
 }
 .file-source { margin: 0; }
+.rebuild-note {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.3;
+  max-width: 16rem;
+}
+.actions .rebuild-note { flex: 1 0 100%; }
 .import-box {
   background: var(--panel);
   border: 1px solid var(--line);
