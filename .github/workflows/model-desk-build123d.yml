@@ -1,0 +1,82 @@
+name: Model Desk build123d
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/model-desk/cad/**"
+      - "projects/model-desk/crayon-case/crayon_case_param.py"
+      - "projects/model-desk/crayon-case/crayon_profiles.json"
+      - ".github/workflows/model-desk-build123d.yml"
+  pull_request:
+    paths:
+      - "projects/model-desk/cad/**"
+      - "projects/model-desk/crayon-case/crayon_case_param.py"
+      - "projects/model-desk/crayon-case/crayon_profiles.json"
+      - ".github/workflows/model-desk-build123d.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: model-desk-build123d-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build123d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache pip / OCP (~380 MB)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ${{ env.pythonLocation }}/lib/python3.12/site-packages/OCP
+            ${{ env.pythonLocation }}/lib/python3.12/site-packages/cadquery_ocp*
+            ${{ env.pythonLocation }}/lib/python3.12/site-packages/build123d
+          key: build123d-ocp-${{ runner.os }}-py3.12-${{ hashFiles('projects/model-desk/cad/requirements.txt') }}
+          restore-keys: |
+            build123d-ocp-${{ runner.os }}-py3.12-
+
+      - name: Install system libs (EGL / spatialindex)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libopengl0 libspatialindex-dev
+
+      - name: Install CAD Python deps
+        run: python -m pip install -r projects/model-desk/cad/requirements.txt
+
+      - name: Build example box (Path B)
+        run: |
+          mkdir -p /tmp/model-desk-cad-out
+          python projects/model-desk/cad/examples/box_param.py /tmp/model-desk-cad-out/box_rebuild
+          python projects/model-desk/cad/check_outputs.py /tmp/model-desk-cad-out/box_rebuild
+          mv outputs_check.json /tmp/model-desk-cad-out/box_outputs_check.json
+
+      - name: Build crayon case rebuild (Path A demo)
+        run: |
+          OUT=projects/model-desk/crayon-case/rebuild/crayon_case_rebuild
+          mkdir -p projects/model-desk/crayon-case/rebuild
+          python projects/model-desk/crayon-case/crayon_case_param.py "$OUT"
+          python projects/model-desk/cad/check_outputs.py "$OUT"
+          mv outputs_check.json /tmp/model-desk-cad-out/crayon_outputs_check.json
+
+      - name: Publish STL + 3MF + STEP
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-desk-build123d-parts
+          path: |
+            /tmp/model-desk-cad-out/*
+            projects/model-desk/crayon-case/rebuild/*.stl
+            projects/model-desk/crayon-case/rebuild/*.3mf
+            projects/model-desk/crayon-case/rebuild/*.step
+          if-no-files-found: error

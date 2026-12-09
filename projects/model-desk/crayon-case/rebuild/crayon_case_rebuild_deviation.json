@@ -1,0 +1,49 @@
+{
+ "original": "projects/model-desk/crayon-case/stl/closed case v1.stl",
+ "rebuild": "projects/model-desk/crayon-case/rebuild/crayon_case_rebuild.stl",
+ "orig_to_rebuild": {
+  "max": 0.3204815933474805,
+  "mean": 4.813158666597619e-05,
+  "p99": 2.7084636475004115e-13,
+  "within_0_1": 99.98866666666667,
+  "within_0_2": 99.99533333333333
+ },
+ "rebuild_to_orig": {
+  "max": 0.2064658586950607,
+  "mean": 3.129038223498876e-05,
+  "p99": 1.2302814069693532e-12,
+  "within_0_1": 99.99666666666667,
+  "within_0_2": 99.99933333333333
+ },
+ "two_way": {
+  "max": 0.3204815933474805,
+  "mean": 3.9710984450482475e-05,
+  "p99": 6.56937491709738e-13,
+  "within_0_1": 99.99266666666666,
+  "within_0_2": 99.99733333333334
+ },
+ "hausdorff": 0.3204815933474805,
+ "rebuild_watertight": true,
+ "rebuild_zmin": 0.0,
+ "orig_volume": 33606.75704264087,
+ "rebuild_volume": 33605.20345131192,
+ "orig_bbox": [
+  105.1000030040741,
+  79.25000309944153,
+  33.70000076293945
+ ],
+ "rebuild_bbox": [
+  105.1000030040741,
+  79.25000309944153,
+  33.70000076293945
+ ],
+ "rebuild_bed_contact_mm2": 2802.2007210585653,
+ "orig_bed_contact_mm2": 2802.200721058565,
+ "gate": {
+  "hausdorff_max_mm": 0.2,
+  "within_0_1_min_pct": 99.0,
+  "pass_hausdorff": false,
+  "pass_within_0_1": true,
+  "pass": false
+ }
+}

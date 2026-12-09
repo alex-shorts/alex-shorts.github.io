@@ -6,14 +6,46 @@ You handle one comment at a time for a project under `projects/model-desk/`. Kee
 
 The comment names a project id (`charging-station`, or a new id). Work only in `projects/model-desk/<project>/`. Do not edit other projects on the site (family-kitchen, family-tree, bible-worksheets, and the rest).
 
-Read that project's `README.md` before changing a dimension. It lists the printer, the frozen mating sizes, and the part selector. `scripts/SKILL.md` and `scripts/reference.md` are the longer Bambu notes those rules come from. `cad-iteration-quality/SKILL.md` is the visual-quality gate. Follow it on every prompted 3D change, before you mark a comment applied.
+Read that project's `README.md` before changing a dimension. It lists the printer, the frozen mating sizes, and the part selector. `scripts/SKILL.md` and `scripts/reference.md` are the longer Bambu notes those rules come from. `cad-iteration-quality/SKILL.md` is the visual-quality gate. Follow it on every prompted 3D change, before you mark a comment applied. STL→parametric remix steps live in `cad/REBUILD_PLAYBOOK.md`.
+
+## Engine choice
+
+| Work | Engine |
+|---|---|
+| **NEW parts** (true fillets/chamfers, valid STEP) | **build123d** (default). Print helpers in `cad/print_rules.py` (teardrop horizontal holes, 45° bed-edge chamfers, 0.3 mm/side lid gap, ~0.3 mm hinge knuckle gap, 0.4 mm print-in-place, no brim). |
+| Existing OpenSCAD parts + kid-friendly editor blocks (lid, hinge, screw hole, magnet from the print-features demo) | **OpenSCAD** — do not rewrite those blocks into build123d. |
+| Imported-STL mesh edits and mash-ups | **manifold3d + trimesh** booleans. Do not run build123d booleans on dirty meshes (slow / invalid). |
+
+Do not use Sculta (GPL-3.0) or CAD-Recode (non-commercial). Do not copy GPL/AGPL/FSL code. Do not rebuild the Fast Fidget Ring Spinner.
+
+## Remix import order
+
+Alex's main use is building new parts from existing designs and mashing concepts together.
+
+1. **Creator STEP** (if offered) → import into build123d directly. No STL rebuild.
+2. Else **creator STL/3MF** → rebuild with the playbook path that fits:
+   - **Path A** automatic band stack — flat / layered / 2.5D parts (`cad/stack_extract.py` + `stack_param.py`).
+   - **Path B** measure-and-redraw — mechanical parts with curves or holes; write a build123d script with named parameters (`cad/examples/box_param.py`).
+   - **Path C** organic / textured → keep as mesh; model only new pieces in build123d.
+3. **Preview mesh** only as a flagged fallback (existing MakerWorld rule: creator files are the import default).
+
+## Rebuild gate
+
+Required before a rebuild is **used** (shown as the editable source / offered without a review caveat):
+
+- two-way Hausdorff ≤ 0.2 mm
+- ≥ 99 % of the surface within 0.1 mm
+- same-camera overlay + deviation heatmap PNG saved for review (`cad/deviation.py`)
+
+Also run `cad/check_outputs.py`: STEP valid, STL/3MF watertight, z-min ≈ 0, no overhang > 45°. Full steps: `cad/REBUILD_PLAYBOOK.md`.
 
 ## Edit the model
 
-- Change the parametric `.scad` and, if the plates change, `layout.json`. The `.scad` file stays the source of truth. Do not replace it with an exported mesh.
+- **New parts:** prefer a build123d script under the project folder (or `cad/examples/` as a template). Export STL + 3MF + STEP. Wire STEP into `manifest.json` so the desk Files list offers it.
+- **Existing OpenSCAD parts:** change the parametric `.scad` and, if the plates change, `layout.json`. The `.scad` file stays the source of truth. Do not replace it with an exported mesh.
 - If a part is already printed, do not change mating dimensions (wall, lid gap, slot, tongue, drawer clearance). Say so and offer the change only as a reprint of everything.
 - Bump `version` in `manifest.json` by 1. Use that number in STL names (`base v16.stl`), in `layout.json`, and in the comment you update.
-- `part` is an integer. Export with OpenSCAD `--backend=manifold`.
+- OpenSCAD `part` is an integer. Export with OpenSCAD `--backend=manifold`.
 - Flat face on the bed, 45° overhangs, 0.4 mm sliding clearance, 0.3 mm per side for a drop-in lid.
 - Bed is 256 × 256 × 261 mm. Nozzle is 0.4 mm. Lean profile unless the README says a plate is load-bearing.
 
@@ -23,7 +55,15 @@ From `projects/model-desk`:
 python3 scripts/build_projects.py
 ```
 
-That exports STLs, runs `scripts/check_mesh.py`, renders previews, and rebuilds 3MF plates. A mesh that is not manifold, sticks off the bed, or starts below z = -0.05 does not ship. Stair-step bare regions every 0.5 mm are expected. Passing that mesh check is required and is not enough to ship.
+That exports OpenSCAD STLs, runs `scripts/check_mesh.py`, renders previews, and rebuilds 3MF plates. A mesh that is not manifold, sticks off the bed, or starts below z = -0.05 does not ship. Stair-step bare regions every 0.5 mm are expected. Passing that mesh check is required and is not enough to ship.
+
+For build123d scripts, CI runs `.github/workflows/model-desk-build123d.yml` (caches pip/OCP ≈ 380 MB). Locally:
+
+```bash
+python -m pip install -r cad/requirements.txt
+python cad/examples/box_param.py /tmp/box_rebuild
+python cad/check_outputs.py /tmp/box_rebuild
+```
 
 ## Visual quality gate
 
@@ -100,7 +140,7 @@ When you apply a comment:
 
 ## A MakerWorld import
 
-A note with `"kind": "import"`, or a comment that is a `makerworld.com/<language>/models/<id>` link, asks for a new project. Creator files are the default for every import. The public preview mesh is only a fallback, and the project page flags it.
+A note with `"kind": "import"`, or a comment that is a `makerworld.com/<language>/models/<id>` link, asks for a new project. Creator files are the default for every import. Prefer creator STEP into build123d when present; otherwise creator STL/3MF (rebuild per the playbook when Alex wants editable parameters). The public preview mesh is only a fallback, and the project page flags it.
 
 From `projects/model-desk`:
 
