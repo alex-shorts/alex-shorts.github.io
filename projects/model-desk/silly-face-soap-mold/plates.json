@@ -1,0 +1,82 @@
+{
+ "plate1_master": {
+  "part": "master",
+  "footprint_mm": [
+   213.36,
+   87.87
+  ],
+  "height_mm": 88.9,
+  "zmin": 0.0,
+  "min_edge_clearance_mm": 21.32,
+  "edge_margins_mm": {
+   "left": 21.32,
+   "front": 84.07,
+   "right": 21.32,
+   "back": 84.07
+  },
+  "watertight": true,
+  "roundtrip_3mf_faces": 284068,
+  "note": "soap-bottom face down; 0.12-0.16 mm layers",
+  "desk_plate": "plate 1 - master.3mf"
+ },
+ "plate2_mold_base": {
+  "part": "mold_base",
+  "footprint_mm": [
+   245.36,
+   120.96
+  ],
+  "height_mm": 15.0,
+  "zmin": 0.0,
+  "min_edge_clearance_mm": 5.32,
+  "edge_margins_mm": {
+   "left": 5.32,
+   "front": 67.52,
+   "right": 5.32,
+   "back": 67.52
+  },
+  "watertight": true,
+  "roundtrip_3mf_faces": 4368,
+  "note": "flat side down, spigot + pins up",
+  "desk_plate": "plate 2 - mold base.3mf"
+ },
+ "plate3_mold_frame": {
+  "part": "mold_frame",
+  "footprint_mm": [
+   245.36,
+   132.96
+  ],
+  "height_mm": 111.1,
+  "zmin": 0.0,
+  "min_edge_clearance_mm": 5.32,
+  "edge_margins_mm": {
+   "left": 5.32,
+   "front": 61.52,
+   "right": 5.32,
+   "back": 61.52
+  },
+  "watertight": true,
+  "roundtrip_3mf_faces": 760,
+  "note": "printed upside-down: rim on bed, seal rib up",
+  "desk_plate": "plate 3 - mold frame.3mf"
+ },
+ "plate4_wire_jig": {
+  "part": "wire_jig",
+  "footprint_mm": [
+   230.36,
+   71.0
+  ],
+  "height_mm": 98.0,
+  "zmin": 0.0,
+  "min_edge_clearance_mm": 12.82,
+  "edge_margins_mm": {
+   "left": 12.82,
+   "front": 92.5,
+   "right": 12.82,
+   "back": 92.5
+  },
+  "watertight": true,
+  "roundtrip_3mf_faces": 628,
+  "note": "floor down",
+  "desk_plate": "plate 4 - wire jig.3mf"
+ }
+}
