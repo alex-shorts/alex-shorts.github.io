@@ -71,7 +71,7 @@
       "profiles": "crayon_profiles.json",
       "deviation": "rebuild/crayon_case_rebuild_deviation.json",
       "overlay": "rebuild/crayon_case_rebuild_overlay_heatmap_iso.png",
-      "note": "Path A band stack. Hausdorff 0.32 mm (latch 45° faces become steps). Gate not passed — original STL stays the print file."
+      "note": "Path A band stack. Hausdorff 0.32 mm (latch 45\u00b0 faces become steps). Gate not passed \u2014 original STL stays the print file."
     }
   ],
   "history": [
@@ -142,5 +142,5 @@
       "text": "Height 33.7 mm"
     }
   ],
-  "generatedAt": "2026-12-05"
+  "generatedAt": "2026-12-10"
 }
