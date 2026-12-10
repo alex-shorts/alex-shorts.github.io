@@ -1,6 +1,14 @@
 {
   "projects": [
     {
+      "id": "silly-face-soap-mold",
+      "name": "Silly-Face Soap Loaf Mold",
+      "summary": "Alex Shorts’s soap master with eight silly faces, a platinum-silicone mold box (~1346 mL), and a wire-cut jig for eight bars.",
+      "version": 1,
+      "thumb": "silly-face-soap-mold/renders/assembled.png",
+      "author": "Alex Shorts"
+    },
+    {
       "id": "print-features-demo",
       "name": "Print Features Demo",
       "summary": "Ready-made printable bits: drop-in lid, filament-pin hinge, screw holes, insert pocket, and magnet seat.",

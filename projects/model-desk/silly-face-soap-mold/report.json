@@ -1,0 +1,227 @@
+{
+ "params": {
+  "n_per_side": 4,
+  "pitch": 53.339999999999996,
+  "width": 64.0,
+  "height": 88.89999999999999,
+  "margin": 4.5,
+  "hf_step": 0.25,
+  "bottom_chamfer": 0.8,
+  "notch_r": 4.0,
+  "pin_d": 8.0,
+  "pin_h": 6.0,
+  "pin_clear": 0.3,
+  "hole_depth": 8.0,
+  "pin_x": 70.0,
+  "screw_pilot_d": 3.2,
+  "screw_pilot_depth": 14.0,
+  "screw_clear_d": 4.5,
+  "csk_d": 9.0,
+  "sil_side": 11.0,
+  "sil_top": 11.0,
+  "box_wall": 5.0,
+  "base_t": 4.0,
+  "spigot_h": 5.0,
+  "spigot_clear": 0.3,
+  "freeboard": 5.0,
+  "rib_t": 5.0,
+  "rib_d": 6.0,
+  "rib_x": [
+   -90.0,
+   -30.0,
+   30.0,
+   90.0
+  ],
+  "rim_h": 6.0,
+  "seal_rib_w": 1.4,
+  "seal_rib_h": 1.2,
+  "seal_groove_w": 2.0,
+  "seal_groove_d": 1.6,
+  "fill_groove": 0.6,
+  "jig_floor_t": 4.0,
+  "jig_end_t": 8.0,
+  "jig_end_clear": 0.5,
+  "jig_width": 71.0,
+  "jig_lip_h": 4.0,
+  "jig_lip_t": 3.0,
+  "jig_post_h": 94.0,
+  "jig_slot_w": 1.6,
+  "jig_groove_d": 2.0,
+  "plate": 256.0
+ },
+ "L": 213.35999999999999,
+ "W": 64.0,
+ "H": 88.89999999999999,
+ "face_zone": {
+  "U": 22.169999999999998,
+  "V": 39.949999999999996
+ },
+ "relief_max": 12.482054849893837,
+ "face_relief": {
+  "puffed_cheeks": 10.94,
+  "tongue_out": 10.19,
+  "googly_eyes": 12.48,
+  "buck_teeth": 8.49,
+  "cross_eyed": 9.42,
+  "fish_lips": 11.42,
+  "winking": 10.56,
+  "surprised_o": 10.3
+ },
+ "placements": [
+  {
+   "name": "puffed_cheeks",
+   "side": "+Y",
+   "x_center": -80.01
+  },
+  {
+   "name": "tongue_out",
+   "side": "+Y",
+   "x_center": -26.67
+  },
+  {
+   "name": "googly_eyes",
+   "side": "+Y",
+   "x_center": 26.67
+  },
+  {
+   "name": "buck_teeth",
+   "side": "+Y",
+   "x_center": 80.01
+  },
+  {
+   "name": "cross_eyed",
+   "side": "-Y",
+   "x_center": 80.01
+  },
+  {
+   "name": "fish_lips",
+   "side": "-Y",
+   "x_center": 26.67
+  },
+  {
+   "name": "winking",
+   "side": "-Y",
+   "x_center": -26.67
+  },
+  {
+   "name": "surprised_o",
+   "side": "-Y",
+   "x_center": -80.01
+  }
+ ],
+ "box": {
+  "Lin": 235.35999999999999,
+  "Win": 110.96410969978767,
+  "Lo": 245.35999999999999,
+  "Wo": 120.96410969978767,
+  "Wo_with_ribs": 132.96410969978768,
+  "z0": 9.0,
+  "fill_z": 108.89999999999999,
+  "frame_h": 109.89999999999999,
+  "assembled_h": 113.89999999999999
+ },
+ "jig": {
+  "Lj": 230.35999999999999,
+  "Wj": 71.0,
+  "Hj": 98.0,
+  "inner": 214.35999999999999
+ },
+ "silicone": {
+  "volume_mL": 1345.99,
+  "grams_at_1p1": 1481.0,
+  "grams_plus_10pct": 1629.0,
+  "discarded_specks_mm3": [
+   3.589,
+   0.326,
+   0.013,
+   0.013,
+   0.01,
+   0.007,
+   0.006,
+   0.004,
+   0.003
+  ]
+ },
+ "checks": [
+  {
+   "name": "master",
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 1261.89,
+   "extents_mm": [
+    213.36,
+    87.87,
+    88.9
+   ],
+   "zmin": 0.0,
+   "tris": 284068,
+   "tiny_tris": 250,
+   "fits_plate": true
+  },
+  {
+   "name": "mold_base",
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 245.75,
+   "extents_mm": [
+    245.36,
+    120.96,
+    15.0
+   ],
+   "zmin": 0.0,
+   "tris": 4368,
+   "tiny_tris": 0,
+   "fits_plate": true
+  },
+  {
+   "name": "mold_frame",
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 433.62,
+   "extents_mm": [
+    245.36,
+    132.96,
+    111.1
+   ],
+   "zmin": 2.8,
+   "tris": 760,
+   "tiny_tris": 0,
+   "fits_plate": true
+  },
+  {
+   "name": "wire_jig",
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 173.88,
+   "extents_mm": [
+    230.36,
+    71.0,
+    98.0
+   ],
+   "zmin": 0.0,
+   "tris": 628,
+   "tiny_tris": 0,
+   "fits_plate": true
+  },
+  {
+   "name": "silicone_estimate",
+   "watertight": true,
+   "winding": true,
+   "bodies": 1,
+   "volume_cm3": 1345.99,
+   "extents_mm": [
+    235.36,
+    110.96,
+    99.9
+   ],
+   "zmin": 9.0,
+   "tris": 247256,
+   "tiny_tris": 38,
+   "fits_plate": true
+  }
+ ]
+}

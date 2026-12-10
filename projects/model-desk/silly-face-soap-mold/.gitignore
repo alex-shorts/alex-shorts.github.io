@@ -1,0 +1,9 @@
+stl/print/
+stl/assembly_*.stl
+stl/silicone_estimate.stl
+stl/* v1.stl
+3mf/
+__pycache__/
+*.pyc
+.venv/
+venv/

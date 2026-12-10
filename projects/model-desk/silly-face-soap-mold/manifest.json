@@ -1,0 +1,112 @@
+{
+  "id": "silly-face-soap-mold",
+  "name": "Silly-Face Soap Loaf Mold",
+  "version": 1,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [256, 256, 261],
+  "strength": "lean",
+  "source": "src/build.py",
+  "author": "Alex Shorts",
+  "summary": "Alex Shorts’s original design. An 8.40×2.52×3.50 in soap master with eight bold silly faces, a pin-locked silicone mold box (~1346 mL / ~1.48 kg platinum silicone), and a wire-cut jig. Cast: brush faces, pour to the fill line, seal with sulfur-free clay or hot glue. Cut on the notches into eight bars. Soap 130–140 °F; only silicone touches the soap.",
+  "updated": "2026-12-10",
+  "camera": {
+    "target": [0, 0, 70],
+    "span": [280, 200, 220],
+    "lift": 40
+  },
+  "parts": [
+    {
+      "id": "mold-base",
+      "name": "Mold base",
+      "stlName": "mold_base",
+      "file": "stl/mold_base.stl",
+      "color": "#8a93a0",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, 0, 0]
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "stlName": "master",
+      "file": "stl/master.stl",
+      "color": "#f2b890",
+      "pos": [0, 0, 97.9],
+      "rot": [3.141592653589793, 0, 0],
+      "explode": [0, 0, 40]
+    },
+    {
+      "id": "mold-frame",
+      "name": "Mold frame",
+      "stlName": "mold_frame",
+      "file": "stl/mold_frame.stl",
+      "color": "#7399d9",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, 0, 170]
+    },
+    {
+      "id": "wire-jig",
+      "name": "Wire jig",
+      "stlName": "wire_jig",
+      "file": "stl/wire_jig.stl",
+      "color": "#6e7680",
+      "pos": [0, 180, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, 40, 0]
+    }
+  ],
+  "plates": [
+    "plates/plate 1 - master.3mf",
+    "plates/plate 2 - mold base.3mf",
+    "plates/plate 3 - mold frame.3mf",
+    "plates/plate 4 - wire jig.3mf"
+  ],
+  "renders": [
+    "renders/04_all_faces.png",
+    "renders/01_master_iso.png",
+    "renders/05_mold_cutaway.png",
+    "renders/07_mold_exploded.png",
+    "renders/08_wire_jig.png",
+    "renders/02_master_side_plusY.png",
+    "renders/02_master_side_minusY.png",
+    "renders/03_closeup_3faces.png",
+    "renders/06_mold_section.png",
+    "renders/09_plate_layouts.png"
+  ],
+  "history": [
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "note": "Alex Shorts original, rev 2. Full-bar silly faces, mold box with seal + pins + M4 screws, wire jig. Silicone ~1346 mL. Cast: thin coat in faces, pour to fill line, sulfur-free seal. Cut on notches into 8 bars."
+    }
+  ],
+  "dims": [
+    {
+      "a": [-106.68, -50, 0],
+      "b": [106.68, -50, 0],
+      "tick": [0, -1, 0],
+      "text": "Loaf length 213.36 mm (8.40 in)"
+    },
+    {
+      "a": [120, -32, 0],
+      "b": [120, 32, 0],
+      "tick": [1, 0, 0],
+      "text": "Width 64 mm (2.52 in)"
+    },
+    {
+      "a": [-120, 0, 0],
+      "b": [-120, 0, 88.9],
+      "tick": [-1, 0, 0],
+      "text": "Height 88.9 mm (3.50 in)"
+    },
+    {
+      "a": [0, -70, 9],
+      "b": [0, -70, 108.9],
+      "tick": [0, -1, 0],
+      "text": "Silicone fill ~1346 mL"
+    }
+  ],
+  "generatedAt": "2026-12-10"
+}
