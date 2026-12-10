@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-10T19:21:32.390Z",
+  "cases": [
+    {
+      "id": "print-features-box",
+      "source": "print-features-demo/stl/box v1.stl",
+      "ms": 48,
+      "watertight": true,
+      "warnings": [],
+      "options": {
+        "siliconeGap": 5,
+        "wallThickness": 1.8,
+        "topMargin": 5,
+        "pieces": 2,
+        "density": 1.1,
+        "clipGap": 0.4,
+        "sealGap": 0.3
+      },
+      "modelSizeMm": [
+        50,
+        36,
+        22
+      ],
+      "modelVolumeMm3": 11699,
+      "siliconeGrams": 68.5,
+      "rectangularGrams": 69.1,
+      "savedGrams": 0.65,
+      "measuredGapX": 5,
+      "measuredGapY": 5,
+      "clipGapMm": 0.4,
+      "parts": [
+        {
+          "name": "Base",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 15385,
+          "sizeMm": [
+            75.6,
+            61.6,
+            5.4
+          ]
+        },
+        {
+          "name": "Wall 1",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 11643,
+          "sizeMm": [
+            38.8,
+            66.34,
+            27
+          ]
+        },
+        {
+          "name": "Wall 2",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 11643,
+          "sizeMm": [
+            38.8,
+            66.34,
+            27
+          ]
+        },
+        {
+          "name": "Clip 1",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 905,
+          "sizeMm": [
+            8,
+            7.8,
+            26
+          ]
+        },
+        {
+          "name": "Clip 2",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 905,
+          "sizeMm": [
+            8,
+            7.8,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basketball-balls",
+      "source": "basketball-earrings/stl/orange balls v1.stl",
+      "ms": 215,
+      "watertight": true,
+      "warnings": [
+        "The outline had holes or separate blobs, so the mold uses one outer shape around them."
+      ],
+      "options": {
+        "siliconeGap": 5,
+        "wallThickness": 1.8,
+        "topMargin": 5,
+        "pieces": 2,
+        "density": 1.1,
+        "clipGap": 0.4,
+        "sealGap": 0.3
+      },
+      "modelSizeMm": [
+        61.94,
+        27.85,
+        35.77
+      ],
+      "modelVolumeMm3": 8111,
+      "siliconeGrams": 98.6,
+      "rectangularGrams": 113,
+      "savedGrams": 14.5,
+      "measuredGapX": 4.98,
+      "measuredGapY": 4.87,
+      "clipGapMm": 0.4,
+      "parts": [
+        {
+          "name": "Base",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 13649,
+          "sizeMm": [
+            87.5,
+            53.3,
+            5.4
+          ]
+        },
+        {
+          "name": "Wall 1",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 16969,
+          "sizeMm": [
+            44.75,
+            58.04,
+            40.77
+          ]
+        },
+        {
+          "name": "Wall 2",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 16971,
+          "sizeMm": [
+            44.75,
+            58.04,
+            40.77
+          ]
+        },
+        {
+          "name": "Clip 1",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 974,
+          "sizeMm": [
+            8,
+            7.8,
+            28
+          ]
+        },
+        {
+          "name": "Clip 2",
+          "status": "NoError",
+          "zMin": 0,
+          "volumeMm3": 974,
+          "sizeMm": [
+            8,
+            7.8,
+            28
+          ]
+        }
+      ]
+    }
+  ]
+}

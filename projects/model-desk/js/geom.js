@@ -15,6 +15,12 @@ export async function initEngine() {
   Mesh = wasm.Mesh;
 }
 
+/** Manifold / CrossSection / Mesh after initEngine(). Used by mold-box and other tools. */
+export function cadEngine() {
+  if (!Manifold || !CrossSection || !Mesh) throw new Error("CAD engine is not ready yet");
+  return { Manifold, CrossSection, Mesh };
+}
+
 export function setFont(font) {
   threeFont = font;
 }

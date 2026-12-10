@@ -2,6 +2,10 @@
 
 Designs for the Bambu Lab X2D. The gallery is `index.html`.
 
+## Silicone mold box
+
+Open `#/mold` (or **Mold box** in the nav). Pick a desk part or drop an STL to get a printable base, contour walls, and clips in the browser — no login. See `mold-box/README.md`.
+
 ## MakerWorld imports
 
 Creator files are the default for every import. The public preview mesh is a fallback, and the gallery flags it.

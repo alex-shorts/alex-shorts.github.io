@@ -1,12 +1,13 @@
 const app = document.getElementById("app");
 let current = null;
-const v = "12";
+const v = "13";
 
 function highlight(hash) {
   document.querySelectorAll("[data-nav]").forEach((a) => {
     const on = (a.dataset.nav === "edit" && hash.startsWith("#/edit"))
+      || (a.dataset.nav === "mold" && hash.startsWith("#/mold"))
       || (a.dataset.nav === "comments" && hash.startsWith("#/comments"))
-      || (a.dataset.nav === "home" && !hash.startsWith("#/edit") && !hash.startsWith("#/p/") && !hash.startsWith("#/comments"));
+      || (a.dataset.nav === "home" && !hash.startsWith("#/edit") && !hash.startsWith("#/p/") && !hash.startsWith("#/comments") && !hash.startsWith("#/mold"));
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
@@ -22,6 +23,9 @@ async function render() {
     if (hash.startsWith("#/edit")) {
       const { showEditor } = await import(`./editor.js?v=${v}`);
       current = await showEditor(app, hash);
+    } else if (hash.startsWith("#/mold")) {
+      const { showMoldPage } = await import(`./mold-page.js?v=${v}`);
+      current = await showMoldPage(app);
     } else if (hash.startsWith("#/comments")) {
       const { showAllComments } = await import(`./gallery.js?v=${v}`);
       current = await showAllComments(app);

@@ -29,6 +29,7 @@ export async function showGallery(app) {
       <p class="lede">Design a print for the Bambu Lab X2D, pull the parts to see if they move, and leave a note. No logins. Each laptop keeps its own shapes until you export them or send a comment.</p>
       <div class="row" style="margin-bottom:1rem">
         <a class="btn primary" href="#/edit" id="new-design">New shape</a>
+        <a class="btn" href="#/mold">Make a mold box</a>
         <button type="button" id="import-mw">Import from MakerWorld</button>
       </div>
       <form class="import-box" id="import-box" hidden>
