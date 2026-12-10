@@ -377,6 +377,77 @@ a.ch:hover {
 .vline { display: block; }
 .vline + .vline { margin-top: 0.28rem; }
 
+.retelling { margin-top: 0.4rem; }
+
+.beat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 0.85rem 1.15rem;
+  align-items: start;
+  padding: 0.95rem 0 1.05rem;
+  border-top: 1px solid var(--line);
+}
+
+.beat h3 { margin: 0 0 0.25rem; }
+
+.look {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.look span {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.beat-story p { margin: 0.45rem 0; }
+
+.takeaway {
+  margin-top: 0.6rem !important;
+  font-weight: 700;
+}
+
+.beat-verses {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.8rem;
+}
+
+.beat-verse { margin: 0 0 0.85rem; }
+.beat-verse:last-child { margin-bottom: 0; }
+
+.beat-verse .text {
+  margin: 0.25rem 0 0;
+  font-family: Georgia, "Palatino Linotype", Palatino, serif;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.beat-note {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.thought-label {
+  margin: 0.65rem 0 0 !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.beat .lines span {
+  height: 1.15rem;
+  margin-top: 0.3rem;
+}
+
 .verse-list article {
   margin: 0 0 0.85rem;
   padding-bottom: 0.75rem;
@@ -449,6 +520,13 @@ body[data-copy="dad"] .son-only { display: none !important; }
 body[data-copy="son"] .dad-only { display: none !important; }
 
 @media screen and (max-width: 760px) {
+  .beat { grid-template-columns: 1fr; gap: 0.65rem; }
+  .beat-verses {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 0.65rem 0 0;
+  }
+
   .map thead { display: none; }
   .map, .map tbody, .map tr, .map th, .map td { display: block; width: auto; }
   .map tr {
@@ -570,6 +648,21 @@ body[data-copy="son"] .dad-only { display: none !important; }
   .col-text { width: 40%; }
   .col-note { width: 28%; }
   .ref { white-space: normal; }
+
+  .beat {
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 8pt 10pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-top: 0.75pt solid #000;
+    padding: 8pt 0 9pt;
+  }
+  .look, .look span, .beat-note, .thought-label { color: #000; }
+  .beat-verses { border-left: 1.5pt solid #000; padding-left: 8pt; }
+  .beat-story p, .takeaway { font-size: 10.5pt; }
+  .beat-verse .text { font-size: 9.5pt; }
+  .beat h3 { font-size: 12pt; }
+  .beat .lines span { height: 13pt; }
 
   .verse-list article {
     break-inside: avoid;

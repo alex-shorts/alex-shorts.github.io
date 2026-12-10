@@ -65,6 +65,38 @@
     return "<li>" + esc(step) + "</li>";
   }).join("");
 
+  function retellingHtml(block) {
+    if (!block || !block.segments || !block.segments.length) return "";
+    var segs = block.segments.map(function (seg) {
+      var paras = (seg.paragraphs || []).map(function (p) {
+        return "<p>" + esc(p) + "</p>";
+      }).join("");
+      var verses = (seg.verses || []).map(function (v) {
+        return '<div class="beat-verse">' +
+          '<p class="ref">' + esc(v.ref) + ' <span class="tr">' + esc(v.translation || "KJV") + "</span></p>" +
+          '<p class="text">' + lines(v.text) + "</p>" +
+          (v.note ? '<p class="beat-note dad-only">' + esc(v.note) + "</p>" : "") +
+          "</div>";
+      }).join("");
+      return '<article class="beat">' +
+        '<div class="beat-story">' +
+          "<h3>" + esc(seg.heading) + "</h3>" +
+          '<p class="look">Look for <span>' + esc(seg.lookFor) + "</span></p>" +
+          paras +
+          (seg.takeaway ? '<p class="takeaway">' + esc(seg.takeaway) + "</p>" : "") +
+          '<p class="thought-label son-only">A thought</p>' +
+          blanks(1) +
+        "</div>" +
+        '<aside class="beat-verses">' + verses + "</aside>" +
+      "</article>";
+    }).join("");
+    return '<section class="retelling">' +
+      "<h2>The Chapter, Retold</h2>" +
+      '<p class="section-lead">' + esc(block.note || "") + "</p>" +
+      segs +
+    "</section>";
+  }
+
   app.innerHTML =
     '<article class="sheet">' +
       '<header class="mast">' +
@@ -81,6 +113,7 @@
         '<div class="summary">' + summary + "</div>" +
         '<p class="source-note">' + esc(chapter.sourceNote || "") + "</p>" +
       "</section>" +
+      retellingHtml(chapter.retelling) +
       "<section>" +
         "<h2>Verse map</h2>" +
         '<p class="section-lead">Verse text is the King James Version, public domain.</p>' +
