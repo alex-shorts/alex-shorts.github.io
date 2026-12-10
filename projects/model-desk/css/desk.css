@@ -521,9 +521,108 @@ button.primary, .btn.primary {
   max-width: min(520px, calc(100% - 1rem));
 }
 
+/* Silicone mold-box maker */
+body[data-view="mold"] #app { overflow: hidden; }
+.mold-desk {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  min-height: 0;
+}
+.mold-controls { border-right: 1px solid var(--line); }
+.mold-controls h2:first-child {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ink);
+}
+.mold-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mold-field select, .mold-field input[type="range"] { width: 100%; }
+.mold-field select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0.35rem 0.55rem;
+  font-weight: 600;
+}
+.mold-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.mold-slider output {
+  min-width: 4.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--pine-2);
+}
+.field-help {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.mold-pieces { display: flex; gap: 0.35rem; }
+.mold-pieces button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.mold-pieces button.on {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.mold-drop {
+  margin: 0.55rem 0;
+  border: 2px dashed #cbb892;
+  border-radius: 14px;
+  background: #fffaf3;
+  padding: 1rem 0.8rem;
+  text-align: center;
+  display: grid;
+  gap: 0.2rem;
+  cursor: pointer;
+  min-height: 88px;
+  place-content: center;
+}
+.mold-drop.drag, .mold-drop:focus-visible {
+  border-color: var(--teal);
+  background: #e7f3f1;
+}
+.mold-drop span { color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+.mold-actions { margin-top: 0.4rem; }
+.mold-actions .primary { width: 100%; min-height: 52px; font-size: 1.05rem; }
+.mold-estimate {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  background: #e7f3f1;
+  border: 1px solid #b7d9d4;
+}
+.mold-estimate h3 { margin: 0 0 0.25rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.mold-grams { margin: 0; font-size: 1.55rem; font-family: Fraunces, Georgia, serif; }
+.mold-grams span { font-size: 0.85rem; font-family: "Source Sans 3", sans-serif; font-weight: 650; color: var(--muted); }
+.mold-compare { margin: 0.45rem 0 0; font-size: 0.92rem; line-height: 1.35; }
+.mold-stage { position: relative; min-width: 0; min-height: 0; }
+.mold-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
 @media (max-width: 980px) {
   .desk, .viewer { grid-template-columns: 1fr; grid-template-rows: auto minmax(280px, 1fr) auto; height: auto; min-height: 100%; }
   body[data-view="editor"] #app, body[data-view="viewer"] #app { overflow: auto; }
+  body[data-view="mold"] #app { overflow: auto; }
+  .mold-desk { grid-template-columns: 1fr; grid-template-rows: auto minmax(320px, 62vh); height: auto; min-height: 100%; }
   .stage { min-height: 62vh; }
   .library { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 76px; overflow-x: auto; }
   .panel.right, .viewer .side.right { border-left: 0; border-top: 1px solid var(--line); }
