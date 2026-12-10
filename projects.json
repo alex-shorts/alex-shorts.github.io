@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "win-friends-scripture",
+      "name": "Win Friends & Scripture",
+      "desc": "Father-and-son reading of How to Win Friends and Influence People, one chapter a week, set next to Scripture.",
+      "href": "projects/win-friends-scripture/",
+      "image": "projects/win-friends-scripture/thumb.svg",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-10"
+    },
+    {
       "id": "model-desk",
       "name": "Model Desk",
       "desc": "Design 3D prints for the Bambu X2D, pull the parts to test them, then leave a note.",

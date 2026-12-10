@@ -1,0 +1,242 @@
+{
+  "title": "Win Friends & Scripture",
+  "intro": "Alex and his son are reading Dale Carnegie's How to Win Friends and Influence People, about one chapter a week. All truth finds its source in the Bible. Where a principle here is true, Carnegie borrowed it. Each week we name the principle, then set it next to Scripture.",
+  "addChapter": "To add a chapter, copy chapter-01/ to the next folder (the index.html shell can stay as it is), edit chapter.js, then set that row's status to live and href to the new folder.",
+  "parts": [
+    {
+      "name": "Part One",
+      "title": "Fundamental Techniques in Handling People",
+      "chapters": [
+        {
+          "week": 1,
+          "chapter": 1,
+          "title": "If You Want to Gather Honey, Don't Kick Over the Beehive",
+          "principle": "Don't criticize, condemn, or complain.",
+          "status": "live",
+          "href": "chapter-01/"
+        },
+        {
+          "week": 2,
+          "chapter": 2,
+          "title": "The Big Secret of Dealing with People",
+          "principle": "Give honest and sincere appreciation.",
+          "status": "soon"
+        },
+        {
+          "week": 3,
+          "chapter": 3,
+          "title": "He Who Can Do This Has the Whole World with Him. He Who Cannot Walks a Lonely Way",
+          "principle": "Arouse in the other person an eager want.",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "name": "Part Two",
+      "title": "Six Ways to Make People Like You",
+      "chapters": [
+        {
+          "week": 4,
+          "chapter": 1,
+          "title": "Do This and You'll Be Welcome Anywhere",
+          "principle": "Become genuinely interested in other people.",
+          "status": "soon"
+        },
+        {
+          "week": 5,
+          "chapter": 2,
+          "title": "A Simple Way to Make a Good First Impression",
+          "principle": "Smile.",
+          "status": "soon"
+        },
+        {
+          "week": 6,
+          "chapter": 3,
+          "title": "If You Don't Do This, You Are Headed for Trouble",
+          "principle": "Remember that a person's name is to that person the sweetest and most important sound in any language.",
+          "status": "soon"
+        },
+        {
+          "week": 7,
+          "chapter": 4,
+          "title": "An Easy Way to Become a Good Conversationalist",
+          "principle": "Be a good listener. Encourage others to talk about themselves.",
+          "status": "soon"
+        },
+        {
+          "week": 8,
+          "chapter": 5,
+          "title": "How to Interest People",
+          "principle": "Talk in terms of the other person's interests.",
+          "status": "soon"
+        },
+        {
+          "week": 9,
+          "chapter": 6,
+          "title": "How to Make People Like You Instantly",
+          "principle": "Make the other person feel important — and do it sincerely.",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "name": "Part Three",
+      "title": "How to Win People to Your Way of Thinking",
+      "chapters": [
+        {
+          "week": 10,
+          "chapter": 1,
+          "title": "You Can't Win an Argument",
+          "principle": "The only way to get the best of an argument is to avoid it.",
+          "status": "soon"
+        },
+        {
+          "week": 11,
+          "chapter": 2,
+          "title": "A Sure Way of Making Enemies — and How to Avoid It",
+          "principle": "Show respect for the other person's opinions. Never say, \"You're wrong.\"",
+          "status": "soon"
+        },
+        {
+          "week": 12,
+          "chapter": 3,
+          "title": "If You're Wrong, Admit It",
+          "principle": "If you are wrong, admit it quickly and emphatically.",
+          "status": "soon"
+        },
+        {
+          "week": 13,
+          "chapter": 4,
+          "title": "A Drop of Honey",
+          "principle": "Begin in a friendly way.",
+          "status": "soon"
+        },
+        {
+          "week": 14,
+          "chapter": 5,
+          "title": "The Secret of Socrates",
+          "principle": "Get the other person saying \"yes, yes\" immediately.",
+          "status": "soon"
+        },
+        {
+          "week": 15,
+          "chapter": 6,
+          "title": "The Safety Valve in Handling Complaints",
+          "principle": "Let the other person do a great deal of the talking.",
+          "status": "soon"
+        },
+        {
+          "week": 16,
+          "chapter": 7,
+          "title": "How to Get Cooperation",
+          "principle": "Let the other person feel that the idea is his or hers.",
+          "status": "soon"
+        },
+        {
+          "week": 17,
+          "chapter": 8,
+          "title": "A Formula That Will Work Wonders for You",
+          "principle": "Try honestly to see things from the other person's point of view.",
+          "status": "soon"
+        },
+        {
+          "week": 18,
+          "chapter": 9,
+          "title": "What Everybody Wants",
+          "principle": "Be sympathetic with the other person's ideas and desires.",
+          "status": "soon"
+        },
+        {
+          "week": 19,
+          "chapter": 10,
+          "title": "An Appeal That Everybody Likes",
+          "principle": "Appeal to the nobler motives.",
+          "status": "soon"
+        },
+        {
+          "week": 20,
+          "chapter": 11,
+          "title": "The Movies Do It. TV Does It. Why Don't You Do It?",
+          "principle": "Dramatize your ideas.",
+          "status": "soon"
+        },
+        {
+          "week": 21,
+          "chapter": 12,
+          "title": "When Nothing Else Works, Try This",
+          "principle": "Throw down a challenge.",
+          "status": "soon"
+        }
+      ]
+    },
+    {
+      "name": "Part Four",
+      "title": "Be a Leader: How to Change People Without Giving Offense or Arousing Resentment",
+      "chapters": [
+        {
+          "week": 22,
+          "chapter": 1,
+          "title": "If You Must Find Fault, This Is the Way to Begin",
+          "principle": "Begin with praise and honest appreciation.",
+          "status": "soon"
+        },
+        {
+          "week": 23,
+          "chapter": 2,
+          "title": "How to Criticize — and Not Be Hated for It",
+          "principle": "Call attention to people's mistakes indirectly.",
+          "status": "soon"
+        },
+        {
+          "week": 24,
+          "chapter": 3,
+          "title": "Talk About Your Own Mistakes First",
+          "principle": "Talk about your own mistakes before criticizing the other person.",
+          "status": "soon"
+        },
+        {
+          "week": 25,
+          "chapter": 4,
+          "title": "No One Likes to Take Orders",
+          "principle": "Ask questions instead of giving direct orders.",
+          "status": "soon"
+        },
+        {
+          "week": 26,
+          "chapter": 5,
+          "title": "Let the Other Person Save Face",
+          "principle": "Let the other person save face.",
+          "status": "soon"
+        },
+        {
+          "week": 27,
+          "chapter": 6,
+          "title": "How to Spur People On to Success",
+          "principle": "Praise the slightest improvement and praise every improvement.",
+          "status": "soon"
+        },
+        {
+          "week": 28,
+          "chapter": 7,
+          "title": "Give a Dog a Good Name",
+          "principle": "Give the other person a fine reputation to live up to.",
+          "status": "soon"
+        },
+        {
+          "week": 29,
+          "chapter": 8,
+          "title": "Make the Fault Seem Easy to Correct",
+          "principle": "Use encouragement. Make the fault seem easy to correct.",
+          "status": "soon"
+        },
+        {
+          "week": 30,
+          "chapter": 9,
+          "title": "Making People Glad to Do What You Want",
+          "principle": "Make the other person happy about doing the thing you suggest.",
+          "status": "soon"
+        }
+      ]
+    }
+  ]
+}
