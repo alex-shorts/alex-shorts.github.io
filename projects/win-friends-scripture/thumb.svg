@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Open book and a honeycomb">
+  <rect width="800" height="450" fill="#f4efe4"/>
+  <rect x="48" y="36" width="704" height="378" fill="#faf6ef" stroke="#1c1914" stroke-width="3"/>
+  <path d="M400 36 v378" stroke="#1c1914" stroke-width="3"/>
+  <path d="M392 36 h16 v378 h-16 z" fill="#e7d7c3"/>
+  <g fill="none" stroke="#8a4b1f" stroke-width="3">
+    <path d="M118 118 h180"/>
+    <path d="M118 158 h150"/>
+    <path d="M118 198 h180"/>
+    <path d="M118 238 h120"/>
+    <path d="M118 278 h170"/>
+    <path d="M118 318 h90"/>
+  </g>
+  <g fill="none" stroke="#8a4b1f" stroke-width="3" transform="translate(518 168)">
+    <polygon points="46,4 84,26 84,70 46,92 8,70 8,26"/>
+    <polygon points="46,48 84,70 84,114 46,136 8,114 8,70" transform="translate(0 22)"/>
+    <polygon points="84,26 122,48 122,92 84,114 46,92 46,48" transform="translate(20 -22)"/>
+  </g>
+  <text x="118" y="92" fill="#1c1914" font-family="Georgia, serif" font-size="28">Chapter 1</text>
+  <text x="470" y="118" fill="#5c564c" font-family="Georgia, serif" font-size="22">Scripture</text>
+</svg>

@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "win-friends-scripture",
+      "name": "Win Friends & Scripture",
+      "desc": "Father-and-son reading of How to Win Friends and Influence People, one chapter a week, set next to Scripture.",
+      "href": "projects/win-friends-scripture/",
+      "image": "projects/win-friends-scripture/thumb.svg",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-10"
+    },
+    {
       "id": "family-kitchen-week",
       "name": "Weekly dinner picker",
       "desc": "Pick this week's dinners, then shop by store.",
@@ -120,15 +130,6 @@
       "lane": "personal",
       "private": true,
       "updated": "2026-08-23"
-    },
-    {
-      "id": "how-to-win-friends",
-      "name": "How to Win Friends & Proverbs",
-      "desc": "Dale Carnegie, one chapter at a time, beside the Proverbs that teach the same idea.",
-      "href": "projects/how-to-win-friends/",
-      "image": "projects/how-to-win-friends/thumb.svg",
-      "lane": "personal",
-      "updated": "2026-12-13"
     },
     {
       "id": "proverbs-link",

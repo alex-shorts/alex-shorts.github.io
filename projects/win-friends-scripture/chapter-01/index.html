@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter · Win Friends &amp; Scripture</title>
+  <meta name="description" content="Father-and-son study. Chapter 1: Don't criticize, condemn, or complain — set next to Scripture." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../study.css" />
+</head>
+<body class="chapter" data-copy="dad">
+  <nav class="toolbar no-print" aria-label="Copy and print">
+    <a href="../">All chapters</a>
+    <div class="seg" role="group" aria-label="Which copy">
+      <button type="button" id="copy-dad" aria-pressed="true">Dad's copy</button>
+      <button type="button" id="copy-son" aria-pressed="false">Son's copy</button>
+    </div>
+    <button type="button" class="print" id="print-btn">Print dad's copy</button>
+    <p class="hint">Dad's copy has the verse notes and prompts. Son's copy has lines to write on. In the print dialog, turn off headers and footers.</p>
+  </nav>
+  <main id="app">
+    <p class="sheet">Loading the chapter…</p>
+  </main>
+  <noscript><p class="sheet">This page needs JavaScript to show the study.</p></noscript>
+  <script src="chapter.js"></script>
+  <script src="../render.js"></script>
+</body>
+</html>
