@@ -1,0 +1,329 @@
+{
+  "book": {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "translation": "Complete Jewish Bible (CJB)",
+    "translation_note": "Verse wording is copied from projects/proverbs-link/data/themes.json (Complete Jewish Bible, copyright 1998 David H. Stern) where that file already has the verse. Personal study use. A reference with no local wording is linked and not quoted.",
+    "scope_note": "Chapter titles follow the revised edition's four parts and thirty principle chapters. Front matter is not a principle chapter. Only chapters with status live have a study."
+  },
+  "parts": [
+    {
+      "id": "part-1",
+      "number": 1,
+      "title": "Fundamental Techniques in Handling People",
+      "chapters": [
+        {
+          "id": "p1-c1",
+          "number": 1,
+          "title": "If You Want to Gather Honey, Don't Kick Over the Beehive",
+          "status": "live",
+          "principle": "Don't criticize, condemn, or complain.",
+          "summary": "Carnegie argues that criticizing, condemning, or complaining puts people on the defensive and rarely changes them. They justify themselves, the relationship takes the damage, and the conduct you hoped to fix stays put. His alternative is to withhold the attack and begin with your own conduct.",
+          "notes": [
+            {
+              "label": "Only Bible line in the chapter",
+              "ref": "Matthew 7:1",
+              "body": "Carnegie gives Matthew 7:1 as a favorite of Abraham Lincoln. The Complete Jewish Bible wording is not in the local study data, so the verse is linked and not quoted."
+            },
+            {
+              "label": "Not from Scripture",
+              "body": "The line about beginning with yourself is from Confucius, not from the Bible."
+            }
+          ],
+          "proverbs": [
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A gentle response deflects fury, and a harsh word raises it. That is the rule in one verse.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 12:18",
+              "kind": "direct",
+              "note": "Careless speech wounds like a weapon. The wise tongue heals, which is the speech this principle asks for.",
+              "text": "Idle talk can pierce like a sword, but the tongue of the wise can heal."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words are honey that heals the body. They do the work condemnation cannot do.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "direct",
+              "note": "Patience and a gentle tongue can win a ruler over. Gentleness persuades where an attack would fail.",
+              "text": "With patience a ruler may be won over, and a gentle tongue can break bones."
+            },
+            {
+              "ref": "Proverbs 16:2",
+              "kind": "indirect",
+              "note": "A person sees his own ways as pure, so condemning someone else often feels deserved.",
+              "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+            },
+            {
+              "ref": "Proverbs 21:2",
+              "kind": "indirect",
+              "note": "The same blindness: a person is right in his own eyes, while Adonai weighs the heart a critic cannot see.",
+              "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+            },
+            {
+              "ref": "Proverbs 13:10",
+              "kind": "direct",
+              "note": "Insolence produces the strife. Wisdom shows up in the person who can take advice instead.",
+              "text": "Insolence produces only strife, but wisdom is found with those who take advice."
+            },
+            {
+              "ref": "Proverbs 15:4",
+              "kind": "direct",
+              "note": "A soothing tongue is a tree of life. Speech that twists things breaks the spirit, as harsh complaint does.",
+              "text": "A soothing tongue is a tree of life, but when it twists things, it breaks the spirit."
+            },
+            {
+              "ref": "Proverbs 17:27",
+              "kind": "direct",
+              "note": "Knowledge holds the tongue, and discernment holds the temper. That is the restraint behind this principle.",
+              "text": "A knowledgeable person controls his tongue; a discerning person controls his temper."
+            },
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "indirect",
+              "note": "Answering before you have heard the person is the folly under a lot of condemnation.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "indirect",
+              "note": "Motives lie deep. A discerning person draws them out rather than judging the surface.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 19:11",
+              "kind": "direct",
+              "note": "Good sense is slow to anger, and overlooking an offense is called a person's glory.",
+              "text": "People with good sense are slow to anger, and it is their glory to overlook an offense."
+            },
+            {
+              "ref": "Proverbs 17:9",
+              "kind": "direct",
+              "note": "Covering an offense promotes love. Harping on it separates even close friends.",
+              "text": "He who conceals an offense promotes love, but he who harps on it can separate even close friends."
+            },
+            {
+              "ref": "Proverbs 20:3",
+              "kind": "direct",
+              "note": "Avoiding a quarrel is an honor. Any fool can explode in anger.",
+              "text": "Avoiding quarrels brings a person honor; for any fool can explode in anger."
+            },
+            {
+              "ref": "Proverbs 16:32",
+              "kind": "indirect",
+              "note": "Ruling your own spirit outranks winning the fight. That is 'begin with yourself' in proverb form.",
+              "text": "He who controls his temper is better than a war hero, he who rules his spirit better than he who captures a city."
+            }
+          ],
+          "differs": {
+            "ref": "Proverbs 27:5-6",
+            "text": "Better open rebuke than hidden love.\n\nWounds from a friend are received as well-meant, but an enemy’s kisses are insincere.",
+            "note": "Open rebuke can be better than love that stays hidden, and a friend's wound can be loyal. Smooth approval from an enemy is not loyalty. The warning against harsh, proud condemnation still stands. A rebuke that tells the truth in order to heal remains a good thing in Proverbs."
+          }
+        },
+        {
+          "id": "p1-c2",
+          "number": 2,
+          "title": "The Big Secret of Dealing with People",
+          "status": "coming"
+        },
+        {
+          "id": "p1-c3",
+          "number": 3,
+          "title": "He Who Can Do This Has the Whole World with Him. He Who Cannot Walks a Lonely Way",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "id": "part-2",
+      "number": 2,
+      "title": "Six Ways to Make People Like You",
+      "chapters": [
+        {
+          "id": "p2-c1",
+          "number": 1,
+          "title": "Do This and You'll Be Welcome Anywhere",
+          "status": "coming"
+        },
+        {
+          "id": "p2-c2",
+          "number": 2,
+          "title": "A Simple Way to Make a Good First Impression",
+          "status": "coming"
+        },
+        {
+          "id": "p2-c3",
+          "number": 3,
+          "title": "If You Don't Do This, You Are Headed for Trouble",
+          "status": "coming"
+        },
+        {
+          "id": "p2-c4",
+          "number": 4,
+          "title": "An Easy Way to Become a Good Conversationalist",
+          "status": "coming"
+        },
+        {
+          "id": "p2-c5",
+          "number": 5,
+          "title": "How to Interest People",
+          "status": "coming"
+        },
+        {
+          "id": "p2-c6",
+          "number": 6,
+          "title": "How to Make People Like You Instantly",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "id": "part-3",
+      "number": 3,
+      "title": "How to Win People to Your Way of Thinking",
+      "chapters": [
+        {
+          "id": "p3-c1",
+          "number": 1,
+          "title": "You Can't Win an Argument",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c2",
+          "number": 2,
+          "title": "A Sure Way of Making Enemies — and How to Avoid It",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c3",
+          "number": 3,
+          "title": "If You're Wrong, Admit It",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c4",
+          "number": 4,
+          "title": "A Drop of Honey",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c5",
+          "number": 5,
+          "title": "The Secret of Socrates",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c6",
+          "number": 6,
+          "title": "The Safety Valve in Handling Complaints",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c7",
+          "number": 7,
+          "title": "How to Get Cooperation",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c8",
+          "number": 8,
+          "title": "A Formula That Will Work Wonders for You",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c9",
+          "number": 9,
+          "title": "What Everybody Wants",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c10",
+          "number": 10,
+          "title": "An Appeal That Everybody Likes",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c11",
+          "number": 11,
+          "title": "The Movies Do It. TV Does It. Why Don't You Do It?",
+          "status": "coming"
+        },
+        {
+          "id": "p3-c12",
+          "number": 12,
+          "title": "When Nothing Else Works, Try This",
+          "status": "coming"
+        }
+      ]
+    },
+    {
+      "id": "part-4",
+      "number": 4,
+      "title": "Be a Leader: How to Change People Without Giving Offense or Arousing Resentment",
+      "chapters": [
+        {
+          "id": "p4-c1",
+          "number": 1,
+          "title": "If You Must Find Fault, This Is the Way to Begin",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c2",
+          "number": 2,
+          "title": "How to Criticize — and Not Be Hated for It",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c3",
+          "number": 3,
+          "title": "Talk About Your Own Mistakes First",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c4",
+          "number": 4,
+          "title": "No One Likes to Take Orders",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c5",
+          "number": 5,
+          "title": "Let the Other Person Save Face",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c6",
+          "number": 6,
+          "title": "How to Spur People On to Success",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c7",
+          "number": 7,
+          "title": "Give a Dog a Good Name",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c8",
+          "number": 8,
+          "title": "Make the Fault Seem Easy to Correct",
+          "status": "coming"
+        },
+        {
+          "id": "p4-c9",
+          "number": 9,
+          "title": "Making People Glad to Do What You Want",
+          "status": "coming"
+        }
+      ]
+    }
+  ]
+}
