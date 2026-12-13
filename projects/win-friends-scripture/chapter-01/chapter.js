@@ -10,8 +10,8 @@
  * Summary, notes, and questions stay in our own words.
  *
  * retelling.segments walks the chapter in reading order. Each segment has:
- * heading, lookFor (a few words, not a quotation), paragraphs, takeaway, verses.
- * Write the paragraphs from the facts, in our own voice. Do not track his sentences.
+ * heading, lookFor (a few words, not a quotation), paragraphs, verses.
+ * The paragraphs summarize what the chapter says. No moral of our own. Do not track his sentences.
  */
 window.CHAPTER = {
   week: 1,
@@ -26,16 +26,14 @@ window.CHAPTER = {
     "If you want honey, do not kick the beehive: criticism, condemnation, and complaint sting pride, and the person you aimed at defends himself instead of changing."
   ],
   retelling: {
-    note: "Our own retelling of the chapter's stories and ideas. Read the book itself together too.",
+    note: "What the chapter says, in reading order. Read the book itself together too.",
     segments: [
       {
-        heading: "The siege",
+        heading: "Two Gun Crowley",
         lookFor: "the 1931 New York siege",
         paragraphs: [
-          "On May 7, 1931, police cornered a gunman the papers called Two Gun Crowley in a top-floor apartment on Manhattan’s West Side. They tore at the roof, used tear gas, and fired from the buildings around the block. He fired back.",
-          "During the siege he wrote a note that presented him as a decent man under strain, not as a killer. The record was less forgiving. Not long before, a policeman who had asked to see a license at a parked car on Long Island was shot and killed. At Sing Sing, with the electric chair ahead of him, Crowley still would not grant that the sentence was for that killing. In his telling, he was the man who had been under threat."
+          "On May 7, 1931, police cornered a gunman the papers called Two Gun Crowley in a top-floor apartment on Manhattan’s West Side. During the siege he wrote a note calling himself a weary, kind man who would do nobody any harm. He had shot a policeman who asked to see a license. At Sing Sing he still said he had fired in self-defense."
         ],
-        takeaway: "A man can do terrible harm and still recognize only the version of the story in which he is the injured party.",
         verses: [
           {
             ref: "Proverbs 21:2",
@@ -45,13 +43,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "Public servants, by their own telling",
+        heading: "Capone and Schultz",
         lookFor: "the Chicago boss, then the New York racketeer",
         paragraphs: [
-          "Al Capone did not talk about Chicago as a city he had preyed on. He talked about it as a city he had served, and that had repaid him with hatred and a life on the run. He was not winking. The self-portrait convinced him. Dutch Schultz, who ran rackets in New York until gunmen shot him in Newark in 1935, offered the press the same picture of himself: a man doing the public a favor, and misunderstood for it.",
-          "Both men knew what the front pages called them. What they would not grant was that the name belonged. The guilt, if there was any, sat on the people who had failed to appreciate the service."
+          "Al Capone described himself as a man who had given people a good time and been repaid with abuse and a life on the run. Dutch Schultz, before he was shot in Newark in 1935, told the press he was a public benefactor."
         ],
-        takeaway: "Powerful men do not need a small crime to build a moral alibi. They will build one for a large one.",
         verses: [
           {
             ref: "Luke 18:11",
@@ -61,13 +57,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "What the warden saw",
+        heading: "Sing Sing",
         lookFor: "the longtime warden of Sing Sing",
         paragraphs: [
-          "Lewis Lawes ran Sing Sing for many years. His report, to anyone who pictured convicts sitting in their cells rehearsing their guilt, was that very few of them thought of themselves as bad men. They were as human as the people outside the walls, which meant they explained. A man could tell you why the safe had to be opened or why the gun had to come out, and the reasons would sound, to him, like necessity. Plenty were ready to argue that they should never have been locked up at all.",
-          "The chapter then turns that observation around. If men convicted of the worst things can keep a clean account of themselves, there is no reason to think the rest of us do any better with our smaller ones."
+          "Lewis Lawes, longtime warden of Sing Sing, said very few of the men there thought of themselves as bad. They explained why the safe had to be opened or the gun had to come out, and some argued they should not have been locked up at all. Carnegie applies that to everyone else: people almost never blame themselves."
         ],
-        takeaway: "Self-justification is not a criminal specialty. It is ordinary.",
         verses: [
           {
             ref: "Romans 2:1",
@@ -77,13 +71,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "Scolding does not land",
+        heading: "Wanamaker",
         lookFor: "the man who built the department stores",
         paragraphs: [
-          "John Wanamaker, who helped invent the American department store, decided early that scolding people was a waste of breath. Carnegie says he himself was much slower to see it. For a long time he went on correcting people and expecting the correction to be received as information. What finally became obvious is easy to miss, because it flatters no one. Almost nobody, criminal or respectable, does the work of condemning himself. Tell a person he is in the wrong and you do not start a reconsideration. You start a defense. You have struck pride, and pride answers by hiring reasons.",
-          "The wound is the point. Once a person is busy protecting his standing, he cannot use the part of your sentence that might have been true."
+          "John Wanamaker said he learned thirty years earlier that it is foolish to scold. Carnegie says he himself was much slower to see it. Criticism puts a person on the defensive and makes him justify himself. It wounds his pride, hurts his sense of importance, and arouses resentment."
         ],
-        takeaway: "Criticism feels like truth-telling and operates like an attack, so the other person spends himself answering the attack.",
         verses: [
           {
             ref: "Proverbs 12:18",
@@ -98,13 +90,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "What the animals learned",
+        heading: "Skinner",
         lookFor: "the experiments that set reward against punishment",
         paragraphs: [
-          "B. F. Skinner built his reputation by watching what animals actually learned, rather than what a trainer meant to teach. When a behavior was followed by a reward, the animal acquired it faster and kept it longer. When the lesson arrived as punishment, the learning was poorer. Later work, the chapter reports, found the same pattern in people. A threat can suppress a behavior for as long as the threat is in the room. It rarely installs a better habit, and it does install a resentment toward the person who swung it.",
-          "That is an awkward finding for anyone who likes the clean feeling of a rebuke. The rebuke often succeeds at one thing only: announcing who has the power to hurt."
+          "B. F. Skinner found that an animal rewarded for good behavior learned faster and kept the lesson longer than an animal punished for bad behavior. Later studies, the chapter says, found the same pattern in people. Criticizing does not make a lasting change, and it often brings resentment."
         ],
-        takeaway: "Punishment can interrupt a behavior. It is a poor teacher, and it makes an enemy of the pupil.",
         verses: [
           {
             ref: "Romans 2:4",
@@ -117,10 +107,8 @@ window.CHAPTER = {
         heading: "The hard hats",
         lookFor: "the safety man and the hats that came off",
         paragraphs: [
-          "George B. Johnston’s recurring failure was simple: getting men on an engineering crew to keep their hard hats on. When he ordered it, they complied with a sour face and took the hats off as soon as he was out of sight. He stopped ordering. He asked whether the hats were uncomfortable, and he reminded them, without heat, what the hats were there to do. The hats stayed on.",
-          "He had not found a spell. He had stopped making the hat a test of rank. Once it was no longer a contest, the men could hear the reason."
+          "George B. Johnston, a safety man, had to get an engineering crew to wear hard hats. When he ordered it, they complied until he was out of sight, then took the hats off. He asked whether the hats were uncomfortable and reminded them, without heat, what the hats were for. The hats stayed on."
         ],
-        takeaway: "An order that humiliates is obeyed inside the supervisor’s shadow, and nowhere else.",
         verses: [
           {
             ref: "Proverbs 15:1",
@@ -130,13 +118,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "The party splits",
+        heading: "Roosevelt and Taft",
         lookFor: "the election that broke a friendship and a party",
         paragraphs: [
-          "After the 1908 election, Theodore Roosevelt left the White House to William Howard Taft, the fellow Republican he had chosen. The friendship did not survive Roosevelt’s verdict on the new president. He decided Taft had gone conservative and soft, said so in public, built a third party, and ran against him in 1912. The Republican vote split. Woodrow Wilson walked through the opening. Roosevelt held Taft responsible for the wreck. Taft did not take the responsibility. He could not see what else the office had allowed him to do.",
-          "A criticism delivered by a former president, in front of the whole country, still failed at the one thing criticism is supposed to do. It did not change the other man’s mind."
+          "Theodore Roosevelt chose William Howard Taft to follow him as president, then decided Taft had gone soft, said so in public, and ran against him in 1912. The Republican vote split, and Woodrow Wilson won. Taft, in tears, said he did not see how he could have done otherwise."
         ],
-        takeaway: "Volume and rank do not convert an attack into persuasion.",
         verses: [
           {
             ref: "1 Peter 3:9",
@@ -151,13 +137,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "The leases",
+        heading: "Teapot Dome",
         lookFor: "the oil scandal and the cabinet officer",
         paragraphs: [
-          "In the early 1920s Albert B. Fall, secretary of the interior under Warren Harding, secretly leased naval oil reserves at Teapot Dome and Elk Hills to oil men who had put a very large sum of money in his hands, dressed as a loan. The arrangement came into court. The scandal stained the Harding administration, hurt the Republican Party, and sent Fall to prison — the first cabinet officer to serve time for a crime in office. What it did not produce was a confession. Fall went on insisting that he was not a man who would do wrong.",
-          "The punishment was real. The self-portrait did not move."
+          "Albert B. Fall, secretary of the interior under Warren Harding, secretly leased naval oil reserves at Teapot Dome and Elk Hills. He went to prison, the first cabinet officer to serve time for a crime in office. He went on insisting that he was not a man who would do wrong."
         ],
-        takeaway: "A ruined career is not the same thing as a changed mind.",
         verses: [
           {
             ref: "Proverbs 16:2",
@@ -167,13 +151,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "The sandbar",
+        heading: "Lincoln and Shields",
         lookFor: "the anonymous letters and the duel that was stopped",
         paragraphs: [
-          "Abraham Lincoln was not born careful in print. As a young lawyer in Springfield he enjoyed a fight on the page. In the autumn of 1842 he wrote anonymous letters mocking James Shields, a proud and quick-tempered Illinois official. People laughed. Shields did not. He traced the letters to Lincoln and challenged him. Lincoln wanted no duel, and he could not see a refusal that would leave his honor standing. Given the choice of weapons, he picked cavalry broadswords, trusting his long reach. On the day, the two men met on a sandbar in the Mississippi, prepared to cut at each other, until their seconds intervened and ended it.",
-          "He walked away from the ugliest hour of his private life with a lesson he did not need a second time."
+          "In the autumn of 1842, Lincoln wrote anonymous letters mocking James Shields, an Illinois official. Shields traced the letters and challenged him. They met on a sandbar in the Mississippi with cavalry broadswords, and their seconds stopped the duel."
         ],
-        takeaway: "Ridicule in a newspaper nearly became a killing, and the author was the one who had to stand on the sand.",
         verses: [
           {
             ref: "James 3:8–10",
@@ -183,12 +165,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "What he laid down",
+        heading: "After the duel",
         lookFor: "the years after the duel, and the line he kept",
         paragraphs: [
-          "Lincoln did not become a man without judgments. He became a man who retired ridicule as a weapon. The insulting letters stopped. Through the Civil War he had generals who failed him, and he did not make a public sport of them. The sentence he kept near was Jesus’ warning: judge, and the same measure comes back. Years later the second inaugural would refuse malice and ask for charity. That was not a new softness. It was the sandbar, kept."
+          "Lincoln never wrote an insulting letter again, and he almost never criticized anybody. He kept the line from Jesus: \"Judge not, that you be not judged.\""
         ],
-        takeaway: "He got quieter about other people’s faults on purpose, because he had already seen where the loud version led.",
         verses: [
           {
             ref: "Matthew 7:1–2",
@@ -201,10 +182,8 @@ window.CHAPTER = {
         heading: "The letter he did not send",
         lookFor: "the general after Gettysburg",
         paragraphs: [
-          "The restraint was not the absence of anger. After Gettysburg, Robert E. Lee’s army was pinned against a Potomac running too high to cross, and Lincoln wanted George Meade to attack before the chance closed. Meade waited. Lee got away. Lincoln wrote the letter his fury wanted, the one that told Meade he had held the end of the war in his hands and had let it slip. Then he did not mail it. Once the heat dropped, he could imagine that three days of slaughter might make any commander hesitate. He also knew that a letter of that kind would not manufacture a bolder general. It would manufacture a humiliated one.",
-          "The draft was still among his papers when he died."
+          "After Gettysburg, Lee’s army was pinned against a flooded Potomac. Lincoln wanted General Meade to attack before the chance closed. Meade waited, and Lee got away. Lincoln wrote a severe letter and did not send it. The draft was still among his papers when he died."
         ],
-        takeaway: "He allowed himself the angry draft, and he refused to make another man live inside it.",
         verses: [
           {
             ref: "James 1:19–20",
@@ -219,13 +198,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "A rebuke with a long life",
+        heading: "A letter of Carnegie's",
         lookFor: "the letter to a well-known writer, and the line at the bottom",
         paragraphs: [
-          "Carnegie tells one against himself. As a young man he wrote to a famous author and added a note at the foot of the letter to the effect that someone else had taken it down and that he had not bothered to read it over. The author did not answer the letter. He answered the manners, briefly, and with contempt for the carelessness. The reply was small. It stayed. Years later, when that author died, Carnegie noticed he was still sore about a scolding he had received when he was young.",
-          "The correction may have been deserved. Deserved was not the same as finished. Pride had filed it, and pride does not close a file because time has passed."
+          "As a young man Carnegie wrote a famous author and added a note that someone else had taken the letter down and that he had not read it over. The author answered the carelessness, not the letter. Years later, when that author died, Carnegie noticed he was still sore about the reply."
         ],
-        takeaway: "A fair rebuke can still be carried, like a stone, for decades.",
         verses: [
           {
             ref: "Ephesians 4:31–32",
@@ -235,13 +212,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "The expensive skill",
+        heading: "The principle",
         lookFor: "the turn from the stories to the principle",
         paragraphs: [
-          "The stories are not a claim that people are fools. They are a claim that people are proud, and that pride outruns reason. Criticizing, condemning, and complaining are cheap. Anyone can do them before breakfast, and they feel like virtue while they are being done. Understanding is slower. Forgiving is slower. Both ask you to govern yourself before you go to work on someone else, which is why they are uncommon, and why they are worth more than the clever cut.",
-          "The principle the book is willing to state in a single line — don't criticize, condemn, or complain — is less a technique for managing others than a discipline for your own mouth."
+          "The principle is: don't criticize, condemn, or complain. Carnegie says criticizing is easy, and that understanding and forgiving take character and self-control."
         ],
-        takeaway: "The hard part was never seeing the other person’s fault. It was refusing to make a life out of announcing it.",
         verses: [
           {
             ref: "Matthew 7:3–5",
@@ -256,13 +231,11 @@ window.CHAPTER = {
         ]
       },
       {
-        heading: "The wrong fuel",
+        heading: "Bob Hoover",
         lookFor: "the air show, the dead engines, and the mechanic",
         paragraphs: [
-          "Bob Hoover, among the best-known test pilots of his time, was flying at an air show when both engines quit. He got the airplane onto the ground. The machine was badly damaged. The people in it were not. A young mechanic had filled a piston engine with jet fuel. The man was already shaken, close to sick over what he had done. Hoover did not deliver the speech the moment invited. He told him to service the plane the next day. He expected the mistake not to be repeated, and he was unwilling to teach a frightened person that the next error should be concealed.",
-          "It was a calculated mercy. Humiliation would have made the mechanic smaller. Trust, handed back before it had been re-earned, gave him a way to be careful instead of merely ashamed."
+          "Test pilot Bob Hoover was flying at an air show when both engines quit. A mechanic had filled them with jet fuel. Hoover landed the plane. The mechanic was shaken. Hoover did not lecture him. He told him to service the plane the next day, because a bawling-out might teach him to hide the next mistake."
         ],
-        takeaway: "A second chance, given before it feels deserved, can teach what a dressing-down only punishes.",
         verses: [
           {
             ref: "Galatians 6:1",
@@ -285,10 +258,8 @@ window.CHAPTER = {
         heading: "Breakfast",
         lookFor: "the father keeping score of small faults",
         paragraphs: [
-          "The chapter ends in a house, by way of an editorial it retells. A father hears himself at breakfast, running an inventory: how his son eats, the state of the boy’s shoes, the holes in his socks. The list is petty, it does not stop, and it is delivered to a child in the tone a careless employee would deserve. Later the boy appears at the study door, hesitant, and kisses him. Telling it afterward, the father is ashamed. He had been so busy enforcing a standard that he had missed the affection in front of him, and he had been grading a boy on a grown man’s card.",
-          "Nothing in the scene is a crime. That is why it lands. The same machinery that lets a gangster clear himself lets a father turn a morning meal into a prosecution."
+          "The chapter ends with a father at breakfast, going on about how his son eats, the state of the boy’s shoes, and the holes in his socks. Later the boy comes to the study door and kisses him. The father, telling it afterward, is ashamed that he had been finding fault and had missed the affection."
         ],
-        takeaway: "Condemnation at close range does not only miss the fault. It misses the person.",
         verses: [
           {
             ref: "Ephesians 6:4",

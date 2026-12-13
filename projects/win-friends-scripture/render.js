@@ -63,7 +63,6 @@
           "<h3>" + esc(seg.heading) + "</h3>" +
           '<p class="look">Look for <span>' + esc(seg.lookFor) + "</span></p>" +
           paras +
-          (seg.takeaway ? '<p class="takeaway">' + esc(seg.takeaway) + "</p>" : "") +
         "</div>" +
         '<aside class="beat-verses">' + verses + "</aside>" +
       "</article>";
