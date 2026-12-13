@@ -33,10 +33,8 @@
 
   function questions(list) {
     return (list || []).map(function (item, i) {
-      return '<article class="q"><p><span class="qn">' + (i + 1) + ".</span> " + esc(item.q) + "</p>" +
-        blanks(item.lines || 2) +
-        (item.practice ? '<p class="practice"><strong>This week.</strong> ' + esc(item.practice) + "</p>" : "") +
-        "</article>";
+      var q = typeof item === "string" ? item : item.q;
+      return '<article class="q"><p><span class="qn">' + (i + 1) + ".</span> " + esc(q) + "</p></article>";
     }).join("");
   }
 
@@ -103,7 +101,7 @@
       ) : "") +
       "<section>" +
         "<h2>Questions</h2>" +
-        '<p class="ask-note">Talk these through. The lines are only for a few words you want to keep.</p>' +
+        '<p class="ask-note">One line each. They point past this page.</p>' +
         questions(chapter.questions) +
       "</section>" +
       '<section class="challenge">' +

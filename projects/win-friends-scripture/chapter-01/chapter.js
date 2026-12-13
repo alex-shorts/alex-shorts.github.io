@@ -308,40 +308,15 @@ window.CHAPTER = {
     title: "Before you answer",
     paragraphs: [
       "\"Don't criticize\" is easy to hear as \"never say that anything is wrong.\" It is not that. Matthew 7:5 still sends you to the speck, after the log is out. Galatians 6:1 says restore the person, gently, watching yourself. Matthew 18:15 says go alone. What this chapter and these verses rule out is condemning someone, complaining about him, and cutting him down where other people can hear.",
-      "Talk these through. The lines under a question are only for a few words you want to keep."
     ]
   },
   questions: [
-    {
-      lines: 2,
-      q: "Read Proverbs 21:2 and Proverbs 16:2. Crowley cleared himself in a note while the police were still on the roof. Capone and Fall did the same thing with larger wrongs, and the proverb says the habit is ordinary: a person's way is right in his own eyes, and the Lord weighs the heart. Where, lately, have you told a story in which you were the one who had been treated unfairly? What does that story leave out? What would the fuller version cost your pride, and what would it give the other person?",
-      practice: "When you hear yourself explaining, stop and include the part you usually leave out."
-    },
-    {
-      lines: 2,
-      q: "Read Matthew 7:1–5. Jesus does not say the speck is imaginary. He says you cannot see to take it out while a log is in your own eye, and that the measure you use on someone else is the measure that comes back on you. Whose fault have you been most ready to name? What in you — a habit, a sentence you reuse, a mood you excuse — might be why that fault is so easy to see?",
-      practice: "Do not mention that speck. Do one concrete thing about the log."
-    },
-    {
-      lines: 2,
-      q: "Read Romans 2:1 and James 4:11–12. Paul says that in judging another person you condemn yourself, because you do the same things. James says that speaking against a brother takes a chair that belongs to God: there is one lawgiver and judge, and the question he leaves is who you think you are. Bring to mind a complaint you made about someone who was not in the room. What were you trying to get by saying it — relief, an ally, the feeling of being in the right? What did the sentence do to the person who could not answer, and what did it show about you?",
-      practice: "For seven days, do not discuss a person's fault with anyone except that person."
-    },
-    {
-      lines: 2,
-      q: "Read James 1:19–20 and Proverbs 19:11 beside the letter Lincoln wrote after Gettysburg and did not send. The anger had a real occasion. He still refused to make another man live inside it, because human anger does not produce the righteousness of God, and overlooking an offense can be a glory rather than a loss. What angry sentence is already drafted in you? If you delivered it, would you get a changed person, or a humiliated one who now has a case against you? What, if anything, is still true in the sentence and would need a different word later — shorter, gentler, and said only to that person?",
-      practice: "If the angry sentence shows up, do not say it and do not send it. Let it go, or reduce it to one gentle sentence, said in private."
-    },
-    {
-      lines: 2,
-      q: "Read Galatians 6:1, Matthew 18:15, and Proverbs 15:1. These verses do not tell you to swallow a real wrong. They tell you how a word can gain a brother instead of kicking the hive: go to him alone, restore him in a spirit of gentleness, watch yourself, and let a soft answer do the work a harsh word only stirs up. Where is there a fault that still needs to be named? What would you say if you wanted it to sting, or if other people were listening? What could you say to the person, alone, and then stop?",
-      practice: "If a real wrong has to be named, say it to that person, once, alone, and do not retell it afterward. If nothing rises to that, retire the complaint instead of calling it honesty."
-    },
-    {
-      lines: 2,
-      q: "Read Romans 2:4 and Ephesians 4:31–32, and set them next to the breakfast scene: a running inventory of small faults — how someone eats, the state of his shoes, the holes in his socks — that misses the person standing in the doorway. A soft answer can be copied as a technique, because scolding does not work. Paul gives a different reason. God's kindness is what leads a person to repentance, and the bitterness, anger, and slander come off because God in Christ forgave you. Where are you trying to manage someone's behavior when the moment needs the mercy you have already been given? What would you stop keeping score of if you remembered, first, that you are someone who has been forgiven?",
-      practice: "On purpose, answer softly when the harsh word would have been easier."
-    }
+    "Where, at school or at work or on a team, did you tell the story so that you came out clean?",
+    "Whose fault have you been naming out there, and what in you makes that fault so easy to see?",
+    "Who did you put on trial in a conversation, a text, or a group they were not part of?",
+    "What angry message is already drafted — a text, an email, a remark — and what happens if you never send it?",
+    "Where does a real fault still need a private word, and what would saying it in front of other people cost?",
+    "Where are you keeping score of small faults and missing the person in front of you?"
   ],
   challenge: {
     title: "Seven days, hold the sentence",
