@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How to Win Friends &amp; Proverbs</title>
   <meta name="description" content="Dale Carnegie's How to Win Friends and Influence People, one chapter at a time, beside the Proverbs that teach the same idea." />
+  <link rel="canonical" href="https://alex-shorts.github.io/projects/how-to-win-friends/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -25,6 +26,8 @@
       margin: 0;
       color: var(--ink);
       font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
       background:
         radial-gradient(1200px 600px at 10% -10%, #efe6d2 0%, transparent 55%),
         radial-gradient(900px 500px at 100% 0%, #e7efe8 0%, transparent 46%),
@@ -46,14 +49,14 @@
     a { color: var(--accent); }
 
     .wrap {
-      width: min(1120px, calc(100% - 1.5rem));
+      width: min(1120px, calc(100% - 1.25rem));
       margin: 0 auto;
-      padding: 1.5rem 0 4rem;
+      padding: 1.25rem 0 3.5rem;
     }
 
     .home {
       display: inline-block;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       color: var(--muted);
       font-size: 0.78rem;
       font-weight: 700;
@@ -65,9 +68,9 @@
 
     header.page {
       display: grid;
-      gap: 0.55rem;
-      margin-bottom: 1.75rem;
-      padding-bottom: 1.35rem;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1.1rem;
       border-bottom: 1px solid var(--line);
     }
 
@@ -84,51 +87,25 @@
       margin: 0;
       max-width: 18ch;
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(2.1rem, 5vw, 3.15rem);
+      font-size: clamp(1.9rem, 5vw, 3rem);
       font-weight: 700;
       line-height: 1.05;
       letter-spacing: -0.03em;
     }
 
-    .byline, .lede, .progress {
-      margin: 0;
-      max-width: 40rem;
-    }
-
-    .byline {
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.05rem;
-      color: var(--muted);
-    }
-
-    .lede {
-      color: var(--ink);
-      line-height: 1.5;
-      font-size: 1.02rem;
-    }
-
-    .progress {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.75rem;
-      margin-top: 0.35rem;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
+    .byline, .lede, .progress { margin: 0; max-width: 40rem; }
+    .byline { font-family: Fraunces, Georgia, serif; color: var(--muted); }
+    .lede { line-height: 1.5; }
+    .progress { color: var(--muted); font-size: 0.95rem; }
 
     .layout {
       display: grid;
       grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-      gap: 1.75rem;
+      gap: 1.5rem;
       align-items: start;
     }
 
-    .toc {
+    .toc-details {
       position: sticky;
       top: 0.75rem;
       max-height: calc(100dvh - 1.5rem);
@@ -138,10 +115,25 @@
       background: var(--card);
     }
 
-    .toc h2 {
+    .toc-details > summary {
+      display: block;
       margin: 0 0 0.75rem;
       font-family: Fraunces, Georgia, serif;
       font-size: 1.25rem;
+      font-weight: 700;
+      list-style: none;
+      cursor: default;
+    }
+    .toc-details > summary::-webkit-details-marker { display: none; }
+    .toc-meta {
+      display: block;
+      margin-top: 0.15rem;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .part + .part { margin-top: 0.95rem; }
@@ -170,7 +162,6 @@
       gap: 0.4rem;
       align-items: baseline;
       padding: 0.28rem 0.15rem;
-      border-top: 1px solid transparent;
     }
 
     .toc .num {
@@ -190,7 +181,7 @@
     .toc .soon-title {
       color: var(--muted);
       line-height: 1.3;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
     .badge {
@@ -211,29 +202,24 @@
       color: var(--muted);
       background: rgba(255, 255, 255, 0.45);
     }
-    .badge.direct {
-      color: var(--life);
-      background: color-mix(in srgb, var(--life) 12%, white);
-      border-color: color-mix(in srgb, var(--life) 28%, var(--line));
-    }
-    .badge.indirect {
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 10%, white);
-      border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
-    }
 
-    .study { display: grid; gap: 1.5rem; min-width: 0; }
+    .study { display: grid; gap: 1.25rem; min-width: 0; }
 
     article.chapter {
-      display: grid;
-      gap: 0.85rem;
-      padding: 1.15rem 1.15rem 1.35rem;
-      border: 1px solid var(--line);
-      background: var(--card);
+      padding: 0.25rem 0 0.5rem;
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
     }
 
     .chapter-kicker {
-      margin: 0;
+      margin: 0 0 0.3rem;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -243,92 +229,108 @@
 
     article.chapter h2 {
       margin: 0;
+      max-width: 22ch;
       font-family: Fraunces, Georgia, serif;
-      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
 
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--ink); color: #fff; }
+
     .principle {
-      margin: 0;
-      padding: 0.75rem 0.9rem;
-      border-left: 3px solid var(--accent);
-      background: rgba(255, 255, 255, 0.65);
+      margin: 0 0 0.9rem;
       font-family: Fraunces, Georgia, serif;
       font-size: 1.2rem;
-      font-weight: 500;
       line-height: 1.35;
     }
-
-    .summary {
-      margin: 0;
-      max-width: 42rem;
-      line-height: 1.55;
-      font-size: 1.05rem;
-    }
-
-    .block h3 {
-      margin: 0 0 0.55rem;
-      font-family: Fraunces, Georgia, serif;
-      font-size: 1.2rem;
-    }
-
-    .notes { display: grid; gap: 0.65rem; }
-
-    .note, .verse, .differs {
-      padding: 0.75rem 0.85rem;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.55);
-    }
-
-    .note .label, .verse-head, .differs .label {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.6rem;
-      align-items: center;
-      margin: 0 0 0.35rem;
-    }
-
-    .note .label strong, .verse-head a, .differs .label a {
+    .principle-label {
+      display: block;
+      margin-bottom: 0.15rem;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
-    .note p, .verse .wording, .verse .why, .differs p {
-      margin: 0.3rem 0 0;
-      line-height: 1.45;
+    .intro {
+      margin: 0 0 1.25rem;
+      max-width: 40rem;
     }
 
-    .verse .wording {
+    .idea {
+      padding: 1rem 0 0.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .idea h3 {
+      margin: 0;
       font-family: Fraunces, Georgia, serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      line-height: 1.4;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
     }
 
-    .verse .why, .note p, .differs .why { color: var(--muted); }
-
-    .missing {
-      margin: 0.35rem 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
+    .idea-num {
+      color: var(--accent);
+      margin-right: 0.35rem;
     }
 
-    .verses { display: grid; gap: 0.55rem; }
+    .point {
+      margin: 0.45rem 0 0;
+      max-width: 40rem;
+    }
+
+    .verse-lines { margin-top: 0.55rem; }
+
+    .verse-line {
+      margin: 0;
+      padding: 0.45rem 0;
+      border-top: 1px solid rgba(28, 25, 20, 0.08);
+      max-width: 40rem;
+    }
+    .verse-line a { font-weight: 700; }
 
     .differs {
-      border-color: color-mix(in srgb, var(--life) 45%, var(--line));
+      margin-top: 1.25rem;
+      padding: 0.95rem 1rem 1.05rem;
+      border: 1px solid color-mix(in srgb, var(--life) 45%, var(--line));
       background: color-mix(in srgb, var(--life) 8%, white);
     }
 
-    .differs .label strong { color: var(--life); }
+    .differs h3 {
+      margin: 0 0 0.4rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--life);
+    }
+
+    .differs p { margin: 0; max-width: 40rem; }
+
+    .print-footer { display: none; }
 
     footer.colophon {
       margin-top: 2rem;
       padding-top: 1rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       line-height: 1.45;
       max-width: 46rem;
     }
@@ -336,14 +338,141 @@
     .error {
       padding: 1rem;
       border: 1px solid var(--line);
-      background: white;
+      background: #fff;
     }
 
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
-      .toc {
+      .toc-details {
         position: static;
         max-height: none;
+        overflow: visible;
+        padding: 0;
+      }
+      .toc-details > summary {
+        cursor: pointer;
+        margin: 0;
+        padding: 0.85rem 0.9rem;
+        min-height: 44px;
+      }
+      .toc-panel { display: none; }
+      .toc-details[open] .toc-panel {
+        display: block;
+        max-height: 50vh;
+        overflow: auto;
+        padding: 0 0.85rem 0.9rem;
+      }
+      .chapter-head { display: grid; }
+      .print-btn { width: 100%; }
+      article.chapter h2 { max-width: none; }
+    }
+
+    @media (min-width: 861px) {
+      .toc-details > summary { pointer-events: none; }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.7in 0.75in 0.85in;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: 12pt !important;
+        line-height: 1.4 !important;
+      }
+
+      body::before { display: none !important; }
+
+      .home,
+      header.page,
+      .toc-details,
+      .print-btn,
+      .badge,
+      footer.colophon,
+      .soon-title {
+        display: none !important;
+      }
+
+      .wrap {
+        width: auto;
+        margin: 0;
+        padding: 0;
+      }
+
+      .layout { display: block; }
+
+      article.chapter {
+        padding: 0;
+        border: none;
+        background: transparent;
+      }
+
+      .chapter-kicker,
+      .principle-label,
+      .idea-num,
+      .differs h3 {
+        color: #000 !important;
+      }
+
+      article.chapter h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16pt;
+        max-width: none;
+      }
+
+      .principle,
+      .idea h3,
+      .differs h3 {
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .principle { font-size: 12pt; }
+      .idea h3, .differs h3 { font-size: 12.5pt; }
+      .principle-label { font-size: 9pt; letter-spacing: 0.08em; }
+
+      .intro, .point, .verse-line, .differs p {
+        font-size: 12pt;
+        max-width: none;
+      }
+
+      a, a:visited {
+        color: #000 !important;
+        text-decoration: none !important;
+      }
+      a[href]::after,
+      a[href]::before {
+        content: none !important;
+      }
+
+      .idea,
+      .verse-line,
+      .differs,
+      .intro,
+      .principle {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .differs {
+        border: 1pt solid #000;
+        background: transparent !important;
+        padding: 8pt 10pt;
+      }
+
+      .print-footer {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 9pt;
+        line-height: 1.3;
+        color: #000;
       }
     }
   </style>
@@ -355,12 +484,8 @@
       <p class="eyebrow">Proverbs beside Carnegie</p>
       <h1 id="title">How to Win Friends and Influence People</h1>
       <p class="byline" id="byline"></p>
-      <p class="lede" id="lede">Each live chapter sets one of Dale Carnegie's principles next to the Proverbs that teach the same idea. The summary is a paraphrase. Verse wording is the Complete Jewish Bible where this repo already has it.</p>
+      <p class="lede" id="lede">Each live chapter follows the chapter's ideas, then the Proverbs that match them.</p>
       <p class="progress" id="progress"></p>
-      <div class="legend">
-        <span><span class="badge direct">Direct</span> the proverb teaches this conduct</span>
-        <span><span class="badge indirect">Indirect</span> it teaches a supporting idea</span>
-      </div>
     </header>
     <div id="app" class="layout">
       <p class="progress">Loading chapters…</p>
@@ -377,26 +502,30 @@
     }
 
     function gateUrl(ref) {
-      return "https://www.biblegateway.com/passage/?search="
-        + encodeURIComponent(ref)
-        + "&version=CJB";
+      const q = String(ref)
+        .replace(/–/g, "-")
+        .replace(/—/g, "-")
+        .trim()
+        .replace(/ /g, "+")
+        .replace(/:/g, "%3A");
+      return "https://www.biblegateway.com/passage/?search=" + q + "&version=NKJV";
     }
 
-    function refLink(ref) {
-      if (!ref) return "";
-      return `<a href="${escapeHtml(gateUrl(ref))}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref)}</a>`;
+    function refLink(search, label) {
+      const text = label || search;
+      return `<a href="${escapeHtml(gateUrl(search))}">${escapeHtml(text)}</a>`;
     }
 
-    function wording(text) {
-      if (!text) {
-        return `<p class="missing">Wording is not in the local study data, so it is not quoted here.</p>`;
+    function linkRefs(text, refs) {
+      let html = escapeHtml(text);
+      const list = [...(refs || [])].sort((a, b) => (b.display || "").length - (a.display || "").length);
+      for (const item of list) {
+        const display = item.display || item.search;
+        const safe = escapeHtml(display);
+        if (!safe || !html.includes(safe)) continue;
+        html = html.replace(safe, refLink(item.search || display, display));
       }
-      return text
-        .split(/\n+/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line) => `<p class="wording">${escapeHtml(line)}</p>`)
-        .join("");
+      return html;
     }
 
     function chapterList(chapters) {
@@ -409,51 +538,70 @@
       }).join("");
     }
 
-    function renderChapter(part, ch) {
-      const notes = (ch.notes || []).map((note) => `
-        <div class="note">
-          <p class="label"><strong>${escapeHtml(note.label || "Note")}</strong>${note.ref ? refLink(note.ref) : ""}</p>
-          <p>${escapeHtml(note.body || "")}</p>
-        </div>
-      `).join("");
-
-      const proverbs = (ch.proverbs || []).map((v) => `
-        <article class="verse">
-          <p class="verse-head">
-            <span class="badge ${escapeHtml(v.kind || "")}">${escapeHtml(v.kind || "match")}</span>
-            ${refLink(v.ref)}
-          </p>
-          ${wording(v.text)}
-          <p class="why">${escapeHtml(v.note || "")}</p>
-        </article>
-      `).join("");
-
+    function renderChapter(part, ch, book) {
+      const intro = ch.intro
+        ? `<p class="intro">${linkRefs(ch.intro, ch.intro_refs || [])}</p>`
+        : "";
+      const principle = ch.principle
+        ? `<p class="principle"><span class="principle-label">Principle</span>${escapeHtml(ch.principle)}</p>`
+        : "";
+      const sections = (ch.sections || []).map((section) => {
+        const verses = (section.verses || []).map((verse) => `
+          <p class="verse-line">${refLink(verse.ref)} ${escapeHtml(verse.line || "")}</p>
+        `).join("");
+        const point = section.point ? `<p class="point">${escapeHtml(section.point)}</p>` : "";
+        return `
+          <section class="idea">
+            <h3><span class="idea-num">${section.number}.</span>${escapeHtml(section.heading || "")}</h3>
+            ${point}
+            <div class="verse-lines">${verses}</div>
+          </section>
+        `;
+      }).join("");
       const differs = ch.differs ? `
-        <section class="block">
+        <section class="differs">
           <h3>Where Proverbs differs</h3>
-          <div class="differs">
-            <p class="label"><strong>Qualifies this principle</strong>${refLink(ch.differs.ref)}</p>
-            ${wording(ch.differs.text)}
-            <p class="why">${escapeHtml(ch.differs.note || "")}</p>
-          </div>
+          <p>${linkRefs(ch.differs.text || "", ch.differs.refs || [])}</p>
         </section>
       ` : "";
-
+      const pageUrl = book.page_url || "https://alex-shorts.github.io/projects/how-to-win-friends/";
+      const footer = `${book.title || "How to Win Friends and Influence People"} · Chapter ${ch.number} · ${pageUrl}`;
       return `
         <article class="chapter" id="${escapeHtml(ch.id)}">
-          <p class="chapter-kicker">Part ${part.number} · Chapter ${ch.number}</p>
-          <h2>${escapeHtml(ch.title)}</h2>
-          <p class="principle">${escapeHtml(ch.principle || "")}</p>
-          <p class="summary">${escapeHtml(ch.summary || "")}</p>
-          ${notes ? `<section class="block"><h3>Notes on this chapter</h3><div class="notes">${notes}</div></section>` : ""}
-          <section class="block">
-            <h3>Proverbs</h3>
-            <div class="verses">${proverbs || `<p class="missing">No Proverbs added yet.</p>`}</div>
-          </section>
+          <div class="chapter-head">
+            <div>
+              <p class="chapter-kicker">Part ${part.number} · Chapter ${ch.number}</p>
+              <h2>${escapeHtml(ch.title)}</h2>
+            </div>
+            <button type="button" class="print-btn" data-print="${escapeHtml(ch.id)}">Print this chapter</button>
+          </div>
+          ${principle}
+          ${intro}
+          ${sections}
           ${differs}
+          <p class="print-footer">${escapeHtml(footer)}</p>
         </article>
       `;
     }
+
+    function printChapter(id) {
+      document.querySelectorAll(".chapter").forEach((el) => el.classList.remove("is-printing"));
+      const chapter = document.getElementById(id);
+      if (chapter) chapter.classList.add("is-printing");
+      document.body.dataset.printChapter = id;
+      window.print();
+    }
+
+    window.addEventListener("afterprint", () => {
+      document.body.removeAttribute("data-print-chapter");
+      document.querySelectorAll(".is-printing").forEach((el) => el.classList.remove("is-printing"));
+    });
+
+    document.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-print]");
+      if (!btn) return;
+      printChapter(btn.getAttribute("data-print"));
+    });
 
     async function init() {
       const app = document.getElementById("app");
@@ -464,13 +612,14 @@
         const book = data.book || {};
         document.getElementById("title").textContent = book.title || document.getElementById("title").textContent;
         document.title = `${book.title || "How to Win Friends"} & Proverbs`;
-        document.getElementById("byline").textContent = book.author ? `${book.author}. A Proverbs study, one chapter a week.` : "";
+        document.getElementById("byline").textContent = book.author ? `${book.author}. One chapter a week.` : "";
 
         const chapters = (data.parts || []).flatMap((part) => part.chapters || []);
         const live = chapters.filter((ch) => ch.status === "live");
         document.getElementById("progress").textContent =
           `${live.length} of ${chapters.length} chapters ${live.length === 1 ? "is" : "are"} live. The rest are marked coming soon.`;
 
+        const wide = window.matchMedia("(min-width: 861px)").matches;
         const toc = (data.parts || []).map((part) => `
           <section class="part">
             <h3>Part ${part.number}. ${escapeHtml(part.title)}</h3>
@@ -479,17 +628,21 @@
         `).join("");
 
         const study = (data.parts || []).flatMap((part) =>
-          (part.chapters || []).filter((ch) => ch.status === "live").map((ch) => renderChapter(part, ch))
+          (part.chapters || []).filter((ch) => ch.status === "live").map((ch) => renderChapter(part, ch, book))
         ).join("");
 
         app.innerHTML = `
-          <nav class="toc" aria-label="Chapters">
-            <h2>Contents</h2>
-            ${toc}
-          </nav>
+          <details class="toc-details" ${wide ? "open" : ""}>
+            <summary>Contents <span class="toc-meta">${chapters.length} chapters</span></summary>
+            <div class="toc-panel">${toc}</div>
+          </details>
           <div class="study">${study || `<p class="error">No live chapter yet.</p>`}</div>
         `;
 
+        const mq = window.matchMedia("(min-width: 861px)");
+        const details = app.querySelector(".toc-details");
+        const syncToc = () => { if (mq.matches) details.open = true; };
+        if (mq.addEventListener) mq.addEventListener("change", syncToc);
         document.getElementById("colophon").textContent = book.translation_note || "";
       } catch (err) {
         app.innerHTML = `<p class="error">Could not load data/chapters.json. Open this page from the site server.</p>`;

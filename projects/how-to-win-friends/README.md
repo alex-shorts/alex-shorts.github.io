@@ -15,13 +15,15 @@ Then visit `/projects/how-to-win-friends/`.
 Edit only `data/chapters.json`. Find the next chapter with `"status": "coming"` and set `"status": "live"`. Add:
 
 - `principle` — the principle in one line
-- `summary` — two or three sentences in your own words
-- `proverbs` — 3–8 items, each `{ "ref", "kind", "note", "text" }`. `kind` is `"direct"` or `"indirect"`. `note` is one line on why it fits.
-- `differs` — optional `{ "ref", "text", "note" }` when Proverbs pushes back on or qualifies the principle
-- `notes` — optional, for a line in the chapter that is not a Proverb
+- `intro` — the opening paragraph. A name listed in `intro_refs` is linked.
+- `intro_refs` — optional `[{ "display", "search" }]`. `search` is the BibleGateway query. `display` is the words in `intro` to link.
+- `sections` — the chapter's ideas, in order. Each section has:
+  - `number`
+  - `heading` — the idea
+  - `point` — optional, one or two sentences
+  - `verses` — `[{ "ref", "line" }]`. `line` is the short paraphrase that follows the reference, such as `says ...`. The page links `ref` to BibleGateway NKJV and does not quote the verse.
+- `differs` — optional `{ "text", "refs" }` for the closing box. Use `refs` when the printed reference differs from the search text, for example an en dash in `display`.
 
-Copy `text` from `projects/proverbs-link/data` (CJB) when that verse is already there. If it is not, omit `text`. The page will link the reference and will not quote it. Do not type verse wording from memory, and do not invent a reference.
+Do not paste Carnegie's prose. A short paraphrase of the point is enough. Do not invent a reference.
 
-Do not paste Carnegie's prose. A chapter title and the one-line principle are enough of his wording.
-
-The page reads this file. A new chapter does not need an HTML edit.
+The page reads this file. A new chapter does not need an HTML edit. Print uses the same chapter.

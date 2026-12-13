@@ -2,8 +2,9 @@
   "book": {
     "title": "How to Win Friends and Influence People",
     "author": "Dale Carnegie",
-    "translation": "Complete Jewish Bible (CJB)",
-    "translation_note": "Verse wording is copied from projects/proverbs-link/data/themes.json (Complete Jewish Bible, copyright 1998 David H. Stern) where that file already has the verse. Personal study use. A reference with no local wording is linked and not quoted.",
+    "page_url": "https://alex-shorts.github.io/projects/how-to-win-friends/",
+    "link_version": "NKJV",
+    "translation_note": "Each reference links to the New King James Version on BibleGateway. The line beside it is the study's paraphrase, not a quotation of the verse.",
     "scope_note": "Chapter titles follow the revised edition's four parts and thirty principle chapters. Front matter is not a principle chapter. Only chapters with status live have a study."
   },
   "parts": [
@@ -18,114 +19,138 @@
           "title": "If You Want to Gather Honey, Don't Kick Over the Beehive",
           "status": "live",
           "principle": "Don't criticize, condemn, or complain.",
-          "summary": "Carnegie argues that criticizing, condemning, or complaining puts people on the defensive and rarely changes them. They justify themselves, the relationship takes the damage, and the conduct you hoped to fix stays put. His alternative is to withhold the attack and begin with your own conduct.",
-          "notes": [
+          "intro": "Chapter 1, \"If You Want to Gather Honey, Don't Kick Over the Beehive,\" doesn't quote Proverbs. The one Bible line in it is Matthew 7:1, \"Judge not, that ye be not judged,\" which Carnegie gives as one of Lincoln's favorite quotations. Several of the chapter's ideas still line up closely with Proverbs.",
+          "intro_refs": [
             {
-              "label": "Only Bible line in the chapter",
-              "ref": "Matthew 7:1",
-              "body": "Carnegie gives Matthew 7:1 as a favorite of Abraham Lincoln. The Complete Jewish Bible wording is not in the local study data, so the verse is linked and not quoted."
-            },
-            {
-              "label": "Not from Scripture",
-              "body": "The line about beginning with yourself is from Confucius, not from the Bible."
+              "display": "Matthew 7:1",
+              "search": "Matthew 7:1"
             }
           ],
-          "proverbs": [
+          "sections": [
             {
-              "ref": "Proverbs 15:1",
-              "kind": "direct",
-              "note": "A gentle response deflects fury, and a harsh word raises it. That is the rule in one verse.",
-              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+              "number": 1,
+              "heading": "Don't criticize, condemn, or complain.",
+              "point": "This is the chapter's principle.",
+              "verses": [
+                {
+                  "ref": "Proverbs 15:1",
+                  "line": "says a soft answer turns away wrath, but a harsh word stirs up anger."
+                },
+                {
+                  "ref": "Proverbs 12:18",
+                  "line": "contrasts speech that cuts like a sword with the tongue of the wise, which promotes health."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 12:18",
-              "kind": "direct",
-              "note": "Careless speech wounds like a weapon. The wise tongue heals, which is the speech this principle asks for.",
-              "text": "Idle talk can pierce like a sword, but the tongue of the wise can heal."
+              "number": 2,
+              "heading": "Honey instead of kicking the hive.",
+              "point": "The title is about getting what you want without attacking the other person.",
+              "verses": [
+                {
+                  "ref": "Proverbs 16:24",
+                  "line": "says pleasant words are like a honeycomb, sweet to the soul and health to the bones."
+                },
+                {
+                  "ref": "Proverbs 25:15",
+                  "line": "says a gentle tongue breaks a bone."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 16:24",
-              "kind": "direct",
-              "note": "Pleasant words are honey that heals the body. They do the work condemnation cannot do.",
-              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+              "number": 3,
+              "heading": "People excuse themselves.",
+              "point": "Carnegie says people almost never blame themselves, so criticism puts them on the defensive.",
+              "verses": [
+                {
+                  "ref": "Proverbs 16:2",
+                  "line": "says all the ways of a man are pure in his own eyes."
+                },
+                {
+                  "ref": "Proverbs 21:2",
+                  "line": "says every way of a man is right in his own eyes."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 25:15",
-              "kind": "direct",
-              "note": "Patience and a gentle tongue can win a ruler over. Gentleness persuades where an attack would fail.",
-              "text": "With patience a ruler may be won over, and a gentle tongue can break bones."
+              "number": 4,
+              "heading": "Criticism wounds pride and starts strife.",
+              "verses": [
+                {
+                  "ref": "Proverbs 13:10",
+                  "line": "says by pride comes nothing but strife."
+                },
+                {
+                  "ref": "Proverbs 15:4",
+                  "line": "says a wholesome tongue is a tree of life, but perverseness in it breaks the spirit."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 16:2",
-              "kind": "indirect",
-              "note": "A person sees his own ways as pure, so condemning someone else often feels deserved.",
-              "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+              "number": 5,
+              "heading": "Hold back the angry rebuke.",
+              "point": "Lincoln wrote a sharp letter to General Meade after Gettysburg and never sent it.",
+              "verses": [
+                {
+                  "ref": "Proverbs 17:27",
+                  "line": "says he who has knowledge spares his words."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 21:2",
-              "kind": "indirect",
-              "note": "The same blindness: a person is right in his own eyes, while Adonai weighs the heart a critic cannot see.",
-              "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+              "number": 6,
+              "heading": "Understand them instead of condemning them.",
+              "point": "Carnegie says to figure out why people do what they do, and that knowing all is forgiving all.",
+              "verses": [
+                {
+                  "ref": "Proverbs 18:13",
+                  "line": "says answering a matter before you hear it is folly."
+                },
+                {
+                  "ref": "Proverbs 20:5",
+                  "line": "says a man of understanding draws out the counsel in another person's heart."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 13:10",
-              "kind": "direct",
-              "note": "Insolence produces the strife. Wisdom shows up in the person who can take advice instead.",
-              "text": "Insolence produces only strife, but wisdom is found with those who take advice."
+              "number": 7,
+              "heading": "Overlook the offense, and put yourself under similar circumstances.",
+              "point": "Lincoln told people not to criticize the South, because they would be just like them under similar circumstances.",
+              "verses": [
+                {
+                  "ref": "Proverbs 19:11",
+                  "line": "says a man's discretion makes him slow to anger, and his glory is to overlook a transgression."
+                },
+                {
+                  "ref": "Proverbs 17:9",
+                  "line": "says he who covers a transgression seeks love."
+                }
+              ]
             },
             {
-              "ref": "Proverbs 15:4",
-              "kind": "direct",
-              "note": "A soothing tongue is a tree of life. Speech that twists things breaks the spirit, as harsh complaint does.",
-              "text": "A soothing tongue is a tree of life, but when it twists things, it breaks the spirit."
-            },
-            {
-              "ref": "Proverbs 17:27",
-              "kind": "direct",
-              "note": "Knowledge holds the tongue, and discernment holds the temper. That is the restraint behind this principle.",
-              "text": "A knowledgeable person controls his tongue; a discerning person controls his temper."
-            },
-            {
-              "ref": "Proverbs 18:13",
-              "kind": "indirect",
-              "note": "Answering before you have heard the person is the folly under a lot of condemnation.",
-              "text": "To answer someone before hearing him out is both stupid and embarrassing."
-            },
-            {
-              "ref": "Proverbs 20:5",
-              "kind": "indirect",
-              "note": "Motives lie deep. A discerning person draws them out rather than judging the surface.",
-              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
-            },
-            {
-              "ref": "Proverbs 19:11",
-              "kind": "direct",
-              "note": "Good sense is slow to anger, and overlooking an offense is called a person's glory.",
-              "text": "People with good sense are slow to anger, and it is their glory to overlook an offense."
-            },
-            {
-              "ref": "Proverbs 17:9",
-              "kind": "direct",
-              "note": "Covering an offense promotes love. Harping on it separates even close friends.",
-              "text": "He who conceals an offense promotes love, but he who harps on it can separate even close friends."
-            },
-            {
-              "ref": "Proverbs 20:3",
-              "kind": "direct",
-              "note": "Avoiding a quarrel is an honor. Any fool can explode in anger.",
-              "text": "Avoiding quarrels brings a person honor; for any fool can explode in anger."
-            },
-            {
-              "ref": "Proverbs 16:32",
-              "kind": "indirect",
-              "note": "Ruling your own spirit outranks winning the fight. That is 'begin with yourself' in proverb form.",
-              "text": "He who controls his temper is better than a war hero, he who rules his spirit better than he who captures a city."
+              "number": 8,
+              "heading": "Any fool can criticize.",
+              "point": "Carnegie says any fool can criticize, condemn, and complain, but it takes character and self-control to be understanding and forgiving.",
+              "verses": [
+                {
+                  "ref": "Proverbs 20:3",
+                  "line": "says it is honorable to stop striving, since any fool can start a quarrel."
+                },
+                {
+                  "ref": "Proverbs 16:32",
+                  "line": "says he who rules his spirit is better than he who takes a city."
+                }
+              ]
             }
           ],
           "differs": {
-            "ref": "Proverbs 27:5-6",
-            "text": "Better open rebuke than hidden love.\n\nWounds from a friend are received as well-meant, but an enemy’s kisses are insincere.",
-            "note": "Open rebuke can be better than love that stays hidden, and a friend's wound can be loyal. Smooth approval from an enemy is not loyalty. The warning against harsh, proud condemnation still stands. A rebuke that tells the truth in order to heal remains a good thing in Proverbs."
+            "text": "Proverbs doesn't rule out correction. Proverbs 27:5–6 says open rebuke is better than love carefully concealed, and faithful are the wounds of a friend. Carnegie's chapter is aimed at harsh, wounding criticism, not at every honest correction. The \"begin on yourself\" line in the chapter is quoted from Confucius, not Proverbs.",
+            "refs": [
+              {
+                "display": "Proverbs 27:5–6",
+                "search": "Proverbs 27:5-6"
+              }
+            ]
           }
         },
         {
