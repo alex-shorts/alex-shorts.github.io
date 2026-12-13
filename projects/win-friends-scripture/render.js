@@ -19,7 +19,7 @@
   }
 
   function blanks(n) {
-    var html = '<div class="lines son-only" aria-hidden="true">';
+    var html = '<div class="lines" aria-hidden="true">';
     for (var i = 0; i < n; i++) html += "<span></span>";
     return html + "</div>";
   }
@@ -31,28 +31,24 @@
 
   document.title = "Chapter " + chapter.chapter + " · " + chapter.title;
 
-  var dadRows = "";
-  var sonBlocks = "";
+  var mapRows = "";
   (chapter.groups || []).forEach(function (group) {
-    dadRows += '<tr class="group"><th colspan="4">' + esc(group.title) + "</th></tr>";
-    sonBlocks += "<h3>" + esc(group.title) + "</h3>";
+    mapRows += '<tr class="group"><th colspan="4">' + esc(group.title) + "</th></tr>";
     (group.rows || []).forEach(function (row) {
-      dadRows += "<tr>" +
+      mapRows += "<tr>" +
         '<td class="col-idea" data-label="Idea">' + esc(row.idea) + "</td>" +
-        '<td class="col-ref" data-label="Scripture"><span class="ref">' + esc(row.ref) + '</span> <span class="tr">' + esc(row.translation || "KJV") + "</span></td>" +
+        '<td class="col-ref" data-label="Scripture"><span class="ref">' + esc(row.ref) + '</span> <span class="tr">' + esc(row.translation || "ESV") + "</span></td>" +
         '<td class="col-text" data-label="Verse">' + lines(row.text) + "</td>" +
         '<td class="col-note" data-label="How they connect">' + esc(row.note) + "</td>" +
         "</tr>";
-      sonBlocks += '<article><p class="ref">' + esc(row.ref) + ' <span class="tr">' + esc(row.translation || "KJV") + "</span></p>" +
-        '<p class="text">' + lines(row.text) + "</p></article>";
     });
   });
 
   function questions(list) {
     return (list || []).map(function (item, i) {
       return '<article class="q"><p><span class="qn">' + (i + 1) + ".</span> " + esc(item.q) + "</p>" +
-        (item.lead ? '<p class="for-dad dad-only"><strong>For Dad.</strong> ' + esc(item.lead) + "</p>" : "") +
-        blanks(item.lines || 3) +
+        blanks(item.lines || 4) +
+        (item.practice ? '<p class="practice"><strong>This week.</strong> ' + esc(item.practice) + "</p>" : "") +
         "</article>";
     }).join("");
   }
@@ -73,9 +69,9 @@
       }).join("");
       var verses = (seg.verses || []).map(function (v) {
         return '<div class="beat-verse">' +
-          '<p class="ref">' + esc(v.ref) + ' <span class="tr">' + esc(v.translation || "KJV") + "</span></p>" +
+          '<p class="ref">' + esc(v.ref) + ' <span class="tr">' + esc(v.translation || "ESV") + "</span></p>" +
           '<p class="text">' + lines(v.text) + "</p>" +
-          (v.note ? '<p class="beat-note dad-only">' + esc(v.note) + "</p>" : "") +
+          (v.note ? '<p class="beat-note">' + esc(v.note) + "</p>" : "") +
           "</div>";
       }).join("");
       return '<article class="beat">' +
@@ -84,7 +80,7 @@
           '<p class="look">Look for <span>' + esc(seg.lookFor) + "</span></p>" +
           paras +
           (seg.takeaway ? '<p class="takeaway">' + esc(seg.takeaway) + "</p>" : "") +
-          '<p class="thought-label son-only">A thought</p>' +
+          '<p class="thought-label">A thought</p>' +
           blanks(1) +
         "</div>" +
         '<aside class="beat-verses">' + verses + "</aside>" +
@@ -97,6 +93,9 @@
     "</section>";
   }
 
+  var challenge = chapter.challenge || {};
+  var memory = chapter.memory || {};
+
   app.innerHTML =
     '<article class="sheet">' +
       '<header class="mast">' +
@@ -105,7 +104,6 @@
           " · Week " + esc(chapter.week) + " of " + esc(chapter.weeks || "") + "</p>" +
         "<h1>" + esc(chapter.title) + "</h1>" +
         '<p class="principle-line"><strong>Principle.</strong> ' + esc(chapter.principle) + "</p>" +
-        '<p class="copy-flag">Copy: <span id="copy-name">Dad\'s copy</span></p>' +
         '<p class="lede">' + esc(chapter.lede || "") + "</p>" +
       "</header>" +
       "<section>" +
@@ -116,90 +114,43 @@
       retellingHtml(chapter.retelling) +
       "<section>" +
         "<h2>Verse map</h2>" +
-        '<p class="section-lead">Verse text is the King James Version, public domain.</p>' +
-        '<p class="section-lead dad-only">The last column is our note on how the verse meets the chapter. It is not part of the verse.</p>' +
-        '<div class="dad-only">' +
-          '<table class="map">' +
-            "<caption class=\"no-print\">Verse map for this chapter</caption>" +
-            "<thead><tr>" +
-              '<th class="col-idea">Idea</th>' +
-              '<th class="col-ref">Scripture</th>' +
-              '<th class="col-text">Verse (KJV)</th>' +
-              '<th class="col-note">How they connect</th>' +
-            "</tr></thead><tbody>" + dadRows + "</tbody></table>" +
-        "</div>" +
-        '<div class="verse-list son-only">' + sonBlocks + "</div>" +
+        '<p class="section-lead">Verse text is the English Standard Version. The last column is our note on how the verse meets the chapter. It is not part of the verse.</p>' +
+        '<table class="map">' +
+          "<caption class=\"no-print\">Verse map for this chapter</caption>" +
+          "<thead><tr>" +
+            '<th class="col-idea">Idea</th>' +
+            '<th class="col-ref">Scripture</th>' +
+            '<th class="col-text">Verse (ESV)</th>' +
+            '<th class="col-note">How they connect</th>' +
+          "</tr></thead><tbody>" + mapRows + "</tbody></table>" +
       "</section>" +
       (chapter.fence ? (
-        '<section class="fence dad-only"><h2>' + esc(chapter.fence.title) + "</h2>" +
+        '<section class="fence"><h2>' + esc(chapter.fence.title) + "</h2>" +
         (chapter.fence.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
         "</section>"
       ) : "") +
       "<section>" +
-        "<h2>Version A · Dinner table</h2>" +
-        '<p class="ask-note dad-only">Short and conversational. The line under each question is for you, not for him to read.</p>' +
-        '<p class="ask-note son-only">Quick questions. A sentence or two on the lines is enough.</p>' +
-        questions(chapter.dinner) +
-      "</section>" +
-      "<section>" +
-        "<h2>Version B · Go deeper</h2>" +
-        '<p class="ask-note dad-only">Scripture first. Read the verse, then the question. Same rule: the note is for you.</p>' +
-        '<p class="ask-note son-only">Read the verse out loud, then answer.</p>' +
-        questions(chapter.deeper) +
+        "<h2>Questions</h2>" +
+        '<p class="ask-note">Read the verses named in the question. Write before you talk. The line under the space is the work for this week.</p>' +
+        questions(chapter.questions) +
       "</section>" +
       '<section class="challenge">' +
         "<h2>This week's challenge</h2>" +
-        "<p><strong>" + esc(chapter.challenge.title) + "</strong></p>" +
-        "<p>" + esc(chapter.challenge.intro) + "</p>" +
+        "<p><strong>" + esc(challenge.title || "") + "</strong></p>" +
+        "<p>" + esc(challenge.intro || "") + "</p>" +
         (steps ? '<ol class="steps">' + steps + "</ol>" : "") +
-        (chapter.challenge.close ? "<p>" + esc(chapter.challenge.close) + "</p>" : "") +
-        (chapter.challenge.lead ? '<p class="for-dad dad-only"><strong>For Dad.</strong> ' + esc(chapter.challenge.lead) + "</p>" : "") +
+        (challenge.close ? "<p>" + esc(challenge.close) + "</p>" : "") +
       "</section>" +
       '<section class="memory">' +
         "<h2>Memory verse</h2>" +
-        '<p class="ref">' + esc(chapter.memory.ref) + ' <span class="tr">' + esc(chapter.memory.translation || "KJV") + "</span></p>" +
-        "<blockquote>" + esc(chapter.memory.text) + "</blockquote>" +
-        (chapter.memory.note ? "<p>" + esc(chapter.memory.note) + "</p>" : "") +
+        '<p class="ref">' + esc(memory.ref || "") + ' <span class="tr">' + esc(memory.translation || "ESV") + "</span></p>" +
+        "<blockquote>" + esc(memory.text || "") + "</blockquote>" +
+        (memory.note ? "<p>" + esc(memory.note) + "</p>" : "") +
       "</section>" +
       '<p class="end-note">How to Win Friends and Influence People, revised edition · Week ' + esc(chapter.week) + "</p>" +
+      (chapter.copyright ? '<p class="end-note copyright">' + esc(chapter.copyright) + "</p>" : "") +
     "</article>";
 
-  var copyName = document.getElementById("copy-name");
   var printBtn = document.getElementById("print-btn");
-  var dadBtn = document.getElementById("copy-dad");
-  var sonBtn = document.getElementById("copy-son");
-
-  function applyCopy(copy) {
-    var which = copy === "son" ? "son" : "dad";
-    document.body.dataset.copy = which;
-    if (copyName) copyName.textContent = which === "son" ? "Son's copy" : "Dad's copy";
-    if (dadBtn) dadBtn.setAttribute("aria-pressed", which === "dad" ? "true" : "false");
-    if (sonBtn) sonBtn.setAttribute("aria-pressed", which === "son" ? "true" : "false");
-    if (printBtn) printBtn.textContent = which === "son" ? "Print son's copy" : "Print dad's copy";
-  }
-
-  function setCopy(copy, updateUrl) {
-    applyCopy(copy);
-    try { localStorage.setItem("wfs-copy", copy === "son" ? "son" : "dad"); } catch (e) {}
-    if (updateUrl) {
-      var url = new URL(location.href);
-      url.searchParams.set("copy", copy === "son" ? "son" : "dad");
-      history.replaceState(null, "", url);
-    }
-  }
-
-  var initial = "dad";
-  var q = new URLSearchParams(location.search).get("copy");
-  if (q === "son" || q === "dad") initial = q;
-  else {
-    try {
-      var saved = localStorage.getItem("wfs-copy");
-      if (saved === "son" || saved === "dad") initial = saved;
-    } catch (e) {}
-  }
-  setCopy(initial, false);
-
-  if (dadBtn) dadBtn.addEventListener("click", function () { setCopy("dad", true); });
-  if (sonBtn) sonBtn.addEventListener("click", function () { setCopy("son", true); });
   if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
 })();

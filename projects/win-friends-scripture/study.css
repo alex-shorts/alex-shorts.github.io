@@ -474,12 +474,13 @@ a.ch:hover {
   font-weight: 700;
 }
 
-.for-dad {
-  margin: 0.35rem 0 0 !important;
-  padding: 0.35rem 0 0.35rem 0.65rem;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
-  font-size: 0.92rem;
+.for-dad,
+.practice {
+  margin: 0.45rem 0 0 !important;
+  padding: 0.4rem 0.65rem;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.95rem;
 }
 
 .lines span {
@@ -516,8 +517,6 @@ a.ch:hover {
   font-size: 0.85rem;
 }
 
-body[data-copy="dad"] .son-only { display: none !important; }
-body[data-copy="son"] .dad-only { display: none !important; }
 
 @media screen and (max-width: 760px) {
   .beat { grid-template-columns: 1fr; gap: 0.65rem; }
@@ -677,9 +676,11 @@ body[data-copy="son"] .dad-only { display: none !important; }
     margin-bottom: 8pt;
   }
 
-  .for-dad {
+  .for-dad,
+  .practice {
     color: #000;
     border-left-color: #000;
+    background: #fff;
     font-size: 10pt;
   }
 
