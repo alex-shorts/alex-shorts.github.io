@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "family-kitchen-week",
+      "name": "Weekly dinner picker",
+      "desc": "Pick this week's dinners, then shop by store.",
+      "href": "projects/family-kitchen/week/",
+      "image": "projects/family-kitchen/recipe-photos/web/tuscan-chicken.jpg",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-13"
+    },
+    {
       "id": "model-desk",
       "name": "Model Desk",
       "desc": "Design 3D prints for the Bambu X2D, pull the parts to test them, then leave a note.",
