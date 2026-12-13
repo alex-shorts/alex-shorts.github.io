@@ -294,8 +294,7 @@ window.CHAPTER = {
       "When the sharp sentence shows up, do not say it.",
       "Once, answer softly when the harsh word would have been easier.",
       "If something really has to be said, say it to the person, alone, in one or two sentences, and then stop."
-    ],
-    close: "On the last day, say Proverbs 15:1. Name one place the week was hard, and one sentence you are glad you did not send."
+    ]
   },
   copyright: "Scripture quotations are from the ESV\u00ae Bible (The Holy Bible, English Standard Version\u00ae), \u00a9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be quoted in any publication or product made available to the public that is sold or offered for sale."
 };
