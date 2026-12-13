@@ -44,4 +44,4 @@ media: []
 
 ## Open questions
 
-Open Archion/FS Wendemark baptism image; birth/death years unknown; do not promote further ancestors from WT notes alone.
+**PARK 2026-09-18 (C4112 / C4117 / C4124):** free web + signed-in FS + **MyHeritage** still name **no parents**. FS: reject Stralsund Johann Geetz **1850** (MVRY-B9M, **C4116**). MH: Johann Geetz = Friedrich Brandenburg/Posen only (**C4120**); no Wendemark Dietrich. Unlock = Archion Wendemark **Taufen 1769–1814** + son’s **1804–1840 picture 30** + Trauungen **Gretz**; LASA C 131 **1290/1291**. Proposals: `fs-geetz-wischer-moore-2026-09-18.md` · `mh-geetz-wischer-up-2026-09-18.md`.

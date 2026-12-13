@@ -11,7 +11,7 @@ burial: Hillside Cemetery, Platteville, Grant County, Wisconsin, USA
 parents: [john_a_blakely, emma_a_more]
 spouses: []
 children: [kathleen_blakely]
-object_ids: [FT-0394, FT-0399, FT-0403, FT-0404]
+object_ids: [FT-0394, FT-0399, FT-0403, FT-0404, FT-0797, FT-0875]
 confidence: Probable
 verified: false
 status: researching
@@ -31,7 +31,19 @@ sources:
     url: "https://genealogytrails.com/wis/grant/birth1808-1878.html"
   - label: "Physical intake FT-0394 / FT-0399 — Grandma Kay’s mother; Blakeley clip"
     url: ""
-media: []
+media:
+  - file: media/fag-97518779-02-headstone.jpg
+    kind: headstone
+    tags: [fag-gallery, fag-97518779]
+    source: "Find A Grave memorial 97518779 — Memorial photo 67589120"
+    source_url: https://images.findagrave.com/photos/2012/264/97518779_134824196355.jpg?size=original
+    captured_at: 2026-08-23
+  - file: media/fag-97518779-01-headstone.jpg
+    kind: headstone
+    tags: [fag-gallery, fag-97518779]
+    source: "Find A Grave memorial 97518779 — Glendora M Blakely"
+    source_url: https://images.findagrave.com/photos/2012/264/97518779_134824198392.jpg?size=original
+    captured_at: 2026-08-23
 ---
 
 ## Summary

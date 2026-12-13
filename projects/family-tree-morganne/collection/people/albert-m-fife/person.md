@@ -28,10 +28,16 @@ sources:
     url: ""
   - label: "1870 IN M593-301 Carrollton Twp. Carroll Co. — IA populationschedu0301unit leaves 292–318 imaged; Albert not named (C2260 negative)"
     url: "https://archive.org/details/populationschedu0301unit"
+  - label: "Ancestry 1870 index (logged-out) — Albert Fife abt 1856 IN; home Burlington, Carroll, IN; inferred hh Kiles, Mary A; imageId 4263286_00282 (C4500 lead — not ingest)"
+    url: "https://www.ancestry.com/search/collections/7163/?name=Albert_Fife&birth=1855_indiana-usa&residence=_carroll-indiana-usa"
+  - label: "1870 Burlington Twp. Carroll Co. — IA populationschedu0301unit leaves 262–286 (pp. 1–25) sampled 2026-09-18; Fife/Kiles not on sampled sheets (C4501)"
+    url: "https://archive.org/details/populationschedu0301unit"
+  - label: "1870 Burlington Twp. remainder — IA populationschedu0301unit leaves 287–291 (pp. 26–30) name-column read 2026-09-18; township ends leaf 291; Carrollton starts leaf 292; Albert/Kiles Fife not named"
+    url: "https://archive.org/details/populationschedu0301unit"
 ---
 ## Summary
 
-Father of **Rachel G. (Fife) Orciere**. Soft **Probable** from Riverside census + 1934 obit + Olivewood FAG. Pack **C479**. Parents still **[]** — pack **C2040** → reopen **C2260 Blocked**. FAG first wife **Laura M. Garrison** (d. 1884) not minted (Rachel is Josie's child). **1870 Carrollton Twp. Carroll Co. IN census image opened** (IA `populationschedu0301unit`, NARA M593-301, leaves 292–318 / township pp. 1–27): page does **not** name Albert. Two other Fife households on those sheets (Andrew × Melinda; Harvey × Hester) also omit him. Compiled-tree lead Kiles Fife × Mary Ann Morgan still **not** imaged as *his* parents — do not soft-ingest.
+Father of **Rachel G. (Fife) Orciere**. Soft **Probable** from Riverside census + 1934 obit + Olivewood FAG. Pack **C479**. Parents still **[]** — pack **C2040** → **C2260 Blocked** → **C4500** lead. FAG first wife **Laura M. Garrison** (d. 1884) not minted (Rachel is Josie's child). **1870 Carrollton** imaged (C2260): Albert not named. **1870 Ancestry index** (logged-out) places Albert Fife abt 1856 IN in **Burlington** Twp. with inferred household **Kiles, Mary A** (**C4500**). Burlington remainder **leaves 287–291 (pp. 26–30)** name-column read; Albert/Kiles **not named**. Still **not** ingested.
 
 ## Assertions
 
@@ -40,15 +46,16 @@ Father of **Rachel G. (Fife) Orciere**. Soft **Probable** from Riverside census 
 | Father of Rachel G. Fife / Mrs T M Orciere | Probable | 1910/1920 + 1934 obit |  | **C479** |
 | Spouse Josephine / Josie (Humble) Fife | Probable | Census + 1934 obit + FAG | https://www.findagrave.com/memorial/139981612/albert-m-fife | C479 / C2041 |
 | Olivewood G-4-265-1; d. 15 Jul 1934 | Probable | FAG 139981612 | Same | **C2045**; adjacent Josie G-4-265-2 |
-| Parents named | — | FAG 139981612 blank; Kiles FAG 90653631 children grid omits Albert; **1870 Carrollton image opened — Albert not on page** | https://archive.org/details/populationschedu0301unit | **C2260 Blocked** (was C2040); do not re-scan Carrollton 1870 for Albert |
+| Parents named | — | FAG 139981612 blank; Kiles FAG children grid omits Albert; **1870 Carrollton negative (C2260)**; **1870 Burlington index lead Kiles, Mary A (C4500)**; remainder pp. 26–30 image negative | https://www.ancestry.com/search/collections/7163/?name=Albert_Fife&birth=1855_indiana-usa&residence=_carroll-indiana-usa | **C4502 Held** — do not ingest until a record names them as his parents |
 
 ## Sources
 
 - [FAG 139981612 — Albert M Fife](https://www.findagrave.com/memorial/139981612/albert-m-fife)
 - [FS 1910 Temescal Riverside — Albert Fife × Josie; children Rachel + Caney + Roland + Lovel + Glenn](https://www.familysearch.org/en/search/record/results?q.givenName=Albert&q.surname=Fife&q.anyPlace=Riverside%2C+California%2C+United+States)
 - FS GenealogyBank — Albert M Fife d. 15 Jul 1934; spouse Josephine; child Mrs T M Orcierr
-- [1870 IN M593-301 Brown+Carroll — IA populationschedu0301unit](https://archive.org/details/populationschedu0301unit) — Carrollton Twp. leaves 292–318 imaged; Albert not named
+- [1870 IN M593-301 Brown+Carroll — IA populationschedu0301unit](https://archive.org/details/populationschedu0301unit) — Carrollton leaves 292–318 negative; Burlington remainder leaves 287–291 (pp. 26–30) name-column negative; township header changes at leaf 292
+- [Ancestry 1870 index — Albert Fife Burlington / inferred Kiles, Mary A](https://www.ancestry.com/search/collections/7163/?name=Albert_Fife&birth=1855_indiana-usa&residence=_carroll-indiana-usa)
 
 ## Open questions
 
-- Parents still unnamed (Kiles × Mary Ann Morgan compiled lead — **not** on 1870 Carrollton sheets; **not** FAG-linked). Unlock = 1934 CA DC parent fields / Carroll marriage license parent fields (Albert × Humble ~10 Sep 1887 or × Garrison ~1882). Exact death place (Olivewood burial vs GB Discovery Bay/Contra Costa index).
+- Parents still unnamed. 1870 Burlington index associates Kiles × Mary A — **remainder pp. 26–30 do not name them**. Unlock = unsampled Burlington pp. 5/10/13–14/18/20/22/24, or 1860 Carrollton sheet, or 1934 CA DC parent fields, or Carroll marriage license parent fields (× Humble ~10 Sep 1887 / × Garrison ~1882).

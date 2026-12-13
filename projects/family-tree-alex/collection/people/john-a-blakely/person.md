@@ -18,7 +18,7 @@ children:
     george_r_blakely,
     lillian_e_blakely,
   ]
-object_ids: [FT-0391, FT-0403, FT-0404]
+object_ids: [FT-0391, FT-0403, FT-0404, FT-0796, FT-0797, FT-0821, FT-0875, FT-0876]
 confidence: Confirmed
 verified: true
 status: researching
@@ -31,6 +31,8 @@ spouse_links:
   - id: emma_a_more
     confidence: Confirmed
 sources:
+  - label: "FT-0796 ATS Polyglot family Bible — Emma Moore × John Blakely marriage"
+    url: "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
   - label: "FT-0391 — Registration of Marriage John A. Blakely x Emma A. More 26 Apr 1868 Paris, Grant Co. WI; parents Robert x Amanda; bp Harrison"
     url: "collection/objects/FT-0391-registration-of-marriage-john-a-blakely-emma-a-m/entry.md"
   - label: "FT-0404 — Platteville Journal / Grant County News 15 Sep 1937 obituary (full text)"
@@ -39,7 +41,25 @@ sources:
     url: "https://www.findagrave.com/memorial/97518654/john-a-blakely"
   - label: "Hillside Cemetery Platteville city register — John A age 89 d.10 Sep 1937 section Q"
     url: "https://www.platteville.org/sites/default/files/fileattachments/public_works/page/255/hillside-cemetery-by-name.pdf"
-media: []
+media:
+  - file: media/fag-84347929-01-document.jpg
+    kind: document
+    tags: [fag-gallery, fag-84347929, also-link]
+    source: "Find A Grave memorial 84347929 — Fennimore Times 1 May 1935 67th anniversary"
+    source_url: https://images.findagrave.com/photos/2025/254/84347929_cfe1dbc1-7bba-4b4b-a296-bd1232b98c7e.jpeg?size=photos2048
+    captured_at: 2026-08-21
+  - file: media/fag-84347929-03-headstone.jpg
+    kind: headstone
+    tags: [fag-gallery, fag-84347929, also-link]
+    source: "Find A Grave memorial 84347929 — Blakely stone John A. 1847-1937 / Emma A. 1848-1941"
+    source_url: https://images.findagrave.com/photos/2012/264/84347929_134824151201.jpg?size=photos2048
+    captured_at: 2026-08-21
+  - file: media/fag-84347929-04-headstone.jpg
+    kind: headstone
+    tags: [fag-gallery, fag-84347929, also-link]
+    source: "Find A Grave memorial 84347929 — backside of headstone"
+    source_url: https://images.findagrave.com/photos/2012/264/84347929_134824147173.jpg?size=photos2048
+    captured_at: 2026-08-21
 ---
 
 ## Summary

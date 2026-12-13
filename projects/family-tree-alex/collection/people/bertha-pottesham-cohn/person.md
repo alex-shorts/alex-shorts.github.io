@@ -49,4 +49,4 @@ media:
 
 ## Open questions
 
-- Parents still unknown (**C1743** / **C1132** / **C1903**). JG Gotsdanner/Potsdam/Pottesham: no Bertha parent names. **Connect 2026-08-12:** CT index maidens ≠ parents; Open Data Bertha rows still index-only (**FT-0417** Kings **10639** candidate). Maiden **Potsdam/Pottesham** vs **Gotsdanner** still open (**C1134** / **C1908**).
+- Parents still unknown (**C1743** / **C1132** / **C1903** / **C4662**). JG Gotsdanner/Potsdam/Pottesham: no Bertha parent names. **Connect 2026-08-12:** CT index maidens ≠ parents; Open Data Bertha rows still index-only (**FT-0417** Kings **10639** candidate). **Connect 2026-09-18:** GGG no maiden-bride; extra Solomon grooms rejected; HVR **10639** still 403; loc.gov May 1925 death notice **0**; Mt Carmel 1892 Bertha same-name park. Maiden **Potsdam/Pottesham** vs **Gotsdanner** still open (**C1134** / **C1908** / **C4652**). Unlock: Alex daily Chrome **D-K-1925-0010639**.

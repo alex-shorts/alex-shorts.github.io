@@ -11,7 +11,7 @@ burial: Mount Hope Cemetery, Rochester, Monroe County, New York, USA
 parents: []
 spouses: [dorland]
 children: [earl, lena]
-object_ids: [FT-0066, FT-0067, FT-0069, FT-0152, FT-0215, FT-0216]
+object_ids: [FT-0066, FT-0067, FT-0069, FT-0152, FT-0215, FT-0216, FT-0795, FT-0823, FT-0824, FT-0829]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -64,17 +64,23 @@ Mother of Earl Stanley Shorts (**C28 Confirmed**). Effie Eliza Earl Shorts, Nov 
 | Maiden **Effie E. Earl** on Lena’s ON birth | Probable | **C94** FS Ontario birth index | https://www.familysearch.org/ark:/61903/1:1:FM81-MYC | Soft; maiden only — not grandparents |
 | Parents | — | **Unknown** (C63 / C138 / **C1160** / **C1430**); empty until ON marriage / death-cert parents |  | Birth gives maiden Earl, not her parents; GB/ON/Central ON marriage DB negative 2026-08-08 |
 | Earl FAN Yonge township (Leeds civil marr. 1869–75) | Probable FAN (**C1432**) | onleedsg Leeds marriages; Lena b. Yonge FM81-MYC | http://sites.rootsweb.com/~onleedsg/research-vitals-leeds-marriages1869-1875.html | Edward/Martha & Thomas/Mary Ann on *other* Earl marriages — not Effie's parents |
+| Died 24 Jun 1918 (FT-0795 Bible) | Probable | FT-0795 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | **C2933** both retained with NYSDI 25 Jun |
 
 ## Sources
 
 - [Find A Grave 8850579](https://www.findagrave.com/memorial/8850579/effie_eliza-shorts)
 - [NYSDI CSV 1916–1920](https://archive.org/details/reclaim-the-records-new-york-state-death-index-1880-1971) — exact row cert. **37880**, Effie E. Shorts, 25 Jun 1918, East Rochester ([fiche 1918](https://archive.org/details/New_York_State_Death_Index_1918))
+- Holman family Bible — [`FT-0795`](../../objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md)
 - [Mount Hope Section W stone list](https://mcnygenealogy.com/cem/mthope-sec-w2.htm) — SHORTS / Rev. Dorland; Effie E.
 - FS Ontario birth (Lena / mother Earl): [FM81-MYC](https://www.familysearch.org/ark:/61903/1:1:FM81-MYC)
 - FamilySearch wave: `docs/research/people/proposals/familysearch-wave.md` (C94)
 - Wave 2 proposal: `docs/research/people/proposals/wave-2-effie-earl.md`
 - Free-sources wave: `docs/research/people/proposals/free-sources-wave.md`
 - Ontario cluster: `docs/research/people/proposals/ontario-cluster-wave.md` (C138)
+
+## Notes
+
+**C2933 LOCKED — both retained (Alex 2026-08-20):** NYSDI **25 Jun 1918** (primary `death`) and Bible **24 Jun 1918**.
 
 ## Open questions
 

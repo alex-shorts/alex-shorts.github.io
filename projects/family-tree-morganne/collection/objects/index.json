@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-08",
+  "updated": "2026-12-13",
   "objects": {
     "FT-0008": {
       "dir": "FT-0008-press-enterprise-george-e-rudd",
@@ -415,6 +415,95 @@
         "pearl_olson_williams"
       ],
       "owner": "jennie_olsen"
+    },
+    "FT-0856": {
+      "dir": "FT-0856-oacoma-missouri-county-seat-town",
+      "photos": [],
+      "entry": true,
+      "type": "place",
+      "title": "Oacoma, South Dakota — Missouri River county-seat town at Della’s 1902 birth",
+      "person_ids": [
+        "della_elizabeth_rudd",
+        "isaac_olsen",
+        "jennie_olsen"
+      ],
+      "subject_id": "della_elizabeth_rudd",
+      "owner": "della_elizabeth_rudd"
+    },
+    "FT-0857": {
+      "dir": "FT-0857-west-river-prairie-farmer-lyman",
+      "photos": [],
+      "entry": true,
+      "type": "place",
+      "title": "West River prairie farmer — what Isaac’s 1902 Oacoma title meant",
+      "person_ids": [
+        "della_elizabeth_rudd",
+        "isaac_olsen",
+        "jennie_olsen"
+      ],
+      "subject_id": "della_elizabeth_rudd",
+      "owner": "della_elizabeth_rudd"
+    },
+    "FT-0858": {
+      "dir": "FT-0858-holden-pleasant-ridge-village-name",
+      "photos": [],
+      "entry": true,
+      "type": "place",
+      "title": "Holden, Alberta — Pleasant Ridge renamed 1906; village 1909",
+      "person_ids": [
+        "della_elizabeth_rudd",
+        "isaac_olsen",
+        "jennie_olsen"
+      ],
+      "subject_id": "della_elizabeth_rudd",
+      "owner": "della_elizabeth_rudd"
+    },
+    "FT-0868": {
+      "dir": "FT-0868-ags-homestead-isaac-olson-6-48-15-w4",
+      "photos": [],
+      "entry": true,
+      "type": "deed",
+      "title": "AGS homestead index — Isaac Olson, Sec. 6 Twp. 48 Rge. 15 W4",
+      "person_ids": [
+        "isaac_olsen",
+        "jennie_olsen",
+        "della_elizabeth_rudd",
+        "william_theodore_olson",
+        "mabel_victoria_olson_sizer"
+      ],
+      "owner": "isaac_olsen"
+    },
+    "FT-0874": {
+      "dir": "FT-0874-paa-file-905100-isaac-olson-sw-quarter",
+      "photos": [
+        "photos/01-patent-letter-905100.jpg",
+        "photos/02-stat-dec-1906.jpg",
+        "photos/03-patent-application-1908.jpg",
+        "photos/04-witness-persson.jpg"
+      ],
+      "entry": true,
+      "type": "deed",
+      "title": "PAA homestead file 905100 — Isaac Olson, SW¼ 6-48-15-W4",
+      "person_ids": [
+        "isaac_olsen",
+        "jennie_olsen",
+        "della_elizabeth_rudd",
+        "william_theodore_olson",
+        "mabel_victoria_olson_sizer"
+      ],
+      "owner": "isaac_olsen"
+    },
+    "FT-0881": {
+      "dir": "FT-0881-corona-independent-c-rudd-long-beach-1942",
+      "photos": [],
+      "entry": true,
+      "type": "newspaper",
+      "title": "Corona Daily Independent — Mr. and Mrs. C. Rudd of Corona in Long Beach (2 Nov 1942)",
+      "person_ids": [
+        "clause_rudd",
+        "della_elizabeth_rudd"
+      ],
+      "owner": "clause_rudd"
     },
     "FT-0013": {
       "dir": "FT-0013-bc-registration-of-death-isaac-olsen-1947-09-008",
@@ -1446,6 +1535,17 @@
       "title": "Svanskog C I/4 — Maria 10 Dec 1791 Gaterud, Anders Nilsson × Maria Thomasdotter",
       "person_ids": [
         "maria_andersdotter_getrud",
+        "anders_nilsson",
+        "maja_gaterud"
+      ]
+    },
+    "FT-0878": {
+      "dir": "FT-0878-svanskog-ci3-1771-anders-maria",
+      "photos": [],
+      "entry": true,
+      "type": "vital",
+      "title": "Svanskog C I/3 — 26 Dec 1771 Anders Nilsson i Gaterud × Maria Thomasdotter i Nääs",
+      "person_ids": [
         "anders_nilsson",
         "maja_gaterud"
       ]

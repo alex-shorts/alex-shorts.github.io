@@ -16,7 +16,7 @@ burial: Mountain View Cemetery, Vancouver, British Columbia, Canada
 parents: []
 spouses: [isaac_olsen]
 children: [anna_augusta_olson_mclachlin, william_theodore_olson, mabel_victoria_olson_sizer, pearl_olson_williams, carl_leonard_olson, della_elizabeth_rudd]
-object_ids: [FT-0013, FT-0014, FT-0015, FT-0016, FT-0445, FT-0487, FT-0488, FT-0503, FT-0504, FT-0509, FT-0511, FT-0523, FT-0543, FT-0552, FT-0554, FT-0555, FT-0596, FT-0843, FT-0847]
+object_ids: [FT-0013, FT-0014, FT-0015, FT-0016, FT-0445, FT-0487, FT-0488, FT-0503, FT-0504, FT-0509, FT-0511, FT-0523, FT-0543, FT-0552, FT-0554, FT-0555, FT-0596, FT-0843, FT-0847, FT-0856, FT-0857, FT-0858, FT-0868, FT-0874]
 confidence: Confirmed
 verified: true
 status: cataloged

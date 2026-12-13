@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-06",
+  "updated": "2026-09-19",
   "articles": [
     {
       "slug": "rudd-line",
@@ -8,6 +8,14 @@
       "href": "docs/research/people/packs/rudd-line-line-article.html",
       "compiled": "6 Sep 2026",
       "kicker": "FamilyTree · Rudd line"
+    },
+    {
+      "slug": "irvin-gatz-kansas-1918",
+      "title": "A cook at Inman and a private at Lawrence",
+      "edition": "article",
+      "href": "docs/research/people/packs/irvin-gatz-kansas-1918-line-article.html",
+      "compiled": "19 Sep 2026",
+      "kicker": "FamilyTree · Irvin Carl Gatz · Kansas, 1918"
     },
     {
       "slug": "shorts-me-line",

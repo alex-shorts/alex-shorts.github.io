@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-19",
+  "updated": "2026-12-13",
   "focus_id": "alexander",
   "people": {
     "alexander": {
@@ -24,7 +24,8 @@
         "FT-0392",
         "FT-0396",
         "FT-0397",
-        "FT-0470"
+        "FT-0470",
+        "FT-0795"
       ]
     },
     "heidi": {
@@ -45,12 +46,14 @@
       "children": [
         "samuel",
         "alexander",
-        "nicholas"
+        "nicholas",
+        "kaitlin_marie_shorts"
       ],
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0028"
+        "FT-0028",
+        "FT-0795"
       ]
     },
     "virginia_jill_cole": {
@@ -331,6 +334,12 @@
           "kind": "document",
           "source": "FS NY County naturalization index — Salomon Racien 24 Jul 1899",
           "source_url": "https://www.familysearch.org/ark:/61903/3:1:3QSQ-G9MC-49DV-Q"
+        },
+        {
+          "file": "media/nat-petition-1899-salomon-racien.jpg",
+          "kind": "document",
+          "source": "FS NY County Supreme Court petition — Salomon Racien born Chernecke 1899",
+          "source_url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMJ-L476-T"
         }
       ],
       "portrait": null,
@@ -343,7 +352,8 @@
         "FT-0415",
         "FT-0420",
         "FT-0564",
-        "FT-0566"
+        "FT-0566",
+        "FT-0888"
       ],
       "sources": [
         {
@@ -361,6 +371,10 @@
         {
           "label": "FS NY County nat index QP7W-2PR4 — Salomon Racien nat 24 Jul 1899; arrived NYC Jul 1888; 2310 S Boulevard; tailor",
           "url": "https://www.familysearch.org/ark:/61903/1:1:QP7W-2PR4"
+        },
+        {
+          "label": "FS NY County Supreme Court petition 1899 — Salomon Racien born Chernecke, Russia; arrived NYC July 1888",
+          "url": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSMJ-L476-T"
         }
       ],
       "aka": [
@@ -375,8 +389,8 @@
       ],
       "birth": "~1864",
       "death": "before 1927-09-15",
-      "birth_place": "Russia",
-      "blocker": "Parents’ names — still Blocked; town still missing on nat index — unlock"
+      "birth_place": "Chernecke, Russia",
+      "blocker": "Parents’ names — still Blocked. Petition FT-0888 names town Chernecke (R"
     },
     "myron_mamlock_cole": {
       "id": "myron_mamlock_cole",
@@ -788,7 +802,8 @@
       "birth": "~1832",
       "death": "1897-06-09",
       "birth_place": "Germany",
-      "death_place": "Manhattan, New York, New York"
+      "death_place": "Manhattan, New York, New York",
+      "blocker": "Parents still unknown — Connect 2026-09-18 C4550–C4564 (GGG 17330 index "
     },
     "monroe_cohn": {
       "id": "monroe_cohn",
@@ -947,7 +962,8 @@
           "confidence": "Confirmed"
         }
       ],
-      "birth_place": "Germany"
+      "birth_place": "Germany",
+      "blocker": "Parents still unknown (C1743 / C1132 / C1903 / C4662). JG Gotsdanner/Pot"
     },
     "solomon_cohn": {
       "id": "solomon_cohn",
@@ -1149,13 +1165,28 @@
       "children": [
         "kathleen_blakely"
       ],
-      "media": [],
+      "media": [
+        {
+          "file": "media/fag-97518779-02-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 97518779 — Memorial photo 67589120",
+          "source_url": "https://images.findagrave.com/photos/2012/264/97518779_134824196355.jpg?size=original"
+        },
+        {
+          "file": "media/fag-97518779-01-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 97518779 — Glendora M Blakely",
+          "source_url": "https://images.findagrave.com/photos/2012/264/97518779_134824198392.jpg?size=original"
+        }
+      ],
       "portrait": null,
       "object_ids": [
         "FT-0394",
         "FT-0399",
         "FT-0403",
-        "FT-0404"
+        "FT-0404",
+        "FT-0797",
+        "FT-0875"
       ],
       "sources": [
         {
@@ -1217,14 +1248,55 @@
         "john_a_blakely"
       ],
       "children": [],
-      "media": [],
-      "portrait": null,
+      "media": [
+        {
+          "file": "media/fag-84347929-01-document.jpg",
+          "kind": "document",
+          "source": "Find A Grave memorial 84347929 — Fennimore Times 1 May 1935 67th anniversary",
+          "source_url": "https://images.findagrave.com/photos/2025/254/84347929_cfe1dbc1-7bba-4b4b-a296-bd1232b98c7e.jpeg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-02-portrait.jpg",
+          "kind": "portrait",
+          "source": "Find A Grave memorial 84347929 — MRS. E. A. BLAKELY portrait",
+          "source_url": "https://images.findagrave.com/photos/2012/245/84347929_134661514801.jpg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-03-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 84347929 — Blakely stone John A. 1847-1937 / Emma A. 1848-1941",
+          "source_url": "https://images.findagrave.com/photos/2012/264/84347929_134824151201.jpg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-04-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 84347929 — backside of headstone",
+          "source_url": "https://images.findagrave.com/photos/2012/264/84347929_134824147173.jpg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-05-document.jpg",
+          "kind": "document",
+          "source": "Find A Grave memorial 84347929 — 1870 US Census Harrison, Grant Co. WI",
+          "source_url": "https://images.findagrave.com/photos/2025/119/84347929_0abd9cec-1b37-4a31-8bce-5ba8d508d485.jpeg?size=photos2048"
+        }
+      ],
+      "portrait": "media/fag-84347929-02-portrait.jpg",
       "object_ids": [
         "FT-0391",
         "FT-0403",
-        "FT-0404"
+        "FT-0404",
+        "FT-0796",
+        "FT-0797",
+        "FT-0821",
+        "FT-0826",
+        "FT-0875",
+        "FT-0876"
       ],
       "sources": [
+        {
+          "label": "FT-0796 ATS Polyglot family Bible — Emma A. Moore birth 1 Jul 1848",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
         {
           "label": "FT-0391 — Registration of Marriage; bride Emma A. More (Moore correction); parents George A. x Mary P. More",
           "url": "collection/objects/FT-0391-registration-of-marriage-john-a-blakely-emma-a-m/entry.md"
@@ -1273,21 +1345,55 @@
       "id": "mary_p_more",
       "slug": "mary-p-more",
       "name": "Mary P. More",
-      "years": "",
+      "years": "1811-1899",
       "confidence": "Probable",
       "verified": false,
       "status": "researching",
-      "parents": [],
+      "parents": [
+        "hester_ann_boren_jordan"
+      ],
       "spouses": [
         "george_a_more"
       ],
       "children": [
-        "emma_a_more"
+        "david_s_moore",
+        "benjamin_f_moore",
+        "nancy_moore_1835",
+        "kezia_e_moore_ivens",
+        "george_w_moore_1840",
+        "aaron_j_moore",
+        "robert_j_moore",
+        "emma_a_more",
+        "john_h_moore",
+        "martha_j_moore_lukes",
+        "eliza_e_moore"
       ],
-      "media": [],
+      "media": [
+        {
+          "file": "media/fag-64303543-01-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 64303543",
+          "source_url": "https://www.findagrave.com/memorial/64303543/mary_fisher-moore"
+        },
+        {
+          "file": "media/fag-64303543-02-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 64303543",
+          "source_url": "https://www.findagrave.com/memorial/64303543/mary_fisher-moore"
+        }
+      ],
       "portrait": null,
       "object_ids": [
-        "FT-0391"
+        "FT-0391",
+        "FT-0796",
+        "FT-0797",
+        "FT-0822",
+        "FT-0825",
+        "FT-0826",
+        "FT-0832",
+        "FT-0833",
+        "FT-0834",
+        "FT-0875"
       ],
       "sources": [
         {
@@ -1297,39 +1403,313 @@
         {
           "label": "FAG 84347929 Emma bio — mother Mary Fisher Jordan",
           "url": "https://www.findagrave.com/memorial/84347929/emma_a-blakely"
+        },
+        {
+          "label": "FAG 64303543 — Mary Fisher Polly Jordan Moore (Piddington)",
+          "url": "https://www.findagrave.com/memorial/64303543/mary_fisher-moore"
+        },
+        {
+          "label": "FT-0825 Posey marriage index — George A. Moore × Polly Jourdan 5 Oct 1829",
+          "url": "collection/objects/FT-0825-posey-marriage-george-moore-polly-jourdan-1829/entry.md"
         }
       ],
       "aka": [
         "Mary P. Moore",
         "Mary Fisher Jordan",
-        "Mary Fisher Jordan Moore"
+        "Mary Jordan Moore",
+        "Mary J. Moore",
+        "Mary F. Moore",
+        "Polly Moore",
+        "Mary Gordon (slip)"
+      ],
+      "parent_links": [
+        {
+          "id": "hester_ann_boren_jordan",
+          "confidence": "Probable"
+        }
       ],
       "spouse_links": [
         {
           "id": "george_a_more",
           "confidence": "Confirmed"
         }
-      ]
+      ],
+      "birth": "1811-07-31",
+      "death": "1899-01-19",
+      "birth_place": "Posey County, Indiana, USA",
+      "death_place": "Grant County, Wisconsin, USA",
+      "burial": "Piddington Cemetery, Dickeyville, Grant County, Wisconsin, USA"
     },
-    "george_a_more": {
-      "id": "george_a_more",
-      "slug": "george-a-more",
-      "name": "George A. More",
-      "years": "",
+    "hester_ann_boren_jordan": {
+      "id": "hester_ann_boren_jordan",
+      "slug": "hester-ann-boren-jordan",
+      "name": "Hester Ann Boren Jordan",
+      "years": "1789-1863",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [
+        "mary_p_more",
+        "levina_jordan_clark",
+        "kezia_jordan_sumners"
+      ],
+      "media": [
+        {
+          "file": "media/fag-76156647-01-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 76156647 — Hester Ann Emmerson stone",
+          "source_url": "https://images.findagrave.com/photos/2013/333/76156647_138586191802.jpg?size=photos2048"
+        }
+      ],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827",
+        "FT-0830"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 - Hester Ann Boren Jordan McReynolds Emmerson",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 64303543 - Mary Fisher Polly Jordan Moore (daughter)",
+          "url": "https://www.findagrave.com/memorial/64303543/mary_fisher-moore"
+        },
+        {
+          "label": "FT-0827 Gibson deed 1844 — Jesse Emmerson & Hester his wife heirs of Nicholas Boring",
+          "url": "collection/objects/FT-0827-gibson-deed-1844-boren-heirs-blythe/entry.md"
+        },
+        {
+          "label": "FT-0830 Warren Co. KY marriage index — Francis Jordan × Easth Boren (1801)",
+          "url": "collection/objects/FT-0830-warren-ky-marriage-francis-jordan-easth-boren-1801/entry.md"
+        }
+      ],
+      "aka": [
+        "Hester Ann Jordan McReynolds Emmerson",
+        "Hester Ann Boren"
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1789",
+      "death": "1863-04-17",
+      "birth_place": "Bedford County, Pennsylvania, USA",
+      "death_place": "Gibson County, Indiana, USA",
+      "burial": "Blythe Chapel Cemetery, Owensville, Gibson County, Indiana, USA",
+      "blocker": "Nicholas/Mary gen-back Blocked on free sources (2026-08-21)."
+    },
+    "mary_cathrine_hampson_boren": {
+      "id": "mary_cathrine_hampson_boren",
+      "slug": "mary-cathrine-hampson-boren",
+      "name": "Mary Cathrine Hampson Boren",
+      "years": "1759-1837",
       "confidence": "Probable",
       "verified": false,
       "status": "researching",
       "parents": [],
       "spouses": [
+        "nicholas_boren_sr"
+      ],
+      "children": [
+        "hester_ann_boren_jordan",
+        "mary_polly_boren_blythe",
+        "ezekiel_boren",
+        "john_boren",
+        "ruth_boren_west",
+        "temperance_elizabeth_boren_knowles",
+        "samuel_hampson_boren"
+      ],
+      "media": [
+        {
+          "file": "media/ingenweb-5613-headstone.jpg",
+          "kind": "headstone",
+          "source": "INGenWeb Mount Moriah photo 5613 — Nicholas Sr 1756-1826 and Mary d. 15 Jan 1837",
+          "source_url": "http://ingenweb.org/ingibson/Cemeteries_wPhotos/UnionTwp/Mt%20Moriah/Mt%20Moriah%20photos/IMG_5613%20%28Medium%29.JPG"
+        }
+      ],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester Ann lists parents Nicholas Boren Sr × Mary Cathrine Hampson Boren",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas spouse grid names Mary Cathrine Hampson Boren",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        },
+        {
+          "label": "FAG 57938983 — Mary Cathrine Hampson Boren own memorial (New Mount Moriah)",
+          "url": "https://www.findagrave.com/memorial/57938983/mary_cathrine-boren"
+        },
+        {
+          "label": "INGenWeb Mount Moriah Bo–Bz — Mary nee HAMPSON d. 15 Jan 1837 ae 78 (photo 5613)",
+          "url": "http://ingenweb.org/ingibson/Cemeteries_wPhotos/UnionTwp/Mt%20Moriah/mt-moriah_Bo-Bz.html"
+        },
+        {
+          "label": "WikiTree Hampson-342 — Mary Catherine Hampson (parents unknown)",
+          "url": "https://www.wikitree.com/wiki/Hampson-342"
+        },
+        {
+          "label": "FT-0827 Gibson deed 1844 — heirs of Nicholas Boring (spouse Mary implied via child heirs)",
+          "url": "collection/objects/FT-0827-gibson-deed-1844-boren-heirs-blythe/entry.md"
+        }
+      ],
+      "aka": [
+        "Mary Catherine Hampson Boren",
+        "Mary Hampton Boren"
+      ],
+      "spouse_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1759",
+      "death": "1837-01-15",
+      "birth_place": "Cecil County, Maryland, USA",
+      "death_place": "Gibson County, Indiana, USA",
+      "burial": "New Mount Moriah Cemetery, Fort Branch, Gibson County, Indiana, USA"
+    },
+    "nicholas_boren_sr": {
+      "id": "nicholas_boren_sr",
+      "slug": "nicholas-boren-sr",
+      "name": "Nicholas Boren Sr",
+      "years": "1756-1826",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [],
+      "spouses": [
+        "mary_cathrine_hampson_boren"
+      ],
+      "children": [
+        "hester_ann_boren_jordan",
+        "mary_polly_boren_blythe",
+        "ezekiel_boren",
+        "john_boren",
+        "ruth_boren_west",
+        "temperance_elizabeth_boren_knowles",
+        "samuel_hampson_boren"
+      ],
+      "media": [
+        {
+          "file": "media/ingenweb-5613-headstone.jpg",
+          "kind": "headstone",
+          "source": "INGenWeb Mount Moriah photo 5613 — Nicholas Sr 1756-1826 and Mary d. 15 Jan 1837",
+          "source_url": "http://ingenweb.org/ingibson/Cemeteries_wPhotos/UnionTwp/Mt%20Moriah/Mt%20Moriah%20photos/IMG_5613%20%28Medium%29.JPG"
+        },
+        {
+          "file": "media/fag-57938966-01-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 57938966 — Nicholas Boren Sr.",
+          "source_url": "https://images.findagrave.com/photos/2011/1/57938966_129402566327.jpg"
+        }
+      ],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester Ann lists parents Nicholas Boren Sr × Mary Cathrine Hampson Boren",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas Boren Sr own memorial (New Mount Moriah)",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        },
+        {
+          "label": "INGenWeb Mount Moriah Bo–Bz — Nicholas Sr 1756–7 Apr 1826 (photo 5613)",
+          "url": "http://ingenweb.org/ingibson/Cemeteries_wPhotos/UnionTwp/Mt%20Moriah/mt-moriah_Bo-Bz.html"
+        },
+        {
+          "label": "WikiTree Boren-468 — Nicholas Boren (parents unknown)",
+          "url": "https://www.wikitree.com/wiki/Boren-468"
+        },
+        {
+          "label": "FT-0827 Gibson deed 1844 — heirs of Nicholas Boring (Hester Emmerson et al.)",
+          "url": "collection/objects/FT-0827-gibson-deed-1844-boren-heirs-blythe/entry.md"
+        }
+      ],
+      "aka": [
+        "Nicholas Boring",
+        "Nicholas Borin"
+      ],
+      "spouse_links": [
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1756",
+      "death": "1826-04-07",
+      "birth_place": "Northern Ireland",
+      "death_place": "Gibson County, Indiana, USA",
+      "burial": "New Mount Moriah Cemetery, Fort Branch, Gibson County, Indiana, USA"
+    },
+    "george_a_more": {
+      "id": "george_a_more",
+      "slug": "george-a-more",
+      "name": "George A. More",
+      "years": "1806-1883",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "david_moore_pa"
+      ],
+      "spouses": [
         "mary_p_more"
       ],
       "children": [
-        "emma_a_more"
+        "david_s_moore",
+        "benjamin_f_moore",
+        "nancy_moore_1835",
+        "kezia_e_moore_ivens",
+        "george_w_moore_1840",
+        "aaron_j_moore",
+        "robert_j_moore",
+        "emma_a_more",
+        "john_h_moore",
+        "martha_j_moore_lukes",
+        "eliza_e_moore"
       ],
-      "media": [],
+      "media": [
+        {
+          "file": "media/fag-64303421-01-document.jpg",
+          "kind": "document",
+          "source": "Find A Grave memorial 64303421",
+          "source_url": "https://www.findagrave.com/memorial/64303421/george_alexander-moore"
+        }
+      ],
       "portrait": null,
       "object_ids": [
-        "FT-0391"
+        "FT-0391",
+        "FT-0796",
+        "FT-0797",
+        "FT-0822",
+        "FT-0825",
+        "FT-0826",
+        "FT-0832",
+        "FT-0833",
+        "FT-0834",
+        "FT-0875",
+        "FT-0880"
       ],
       "sources": [
         {
@@ -1339,18 +1719,75 @@
         {
           "label": "FAG 84347929 Emma bio — father George Alexander Moore",
           "url": "https://www.findagrave.com/memorial/84347929/emma_a-blakely"
+        },
+        {
+          "label": "FAG 64303421 — George Alexander Moore (Piddington); stone age matches Bible",
+          "url": "https://www.findagrave.com/memorial/64303421/george_alexander-moore"
+        },
+        {
+          "label": "FT-0825 Posey marriage index — George A. Moore × Polly Jourdan 5 Oct 1829",
+          "url": "collection/objects/FT-0825-posey-marriage-george-moore-polly-jourdan-1829/entry.md"
+        },
+        {
+          "label": "FT-0826 Wisconsin Bio — Paris pioneer farm; Aaron T. Moore sketch",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        },
+        {
+          "label": "FS Wisconsin Death Records 1867–1907 — George Alex Moore d. 1883 Paris, Grant; vol 1 p 75; no parents in extract",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:XL3D-YSH"
         }
       ],
       "aka": [
         "George A. Moore",
-        "George Alexander Moore"
+        "George Alexander Moore",
+        "George H. Moore",
+        "Gen. Alexander Moore"
+      ],
+      "parent_links": [
+        {
+          "id": "david_moore_pa",
+          "confidence": "Probable"
+        }
       ],
       "spouse_links": [
         {
           "id": "mary_p_more",
           "confidence": "Confirmed"
         }
-      ]
+      ],
+      "birth": "1806-04-05",
+      "death": "1883-03-04",
+      "birth_place": "Pittsburgh, Allegheny County, Pennsylvania, USA",
+      "death_place": "Paris, Grant County, Wisconsin, USA",
+      "burial": "Piddington Cemetery, Dickeyville, Grant County, Wisconsin, USA",
+      "blocker": "Mother’s given name still unnamed (C4201 / C4207). FS XL3D-YSH death ext"
+    },
+    "david_moore_pa": {
+      "id": "david_moore_pa",
+      "slug": "david-moore-pa",
+      "name": "David Moore",
+      "years": "1774–",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [],
+      "spouses": [],
+      "children": [
+        "george_a_more"
+      ],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0822"
+      ],
+      "sources": [
+        {
+          "label": "FT-0822 FAG 64303421 bio — father David Moore named (mother surname only Moore)",
+          "url": "collection/objects/FT-0822-fag-george-alexander-moore-64303421-bio/entry.md"
+        }
+      ],
+      "birth": "1774",
+      "blocker": "Mother of George still unnamed (FAG 64303421 / FT-0822). C4200–C4204 fre"
     },
     "john_a_blakely": {
       "id": "john_a_blakely",
@@ -1368,14 +1805,42 @@
         "emma_a_more"
       ],
       "children": [],
-      "media": [],
+      "media": [
+        {
+          "file": "media/fag-84347929-01-document.jpg",
+          "kind": "document",
+          "source": "Find A Grave memorial 84347929 — Fennimore Times 1 May 1935 67th anniversary",
+          "source_url": "https://images.findagrave.com/photos/2025/254/84347929_cfe1dbc1-7bba-4b4b-a296-bd1232b98c7e.jpeg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-03-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 84347929 — Blakely stone John A. 1847-1937 / Emma A. 1848-1941",
+          "source_url": "https://images.findagrave.com/photos/2012/264/84347929_134824151201.jpg?size=photos2048"
+        },
+        {
+          "file": "media/fag-84347929-04-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 84347929 — backside of headstone",
+          "source_url": "https://images.findagrave.com/photos/2012/264/84347929_134824147173.jpg?size=photos2048"
+        }
+      ],
       "portrait": null,
       "object_ids": [
         "FT-0391",
         "FT-0403",
-        "FT-0404"
+        "FT-0404",
+        "FT-0796",
+        "FT-0797",
+        "FT-0821",
+        "FT-0875",
+        "FT-0876"
       ],
       "sources": [
+        {
+          "label": "FT-0796 ATS Polyglot family Bible — Emma Moore × John Blakely marriage",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
         {
           "label": "FT-0391 — Registration of Marriage John A. Blakely x Emma A. More 26 Apr 1868 Paris, Grant Co. WI; parents Robert x Amanda; bp Harrison",
           "url": "collection/objects/FT-0391-registration-of-marriage-john-a-blakely-emma-a-m/entry.md"
@@ -5537,6 +6002,14 @@
         {
           "label": "Silver City Times 2 Oct 1913 p.1 — Harry sold farm to brother Hugh (FT-0439); wires Hugh Dupree as son",
           "url": "https://silvercity.advantage-preservation.com/viewer/?k=hugh%20anderson&i=f&d=01011900-12311920&m=between&ord=k1&fn=the_silver_city_times_usa_iowa_silver_city_19131002_english_1&df=1&dt=10"
+        },
+        {
+          "label": "1870 US census Silver Creek Twp, Pottawattamie Co. IA — John 26 OH farmer, Emily 27 OH, Edwin 5, John E 3, Baby 10/12 (no parents in hh)",
+          "url": "http://www.iagenweb.org/pottawattamie/census/1870-federal-census/1870-silver-creek.htm"
+        },
+        {
+          "label": "Pottawattamie Register of Deaths 1880–1919 — online gap 1905–07 (John W. 18 Sep 1907 not in transcribed snippets)",
+          "url": "http://www.iagenweb.org/pottawattamie/vitals/vitals-register-of-deaths.htm"
         }
       ],
       "aka": [
@@ -5551,13 +6024,14 @@
       "birth": "1834-07-05",
       "death": "1907-09-18",
       "death_place": "Silver City, Mills County, Iowa, USA",
-      "burial": "Silver City Cemetery, Silver City, Mills County, Iowa, USA"
+      "burial": "Silver City Cemetery, Silver City, Mills County, Iowa, USA",
+      "blocker": "Parents blocked — need Iowa DC 18 Sep 1907 or Pott. death register 1897–"
     },
     "william": {
       "id": "william",
       "slug": null,
       "name": "William Stanley Shorts",
-      "years": "",
+      "years": "1954–",
       "confidence": "Confirmed",
       "status": "living-private",
       "parents": [
@@ -5570,7 +6044,8 @@
       "children": [
         "samuel",
         "alexander",
-        "nicholas"
+        "nicholas",
+        "kaitlin_marie_shorts"
       ],
       "media": [],
       "portrait": null,
@@ -5585,7 +6060,8 @@
         "FT-0386",
         "FT-0387",
         "FT-0388",
-        "FT-0389"
+        "FT-0389",
+        "FT-0795"
       ]
     },
     "gloria": {
@@ -5645,7 +6121,15 @@
         "FT-0397",
         "FT-0582",
         "FT-0583",
-        "FT-0585"
+        "FT-0585",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829",
+        "FT-0864",
+        "FT-0865",
+        "FT-0866",
+        "FT-0867"
       ],
       "sources": [
         {
@@ -5717,7 +6201,9 @@
         "FT-0553",
         "FT-0579",
         "FT-0582",
-        "FT-0585"
+        "FT-0585",
+        "FT-0864",
+        "FT-0885"
       ],
       "sources": [
         {
@@ -5783,7 +6269,9 @@
         "FT-0579",
         "FT-0580",
         "FT-0582",
-        "FT-0584"
+        "FT-0584",
+        "FT-0877",
+        "FT-0889"
       ],
       "sources": [
         {
@@ -5940,6 +6428,14 @@
         {
           "label": "DNA Achilles ascent: docs/research/people/proposals/dna-achilles-ascent.md",
           "url": ""
+        },
+        {
+          "label": "FS 1880 Jefferson Twp search card — Caroline Wisher, wife of Henry Wisher b. 1810 Germany",
+          "url": "https://www.familysearch.org/en/search/record/results?q.givenName=Henry&q.surname=Wischer&q.anyPlace=Lee%2C+Iowa%2C+United+States"
+        },
+        {
+          "label": "IAGenWeb 1856 Jefferson Twp (McNabb) — hh 94 Henry 44 × Carolina 40 Germany; 9 yrs in Iowa (C4358)",
+          "url": "http://iagenweb.org/lee/census/1856/1856_jefferson.htm"
         }
       ],
       "aka": [
@@ -5948,7 +6444,7 @@
       ],
       "birth": "1816",
       "birth_place": "Germany",
-      "blocker": "Parents + maiden unknown — free dig C1620–C1629 blocked (GEDBAS N.N./bla"
+      "blocker": "Parents + maiden still N.N. (C4368). 1856 names her Carolina Wisher as H"
     },
     "heinrich_henry_wischer": {
       "id": "heinrich_henry_wischer",
@@ -5965,9 +6461,18 @@
       "children": [
         "caroline_waescher"
       ],
-      "media": [],
+      "media": [
+        {
+          "file": "media/lee-1881-death-register-henry-wisher.jpg",
+          "kind": "document",
+          "source": "FS Iowa Death Records 1888-1904 — Lee County return of deaths YE 1 Oct 1881, image 82",
+          "source_url": "https://www.familysearch.org/ark:/61903/3:1:3QHV-23XX-49D9-W"
+        }
+      ],
       "portrait": null,
-      "object_ids": [],
+      "object_ids": [
+        "FT-0883"
+      ],
       "sources": [
         {
           "label": "GEDBAS 1163945825 — Heinrich Henry Wischer (Rosendahl Familie file 42734)",
@@ -5980,6 +6485,26 @@
         {
           "label": "DNA Achilles ascent: docs/research/people/proposals/dna-achilles-ascent.md",
           "url": ""
+        },
+        {
+          "label": "MyHeritage names/heinrich_wischer — Heinrich Henry c.1812 × Carolina Wisher N.N.; child Caroline D Achilles; no parents (C4176)",
+          "url": "https://www.myheritage.com/names/heinrich_wischer"
+        },
+        {
+          "label": "FS Iowa Death Records 1888-1904 6R49-8KPF — Henry Wisher d. 15 May 1881 Jefferson Tp Lee; b. 1811 Germany; no parent fields (C4850)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:6R49-8KPF"
+        },
+        {
+          "label": "FS Lee Co. 1881 death register image 82 — 3QHV-23XX-49D9-W (FT-0883)",
+          "url": "https://www.familysearch.org/ark:/61903/3:1:3QHV-23XX-49D9-W"
+        },
+        {
+          "label": "FS city/business directories DDV3-T9N2 — Henry Wisher residence 1868 Lee County gazetteer (not a death record; C4854)",
+          "url": "https://www.familysearch.org/ark:/61903/1:1:DDV3-T9N2"
+        },
+        {
+          "label": "FS 1880 Jefferson Twp search card — Henry Wisher b. 1810 Germany, spouse Caroline Wisher",
+          "url": "https://www.familysearch.org/en/search/record/results?q.givenName=Henry&q.surname=Wischer&q.anyPlace=Lee%2C+Iowa%2C+United+States"
         }
       ],
       "aka": [
@@ -5990,7 +6515,7 @@
       "death": "1881-05-15",
       "birth_place": "Germany",
       "death_place": "Jefferson Township, Lee County, Iowa, USA",
-      "blocker": "Parents unknown — free dig C1620–C1629 blocked (GEDBAS blank; no Lee obi"
+      "blocker": "Parents still Blocked after opening both assigned ARKs. 1881 Lee return "
     },
     "henry_f_achilles": {
       "id": "henry_f_achilles",
@@ -6793,7 +7318,8 @@
         "FT-0408",
         "FT-0553",
         "FT-0579",
-        "FT-0582"
+        "FT-0582",
+        "FT-0877"
       ],
       "sources": [
         {
@@ -6802,7 +7328,7 @@
         },
         {
           "label": "McPherson County marriage index (Leo Tuxhorn × Ida Achilles, Inman)",
-          "url": ""
+          "url": "https://mcphersoncountyks.us/DocumentCenter/View/827/6a-1l_GroomS-Z"
         }
       ],
       "birth": "1866-08-27",
@@ -6844,7 +7370,8 @@
         "FT-0314",
         "FT-0408",
         "FT-0409",
-        "FT-0411"
+        "FT-0411",
+        "FT-0877"
       ],
       "sources": [
         {
@@ -7081,7 +7608,10 @@
         "FT-0354",
         "FT-0583",
         "FT-0585",
-        "FT-0586"
+        "FT-0586",
+        "FT-0860",
+        "FT-0870",
+        "FT-0885"
       ],
       "sources": [
         {
@@ -7127,6 +7657,22 @@
         {
           "label": "FamilySearch community person Irwin Carl Gatz GSHK-JXT",
           "url": "https://www.familysearch.org/tree/person/details/GSHK-JXT"
+        },
+        {
+          "label": "Ancestry 2375 index — Irvin Carl Gatz VA headstone application (d. 1956, cemetery California; image paywalled 2026-09-18)",
+          "url": "https://www.ancestry.com/search/collections/2375/?name=Irvin+Carl_Gatz&death=_1956"
+        },
+        {
+          "label": "Ancestry 2375 record 1239302 — first hit on that Irvin Carl Gatz 1956 search (form/image not open)",
+          "url": "https://www.ancestry.com/search/collections/2375/records/1239302"
+        },
+        {
+          "label": "FS Headstone Applications 1916249 (1925–1949) — 0 for Irvin Carl Gatz d.1956 (C4856); campus unread on that collection",
+          "url": "https://www.familysearch.org/en/search/record/results?count=20&f.collectionId=1916249&q.givenName=Irvin&q.surname=Gatz&q.deathLikeDate.from=1956&q.deathLikeDate.to=1956"
+        },
+        {
+          "label": "NARA 596118 / NAID 112889364 image 01465 — VA headstone app (FT-0885); SATC + University of Kansas",
+          "url": "https://catalog.archives.gov/id/112889364"
         },
         {
           "label": "FamilySearch wave: docs/research/people/proposals/familysearch-wave.md (one-entry Irvin/Gatz 1900)",
@@ -7207,7 +7753,9 @@
       "object_ids": [
         "FT-0581",
         "FT-0586",
-        "FT-0737"
+        "FT-0737",
+        "FT-0870",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -7295,6 +7843,7 @@
         "henry_john_ernest_kruse",
         "william_kruse",
         "minnie_kruse",
+        "herman_kruse",
         "louis_kruse",
         "maria_dorothea_caroline_kruse_jahn",
         "charles_fredrick_kruse",
@@ -7314,7 +7863,10 @@
         "FT-0737",
         "FT-0738",
         "FT-0739",
-        "FT-0740"
+        "FT-0740",
+        "FT-0871",
+        "FT-0872",
+        "FT-0873"
       ],
       "sources": [
         {
@@ -7356,18 +7908,36 @@
         {
           "label": "FT-0740 Allamakee + Houston 1907–1908 death registers — Mary absent",
           "url": "https://www.iagenweb.org/allamakee/death/1907-08_RO.htm"
+        },
+        {
+          "label": "IAGenWeb 1885 Iowa Twp census — Mary 46 Hanover",
+          "url": "https://iagenweb.org/allamakee/1885/Iowa_1885.htm"
+        },
+        {
+          "label": "Houston 1930 death register — son Herman J.; mother Mary Wolfe",
+          "url": "https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html"
+        },
+        {
+          "label": "Allamakee 1941 death register — son Louis; mother Maria Wolfe",
+          "url": "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
+        },
+        {
+          "label": "Connect 2026-09-18 Marie UP: docs/research/people/proposals/marie-wolf-up-2026-09-18.md",
+          "url": ""
         }
       ],
       "aka": [
         "Mary Kruse",
         "Marie Wolf",
-        "née Wolf"
+        "née Wolf",
+        "Mary Wolfe",
+        "Maria Wolfe"
       ],
       "birth": "1839-04-03",
       "death": "1907-01-26",
-      "birth_place": "Germany",
+      "birth_place": "Hanover, Germany",
       "burial": "Wheatland Cemetery, New Albin, Allamakee County, Iowa, USA",
-      "blocker": "Parents unnamed (maiden Wolf / Germany only). No Wolf burials at Wheatla"
+      "blocker": "Parents unnamed (C4401). Maiden Wolf/Wolfe + Hanover (1885) only. Free U"
     },
     "henry_kruse": {
       "id": "henry_kruse",
@@ -7386,6 +7956,7 @@
         "henry_john_ernest_kruse",
         "william_kruse",
         "minnie_kruse",
+        "herman_kruse",
         "louis_kruse",
         "maria_dorothea_caroline_kruse_jahn",
         "charles_fredrick_kruse",
@@ -7406,7 +7977,10 @@
         "FT-0738",
         "FT-0739",
         "FT-0740",
-        "FT-0741"
+        "FT-0741",
+        "FT-0871",
+        "FT-0872",
+        "FT-0873"
       ],
       "sources": [
         {
@@ -7452,12 +8026,37 @@
         {
           "label": "FT-0741 Past & Present Allamakee — St. John's trustee 1884",
           "url": "https://archive.org/details/pastpresentofall01hanc"
+        },
+        {
+          "label": "IAGenWeb 1885 Iowa Twp census — Henry 56 Farmer Hanover",
+          "url": "https://iagenweb.org/allamakee/1885/Iowa_1885.htm"
+        },
+        {
+          "label": "IAGenWeb 1895 Iowa Twp census — Henry 68 Germany Lutheran",
+          "url": "https://iagenweb.org/allamakee/1895/Iowa_1895.htm"
+        },
+        {
+          "label": "Houston 1930 death register — son Herman J.; father J. H. Kruse",
+          "url": "https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html"
+        },
+        {
+          "label": "Allamakee 1941 death register — son Louis; father John Kruse",
+          "url": "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
+        },
+        {
+          "label": "Connect 2026-09-18: docs/research/people/proposals/kruse-up-2026-09-18.md",
+          "url": ""
         }
+      ],
+      "aka": [
+        "J. H. Kruse",
+        "John Kruse"
       ],
       "birth": "1828-10-29",
       "death": "1908-11-29",
+      "birth_place": "Hanover, Germany",
       "burial": "Wheatland Cemetery, New Albin, Allamakee County, Iowa, USA",
-      "blocker": "Gen-back parents still blocked (C2741) — FAG 127003248 no Pare"
+      "blocker": "Parents unnamed (C4301). Unlock = Iowa/Minnesota death-certificate image"
     },
     "charles_c_gatz": {
       "id": "charles_c_gatz",
@@ -7501,7 +8100,8 @@
       "object_ids": [
         "FT-0098",
         "FT-0100",
-        "FT-0586"
+        "FT-0586",
+        "FT-0870"
       ],
       "sources": [
         {
@@ -7636,7 +8236,8 @@
         "FT-0351",
         "FT-0352",
         "FT-0353",
-        "FT-0355"
+        "FT-0355",
+        "FT-0882"
       ],
       "sources": [
         {
@@ -7984,7 +8585,8 @@
         "Christoph Wilhelm Hilgenfeld",
         "Christian / Christoph Wilhelm (soldier)"
       ],
-      "birth_place": "Behrendorf (near Werben), Altmark, Saxony-Anhalt, Germany (lead)"
+      "birth_place": "Behrendorf (near Werben), Altmark, Saxony-Anhalt, Germany (lead)",
+      "blocker": "PARK 2026-09-18 (C4263): free web still names no parents. Do not invent."
     },
     "john_wilhelm_gatz": {
       "id": "john_wilhelm_gatz",
@@ -8028,7 +8630,8 @@
       "object_ids": [
         "FT-0098",
         "FT-0100",
-        "FT-0355"
+        "FT-0355",
+        "FT-0882"
       ],
       "sources": [
         {
@@ -8038,6 +8641,10 @@
         {
           "label": "McPherson Cemetery burial register — John William Gatz, Block 15 Lot 12 Space 2, burial 20 Jan 1906",
           "url": "https://macpl.org/cemeteries/mcpherson.html"
+        },
+        {
+          "label": "McPherson Co. burial case permit — Gatz, John W., 86, widower, Conway, found dead in bed 20 Jan 1906 (FT-0882)",
+          "url": "https://www.mcphersoncountyks.us/953/Cemetery-and-Burial-Permits"
         },
         {
           "label": "WikiTree Gatz-97 — Johann Heinrich Wilhelm Gatz",
@@ -8146,7 +8753,8 @@
         "Johann Dietrich Gatz",
         "Geetz / Getz / Gretz (register variants)"
       ],
-      "birth_place": "Wendemark (Altmark), Saxony-Anhalt, Germany (lead)"
+      "birth_place": "Wendemark (Altmark), Saxony-Anhalt, Germany (lead)",
+      "blocker": "PARK 2026-09-18 (C4112 / C4117 / C4124): free web + signed-in FS + MyHer"
     },
     "richard": {
       "id": "richard",
@@ -8195,7 +8803,14 @@
         "FT-0372",
         "FT-0373",
         "FT-0374",
-        "FT-0397"
+        "FT-0397",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829",
+        "FT-0865",
+        "FT-0866",
+        "FT-0867"
       ],
       "sources": [
         {
@@ -8257,7 +8872,13 @@
         "FT-0370",
         "FT-0373",
         "FT-0374",
-        "FT-0397"
+        "FT-0397",
+        "FT-0795",
+        "FT-0819",
+        "FT-0820",
+        "FT-0823",
+        "FT-0829",
+        "FT-0831"
       ],
       "sources": [
         {
@@ -8269,7 +8890,7 @@
           "url": "https://www.findagrave.com/memorial/65483876/richard-dorland-shorts"
         },
         {
-          "label": "SSDI abstract: Annabelle Shorts 555-07-9219, 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**",
+          "label": "SSDI abstract: Annabelle Shorts [redacted], 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**",
           "url": ""
         },
         {
@@ -8322,11 +8943,14 @@
       "id": "belle_conant_merritt",
       "slug": "belle-f-conant-merritt",
       "name": "Belle F. Merritt",
-      "years": "1871–",
+      "years": "1871-1962",
       "confidence": "Probable",
       "verified": false,
       "status": "researching",
-      "parents": [],
+      "parents": [
+        "cornelius_b_conant",
+        "sally_a_conant"
+      ],
       "spouses": [
         "george_merritt"
       ],
@@ -8337,7 +8961,14 @@
       ],
       "media": [],
       "portrait": null,
-      "object_ids": [],
+      "object_ids": [
+        "FT-0795",
+        "FT-0819",
+        "FT-0820",
+        "FT-0824",
+        "FT-0829",
+        "FT-0831"
+      ],
       "sources": [
         {
           "label": "Ontario GenWeb 1900 Canandaigua census index — household #154 MERRITT; George, Belle, Helen, Anna-Belle (C180)",
@@ -8396,22 +9027,132 @@
           "url": "https://www.ontariocountyny.gov/DocumentCenter/View/743/Village-of-Canandaigua---Marriages"
         },
         {
-          "label": "DNA Merritt ascent: docs/research/people/proposals/dna-merritt-ascent.md (C428 Belle parents blocked)",
-          "url": ""
+          "label": "Paige compiled — sister Emma C. Conant; parents Cornelius B. × Sally McFarlin",
+          "url": "collection/objects/FT-0824-emma-conant-wright-page-paige-lineage/entry.md"
         }
       ],
       "aka": [
-        "née Conant; later Finch"
+        "née Conant",
+        "Birdie Belle Conant",
+        "Belle F. Conant",
+        "Belle Merritt Sampson",
+        "later Finch",
+        "b. Oct 1871 (census)",
+        "b. 26 Oct 1873 (FT-0795)"
+      ],
+      "parent_links": [
+        {
+          "id": "cornelius_b_conant",
+          "confidence": "Probable"
+        },
+        {
+          "id": "sally_a_conant",
+          "confidence": "Probable"
+        }
       ],
       "birth": "1871-10",
+      "death": "1962-08-28",
       "birth_place": "New York, USA",
-      "blocker": "Conant parents blocked until free/FS naming source; full given name (Bel"
+      "blocker": "Conant parents blocked"
+    },
+    "sally_a_conant": {
+      "id": "sally_a_conant",
+      "slug": "sally-a-conant",
+      "name": "Sally A. Conant",
+      "years": "1838-1910",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [],
+      "spouses": [
+        "cornelius_b_conant"
+      ],
+      "children": [
+        "belle_conant_merritt",
+        "emma_conant_wright_page"
+      ],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795",
+        "FT-0824"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        },
+        {
+          "label": "Paige compiled — Emma Conant parents Cornelius B. × Sally (McFarlin) Conant",
+          "url": "collection/objects/FT-0824-emma-conant-wright-page-paige-lineage/entry.md"
+        }
+      ],
+      "aka": [
+        "Sally McFarlin",
+        "Sarah McFarlin"
+      ],
+      "spouse_links": [
+        {
+          "id": "cornelius_b_conant",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1838",
+      "death": "1910-03-14"
+    },
+    "cornelius_b_conant": {
+      "id": "cornelius_b_conant",
+      "slug": "cornelius-b-conant",
+      "name": "Cornelius B. Conant",
+      "years": "1823-1896",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [],
+      "spouses": [
+        "sally_a_conant"
+      ],
+      "children": [
+        "belle_conant_merritt",
+        "william_conant",
+        "myron_conant",
+        "emma_conant_wright_page"
+      ],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795",
+        "FT-0824",
+        "FT-0828"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        },
+        {
+          "label": "Paige compiled — daughter Emma b. Perinton; parents Cornelius B. × Sally McFarlin",
+          "url": "collection/objects/FT-0824-emma-conant-wright-page-paige-lineage/entry.md"
+        }
+      ],
+      "aka": [
+        "C.B. Conant",
+        "Mr. Cornelius B. Conant"
+      ],
+      "spouse_links": [
+        {
+          "id": "sally_a_conant",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1823-09-18",
+      "death": "1896-07-13"
     },
     "george_merritt": {
       "id": "george_merritt",
       "slug": "george-merritt",
       "name": "George Merritt",
-      "years": "1866–",
+      "years": "1866-1946",
       "confidence": "Probable",
       "verified": false,
       "status": "researching",
@@ -8430,7 +9171,12 @@
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0172"
+        "FT-0172",
+        "FT-0795",
+        "FT-0819",
+        "FT-0820",
+        "FT-0829",
+        "FT-0831"
       ],
       "sources": [
         {
@@ -8482,6 +9228,10 @@
           "url": ""
         }
       ],
+      "aka": [
+        "George W. Merritt",
+        "George H. Merritt"
+      ],
       "parent_links": [
         {
           "id": "charles_j_merritt",
@@ -8492,7 +9242,8 @@
           "confidence": "Probable"
         }
       ],
-      "birth": "1866-07",
+      "birth": "1866-07-13",
+      "death": "1946-02-25",
       "birth_place": "New York, USA"
     },
     "ann_l_merritt": {
@@ -8836,7 +9587,11 @@
         "FT-0373",
         "FT-0374",
         "FT-0397",
-        "FT-0732"
+        "FT-0732",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829"
       ],
       "sources": [
         {
@@ -8848,7 +9603,7 @@
           "url": "https://www.findagrave.com/memorial/65483876/richard-dorland-shorts"
         },
         {
-          "label": "SSDI Earl Shorts 549-07-0345",
+          "label": "SSDI Earl Shorts [redacted]",
           "url": ""
         }
       ],
@@ -8888,7 +9643,11 @@
         "FT-0069",
         "FT-0152",
         "FT-0215",
-        "FT-0216"
+        "FT-0216",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829"
       ],
       "sources": [
         {
@@ -9006,7 +9765,13 @@
         "FT-0152",
         "FT-0215",
         "FT-0397",
-        "FT-0429"
+        "FT-0429",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829",
+        "FT-0859",
+        "FT-0869"
       ],
       "sources": [
         {
@@ -15302,7 +16067,7 @@
     "samuel": {
       "id": "samuel",
       "slug": null,
-      "name": "Samuel Shorts",
+      "name": "Samuel Dorland Shorts",
       "years": "1987–",
       "confidence": "Confirmed",
       "status": "living-private",
@@ -15315,7 +16080,10 @@
       ],
       "children": [],
       "media": [],
-      "portrait": null
+      "portrait": null,
+      "object_ids": [
+        "FT-0795"
+      ]
     },
     "nicholas": {
       "id": "nicholas",
@@ -15333,7 +16101,47 @@
       ],
       "children": [],
       "media": [],
-      "portrait": null
+      "portrait": null,
+      "object_ids": [
+        "FT-0795"
+      ]
+    },
+    "kaitlin_marie_shorts": {
+      "id": "kaitlin_marie_shorts",
+      "slug": "kaitlin-marie-shorts",
+      "name": "Kaitlin Marie Shorts",
+      "years": "1997–",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "living-private",
+      "parents": [
+        "william",
+        "heidi"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "william",
+          "confidence": "Possible"
+        },
+        {
+          "id": "heidi",
+          "confidence": "Possible"
+        }
+      ],
+      "birth": "1997-01-14"
     },
     "seymour_cohn": {
       "id": "seymour_cohn",
@@ -15691,6 +16499,862 @@
       ],
       "birth": "~1867",
       "birth_place": "Germany"
+    },
+    "david_s_moore": {
+      "id": "david_s_moore",
+      "slug": "david-s-moore",
+      "name": "David S. Moore",
+      "years": "1830-1892",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [
+        "emeline_richards_moore"
+      ],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — Paris farmer; m. Emeline Richards; d. 1892 leaving widow, no children",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "spouse_links": [
+        {
+          "id": "emeline_richards_moore",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1830-09-28",
+      "death": "1892-11-13",
+      "birth_place": "Indiana, USA",
+      "death_place": "Paris, Grant County, Wisconsin, USA"
+    },
+    "benjamin_f_moore": {
+      "id": "benjamin_f_moore",
+      "slug": "benjamin-f-moore",
+      "name": "Benjamin F. Moore",
+      "years": "1832-1908",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — CA gold with David; m. Sarah Crull; BC stock/fruit farmer",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1832-12-19",
+      "death": "1908-06-09",
+      "death_place": "British Columbia, Canada"
+    },
+    "nancy_moore_1835": {
+      "id": "nancy_moore_1835",
+      "slug": "nancy-moore-1835",
+      "name": "Nancy Moore",
+      "years": "1835-1839",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1835-02-28",
+      "death": "1839-08-24"
+    },
+    "kezia_e_moore_ivens": {
+      "id": "kezia_e_moore_ivens",
+      "slug": "kezia-e-moore-ivens",
+      "name": "Kezia E. Moore",
+      "years": "1837-1907",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [
+        "john_evens_ivens"
+      ],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — m. D. Irens Platteville; three children",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "aka": [
+        "Kezia C. Ivens",
+        "Kezia Moore"
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "spouse_links": [
+        {
+          "id": "john_evens_ivens",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1837-04-19",
+      "death": "1907-12-28"
+    },
+    "george_w_moore_1840": {
+      "id": "george_w_moore_1840",
+      "slug": "george-w-moore-1840",
+      "name": "George W. Moore",
+      "years": "1840-1862",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826",
+        "FT-0832",
+        "FT-0861",
+        "FT-0862",
+        "FT-0863",
+        "FT-0884",
+        "FT-0886",
+        "FT-0887"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0832 — 10th WI Co. I roster; died of disease 21 Dec 1862",
+          "url": "collection/objects/FT-0832-10th-wi-george-w-moore-co-i-1862/entry.md"
+        },
+        {
+          "label": "FT-0826 — county bio sketch; died Louisville Dec 1862",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        },
+        {
+          "label": "FT-0861 — official AG roster: Platteville; d. Louisville disease 21 Dec 1862",
+          "url": "collection/objects/FT-0861-10th-wi-co-i-ag-roster-moore/entry.md"
+        },
+        {
+          "label": "FT-0862 — Co. I Platteville / 10th WI service window to 21 Dec 1862",
+          "url": "collection/objects/FT-0862-10th-wi-co-i-platteville-service-window/entry.md"
+        },
+        {
+          "label": "FT-0863 — Louisville 1862 hospital city (named death place)",
+          "url": "collection/objects/FT-0863-louisville-hospitals-10th-wi-death-city/entry.md"
+        },
+        {
+          "label": "FT-0884 — Cave Hill Nat. Cem. Pvt. Co. I 10th Wis.; d. 21 Dec 1862 site 1663",
+          "url": "collection/objects/FT-0884-cave-hill-george-w-moore-10th-wi/entry.md"
+        },
+        {
+          "label": "FT-0886 — NARA volunteer death register: Park Barracks GH, consumption, 21 Dec 1862",
+          "url": "collection/objects/FT-0886-nara-volunteer-death-moore-park-bks/entry.md"
+        },
+        {
+          "label": "FT-0887 — NARA CMSR general index: Pvt. Co. I 10th Wis. Inf. (jacket/CMR not online)",
+          "url": "collection/objects/FT-0887-nara-cmsr-index-moore-10th-wi-co-i/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1840-02-08",
+      "death": "1862-12-21",
+      "death_place": "Park Barracks General Hospital, Louisville, Kentucky, USA (consumption, 10th Wis. Co. I)",
+      "burial": "Cave Hill National Cemetery, Louisville, Kentucky, USA (Sec. B site 1663; Piddington slip still open)"
+    },
+    "aaron_j_moore": {
+      "id": "aaron_j_moore",
+      "slug": "aaron-j-moore",
+      "name": "Aaron J. Moore",
+      "years": "1843–",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [
+        "harriet_brady_moore"
+      ],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0821",
+        "FT-0826",
+        "FT-0880"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — 25th WI Co. I; Sherman march; m. Harriet Brady 1869; retired Paris farmer",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        },
+        {
+          "label": "FT-0821 — GAR W.T. Sherman Post 66, Platteville",
+          "url": "collection/objects/FT-0821-gar-wt-sherman-post-66-platteville/entry.md"
+        }
+      ],
+      "aka": [
+        "Aaron T. Moore"
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "spouse_links": [
+        {
+          "id": "harriet_brady_moore",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1843-01-11",
+      "birth_place": "Wayne County, Illinois, USA",
+      "death_place": "Paris, Grant County, Wisconsin, USA"
+    },
+    "robert_j_moore": {
+      "id": "robert_j_moore",
+      "slug": "robert-j-moore",
+      "name": "Robert J. Moore",
+      "years": "1845-1847",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826",
+        "FT-0834"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FAG 64303334 — Robert Moore (1845–11 Aug 1847), Piddington",
+          "url": "https://www.findagrave.com/memorial/64303334/robert-moore"
+        },
+        {
+          "label": "FT-0834 — cited floor; OPEN vs Capt J.J. Bible death 14 Aug 1847",
+          "url": "collection/objects/FT-0834-fag-robert-moore-64303334-piddington/entry.md"
+        },
+        {
+          "label": "FT-0826 — county bio child list (no death line for Robert J.)",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1845-07-18",
+      "death": "1847-08-11",
+      "death_place": "Grant County, Wisconsin, USA",
+      "burial": "Piddington Cemetery, Dickeyville, Grant County, Wisconsin, USA"
+    },
+    "john_h_moore": {
+      "id": "john_h_moore",
+      "slug": "john-h-moore",
+      "name": "John H. Moore",
+      "years": "1852–",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — musician of note; never married",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1852-02-07",
+      "birth_place": "Grant County, Wisconsin, USA"
+    },
+    "martha_j_moore_lukes": {
+      "id": "martha_j_moore_lukes",
+      "slug": "martha-j-moore-lukes",
+      "name": "Martha J. Moore",
+      "years": "1854-1916",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [
+        "august_lukes"
+      ],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0826"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0826 — m. August Lenhe; homestead; sons Leroy & Frank",
+          "url": "collection/objects/FT-0826-moore-family-biographical-sketch-wisconsin-bio/entry.md"
+        }
+      ],
+      "aka": [
+        "Martha J. Lukes",
+        "Martha J. Lenkht"
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "spouse_links": [
+        {
+          "id": "august_lukes",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1854-11-10",
+      "death": "1916-09-02",
+      "birth_place": "Grant County, Wisconsin, USA",
+      "death_place": "Paris, Grant County, Wisconsin, USA"
+    },
+    "eliza_e_moore": {
+      "id": "eliza_e_moore",
+      "slug": "eliza-e-moore",
+      "name": "Eliza E. Moore",
+      "years": "1856-1856",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "george_a_more",
+        "mary_p_more"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [
+        {
+          "file": "media/fag-64303267-01-headstone.jpg",
+          "kind": "headstone",
+          "source": "Find A Grave memorial 64303267 — Eliza E. Moore",
+          "source_url": "https://images.findagrave.com/photos/2021/226/64303267_5325db75-fa5f-4a8b-bbf1-4ea00c09fe84.jpeg?size=original"
+        }
+      ],
+      "portrait": null,
+      "object_ids": [
+        "FT-0796",
+        "FT-0833"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0796-ats-polyglot-family-bible-moore/entry.md"
+        },
+        {
+          "label": "FT-0833 — FAG 64303267 Piddington cited floor",
+          "url": "collection/objects/FT-0833-fag-eliza-e-moore-64303267/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "george_a_more",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_p_more",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1856-02-23",
+      "death": "1856-08-28",
+      "burial": "Piddington Cemetery, Dickeyville, Grant County, Wisconsin, USA"
+    },
+    "levina_jordan_clark": {
+      "id": "levina_jordan_clark",
+      "slug": "levina-jordan-clark",
+      "name": "Levina Jordan Clark",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "hester_ann_boren_jordan"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester children grid names Levina Jordan Clark",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        }
+      ],
+      "aka": [
+        "Levina Jordan"
+      ],
+      "parent_links": [
+        {
+          "id": "hester_ann_boren_jordan",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "kezia_jordan_sumners": {
+      "id": "kezia_jordan_sumners",
+      "slug": "kezia-jordan-sumners",
+      "name": "Kezia Jordan Sumners",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "hester_ann_boren_jordan"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester children grid names Kezia Jordan Sumners",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        }
+      ],
+      "aka": [
+        "Kezia Jordan"
+      ],
+      "parent_links": [
+        {
+          "id": "hester_ann_boren_jordan",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "mary_polly_boren_blythe": {
+      "id": "mary_polly_boren_blythe",
+      "slug": "mary-polly-boren-blythe",
+      "name": "Mary Polly Boren Blythe",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names Mary Polly Boren Blythe",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names Mary Polly Boren Blythe",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        }
+      ],
+      "aka": [
+        "Mary Polly Boren",
+        "Polly Boren Blythe"
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "ezekiel_boren": {
+      "id": "ezekiel_boren",
+      "slug": "ezekiel-boren",
+      "name": "Ezekiel Boren",
+      "years": "1792-1873",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names Ezekiel Boren",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names Ezekiel Boren",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        },
+        {
+          "label": "INGenWeb Mount Moriah — Ezekiel 14 Aug 1792-31 Dec 1873, son of Nicholas & Mary (Hampton)",
+          "url": "http://ingenweb.org/ingibson/Cemeteries_wPhotos/UnionTwp/Mt%20Moriah/mt-moriah_Bo-Bz.html"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1792-08-14",
+      "death": "1873-12-31",
+      "burial": "New Mount Moriah Cemetery, Fort Branch, Gibson County, Indiana, USA"
+    },
+    "john_boren": {
+      "id": "john_boren",
+      "slug": "john-boren",
+      "name": "John Boren",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names John Boren",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names John Boren",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "ruth_boren_west": {
+      "id": "ruth_boren_west",
+      "slug": "ruth-boren-west",
+      "name": "Ruth Boren West",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names Ruth Boren West",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names Ruth Boren West",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        }
+      ],
+      "aka": [
+        "Ruth Boren"
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "temperance_elizabeth_boren_knowles": {
+      "id": "temperance_elizabeth_boren_knowles",
+      "slug": "temperance-elizabeth-boren-knowles",
+      "name": "Temperance Elizabeth Boren Knowles",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0827"
+      ],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names Temperance Elizabeth Boren Knowles",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names Temperance Elizabeth Boren Knowles",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        }
+      ],
+      "aka": [
+        "Temperance Boren Knowles",
+        "Temperance Boren"
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ]
+    },
+    "samuel_hampson_boren": {
+      "id": "samuel_hampson_boren",
+      "slug": "samuel-hampson-boren",
+      "name": "Samuel Hampson Boren",
+      "years": "",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "nicholas_boren_sr",
+        "mary_cathrine_hampson_boren"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [],
+      "sources": [
+        {
+          "label": "FAG 76156647 — Hester sibling grid names Samuel Hampson Boren",
+          "url": "https://www.findagrave.com/memorial/76156647/hester_ann-jordan_mcreynolds_emmerson"
+        },
+        {
+          "label": "FAG 57938966 — Nicholas children grid names Samuel Hampson Boren",
+          "url": "https://www.findagrave.com/memorial/57938966/nicholas-boren"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "nicholas_boren_sr",
+          "confidence": "Probable"
+        },
+        {
+          "id": "mary_cathrine_hampson_boren",
+          "confidence": "Probable"
+        }
+      ]
     },
     "laura_blakely": {
       "id": "laura_blakely",
@@ -18799,7 +20463,8 @@
       ],
       "portrait": null,
       "object_ids": [
-        "FT-0005"
+        "FT-0005",
+        "FT-0795"
       ],
       "sources": [
         {
@@ -18818,21 +20483,27 @@
     "gigi": {
       "id": "gigi",
       "slug": null,
-      "name": "Gloria “Gigi” Kilmer",
+      "name": "Gloria Gayle “Gigi” Kilmer",
       "aka": "née Shorts",
-      "years": "",
+      "years": "1958–",
       "confidence": "Confirmed",
-      "status": "researching",
+      "status": "living-private",
       "parents": [
         "richard",
         "gloria"
       ],
-      "spouses": [],
-      "children": [],
+      "spouses": [
+        "kent_eugene_kilmer"
+      ],
+      "children": [
+        "bryce_eugene_kilmer",
+        "shelby_gatz_kilmer"
+      ],
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0005"
+        "FT-0005",
+        "FT-0795"
       ]
     },
     "carrie_williams": {
@@ -19245,7 +20916,8 @@
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0737"
+        "FT-0737",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -19343,7 +21015,8 @@
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0737"
+        "FT-0737",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -19379,6 +21052,71 @@
       "death_place": "Houston County, Minnesota, USA",
       "burial": "Wheatland Cemetery, New Albin, Allamakee County, Iowa, USA"
     },
+    "herman_kruse": {
+      "id": "herman_kruse",
+      "slug": "herman-kruse",
+      "name": "Herman J. Kruse",
+      "years": "1869-1930",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "cataloged",
+      "parents": [
+        "henry_kruse",
+        "marie_wolf_kruse"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0871",
+        "FT-0872"
+      ],
+      "sources": [
+        {
+          "label": "IAGenWeb 1885 Iowa Twp census — Harmon Kruse age 15 Minn (Henry household)",
+          "url": "https://iagenweb.org/allamakee/1885/Iowa_1885.htm"
+        },
+        {
+          "label": "IAGenWeb 1895 Iowa Twp census — Herman Kruse age 25 Minn (Henry household)",
+          "url": "https://iagenweb.org/allamakee/1895/Iowa_1895.htm"
+        },
+        {
+          "label": "Houston Co. MN 1930 death register — Herman J. Kruse; parents J. H. Kruse / Mary Wolfe",
+          "url": "https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html"
+        },
+        {
+          "label": "FT-0871 1885 Iowa Twp Henry Kruse household",
+          "url": "https://iagenweb.org/allamakee/1885/Iowa_1885.htm"
+        },
+        {
+          "label": "FT-0872 Houston 1930 death register Herman J. Kruse",
+          "url": "https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html"
+        },
+        {
+          "label": "Connect 2026-09-18: docs/research/people/proposals/kruse-up-2026-09-18.md",
+          "url": ""
+        }
+      ],
+      "aka": [
+        "Harmon Kruse",
+        "Herman Kruse"
+      ],
+      "parent_links": [
+        {
+          "id": "henry_kruse",
+          "confidence": "Probable"
+        },
+        {
+          "id": "marie_wolf_kruse",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1869-04-08",
+      "death": "1930-11-17",
+      "birth_place": "Minnesota, USA",
+      "death_place": "Winnebago Township, Houston County, Minnesota, USA"
+    },
     "louis_kruse": {
       "id": "louis_kruse",
       "slug": "louis-kruse",
@@ -19397,7 +21135,9 @@
       "portrait": null,
       "object_ids": [
         "FT-0737",
-        "FT-0739"
+        "FT-0739",
+        "FT-0871",
+        "FT-0873"
       ],
       "sources": [
         {
@@ -19415,6 +21155,14 @@
         {
           "label": "Lean CONNECT 2026-08-18: docs/research/people/proposals/kruse-wolf-up-2026-08-18.md",
           "url": ""
+        },
+        {
+          "label": "Allamakee 1941–42 death register — Heinrich Wilhelm L; John Kruse / Maria Wolfe",
+          "url": "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
+        },
+        {
+          "label": "FT-0873 Allamakee 1941 death register",
+          "url": "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
         }
       ],
       "aka": [
@@ -19454,7 +21202,8 @@
       "portrait": null,
       "object_ids": [
         "FT-0737",
-        "FT-0739"
+        "FT-0739",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -19506,7 +21255,8 @@
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0737"
+        "FT-0737",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -19555,7 +21305,8 @@
       "media": [],
       "portrait": null,
       "object_ids": [
-        "FT-0737"
+        "FT-0737",
+        "FT-0871"
       ],
       "sources": [
         {
@@ -19598,14 +21349,24 @@
         "earl",
         "annabelle"
       ],
-      "spouses": [],
-      "children": [],
+      "spouses": [
+        "donna_brumpton_shorts"
+      ],
+      "children": [
+        "michael_earle_shorts",
+        "daniel_brian_shorts",
+        "gregory_john_shorts"
+      ],
       "media": [],
       "portrait": null,
       "object_ids": [
         "FT-0108",
         "FT-0109",
-        "FT-0110"
+        "FT-0110",
+        "FT-0795",
+        "FT-0823",
+        "FT-0824",
+        "FT-0829"
       ],
       "sources": [
         {
@@ -19622,7 +21383,8 @@
         }
       ],
       "aka": [
-        "Donald Shorts (soft; form unknown)"
+        "Don Allen Shorts",
+        "Donald Shorts"
       ],
       "parent_links": [
         {
@@ -19639,7 +21401,7 @@
       "id": "helen_merritt",
       "slug": "helen-merritt",
       "name": "Helen Merritt",
-      "years": "1889–",
+      "years": "1895-1972",
       "confidence": "Probable",
       "verified": false,
       "status": "researching",
@@ -19647,11 +21409,19 @@
         "george_merritt",
         "belle_conant_merritt"
       ],
-      "spouses": [],
-      "children": [],
+      "spouses": [
+        "frank_h_rodell"
+      ],
+      "children": [
+        "geraldine_f_rodell"
+      ],
       "media": [],
       "portrait": null,
-      "object_ids": [],
+      "object_ids": [
+        "FT-0795",
+        "FT-0824",
+        "FT-0829"
+      ],
       "sources": [
         {
           "label": "1900 US Census, Canandaigua Ward 4, Ontario, New York (Ancestry 7602 record 67130927)",
@@ -19670,7 +21440,14 @@
           "url": ""
         }
       ],
-      "birth": "1889-10",
+      "aka": [
+        "Helen E. Merritt",
+        "Helen Elizabeth Merritt Rich",
+        "b. Oct 1889 (census)",
+        "b. 8 Oct 1895 (FT-0795)"
+      ],
+      "birth": "1895-10-08",
+      "death": "1972-09-03",
       "birth_place": "New York, USA"
     },
     "allen_merritt": {
@@ -19685,11 +21462,19 @@
         "george_merritt",
         "belle_conant_merritt"
       ],
-      "spouses": [],
-      "children": [],
+      "spouses": [
+        "anna_robinson_merritt"
+      ],
+      "children": [
+        "annabelle_merritt_boxwell"
+      ],
       "media": [],
       "portrait": null,
-      "object_ids": [],
+      "object_ids": [
+        "FT-0795",
+        "FT-0819",
+        "FT-0829"
+      ],
       "sources": [
         {
           "label": "1900 US Census, Canandaigua Ward 4, Ontario, New York (Ancestry 7602 record 67130928)",
@@ -19717,9 +21502,130 @@
         }
       ],
       "birth": "1897-07-29",
-      "death": "1976-03",
+      "death": "1976-03-27",
       "birth_place": "New York, USA",
       "death_place": "Los Angeles County, California, USA"
+    },
+    "william_conant": {
+      "id": "william_conant",
+      "slug": "william-conant-d1874",
+      "name": "William Conant",
+      "years": "–1874",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "cornelius_b_conant"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "cornelius_b_conant",
+          "confidence": "Probable"
+        }
+      ],
+      "death": "1874-03-19"
+    },
+    "myron_conant": {
+      "id": "myron_conant",
+      "slug": "myron-conant",
+      "name": "Myron Conant",
+      "years": "–1874",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "cornelius_b_conant"
+      ],
+      "spouses": [],
+      "children": [],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795",
+        "FT-0824"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795 / FT-0796)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        }
+      ],
+      "parent_links": [
+        {
+          "id": "cornelius_b_conant",
+          "confidence": "Probable"
+        }
+      ],
+      "death": "1874-07-13"
+    },
+    "emma_conant_wright_page": {
+      "id": "emma_conant_wright_page",
+      "slug": "emma-conant-wright-page",
+      "name": "Emma Conant Wright Page",
+      "years": "1851-1930",
+      "confidence": "Probable",
+      "verified": false,
+      "status": "researching",
+      "parents": [
+        "cornelius_b_conant",
+        "sally_a_conant"
+      ],
+      "spouses": [],
+      "children": [
+        "elizabeth_wright_black"
+      ],
+      "media": [],
+      "portrait": null,
+      "object_ids": [
+        "FT-0795",
+        "FT-0824",
+        "FT-0828"
+      ],
+      "sources": [
+        {
+          "label": "Family Bible soft-ingest 2026-08-20 (FT-0795)",
+          "url": "collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md"
+        },
+        {
+          "label": "Paige compiled — b. Perinton; parents Cornelius B. × Sally (McFarlin) Conant",
+          "url": "collection/objects/FT-0824-emma-conant-wright-page-paige-lineage/entry.md"
+        },
+        {
+          "label": "Fred Wright obit — m. Emma Conant 1873; Canandaigua 20 years",
+          "url": "collection/objects/FT-0828-obituary-frederick-b-wright-webster-1902/entry.md"
+        }
+      ],
+      "aka": [
+        "Emma Conant",
+        "Emma Wright Page",
+        "Emma C. Conant Wright"
+      ],
+      "parent_links": [
+        {
+          "id": "cornelius_b_conant",
+          "confidence": "Probable"
+        },
+        {
+          "id": "sally_a_conant",
+          "confidence": "Probable"
+        }
+      ],
+      "birth": "1851",
+      "death": "1930-06-10",
+      "birth_place": "Perinton, Monroe County, New York, USA"
     },
     "charles_e_merritt": {
       "id": "charles_e_merritt",

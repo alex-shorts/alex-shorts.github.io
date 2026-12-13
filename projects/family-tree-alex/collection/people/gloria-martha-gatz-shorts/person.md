@@ -11,7 +11,7 @@ burial: Conejo Mountain Memorial Park, Camarillo, Ventura County, California, US
 parents: [irvin, martha]
 spouses: [richard]
 children: [william, carla, gigi]
-object_ids: [FT-0004, FT-0005, FT-0101, FT-0102, FT-0313, FT-0315, FT-0397, FT-0582, FT-0583, FT-0585]
+object_ids: [FT-0004, FT-0005, FT-0101, FT-0102, FT-0313, FT-0315, FT-0397, FT-0582, FT-0583, FT-0585, FT-0795, FT-0823, FT-0824, FT-0829, FT-0864, FT-0865, FT-0866, FT-0867]
 confidence: Confirmed
 verified: true
 status: cataloged

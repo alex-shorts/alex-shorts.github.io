@@ -15,7 +15,7 @@ burial: McPherson Cemetery, McPherson, McPherson County, Kansas, USA
 parents: [johann_ludwig_hilgenfeld, catharine_dorothea_lonsman]
 spouses: [john_wilhelm_gatz]
 children: [charles_c_gatz]
-object_ids: [FT-0097, FT-0098, FT-0100, FT-0350, FT-0351, FT-0352, FT-0353, FT-0355]
+object_ids: [FT-0097, FT-0098, FT-0100, FT-0350, FT-0351, FT-0352, FT-0353, FT-0355, FT-0882]
 confidence: Confirmed
 verified: true
 status: cataloged

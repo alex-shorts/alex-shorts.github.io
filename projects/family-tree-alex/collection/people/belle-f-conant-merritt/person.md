@@ -2,16 +2,21 @@
 id: belle_conant_merritt
 slug: belle-f-conant-merritt
 name: Belle F. Merritt
-aka: née Conant; later Finch
+aka: ["née Conant", "Birdie Belle Conant", "Belle F. Conant", "Belle Merritt Sampson", "later Finch", "b. Oct 1871 (census)", "b. 26 Oct 1873 (FT-0795)"]
 birth: 1871-10
-death:
+death: 1962-08-28
 birth_place: New York, USA
 death_place:
 burial:
-parents: []
+parents: [cornelius_b_conant, sally_a_conant]
+parent_links:
+  - id: cornelius_b_conant
+    confidence: Probable
+  - id: sally_a_conant
+    confidence: Probable
 spouses: [george_merritt]
 children: [helen_merritt, allen_merritt, annabelle]
-object_ids: []
+object_ids: [FT-0795, FT-0819, FT-0820, FT-0824, FT-0829, FT-0831]
 confidence: Probable
 verified: false
 status: researching
@@ -44,8 +49,8 @@ sources:
     url: "https://www.ontariocountyny.gov/DocumentCenter/View/741/Village-of-Canandaigua---Births"
   - label: "Village Canandaigua marriages — 26 Jan 87 Conant Birdie × Uleritt George (C426)"
     url: "https://www.ontariocountyny.gov/DocumentCenter/View/743/Village-of-Canandaigua---Marriages"
-  - label: "DNA Merritt ascent: docs/research/people/proposals/dna-merritt-ascent.md (C428 Belle parents blocked)"
-    url: ""
+  - label: "Paige compiled — sister Emma C. Conant; parents Cornelius B. × Sally McFarlin"
+    url: "collection/objects/FT-0824-emma-conant-wright-page-paige-lineage/entry.md"
 media: []
 ---
 ## Summary
@@ -60,13 +65,19 @@ media: []
 | Born Oct 1871 New York | Probable | 1900 census index (**C182**) | | |
 | Wife of George Merritt; mother of Helen + Allen | Probable | 1900 household (**C47**/**C98**/**C187**) | | Soft |
 | Remarried Theodore Finch 27 Apr 1909 Rochester | Probable | NY Marriage Index (**C49**) | | |
-| Death / burial | — | **Unknown** (**C184**) | | |
+| Death / burial | Probable | FT-0795 Deaths — Belle Merritt Sampson 28 Aug 1962 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | Was C184 unknown |
 | Conant parents | — | **Blocked** (**C428**) | | Free sources negative this pass |
+| Born 26 Oct 1873 (Bible Births) | Probable | FT-0795 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | **C2931** vs census 1871 |
+| Died 28 Aug 1962 as Belle Merritt Sampson age 89 | Probable | FT-0795 Deaths | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | Age favors ~1873 |
+| Parents Cornelius B. × Sally A. (McFarlin) Conant | Probable | FT-0795 + FT-0824 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | Emma sibling confirms |
+| Cornelius B. parents (upward) | — | **Open** | | Names on file; climb blocked on Cornelius parents |
+| Birth year 1871 vs 1873 | Probable both | 1900 census + FT-0795 | | **C2931 LOCKED both retained** — Village births index (**FT-0819**) has no Conant/Birdie/Belle row; no free civil/FAG birth 2026-08-22 |
 
 ## Sources
 
 - [Ontario GenWeb 1900 Canandaigua index](http://ontario.nygenweb.net/canandaigua1900censuspart2.htm) — hh #154
 - 1900 US Census, Canandaigua Ward 4 (Ancestry 7602 record 67130926)
+- Holman family Bible — [`FT-0795`](../../objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md)
 - NY State Marriage Index: Belle F Conant × Th?? Finch, 27 Apr 1909, Rochester — [IA 1909 Brides](https://archive.org/details/New_York_State_Marriage_Index_1909_Brides)
 - 1915 NY State Census: Annabelle Merritt, Rochester Ward 04 — family members Bell F, Theodore W
 - California Death Index abstract for Annabelle L Shorts (mother’s maiden Conant)
@@ -75,6 +86,6 @@ media: []
 - FS ascent: `docs/research/people/proposals/fs-ascent-merritt-parents.md`
 - Round 9: `docs/research/people/proposals/round-9-merritt.md`
 
-## Open questions
+## Notes
 
-**Conant parents blocked** until free/FS naming source; full given name (Belle / Birdie / Isabelle); death after Finch; burial.
+**C2931 LOCKED — both retained (Alex 2026-08-20):** census **Oct 1871** (primary `birth`) and Bible **26 Oct 1873** (aka + assertion). No further pick — only sources on file.

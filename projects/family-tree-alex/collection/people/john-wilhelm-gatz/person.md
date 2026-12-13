@@ -14,7 +14,7 @@ burial: McPherson Cemetery, McPherson, McPherson County, Kansas, USA
 parents: [johann_dietrich_geetz, maria_dorothea_rusche]
 spouses: [sophia_maria_hilgenfeld]
 children: [charles_c_gatz]
-object_ids: [FT-0098, FT-0100, FT-0355]
+object_ids: [FT-0098, FT-0100, FT-0355, FT-0882]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -28,6 +28,8 @@ sources:
     url: "https://www.findagrave.com/memorial/116578895/john_wilhelm-gatz"
   - label: "McPherson Cemetery burial register — John William Gatz, Block 15 Lot 12 Space 2, burial 20 Jan 1906"
     url: "https://macpl.org/cemeteries/mcpherson.html"
+  - label: "McPherson Co. burial case permit — Gatz, John W., 86, widower, Conway, found dead in bed 20 Jan 1906 (FT-0882)"
+    url: "https://www.mcphersoncountyks.us/953/Cemetery-and-Burial-Permits"
   - label: "WikiTree Gatz-97 — Johann Heinrich Wilhelm Gatz"
     url: "https://www.wikitree.com/wiki/Gatz-97"
   - label: "FS German Lutheran baptism cite for son Carl (QPX2-RM7M) — via WikiTree Gatz-102"
@@ -66,6 +68,7 @@ media:
 | --- | --- | --- | --- | --- |
 | 1820–1906; “JOHN W. GATZ” on McPherson stone | Probable | Stone OCR + FAG 116578895 | https://www.findagrave.com/memorial/116578895/john_wilhelm-gatz | Exact days from WikiTree / register |
 | Burial McPherson Cem. Block 15 Lot 12 Sp. 2 (20 Jan 1906) | Probable | MPL McPherson Cemetery HTML register sheet008 | https://macpl.org/cemeteries/mcpherson.html | Register “John William”; same lot as Charles |
+| Died Conway 20 Jan 1906, age 86, widower, found dead in bed | Confirmed | McPherson Co. burial case permit (FT-0882) | https://www.mcphersoncountyks.us/953/Cemetery-and-Burial-Permits | Senility; undertaker J.W. Upshaw; no physician listed |
 | Husband of Sophia Maria Hilgenfeld | Probable | FAG spouse link + WikiTree Gatz-97 × Hilgenfeld-18 + shared plot | https://www.wikitree.com/wiki/Gatz-97 | m. 19 Oct 1851 Wendemark (WikiTree; church image not opened) |
 | Father of Charles C. Gatz (Carl Friedrich Wilhelm) | Probable | Plot FAN + WikiTree Gatz-102 birth 30 Oct 1859 + Charles GSHK-2Q9 name | https://www.wikitree.com/wiki/Gatz-102 | C42/C140/C360 |
 | Born Wendemark / aka Johann Heinrich Wilhelm | Probable | WikiTree Gatz-97 (+ Archion cite on WT) | https://www.wikitree.com/wiki/Gatz-97 | Soft until parish image / FS person page |
@@ -75,6 +78,7 @@ media:
 
 - [Find A Grave 116578895](https://www.findagrave.com/memorial/116578895/john_wilhelm-gatz)
 - [McPherson Cemetery burial register](https://macpl.org/cemeteries/mcpherson.html) — John William Gatz, Block 15 / 12 / 2, burial 20 Jan 1906 (sheet008)
+- [McPherson Co. burial case permit](https://www.mcphersoncountyks.us/953/Cemetery-and-Burial-Permits) — John W. Gatz, 86, widower, Conway, found dead in bed 20 Jan 1906 (**FT-0882**)
 - [WikiTree Gatz-97](https://www.wikitree.com/wiki/Gatz-97)
 - FS baptism cite (son Carl): [QPX2-RM7M](https://www.familysearch.org/ark:/61903/1:1:QPX2-RM7M) — index via WikiTree; image not opened (FS 403)
 - Proposals: `fs-ascent-charles-parents.md` · `dna-gatz-ascent.md`

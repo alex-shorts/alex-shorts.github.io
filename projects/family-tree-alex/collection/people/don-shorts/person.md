@@ -2,7 +2,7 @@
 id: don_shorts
 slug: don-shorts
 name: Don Shorts
-aka: Donald Shorts (soft; form unknown)
+aka: ["Don Allen Shorts", "Donald Shorts"]
 birth:
 death:
 birth_place:
@@ -14,9 +14,9 @@ parent_links:
     confidence: Confirmed
   - id: annabelle
     confidence: Confirmed
-spouses: []
-children: []
-object_ids: [FT-0108, FT-0109, FT-0110]
+spouses: [donna_brumpton_shorts]
+children: [michael_earle_shorts, daniel_brian_shorts, gregory_john_shorts]
+object_ids: [FT-0108, FT-0109, FT-0110, FT-0795, FT-0823, FT-0824, FT-0829]
 confidence: Confirmed
 verified: true
 status: researching

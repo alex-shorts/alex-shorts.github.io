@@ -41,4 +41,4 @@ media: []
 
 ## Open questions
 
-Confirm maiden from Archion baptism/marriage; may be wrong or variant.
+**PARK 2026-09-18 (C4113 / C4125):** no free/MH source names **her** parents; maiden **Rusche?** stays WikiTree-only. MH Maria Rusche — no Wendemark / Geetz spouse; reject *c.1672* Elisabeth (**C4122**). Soft only if Archion Trauungen **Gretz** / baptism names them. Reject Volga **Rusch-95**. Proposals: `geetz-up-2026-09-18.md` · `mh-geetz-wischer-up-2026-09-18.md`.

@@ -2,9 +2,9 @@
 id: george_merritt
 slug: george-merritt
 name: George Merritt
-aka:
-birth: 1866-07
-death:
+aka: ["George W. Merritt", "George H. Merritt"]
+birth: 1866-07-13
+death: 1946-02-25
 birth_place: New York, USA
 death_place:
 burial:
@@ -16,7 +16,7 @@ parent_links:
     confidence: Probable
 spouses: [belle_conant_merritt]
 children: [helen_merritt, allen_merritt, annabelle]
-object_ids: [FT-0172]
+object_ids: [FT-0172, FT-0795, FT-0819, FT-0820, FT-0829, FT-0831]
 confidence: Probable
 verified: false
 status: researching
@@ -62,14 +62,18 @@ media: []
 | Born Jul 1866 New York | Probable | FS 1900 search card (**C181**/**C98**) | | Soft — image not opened |
 | Married 26 Jan 1887 (Birdie Conant) / ~1888 census | Probable | Village marriages + FS card (**C426**/**C181**) | https://www.ontariocountyny.gov/DocumentCenter/View/743/Village-of-Canandaigua---Marriages | Soft OCR groom |
 | Exact death/burial | — | **Unknown** (**C183**) | | Reject 1922 Canandaigua + FAG 146556867 |
+| Born 13 Jul 1866; died 25 Feb 1946 age 79 | Probable | FT-0795 Holman Bible | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | Bible fills death |
+| Married Birdie Belle 26 Jan 1887 (certificate + village) | Probable | FT-0795 + village | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | **C2930** both retained |
+| Married Birdie Belle 26 Jan 1889 (Bible marriages list) | Probable | FT-0795 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | Same day; year differs |
 
 ## Sources
 
 - [Ontario GenWeb 1900 Canandaigua index](http://ontario.nygenweb.net/canandaigua1900censuspart2.htm) — hh #154
 - 1900 US Census, Canandaigua Ward 4 — Ancestry 7602 / FS search (**C98**)
+- Holman family Bible — [`FT-0795`](../../objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md)
 - FS ascent: `docs/research/people/proposals/fs-ascent-merritt-parents.md`
 - Round 9: `docs/research/people/proposals/round-9-merritt.md`
 
-## Open questions
+## Notes
 
-Death/burial of George; marriage register image (confirm “Uleritt” = Merritt); open FS 1900 ark when FS healthy; Ann L. maiden.
+**C2930 LOCKED — both retained (Alex 2026-08-20):** marriage year **1887** (cert/village) and **1889** (Bible list). Death from Bible **25 Feb 1946**.

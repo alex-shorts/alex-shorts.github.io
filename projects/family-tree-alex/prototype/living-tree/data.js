@@ -24,7 +24,14 @@
     Unknown: 0,
   };
 
-  let focusId = "alexander";
+  let focusId = "";
+  let family = {
+    primaries: [],
+    default_primary: "",
+    dna_root: "",
+    known_adoptees: {},
+    hinges: [],
+  };
   let people = {};
   /** Accession id → { dir, photos[], entry } from collection/objects/index.json */
   let objectsIndex = null;
@@ -32,6 +39,9 @@
 
   function getFocusId() {
     return focusId;
+  }
+  function getFamily() {
+    return family;
   }
   function getPeople() {
     return people;
@@ -189,6 +199,9 @@
     for (const oid of objectIds || []) {
       const row = idx[oid];
       if (!row?.dir || !row.photos?.length) continue;
+      const type = String(row.type || inferTypeFromDir(row.dir) || "").toLowerCase();
+      // Place maps / landscapes are not a face. Hang them on owner in the panel.
+      if (type === "place") continue;
       for (const rel of row.photos) {
         const n = String(rel).toLowerCase();
         if (!/\.(jpe?g|png|webp|gif)(\?|$)/i.test(n)) continue;
@@ -306,6 +319,7 @@
     if (/deed|probate|land/.test(d)) return "deed";
     if (/military|war-|veteran|roster/.test(d)) return "military";
     if (/church|baptism|pew/.test(d)) return "church";
+    if (/ekonom|kartan|landscape|soldattorp|homestead/.test(d)) return "place";
     return "";
   }
 
@@ -464,6 +478,27 @@
     return true;
   }
 
+  function placeOwnerId(obj) {
+    return String(obj?.owner || obj?.subjectId || obj?.subject_id || "").trim();
+  }
+
+  /**
+   * Place packs (maps, soldattorp, church yards) hang on `owner` — the builder
+   * or the person the site is about. Household names in person_ids stay for
+   * search; they do not get the map on their card.
+   */
+  function hangPlaceOnPerson(obj, personId, people) {
+    if (String(obj?.type || "").toLowerCase() !== "place") return true;
+    const ownerId = placeOwnerId(obj);
+    if (!ownerId) return true;
+    if (people[ownerId]) return personId === ownerId;
+    return true;
+  }
+
+  function hangObjectOnPerson(obj, personId, people) {
+    return hangObituaryOnPerson(obj, personId, people) && hangPlaceOnPerson(obj, personId, people);
+  }
+
   function objectPanelLabel(obj, person, people) {
     if (String(obj?.type || "").toLowerCase() !== "obituary") {
       return objectAccessionLabel(obj);
@@ -514,6 +549,28 @@
     console.assert(
       /father|mother|parent/i.test(objectPanelLabel(obit, pruned.marcy_parsons, pruned)),
       "off-tree obit names the connection"
+    );
+  }
+
+  {
+    const rudd = {
+      carl_j_rudd: { id: "carl_j_rudd", name: "Carl J. Rudd" },
+      dagmar_maria_rud: { id: "dagmar_maria_rud", name: "Dagmar Maria Rud" },
+    };
+    const map = {
+      type: "place",
+      owner: "carl_j_rudd",
+      personIds: ["carl_j_rudd", "dagmar_maria_rud"],
+    };
+    console.assert(hangObjectOnPerson(map, "carl_j_rudd", rudd), "place hangs on owner");
+    console.assert(
+      !hangObjectOnPerson(map, "dagmar_maria_rud", rudd),
+      "place must not hang on a household child"
+    );
+    const childOnly = { dagmar_maria_rud: rudd.dagmar_maria_rud };
+    console.assert(
+      hangObjectOnPerson(map, "dagmar_maria_rud", childOnly),
+      "place hangs on kin when owner has no node"
     );
   }
 
@@ -568,12 +625,31 @@
     }
     const fromWindow =
       typeof global.__TREE_PRIMARY__ === "string" ? global.__TREE_PRIMARY__.trim() : "";
-    const candidate = fromQuery || fromWindow || index.focus_id || "alexander";
+    const fam = index.family || {};
+    const fallback =
+      index.focus_id || fam.default_primary || (fam.primaries && fam.primaries[0]) || "";
+    const candidate = fromQuery || fromWindow || fallback;
     if (index.people && index.people[candidate]) return candidate;
-    return index.focus_id || "alexander";
+    if (fallback && index.people && index.people[fallback]) return fallback;
+    const keys = Object.keys(index.people || {});
+    return keys[0] || "";
+  }
+
+  function hydrateFamily(index) {
+    const raw = index.family || {};
+    family = {
+      id: raw.id || "",
+      name: raw.name || "",
+      primaries: Array.isArray(raw.primaries) ? raw.primaries : [],
+      default_primary: raw.default_primary || "",
+      dna_root: raw.dna_root || "",
+      known_adoptees: raw.known_adoptees && typeof raw.known_adoptees === "object" ? raw.known_adoptees : {},
+      hinges: Array.isArray(raw.hinges) ? raw.hinges : [],
+    };
   }
 
   function hydrate(index) {
+    hydrateFamily(index);
     focusId = resolveFocusId(index);
     people = {};
     for (const [id, raw] of Object.entries(index.people || {})) {
@@ -1106,7 +1182,8 @@
     const rawTitle = String(meta.title || row?.title || "").trim();
     const title = rawTitle && !isAccessionId(rawTitle) ? rawTitle : humanizeObjectDir(dirName) || objectId;
     const personIds = yamlIds(meta.person_ids || row?.person_ids);
-    const subjectId = String(meta.subject_id || meta.owner || row?.subject_id || "").trim();
+    const owner = String(meta.owner || row?.owner || "").trim();
+    const subjectId = String(meta.subject_id || owner || row?.subject_id || "").trim();
 
     return {
       id: objectId,
@@ -1114,6 +1191,7 @@
       title,
       type,
       personIds,
+      owner,
       subjectId,
       subject_id: subjectId,
       sourceUrl: meta.source_url || "",
@@ -1217,6 +1295,7 @@
     PEOPLE_ROOT,
     OBJECTS_ROOT,
     getFocusId,
+    getFamily,
     setFocusId,
     getPeople,
     loadPeopleIndex,
@@ -1245,6 +1324,7 @@
     objectListTitle,
     objectListMeta,
     hangObituaryOnPerson,
+    hangObjectOnPerson,
     objectPanelLabel,
     maidenFrom,
     personMediaArtifacts,

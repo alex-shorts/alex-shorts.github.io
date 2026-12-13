@@ -6,15 +6,17 @@ aka:
   - Mary Kruse
   - Marie Wolf
   - née Wolf
+  - Mary Wolfe
+  - Maria Wolfe
 birth: 1839-04-03
 death: 1907-01-26
-birth_place: Germany
+birth_place: Hanover, Germany
 death_place:
 burial: Wheatland Cemetery, New Albin, Allamakee County, Iowa, USA
 parents: []
 spouses: [henry_kruse]
-children: [george_kruse, henry_john_ernest_kruse, william_kruse, minnie_kruse, louis_kruse, maria_dorothea_caroline_kruse_jahn, charles_fredrick_kruse, anna_katherine_elizabeth_kruse_lubberstedt]
-object_ids: [FT-0581, FT-0737, FT-0738, FT-0739, FT-0740]
+children: [george_kruse, henry_john_ernest_kruse, william_kruse, minnie_kruse, herman_kruse, louis_kruse, maria_dorothea_caroline_kruse_jahn, charles_fredrick_kruse, anna_katherine_elizabeth_kruse_lubberstedt]
+object_ids: [FT-0581, FT-0737, FT-0738, FT-0739, FT-0740, FT-0871, FT-0872, FT-0873]
 confidence: Probable
 verified: false
 status: cataloged
@@ -39,6 +41,14 @@ sources:
     url: "https://www.findagrave.com/memorial/127003257/marie-kruse"
   - label: "FT-0740 Allamakee + Houston 1907–1908 death registers — Mary absent"
     url: "https://www.iagenweb.org/allamakee/death/1907-08_RO.htm"
+  - label: "IAGenWeb 1885 Iowa Twp census — Mary 46 Hanover"
+    url: "https://iagenweb.org/allamakee/1885/Iowa_1885.htm"
+  - label: "Houston 1930 death register — son Herman J.; mother Mary Wolfe"
+    url: "https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html"
+  - label: "Allamakee 1941 death register — son Louis; mother Maria Wolfe"
+    url: "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
+  - label: "Connect 2026-09-18 Marie UP: docs/research/people/proposals/marie-wolf-up-2026-09-18.md"
+    url: ""
 media:
   - file: media/headstone-wheatland-2014.jpg
     kind: headstone
@@ -49,7 +59,7 @@ media:
 ---
 ## Summary
 
-**Probable** mother of Minnie Kruse Gatz (**C430**). Maiden **Wolf** per FAG. Wife of **Henry Kruse** (m. **1862**). Wheatland Cemetery dates match IAGenWeb (**Mary**). Birth **Germany** on FAG aligns with Minnie’s 1900 census (parents b. Germany). **Wolf parents still blocked** (**C2742**) — FAG 127003257 **no Parents row**; Wheatland FAG **Wolf** search **0** (**FT-0738**); death registers omit 26 Jan 1907 (**FT-0740**). Seven siblings already soft-ingested; FAG child IDs on **FT-0737**. Stay `verified: false` until Alex Y. **FS skipped**.
+**Probable** mother of Minnie Kruse Gatz (**C430**). Maiden **Wolf / Wolfe** (FAG + sons’ death registers). Wife of **Henry / J. H. / John Kruse** (m. **1862**). 1885 Iowa Twp nativity **Hanover**. Child **Herman J.** soft (**C4303**, N). **Her parents still blocked** (**C4401**) — 1862 not in free IA/MN marriage indexes (likely **Hanover**). Stay `verified: false`.
 
 ## Assertions
 
@@ -58,6 +68,9 @@ media:
 | 3 Apr 1839 Germany – 26 Jan 1907; Wheatland | Probable | FAG 127003257 + IAGenWeb Mary | https://iagenweb.org/allamakee/cemetery/Wheatland.htm | C432 / C434 |
 | Maiden Wolf; wife of Henry; m. 1862 | Probable | FAG title / spouse grid | https://www.findagrave.com/memorial/127003257/marie-kruse | C433 |
 | Mother of Minnie Kruse Gatz | Probable | FAG parents on Minnie + Germany FAN | https://www.findagrave.com/memorial/116548907/minnie-gatz | C430 / C435 |
+| Birthplace Hanover (kingdom/state) | Probable | 1885 Iowa Twp census | https://iagenweb.org/allamakee/1885/Iowa_1885.htm | **FT-0871**; 1895 says Germany |
+| Aka Mary / Maria Wolfe | Probable | Houston 1930 + Allamakee 1941 death registers | https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html | Sons’ informant fields |
+| Mother of Herman J. Kruse | Probable | 1885 hh + Houston 1930 register | https://genealogytrails.com/minn/houston/death_register_1930_houston_county.html | **C4303** |
 
 ## Sources
 
@@ -69,4 +82,4 @@ media:
 
 ## Open questions
 
-**Parents unnamed** (maiden Wolf / Germany only). No Wolf burials at Wheatland. Unlock: 1862 marriage civil book (Houston MN / Allamakee) or German baptism; death-certificate image.
+**Parents unnamed** (**C4401**). Maiden Wolf/Wolfe + Hanover (1885) only. Free US 1862 civil indexes **miss** (Houston 1859–77, Allamakee compiled K / DAR–1860); children b. Germany through 1865 then MN 1868 → marriage **likely Hanover ~1862**. Unlock: Hanover KB (bride parents); Iowa death-cert image **26 Jan 1907**; Darcy St. John’s photocopies.

@@ -11,7 +11,7 @@ burial: Live Oak Memorial Park, Monrovia, Los Angeles County, California, USA
 parents: [dorland, effie]
 spouses: [mayme, annabelle]
 children: [richard, don_shorts]
-object_ids: [FT-0004, FT-0067, FT-0069, FT-0152, FT-0215, FT-0370, FT-0371, FT-0372, FT-0373, FT-0374, FT-0397, FT-0732]
+object_ids: [FT-0004, FT-0067, FT-0069, FT-0152, FT-0215, FT-0370, FT-0371, FT-0372, FT-0373, FT-0374, FT-0397, FT-0732, FT-0795, FT-0823, FT-0824, FT-0829]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -20,7 +20,7 @@ sources:
     url: "https://www.findagrave.com/memorial/100072423/earl-stanley-shorts"
   - label: "Ventura County Star 28 Oct 2009 — Richard Dorland Shorts (FT-0004)"
     url: "https://www.findagrave.com/memorial/65483876/richard-dorland-shorts"
-  - label: "SSDI Earl Shorts 549-07-0345"
+  - label: "SSDI Earl Shorts [redacted]"
     url: ""
 media:
   - file: media/fag-100072423-01-headstone.jpg
@@ -57,7 +57,7 @@ Father of Richard Dorland Shorts; paternal great-grandfather of Alexander. **C26
 
 - [Find A Grave 100072423](https://www.findagrave.com/memorial/100072423/earl-stanley-shorts)
 - Ventura County Star (CA), 28 Oct 2009 — Richard Dorland Shorts — [`FT-0004`](../../objects/FT-0004-ventura-county-star-richard-dorland-shorts-28-oc/entry.md)
-- SSDI: Earl Shorts 549-07-0345, 11 Mar 1892 – Sep 1972, ZIP 91030
+- SSDI: Earl Shorts [redacted], 11 Mar 1892 – Sep 1972, ZIP 91030
 
 ## Open questions
 
