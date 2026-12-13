@@ -1,6 +1,14 @@
 {
-  "updated": "2026-09-19",
+  "updated": "2026-12-13",
   "articles": [
+    {
+      "slug": "rudd-family-memoir",
+      "title": "From Ruderud — a family memoir",
+      "edition": "article",
+      "href": "docs/research/people/packs/rudd-family-memoir.html",
+      "compiled": "13 Dec 2026",
+      "kicker": "FamilyTree · Rudd line"
+    },
     {
       "slug": "rudd-line",
       "title": "From Ruderud soldattorp to the Corona corner market",
