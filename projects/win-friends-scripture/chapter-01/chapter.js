@@ -307,237 +307,55 @@ window.CHAPTER = {
       }
     ]
   },
-  groups: [
-    {
-      title: "People rarely blame themselves",
-      rows: [
-        {
-          idea: "A person calls his own way right.",
-          ref: "Proverbs 21:2",
-          translation: "ESV",
-          text: "Every way of a man is right in his own eyes, but the LORD weighs the heart.",
-          note: "Carnegie saw that people, even those who had done real harm, almost never blame themselves. God weighs the heart, not the speech for the defense."
-        },
-        {
-          idea: "A man calls his own conduct clean.",
-          ref: "Proverbs 16:2",
-          translation: "ESV",
-          text: "All the ways of a man are pure in his own eyes, but the LORD weighs the spirit.",
-          note: "Albert Fall went to prison for the oil leases and still insisted he was not a man who would do wrong. The proverb is that gap, between the record and the self-portrait."
-        },
-        {
-          idea: "Self-excuse can sound religious.",
-          ref: "Luke 18:11",
-          translation: "ESV",
-          text: "The Pharisee, standing by himself, prayed thus: 'God, I thank you that I am not like other men, extortioners, unjust, adulterers, or even like this tax collector.",
-          note: "He thanks God he is not like other men. That is the same kind of story Carnegie heard from people who still would not own what they had done."
-        },
-        {
-          idea: "Judging someone often names your own fault.",
-          ref: "Romans 2:1",
-          translation: "ESV",
-          text: "Therefore you have no excuse, O man, every one of you who judges. For in passing judgment on another you condemn yourself, because you, the judge, practice the very same things.",
-          note: "The critic is not standing on higher ground. Pointing at a brother's sin often names the very thing we do."
-        }
-      ]
-    },
-    {
-      title: "Criticism is futile and dangerous",
-      rows: [
-        {
-          idea: "A condemning posture comes back on you.",
-          ref: "Matthew 7:1–2",
-          translation: "ESV",
-          text: "1 \"Judge not, that you be not judged.\n2 For with the judgment you pronounce you will be judged, and with the measure you use it will be measured to you.",
-          note: "This is the line Lincoln took to heart. Jesus forbids condemning people, and he warns that the hard measure we use is the one we receive."
-        },
-        {
-          idea: "Speaking evil of a brother grabs God's job.",
-          ref: "James 4:11–12",
-          translation: "ESV",
-          text: "11 Do not speak evil against one another, brothers. The one who speaks against a brother or judges his brother, speaks evil against the law and judges the law. But if you judge the law, you are not a doer of the law but a judge.\n12 There is only one lawgiver and judge, he who is able to save and to destroy. But who are you to judge your neighbor?",
-          note: "There is one Judge. A complaint that puts a brother on trial is a job we were never given."
-        },
-        {
-          idea: "Reckless words cut.",
-          ref: "Proverbs 12:18",
-          translation: "ESV",
-          text: "There is one whose rash words are like sword thrusts, but the tongue of the wise brings healing.",
-          note: "Criticism fails because it wounds. Pride is cut, and the person resents the one who swung the blade instead of hearing the point."
-        },
-        {
-          idea: "The same mouth can bless God and curse a person.",
-          ref: "James 3:8–10",
-          translation: "ESV",
-          text: "8 but no human being can tame the tongue. It is a restless evil, full of deadly poison.\n9 With it we bless our Lord and Father, and with it we curse people who are made in the likeness of God.\n10 From the same mouth come blessing and cursing. My brothers, these things ought not to be so.",
-          note: "A sharp remark about a brother is not a small thing. It is a curse aimed at someone made in God's image, from a mouth that also blesses God."
-        }
-      ]
-    },
-    {
-      title: "Understand instead of condemn",
-      rows: [
-        {
-          idea: "Look at your own log before his speck.",
-          ref: "Matthew 7:3–5",
-          translation: "ESV",
-          text: "3 Why do you see the speck that is in your brother's eye, but do not notice the log that is in your own eye?\n4 Or how can you say to your brother, 'Let me take the speck out of your eye,' when there is the log in your own eye?\n5 You hypocrite, first take the log out of your own eye, and then you will see clearly to take the speck out of your brother's eye.",
-          note: "Understanding starts with a look at ourselves. Jesus does not say the speck is imaginary. He says we cannot see it clearly until the log is out."
-        },
-        {
-          idea: "Nobody here is qualified to throw the stone.",
-          ref: "John 8:7",
-          translation: "ESV",
-          text: "And as they continued to ask him, he stood up and said to them, \"Let him who is without sin among you be the first to throw a stone at her.\"",
-          note: "The accusers had a case. Jesus still asked who among them was without sin. Nobody qualified, and the stones stayed down."
-        },
-        {
-          idea: "If you must speak, restore him gently, and watch yourself.",
-          ref: "Galatians 6:1",
-          translation: "ESV",
-          text: "Brothers, if anyone is caught in any transgression, you who are spiritual should restore him in a spirit of gentleness. Keep watch on yourself, lest you too be tempted.",
-          note: "Scripture's way, when a fault is real, is restoration in meekness. That is the opposite of a public kick. The warning lands on the helper: you can fall the same way."
-        },
-        {
-          idea: "Go to him alone. Do not take it to the crowd.",
-          ref: "Matthew 18:15",
-          translation: "ESV",
-          text: "\"If your brother sins against you, go and tell him his fault, between you and him alone. If he listens to you, you have gained your brother.",
-          note: "This is the fence on the chapter. A real wrong is not ignored. It is named in private, to the person, with the hope of gaining him — not of winning an audience."
-        },
-        {
-          idea: "Kindness is what leads a person to turn.",
-          ref: "Romans 2:4",
-          translation: "ESV",
-          text: "Or do you presume on the riches of his kindness and forbearance and patience, not knowing that God's kindness is meant to lead you to repentance?",
-          note: "Skinner found that reward teaches and punishment mostly breeds resistance. Paul had already named the deeper version: God's goodness is what leads to repentance."
-        }
-      ]
-    },
-    {
-      title: "It takes character to be forgiving",
-      rows: [
-        {
-          idea: "Letting a fault pass is a man's glory.",
-          ref: "Proverbs 19:11",
-          translation: "ESV",
-          text: "Good sense makes one slow to anger, and it is his glory to overlook an offense.",
-          note: "Holding the sharp word back is not weakness. Scripture calls it sense, and calls passing over a transgression a glory."
-        },
-        {
-          idea: "Put away the cutting talk, and forgive as you were forgiven.",
-          ref: "Ephesians 4:31–32",
-          translation: "ESV",
-          text: "31 Let all bitterness and wrath and anger and clamor and slander be put away from you, along with all malice.\n32 Be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you.",
-          note: "The strength to forgive is not a trick Carnegie invented. It comes from God forgiving us in Christ, and then treating people that way."
-        },
-        {
-          idea: "Do not trade insult for insult.",
-          ref: "1 Peter 3:9",
-          translation: "ESV",
-          text: "Do not repay evil for evil or reviling for reviling, but on the contrary, bless, for to this you were called, that you may obtain a blessing.",
-          note: "A complaint invites a complaint back. Peter says return a blessing instead. That is what you were called to, and it keeps one hard word from becoming a feud."
-        },
-        {
-          idea: "An offended person is hard to win back.",
-          ref: "Proverbs 18:19",
-          translation: "ESV",
-          text: "A brother offended is more unyielding than a strong city, and quarreling is like the bars of a castle.",
-          note: "Roosevelt's public attack on Taft did not persuade him. It fortified him. Once pride is offended, the door bars from the inside."
-        }
-      ]
-    },
-    {
-      title: "A gentle answer",
-      rows: [
-        {
-          idea: "A soft answer turns wrath aside.",
-          ref: "Proverbs 15:1",
-          translation: "ESV",
-          text: "A soft answer turns away wrath, but a harsh word stirs up anger.",
-          note: "This is the chapter in one sentence, and the verse to memorize. Harsh words stir the anger. A soft answer refuses the kick."
-        },
-        {
-          idea: "Be quick to listen, slow to speak, slow to get angry.",
-          ref: "James 1:19–20",
-          translation: "ESV",
-          text: "19 Know this, my beloved brothers: let every person be quick to hear, slow to speak, slow to anger;\n20 for the anger of man does not produce the righteousness of God.",
-          note: "Human anger does not produce the right life God wants. The pause — hear first, speak later — is the practice."
-        },
-        {
-          idea: "Speak what builds the hearer up.",
-          ref: "Ephesians 4:29",
-          translation: "ESV",
-          text: "Let no corrupting talk come out of your mouths, but only such as is good for building up, as fits the occasion, that it may give grace to those who hear.",
-          note: "Words should give grace to the person who hears them. A complaint rarely does that job. This is a test you can use on a sentence before you say it."
-        },
-        {
-          idea: "Do the work without grumbling.",
-          ref: "Philippians 2:14",
-          translation: "ESV",
-          text: "Do all things without grumbling or disputing,",
-          note: "The principle is not only \"don't criticize.\" It is also \"don't complain.\" Grumbling and arguing are named, and set down."
-        },
-        {
-          idea: "Fathers, do not provoke your children.",
-          ref: "Ephesians 6:4",
-          translation: "ESV",
-          text: "Fathers, do not provoke your children to anger, but bring them up in the discipline and instruction of the Lord.",
-          note: "The breakfast inventory is what provocation looks like at home. Paul tells fathers to raise a child, not to prosecute one."
-        }
-      ]
-    }
-  ],
   fence: {
     title: "Before you answer",
     paragraphs: [
       "\"Don't criticize\" is easy to hear as \"never say that anything is wrong.\" It is not that. Matthew 7:5 still sends you to the speck, after the log is out. Galatians 6:1 says restore the person, gently, watching yourself. Matthew 18:15 says go alone. What this chapter and these verses rule out is condemning someone, complaining about him, and cutting him down where other people can hear.",
-      "Write before you talk. When you read what each other wrote, do not add a verdict. Mark a line: let it go, or say it later, gently, and in private. If one of you stalls, the other goes first with one unsent sentence. Keep it short."
+      "Talk these through. The lines under a question are only for a few words you want to keep."
     ]
   },
   questions: [
     {
-      lines: 5,
-      q: "Read Proverbs 21:2 and Proverbs 16:2. Crowley cleared himself in a note while the police were still on the roof. Capone and Fall did the same thing with larger wrongs, and the proverb says the habit is ordinary: a person's way is right in his own eyes, and the Lord weighs the heart. Where, lately, have you told a story in which you were the one who had been treated unfairly? Write it the way you usually tell it. Then write the part you leave out. What does the second version cost your pride, and what does it give the other person?",
-      practice: "When you hear yourself explaining, stop and say the part you usually leave out. Say it to each other, not to an audience."
+      lines: 2,
+      q: "Read Proverbs 21:2 and Proverbs 16:2. Crowley cleared himself in a note while the police were still on the roof. Capone and Fall did the same thing with larger wrongs, and the proverb says the habit is ordinary: a person's way is right in his own eyes, and the Lord weighs the heart. Where, lately, have you told a story in which you were the one who had been treated unfairly? What does that story leave out? What would the fuller version cost your pride, and what would it give the other person?",
+      practice: "When you hear yourself explaining, stop and include the part you usually leave out."
     },
     {
-      lines: 5,
-      q: "Read Matthew 7:1–5. Jesus does not say the speck is imaginary. He says you cannot see to take it out while a log is in your own eye, and that the measure you use on someone else is the measure that comes back on you. Whose fault have you been most ready to name? What in you — a habit, a sentence you reuse, a mood you excuse — might be why that fault is so easy to see? Name it specifically enough that you would recognize it tomorrow morning.",
-      practice: "Do not mention that speck. Do one concrete thing about the log, and tell each other on the first night what you picked."
+      lines: 2,
+      q: "Read Matthew 7:1–5. Jesus does not say the speck is imaginary. He says you cannot see to take it out while a log is in your own eye, and that the measure you use on someone else is the measure that comes back on you. Whose fault have you been most ready to name? What in you — a habit, a sentence you reuse, a mood you excuse — might be why that fault is so easy to see?",
+      practice: "Do not mention that speck. Do one concrete thing about the log."
     },
     {
-      lines: 5,
+      lines: 2,
       q: "Read Romans 2:1 and James 4:11–12. Paul says that in judging another person you condemn yourself, because you do the same things. James says that speaking against a brother takes a chair that belongs to God: there is one lawgiver and judge, and the question he leaves is who you think you are. Bring to mind a complaint you made about someone who was not in the room. What were you trying to get by saying it — relief, an ally, the feeling of being in the right? What did the sentence do to the person who could not answer, and what did it show about you?",
       practice: "For seven days, do not discuss a person's fault with anyone except that person."
     },
     {
-      lines: 5,
+      lines: 2,
       q: "Read James 1:19–20 and Proverbs 19:11 beside the letter Lincoln wrote after Gettysburg and did not send. The anger had a real occasion. He still refused to make another man live inside it, because human anger does not produce the righteousness of God, and overlooking an offense can be a glory rather than a loss. What angry sentence is already drafted in you? If you delivered it, would you get a changed person, or a humiliated one who now has a case against you? What, if anything, is still true in the sentence and would need a different word later — shorter, gentler, and said only to that person?",
-      practice: "Write the angry sentence down. Do not say it and do not send it. Before the week ends, decide together: let it go, or reduce it to one gentle sentence, said in private."
+      practice: "If the angry sentence shows up, do not say it and do not send it. Let it go, or reduce it to one gentle sentence, said in private."
     },
     {
-      lines: 5,
-      q: "Read Galatians 6:1, Matthew 18:15, and Proverbs 15:1. These verses do not tell you to swallow a real wrong. They tell you how a word can gain a brother instead of kicking the hive: go to him alone, restore him in a spirit of gentleness, watch yourself, and let a soft answer do the work a harsh word only stirs up. Where is there a fault that still needs to be named? Write two sentences. The kick: what you would say if you wanted it to sting, or if other people were listening. The restoration: what you could say to the person, alone, and then stop.",
-      practice: "If a real wrong has to be named, use the second sentence, once, alone, and do not retell it afterward. If nothing rises to that, retire the complaint instead of calling it honesty."
+      lines: 2,
+      q: "Read Galatians 6:1, Matthew 18:15, and Proverbs 15:1. These verses do not tell you to swallow a real wrong. They tell you how a word can gain a brother instead of kicking the hive: go to him alone, restore him in a spirit of gentleness, watch yourself, and let a soft answer do the work a harsh word only stirs up. Where is there a fault that still needs to be named? What would you say if you wanted it to sting, or if other people were listening? What could you say to the person, alone, and then stop?",
+      practice: "If a real wrong has to be named, say it to that person, once, alone, and do not retell it afterward. If nothing rises to that, retire the complaint instead of calling it honesty."
     },
     {
-      lines: 5,
+      lines: 2,
       q: "Read Romans 2:4 and Ephesians 4:31–32, and set them next to the breakfast scene: a running inventory of small faults — how someone eats, the state of his shoes, the holes in his socks — that misses the person standing in the doorway. A soft answer can be copied as a technique, because scolding does not work. Paul gives a different reason. God's kindness is what leads a person to repentance, and the bitterness, anger, and slander come off because God in Christ forgave you. Where are you trying to manage someone's behavior when the moment needs the mercy you have already been given? What would you stop keeping score of if you remembered, first, that you are someone who has been forgiven?",
-      practice: "On purpose, answer softly when the harsh word would have been easier. Afterward, tell each other what you almost said and what you said instead. Do not score it."
+      practice: "On purpose, answer softly when the harsh word would have been easier."
     }
   ],
   challenge: {
     title: "Seven days, hold the sentence",
-    intro: "Same practice for both of you. Home is the place, unless your sharp words actually come out with a team or at work — then practice it there, and tell each other which place you chose.",
+    intro: "Home is the place, unless your sharp words actually come out with a team or at work — then practice it there.",
     steps: [
       "Do not complain about a person, and do not criticize someone out loud.",
-      "When a sharp sentence shows up, stop. Write it down, and write the part of the story you usually leave out.",
-      "Each evening, read one caught sentence together. Mark it: let it go, or one gentle sentence later, in private, to the person it concerns. Do not grade what the other person wrote.",
-      "Once, give a soft answer on purpose, in a moment when a harsh one would have been easier. Tell each other what you almost said.",
+      "When a sharp sentence shows up, hold it. Notice the part of the story you usually leave out.",
+      "Once, give a soft answer on purpose, in a moment when a harsh one would have been easier.",
       "If a real wrong has to be named, name it to the person, alone, in one or two sentences, then stop. No recap to anyone else."
     ],
-    close: "On the last day, say Proverbs 15:1 together. Name one place the week was harder than you expected, and one sentence you are glad you did not send."
+    close: "On the last day, say Proverbs 15:1. Notice one place the week was harder than you expected, and one sentence you are glad you did not send."
   },
   memory: {
     ref: "Proverbs 15:1",
