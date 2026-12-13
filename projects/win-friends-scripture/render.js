@@ -75,7 +75,6 @@
   }
 
   var challenge = chapter.challenge || {};
-  var memory = chapter.memory || {};
 
   app.innerHTML =
     '<article class="sheet">' +
@@ -103,12 +102,6 @@
         (challenge.intro ? "<p>" + esc(challenge.intro) + "</p>" : "") +
         (steps ? '<ol class="steps">' + steps + "</ol>" : "") +
         (challenge.close ? "<p>" + esc(challenge.close) + "</p>" : "") +
-      "</section>" +
-      '<section class="memory">' +
-        "<h2>Memory verse</h2>" +
-        '<p class="ref">' + esc(memory.ref || "") + ' <span class="tr">' + esc(memory.translation || "ESV") + "</span></p>" +
-        "<blockquote>" + esc(memory.text || "") + "</blockquote>" +
-        (memory.note ? "<p>" + esc(memory.note) + "</p>" : "") +
       "</section>" +
       '<p class="end-note">How to Win Friends and Influence People, revised edition · Week ' + esc(chapter.week) + "</p>" +
       (chapter.copyright ? '<p class="end-note copyright">' + esc(chapter.copyright) + "</p>" : "") +

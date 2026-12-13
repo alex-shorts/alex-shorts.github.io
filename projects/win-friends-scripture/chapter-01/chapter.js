@@ -297,11 +297,5 @@ window.CHAPTER = {
     ],
     close: "On the last day, say Proverbs 15:1. Name one place the week was hard, and one sentence you are glad you did not send."
   },
-  memory: {
-    ref: "Proverbs 15:1",
-    translation: "ESV",
-    text: "A soft answer turns away wrath, but a harsh word stirs up anger.",
-    note: "Say it together on the first evening and again on the last. If you want a second line, Matthew 7:1 is the one Lincoln kept: \"Judge not, that you be not judged.\""
-  },
   copyright: "Scripture quotations are from the ESV\u00ae Bible (The Holy Bible, English Standard Version\u00ae), \u00a9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be quoted in any publication or product made available to the public that is sold or offered for sale."
 };
