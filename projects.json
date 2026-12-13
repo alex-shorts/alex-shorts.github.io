@@ -1,8 +1,8 @@
 {
   "site": {
-    "title": "Alex Shorts",
-    "tagline": "Designer, father, builder of things my family can actually use.",
-    "bio": "Browser-first tools for scripture, learning, and family life. No installs — open a link and go."
+    "title": "Projects",
+    "tagline": "Designer and builder of everyday tools.",
+    "bio": "Browser-first tools for scripture, learning, and home life. No installs — open a link and go."
   },
   "projects": [
     {
@@ -30,7 +30,7 @@
       "name": "The Preparation",
       "desc": "Do the skill first. The transcript comes after.",
       "href": "projects/family/the-preparation/",
-      "image": "projects/family/the-preparation/deck-images/hunter-end.jpg",
+      "image": "projects/family/the-preparation/deck-images/end.jpg",
       "lane": "personal",
       "private": true,
       "updated": "2026-09-28"
@@ -74,7 +74,7 @@
     {
       "id": "family-kitchen",
       "name": "Family Kitchen",
-      "desc": "Week board for Morganne — meals, leftovers, store lists. Draft only.",
+      "desc": "Week board — meals, leftovers, store lists. Draft only.",
       "href": "projects/family-kitchen/",
       "image": "projects/family-kitchen/recipe-photos/web/white-chicken-chili.jpg",
       "lane": "personal",
@@ -83,7 +83,7 @@
     },
     {
       "id": "family-tree-alex",
-      "name": "Alexander — Family tree",
+      "name": "Family tree",
       "desc": "Interactive ancestry graph with portraits, vitals, and source documents.",
       "href": "projects/family-tree-alex/",
       "image": "assets/thumbs/family-tree-alex.png",
@@ -93,8 +93,8 @@
     },
     {
       "id": "family-tree-morganne",
-      "name": "Morganne — Family tree",
-      "desc": "Morganne's line from the same research engine — scoped for her side of the family.",
+      "name": "Family tree, second line",
+      "desc": "A second ancestry line from the same research engine.",
       "href": "projects/family-tree-morganne/",
       "image": "assets/thumbs/family-tree-morganne.png",
       "lane": "personal",
@@ -132,7 +132,7 @@
     {
       "id": "periodic-table",
       "name": "Element One",
-      "desc": "Learn the elements with your kid — campaign, drills, place, and head-to-head game.",
+      "desc": "Learn the elements — campaign, drills, place, and head-to-head game.",
       "href": "projects/periodic-table/",
       "image": "assets/thumbs/periodic-table.svg",
       "lane": "school",

@@ -4,13 +4,11 @@
   "title": "Family Kitchen",
   "draft": true,
   "household": {
-    "people": 7,
-    "nursing_baby": true,
-    "notes": "Tall/active, high protein and calories. Grocery target about $2000/month.",
+    "notes": "",
     "diet": "No pork. Bacon only rarely, never a default buy or sale swap."
   },
-  "goal": "Feed 7, ship what we can.",
-  "alex_lunch": {
+  "goal": "Plan the week.",
+  "weekday_lunch": {
     "locked": true,
     "days": "Mon–Fri",
     "name": "190g smash patty 85/15 + roasted gold potatoes",
@@ -301,9 +299,9 @@
         "taco_oz": 0.25,
         "taco_usd": 0.14
       },
-      "note": "Alex already eats this M–F for lunch. Off by default so dinner is not the same pattern every night.",
+      "note": "This is already the weekday lunch. Off by default so dinner is not the same pattern every night.",
       "needs_store": [
-        "85/15 ground beef (190g patty each, scaled for 7)",
+        "85/15 ground beef (190g patty each, scaled for the dinners)",
         "gold potatoes (Sprouts organic BOGO 50%)"
       ],
       "uses_azure": [
@@ -428,7 +426,7 @@
     }
   ],
   "azure": {
-    "order_id": "8804714",
+    "order_id": "",
     "status": "open_not_placed",
     "cutoff": "2026-09-09",
     "drop_week": "2026-09-13",
@@ -455,12 +453,12 @@
         "id": "aldi",
         "name": "Aldi",
         "default_checked": true,
-        "why": "Default pickup. Simply Nature organic grass-fed 85/15 $5.99/lb through Tue 9/1 (circular 8103848). Alex M–F lunch."
+        "why": "Default pickup. Simply Nature organic grass-fed 85/15 $5.99/lb through Tue 9/1 (circular 8103848). Weekday lunch."
       }
     ],
     "walmart": "Packaged later via the Walmart app. Not a default stop this week.",
     "instacart": "Coming later, we'll tailor around it.",
-    "ship_home": "Azure 8804714 (not placed) + proposed adds. Tyler drop week of Sep 13."
+    "ship_home": "Ship-to-home cart plus proposed adds. Drop week of Sep 13."
   },
   "coupons": {
     "hint": "Clip a sale. It counts. Only dollars we actually know.",
@@ -532,7 +530,7 @@
         "Sprouts"
       ],
       "skip": [
-        "Ibotta rice (Azure 25 lb already on 8804714)",
+        "Ibotta rice (Azure 25 lb already on the cart)",
         "Ibotta EVOO / Fresh Press (Azure 3 gal)",
         "wheat",
         "dry beans",
