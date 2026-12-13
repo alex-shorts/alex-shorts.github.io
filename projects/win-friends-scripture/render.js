@@ -59,12 +59,12 @@
           "</div>";
       }).join("");
       return '<article class="beat">' +
+        '<aside class="beat-verses">' + verses + "</aside>" +
         '<div class="beat-story">' +
           "<h3>" + esc(seg.heading) + "</h3>" +
           '<p class="look">Look for <span>' + esc(seg.lookFor) + "</span></p>" +
           paras +
         "</div>" +
-        '<aside class="beat-verses">' + verses + "</aside>" +
       "</article>";
     }).join("");
     return '<section class="retelling">' +
