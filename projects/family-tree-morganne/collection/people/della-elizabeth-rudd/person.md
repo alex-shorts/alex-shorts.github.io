@@ -16,7 +16,7 @@ burial: Olivewood Memorial Park, Riverside, California (Sec. H, Row 2, Lot 207, 
 parents: [isaac_olsen, jennie_olsen]
 spouses: [clause_rudd]
 children: [george_rudd]
-object_ids: [FT-0008, FT-0015, FT-0016, FT-0020, FT-0445, FT-0455, FT-0456, FT-0470, FT-0501, FT-0503, FT-0504, FT-0511, FT-0590, FT-0591, FT-0596, FT-0839, FT-0840, FT-0843, FT-0847, FT-0848]
+object_ids: [FT-0008, FT-0015, FT-0016, FT-0020, FT-0445, FT-0455, FT-0456, FT-0470, FT-0501, FT-0503, FT-0504, FT-0511, FT-0590, FT-0591, FT-0596, FT-0839, FT-0840, FT-0843, FT-0847, FT-0848, FT-0856, FT-0857, FT-0858, FT-0868, FT-0874, FT-0881]
 confidence: Confirmed
 verified: true
 status: cataloged

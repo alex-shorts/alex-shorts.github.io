@@ -1,6 +1,6 @@
 {
   "updated": "2026-08-27",
-  "household": "Shorts, Tyler TX, feed 7",
+  "household": "",
   "rules": [
     "Human-sourced recipes only, with a URL or cookbook page. No AI recipe text.",
     "Meat organic first. No-antibiotics / pasture / grass-fed if organic is missing.",
@@ -26,7 +26,7 @@
     "avoid": ["pork", "ham", "sausage", "pulled pork", "canned mushrooms in patties"]
   },
   "weekly_anchors": {
-    "alex_lunch": "190g smash patty 85/15 + roasted gold potatoes, Mon–Fri",
+    "weekday_lunch": "190g smash patty 85/15 + roasted gold potatoes, Mon–Fri",
     "bread": "Overnight no-knead, milled hard white wheat, BreadIn5 master recipe",
     "azure_use": ["beans", "rice", "wheat", "tomatoes", "oats", "EVOO"]
   },

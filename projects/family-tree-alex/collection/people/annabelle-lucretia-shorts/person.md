@@ -11,7 +11,7 @@ burial: Live Oak Memorial Park, Monrovia, Los Angeles County, California, USA
 parents: [george_merritt, belle_conant_merritt]
 spouses: [earl]
 children: [richard, don_shorts]
-object_ids: [FT-0004, FT-0152, FT-0370, FT-0373, FT-0374, FT-0397]
+object_ids: [FT-0004, FT-0152, FT-0370, FT-0373, FT-0374, FT-0397, FT-0795, FT-0819, FT-0820, FT-0823, FT-0829, FT-0831]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -20,7 +20,7 @@ sources:
     url: "https://www.findagrave.com/memorial/100072401/annabelle-l-shorts"
   - label: "Ventura County Star 28 Oct 2009 — Richard Dorland Shorts (FT-0004)"
     url: "https://www.findagrave.com/memorial/65483876/richard-dorland-shorts"
-  - label: "SSDI abstract: Annabelle Shorts 555-07-9219, 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**"
+  - label: "SSDI abstract: Annabelle Shorts [redacted], 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**"
     url: ""
   - label: "California Death Index (Ancestry 5180 / record 6739464) — mother maiden Conant; death Ventura; SSN match"
     url: ""
@@ -56,7 +56,7 @@ media:
 ---
 ## Summary
 
-Mother of Richard Dorland Shorts; paternal great-grandmother of Alexander. Named with Earl Stanley in Richard’s Ventura County Star obituary (C21). **C27 Confirmed:** maiden **Merritt**; b. 18 Apr 1899; d. **5 May 1987**; Live Oak. SSDI last residence Pasadena 91101 (SSN 555-07-9219).
+Mother of Richard Dorland Shorts; paternal great-grandmother of Alexander. Named with Earl Stanley in Richard’s Ventura County Star obituary (C21). **C27 Confirmed:** maiden **Merritt**; b. 18 Apr 1899; d. **5 May 1987**; Live Oak. SSDI last residence Pasadena 91101 (SSN [redacted]).
 
 **Round 9 (Probable, pending Y):** parents **George Merritt** × **Belle F. (Conant) Merritt** (**C45**); CADI mother maiden **Conant**, birth NY, death **Ventura** Co. (**C46**); siblings **Helen** + **Allen C.** (**C47**); m. Earl **26 Jun 1918** Rochester (**C48**); stepfather Theodore Finch cluster (**C49**). **Ascent harden (C180):** free GenWeb 1900 hh **#154** George, Belle, Helen, Anna-Belle; FS ark still blocked (**C186**). FAG still links no parents/children (**C39**). **C37:** ≥1 child after Richard (names **C38** deferred).
 
@@ -65,7 +65,7 @@ Mother of Richard Dorland Shorts; paternal great-grandmother of Alexander. Named
 | Claim | Confidence | Source | Source URL | Notes |
 | --- | --- | --- | --- | --- |
 | Mother of Richard; wife of Earl Stanley Shorts | Confirmed | Family C21 + VC Star |  |  |
-| SSDI Annabelle Shorts = this person; b. 18 Apr 1899; d. May 1987; last res. Pasadena 91101; SSN 555-07-9219 | Confirmed | Alex C27 + LocateAncestors SSDI abstract |  |  |
+| SSDI Annabelle Shorts = this person; b. 18 Apr 1899; d. May 1987; last res. Pasadena 91101; SSN [redacted] | Confirmed | Alex C27 + LocateAncestors SSDI abstract |  |  |
 | Middle Lucretia | Confirmed | Family C21 |  |  |
 | Exact death day 5 May 1987; burial Live Oak; maiden Merritt | Confirmed | Alex C27 |  |  |
 | Birth place New York | Probable | CADI + FAG + 1900/1920 census (**C46**) |  |  |
@@ -81,7 +81,7 @@ Mother of Richard Dorland Shorts; paternal great-grandmother of Alexander. Named
 
 - [Find A Grave 100072401](https://www.findagrave.com/memorial/100072401/annabelle-l-shorts)
 - Ventura County Star (CA), 28 Oct 2009 — Richard Dorland Shorts obituary
-- SSDI abstract: Annabelle Shorts 555-07-9219, 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**
+- SSDI abstract: Annabelle Shorts [redacted], 18 Apr 1899 – May 1987, ZIP 91101 Pasadena — **Confirmed C27**
 - California Death Index (Ancestry 5180 / record 6739464) — mother maiden Conant; death Ventura; SSN match
 - NY State Marriage Index — Annabelle L. Merritt × Earl S. Shorts, 26 Jun 1918, Rochester — free fiche: [IA 1918](https://archive.org/details/New_York_State_Marriage_Index_1918)
 - [Ontario GenWeb 1900 Canandaigua index](http://ontario.nygenweb.net/canandaigua1900censuspart2.htm) — hh #154 (**C180**)

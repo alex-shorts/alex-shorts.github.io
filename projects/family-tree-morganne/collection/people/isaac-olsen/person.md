@@ -12,7 +12,7 @@ burial: Mountain View Cemetery, Vancouver, British Columbia, Canada
 parents: []
 spouses: [jennie_olsen]
 children: [anna_augusta_olson_mclachlin, william_theodore_olson, mabel_victoria_olson_sizer, pearl_olson_williams, carl_leonard_olson, della_elizabeth_rudd]
-object_ids: [FT-0013, FT-0014, FT-0015, FT-0016, FT-0445, FT-0480, FT-0487, FT-0503, FT-0504, FT-0509, FT-0511, FT-0543, FT-0552, FT-0554, FT-0555, FT-0596, FT-0843, FT-0847]
+object_ids: [FT-0013, FT-0014, FT-0015, FT-0016, FT-0445, FT-0480, FT-0487, FT-0503, FT-0504, FT-0509, FT-0511, FT-0543, FT-0552, FT-0554, FT-0555, FT-0596, FT-0843, FT-0847, FT-0856, FT-0857, FT-0858, FT-0868, FT-0874]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -28,6 +28,10 @@ sources:
     url: "https://www.findagrave.com/memorial/103950419/della-elizabeth-rudd"
   - label: "Lyman Co. SD delayed birth FT-0843 — father Isaac Olson of Della Elizabeth Olson, Oacoma 12 May 1902"
     url: ""
+  - label: "AGS homestead index — OLSON, Isaac; Sec. 6 Twp. 48 Rge. 15 W4; PAA Acc. 1970.313 film 2730 file 905100 (FT-0868)"
+    url: "https://www.abgenealogy.ca/alberta-homestead-index"
+  - label: "PAA homestead file 905100 — Isaac Olson SW¼ 6-48-15-W4; age 52; Secona; patent 23 Dec 1908 (FT-0874)"
+    url: "https://archive.org/details/albertahomestead2730cana/page/n231/mode/1up"
   - label: "SDGenWeb Lyman County births 1891–1911 — OLSON,DELLA 12 May 1902; father ISAAC OLSON"
     url: "https://sdgenweb.atwebpages.com/lyman/Births/births_Lyman%20County%20South%20Dakota%20Births%201891-1911.pdf"
   - label: "BC Archives death 1947-09-008902 — ISAAC OLSEN; Richmond 18 Oct 1947; parents not known"
@@ -87,6 +91,8 @@ media:
 - [Find A Grave — Isaac Olsen (26322001)](https://www.findagrave.com/memorial/26322001/isaac-olsen)
 - [Find A Grave — Della Elizabeth Olson Rudd (103950419)](https://www.findagrave.com/memorial/103950419/della-elizabeth-rudd)
 - [FT-0843 — Lyman delayed birth, names father Isaac Olson](../../objects/FT-0843-lyman-delayed-birth-della-olson-1902/)
+- [FT-0868 — AGS homestead index, Sec. 6 Twp. 48 Rge. 15 W4](../../objects/FT-0868-ags-homestead-isaac-olson-6-48-15-w4/)
+- [FT-0874 — PAA file 905100, SW¼ 6-48-15-W4](../../objects/FT-0874-paa-file-905100-isaac-olson-sw-quarter/)
 - [SDGenWeb Lyman births PDF (OLSON,DELLA)](https://sdgenweb.atwebpages.com/lyman/Births/births_Lyman%20County%20South%20Dakota%20Births%201891-1911.pdf)
 - [BC Archives Genealogy — Isaac Olsen death 1947](https://search-collections.royalbcmuseum.bc.ca/Genealogy/Results?search=Search&as.type_death=true&as.last_name=Olsen&as.first_name=Isaac&as.start_year_str=1947&as.end_year_str=1947)
 - [BC Archives death image 004437672_00922.jpg](https://search-collections.royalbcmuseum.bc.ca/genealogy-images/004437672/004437672_00922.jpg)

@@ -1,6 +1,6 @@
 {
   "updated": "2026-08-27",
-  "note": "Store item history is not on Alex's Gmail; catalog grows when receipts are emailed. Do not invent Walmart, Instacart, or Sprouts SKUs. Azure lines are from data/azure-cart.json (order 8804714 open, not placed). Already-on-cart items show as in_pantry / do_not_rebuy and are not default-checked. No pork. Bacon is not a catalog default.",
+  "note": "Catalog grows when receipts are emailed. Do not invent Walmart, Instacart, or Sprouts SKUs. Azure lines are from data/azure-cart.json (cart open). Already-on-cart items show as in_pantry / do_not_rebuy and are not default-checked. No pork. Bacon is not a catalog default.",
   "counts": {
     "azure": 32,
     "standing": 8,
@@ -365,13 +365,13 @@
       "cart": "proposed_add"
     },
     {
-      "id": "alex-lunch-beef",
+      "id": "weekday-lunch-beef",
       "name": "85/15 ground beef",
       "source": "standing",
       "addable": true,
       "default_on_list": true,
       "qty_hint": "2.5 lb",
-      "why": "Alex M–F lunch, 2.5 lb/week"
+      "why": "Weekday lunch, 2.5 lb/week"
     },
     {
       "id": "gold-potatoes",
@@ -380,7 +380,7 @@
       "addable": true,
       "default_on_list": true,
       "qty_hint": "3–5 lb",
-      "why": "Alex lunch roast"
+      "why": "Weekday lunch roast"
     },
     {
       "id": "eggs",
@@ -406,7 +406,7 @@
       "addable": true,
       "default_on_list": false,
       "qty_hint": "8–16 oz",
-      "why": "Optional with Alex lunch. Never canned.",
+      "why": "Optional with weekday lunch. Never canned.",
       "optional": true
     },
     {

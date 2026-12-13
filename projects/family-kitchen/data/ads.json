@@ -1,7 +1,7 @@
 {
   "week": "2026-08-31",
   "through": "2026-09-01",
-  "note": "Verified Tyler ads only, through about Tue Sep 1 2026. No invented prices. Super 1 chicken is a conventional swap, not the default protein. Organic chicken has no ad $ this week — leave protein TBD. No pork ads (household does not eat pork; bacon rare only, never a default buy).",
+  "note": "Verified Tyler ads only, through about Tue Sep 1 2026. No invented prices. Super 1 chicken is a conventional swap, not the default protein. Organic chicken has no ad $ this week — leave protein TBD. No pork ads (no pork; bacon rare only, never a default buy).",
   "ads": [
     {
       "store": "Aldi",
@@ -12,7 +12,7 @@
         {
           "name": "Simply Nature organic grass-fed 85/15",
           "price": "$5.99/lb",
-          "note": "Alex M–F lunch default. Prefer through Sep 1 2026."
+          "note": "Weekday lunch default. Prefer through Sep 1 2026."
         }
       ]
     },

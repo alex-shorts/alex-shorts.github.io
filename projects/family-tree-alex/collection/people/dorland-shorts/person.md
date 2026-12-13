@@ -11,7 +11,7 @@ burial: Mount Hope Cemetery, Rochester, Monroe County, New York, USA
 parents: [alexander_shorts, eva_aylesworth]
 spouses: [effie]
 children: [earl, lena]
-object_ids: [FT-0031, FT-0033, FT-0038, FT-0040, FT-0065, FT-0066, FT-0067, FT-0068, FT-0069, FT-0070, FT-0071, FT-0074, FT-0089, FT-0111, FT-0137, FT-0152, FT-0215, FT-0397, FT-0429]
+object_ids: [FT-0031, FT-0033, FT-0038, FT-0040, FT-0065, FT-0066, FT-0067, FT-0068, FT-0069, FT-0070, FT-0071, FT-0074, FT-0089, FT-0111, FT-0137, FT-0152, FT-0215, FT-0397, FT-0429, FT-0795, FT-0823, FT-0824, FT-0829, FT-0859, FT-0869]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -78,17 +78,23 @@ Father of Earl Stanley Shorts (C28 Confirmed). Rev Dorland Shorts, Dec 1860 (Ont
 | Source of grandson’s middle name Dorland | Probable | Name match + Rochester + C28 |  |  |
 | Son of Rev Alexander Shorts × Eva Eliza Aylesworth | Confirmed | Alex C33 + FAG parent links |  |  |
 | Pastored Maynard / Marcy ME church | — | Not evidenced | FT-0068 | Place-context only |
+| Died 4 Sep 1945 (FT-0795 Bible) | Probable | FT-0795 | collection/objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md | **C2934** both retained with NYSDI 3 Sep |
 
 ## Sources
 
 - [Find A Grave 8850577](https://www.findagrave.com/memorial/8850577/dorland-shorts) (FT-0069)
 - [NYSDI CSV 1941–1945](https://archive.org/details/reclaim-the-records-new-york-state-death-index-1880-1971) — cert. **52286**, Marcy (FT-0065)
+- Holman family Bible — [`FT-0795`](../../objects/FT-0795-holman-family-bible-merritt-shorts-1874/entry.md)
 - [Mount Hope Section W stone list](https://mcnygenealogy.com/cem/mthope-sec-w2.htm) (FT-0066)
 - [Pringle/Benham PDF](https://www.pollymoth.com/genealogies/pri247283.pdf) — #239 (FT-0067)
 - [Maynard Methodist Church](https://eriecanalvillageny.org/maynard-church/) — Marcy place context (FT-0068)
 - FS Ontario birth (Lena): [FM81-MYC](https://www.familysearch.org/ark:/61903/1:1:FM81-MYC) / [FM81-MYZ](https://www.familysearch.org/ark:/61903/1:1:FM81-MYZ)
 - FS person: [97XX-KRT](https://www.familysearch.org/tree/person/details/97XX-KRT)
 - FamilySearch wave: `docs/research/people/proposals/familysearch-wave.md` (C94–C95)
+
+## Notes
+
+**C2934 LOCKED — both retained (Alex 2026-08-20):** NYSDI **3 Sep 1945** (primary `death`) and Bible **4 Sep 1945**.
 
 ## Open questions
 

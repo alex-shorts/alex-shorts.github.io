@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-09-08",
+  "updated": "2026-12-13",
   "focus_id": "morganne",
   "people": {
     "morganne": {
@@ -483,6 +483,18 @@
         {
           "label": "1870 IN M593-301 Carrollton Twp. Carroll Co. — IA populationschedu0301unit leaves 292–318 imaged; Albert not named (C2260 negative)",
           "url": "https://archive.org/details/populationschedu0301unit"
+        },
+        {
+          "label": "Ancestry 1870 index (logged-out) — Albert Fife abt 1856 IN; home Burlington, Carroll, IN; inferred hh Kiles, Mary A; imageId 4263286_00282 (C4500 lead — not ingest)",
+          "url": "https://www.ancestry.com/search/collections/7163/?name=Albert_Fife&birth=1855_indiana-usa&residence=_carroll-indiana-usa"
+        },
+        {
+          "label": "1870 Burlington Twp. Carroll Co. — IA populationschedu0301unit leaves 262–286 (pp. 1–25) sampled 2026-09-18; Fife/Kiles not on sampled sheets (C4501)",
+          "url": "https://archive.org/details/populationschedu0301unit"
+        },
+        {
+          "label": "1870 Burlington Twp. remainder — IA populationschedu0301unit leaves 287–291 (pp. 26–30) name-column read 2026-09-18; township ends leaf 291; Carrollton starts leaf 292; Albert/Kiles Fife not named",
+          "url": "https://archive.org/details/populationschedu0301unit"
         }
       ],
       "aka": [
@@ -499,7 +511,7 @@
       "birth_place": "Indiana, USA",
       "death_place": "California, USA",
       "burial": "Olivewood Cemetery, Riverside, California, USA — G-4-265-1",
-      "blocker": "Parents still unnamed (Kiles × Mary Ann Morgan compiled lead — not on 18"
+      "blocker": "Parents still unnamed. 1870 Burlington index associates Kiles × Mary A —"
     },
     "theodore_m_orciere": {
       "id": "theodore_m_orciere",
@@ -888,7 +900,13 @@
         "FT-0840",
         "FT-0843",
         "FT-0847",
-        "FT-0848"
+        "FT-0848",
+        "FT-0856",
+        "FT-0857",
+        "FT-0858",
+        "FT-0868",
+        "FT-0874",
+        "FT-0881"
       ],
       "sources": [
         {
@@ -1026,7 +1044,12 @@
         "FT-0555",
         "FT-0596",
         "FT-0843",
-        "FT-0847"
+        "FT-0847",
+        "FT-0856",
+        "FT-0857",
+        "FT-0858",
+        "FT-0868",
+        "FT-0874"
       ],
       "sources": [
         {
@@ -1156,7 +1179,12 @@
         "FT-0555",
         "FT-0596",
         "FT-0843",
-        "FT-0847"
+        "FT-0847",
+        "FT-0856",
+        "FT-0857",
+        "FT-0858",
+        "FT-0868",
+        "FT-0874"
       ],
       "sources": [
         {
@@ -1174,6 +1202,14 @@
         {
           "label": "Lyman Co. SD delayed birth FT-0843 — father Isaac Olson of Della Elizabeth Olson, Oacoma 12 May 1902",
           "url": ""
+        },
+        {
+          "label": "AGS homestead index — OLSON, Isaac; Sec. 6 Twp. 48 Rge. 15 W4; PAA Acc. 1970.313 film 2730 file 905100 (FT-0868)",
+          "url": "https://www.abgenealogy.ca/alberta-homestead-index"
+        },
+        {
+          "label": "PAA homestead file 905100 — Isaac Olson SW¼ 6-48-15-W4; age 52; Secona; patent 23 Dec 1908 (FT-0874)",
+          "url": "https://archive.org/details/albertahomestead2730cana/page/n231/mode/1up"
         },
         {
           "label": "SDGenWeb Lyman County births 1891–1911 — OLSON,DELLA 12 May 1902; father ISAAC OLSON",
@@ -1296,7 +1332,8 @@
         "FT-0845",
         "FT-0846",
         "FT-0848",
-        "FT-0849"
+        "FT-0849",
+        "FT-0881"
       ],
       "sources": [
         {
@@ -1344,11 +1381,11 @@
           "url": "https://images.findagrave.com/photos/2013/22/103950419_135900125629.jpg"
         },
         {
-          "label": "SSDI index mirror — CLAUS RUDD b. 9 Jun 1893 d. Sep 1976 last res. Riverside 92504 (SSN 567-46-6678)",
+          "label": "SSDI index mirror — CLAUS RUDD b. 9 Jun 1893 d. Sep 1976 last res. Riverside 92504 (SSN [redacted])",
           "url": "https://www.locateancestors.com/rudd-born-in-1893/"
         },
         {
-          "label": "CADI 1940–1997 (Ancestry 5180 / 6365872) — Claus Y Rudd b. 9 Jun 1893 Minnesota; d. 23 Sep 1976 Riverside; SSN 567466678; mother’s maiden blank",
+          "label": "CADI 1940–1997 (Ancestry 5180 / 6365872) — Claus Y Rudd b. 9 Jun 1893 Minnesota; d. 23 Sep 1976 Riverside; SSN [redacted]; mother’s maiden blank",
           "url": "https://www.ancestry.com/search/collections/5180/records/6365872"
         },
         {
@@ -1797,7 +1834,8 @@
       "portrait": null,
       "object_ids": [
         "FT-0854",
-        "FT-0855"
+        "FT-0855",
+        "FT-0878"
       ],
       "sources": [
         {
@@ -1807,6 +1845,14 @@
         {
           "label": "Svanskog A I/5 Gaterud fol.44 C0039055_00054 — hust. Maja/Marja b.1751 under Anders Nilsson (FT-0854)",
           "url": "https://sok.riksarkivet.se/bildvisning/C0039055_00054"
+        },
+        {
+          "label": "Svanskog C I/3 C0039077_00017 — 26 Dec 1771 pigan Maria Thomasdotter i Nääs × Anders Nilsson i Gaterud (FT-0878)",
+          "url": "https://sok.riksarkivet.se/bildvisning/C0039077_00017"
+        },
+        {
+          "label": "Svanskog A I/2 Gaterud fol.221 C0039052_00207 — hust. Maria 1751 under And. Nilsson 1748",
+          "url": "https://sok.riksarkivet.se/bildvisning/C0039052_00207"
         }
       ],
       "aka": [
@@ -1846,7 +1892,8 @@
         "FT-0814",
         "FT-0853",
         "FT-0854",
-        "FT-0855"
+        "FT-0855",
+        "FT-0878"
       ],
       "sources": [
         {
@@ -1860,6 +1907,14 @@
         {
           "label": "Svanskog A I/5 Gaterud fol.44 C0039055_00054 — Bde. Anders Nilsson 1748 with Dott. Maja 1791",
           "url": "https://sok.riksarkivet.se/bildvisning/C0039055_00054"
+        },
+        {
+          "label": "Svanskog C I/3 C0039077_00017 — 26 Dec 1771 drängen Anders Nilsson i Gaterud × pigan Maria Thomasdotter i Nääs (FT-0878)",
+          "url": "https://sok.riksarkivet.se/bildvisning/C0039077_00017"
+        },
+        {
+          "label": "Svanskog A I/2 Gaterud fol.221 C0039052_00207 — And. Nilsson 1748 × hust. Maria 1751",
+          "url": "https://sok.riksarkivet.se/bildvisning/C0039052_00207"
         }
       ],
       "spouse_links": [
@@ -7723,7 +7778,9 @@
         "FT-0488",
         "FT-0509",
         "FT-0554",
-        "FT-0847"
+        "FT-0847",
+        "FT-0868",
+        "FT-0874"
       ],
       "sources": [
         {
@@ -7815,7 +7872,9 @@
         "FT-0509",
         "FT-0511",
         "FT-0596",
-        "FT-0847"
+        "FT-0847",
+        "FT-0868",
+        "FT-0874"
       ],
       "sources": [
         {

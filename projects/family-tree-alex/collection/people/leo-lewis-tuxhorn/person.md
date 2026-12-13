@@ -11,7 +11,7 @@ burial: Inman North Cemetery, Inman, McPherson County, Kansas, USA
 parents: [frederick_tuxhorn, elizabeth_birkenbeuel]
 spouses: [ida_tuxhorn]
 children: [carrie_williams, florence_graves, martha, henry_f_tuxhorn, wilma_prather, ruth_straka]
-object_ids: [FT-0103, FT-0107, FT-0314, FT-0408, FT-0553, FT-0579, FT-0582]
+object_ids: [FT-0103, FT-0107, FT-0314, FT-0408, FT-0553, FT-0579, FT-0582, FT-0877]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -19,7 +19,7 @@ sources:
   - label: "Find A Grave 48237387"
     url: "https://www.findagrave.com/memorial/48237387/leo_lewis-tuxhorn"
   - label: "McPherson County marriage index (Leo Tuxhorn × Ida Achilles, Inman)"
-    url: ""
+    url: "https://mcphersoncountyks.us/DocumentCenter/View/827/6a-1l_GroomS-Z"
 media:
   - file: media/portrait-studio.jpg
     kind: portrait

@@ -19,7 +19,7 @@ burial: Olivewood Memorial Park, Riverside, California; dual stone with Della E.
 parents: [carl_j_rudd, maria_edison_rudd]
 spouses: [della_elizabeth_rudd]
 children: [george_rudd]
-object_ids: [FT-0008, FT-0020, FT-0444, FT-0454, FT-0455, FT-0456, FT-0470, FT-0493, FT-0494, FT-0495, FT-0496, FT-0497, FT-0498, FT-0500, FT-0501, FT-0506, FT-0508, FT-0510, FT-0525, FT-0562, FT-0568, FT-0569, FT-0570, FT-0587, FT-0588, FT-0589, FT-0590, FT-0591, FT-0592, FT-0593, FT-0594, FT-0595, FT-0839, FT-0840, FT-0844, FT-0845, FT-0846, FT-0848, FT-0849]
+object_ids: [FT-0008, FT-0020, FT-0444, FT-0454, FT-0455, FT-0456, FT-0470, FT-0493, FT-0494, FT-0495, FT-0496, FT-0497, FT-0498, FT-0500, FT-0501, FT-0506, FT-0508, FT-0510, FT-0525, FT-0562, FT-0568, FT-0569, FT-0570, FT-0587, FT-0588, FT-0589, FT-0590, FT-0591, FT-0592, FT-0593, FT-0594, FT-0595, FT-0839, FT-0840, FT-0844, FT-0845, FT-0846, FT-0848, FT-0849, FT-0881]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -54,9 +54,9 @@ sources:
     url: "https://olivewoodcem.mykeeper.com/ClausYRudd"
   - label: "FAG dual-stone photo — CLAUS Y. 1893–1976 / DELLA E. 1902–1973"
     url: "https://images.findagrave.com/photos/2013/22/103950419_135900125629.jpg"
-  - label: "SSDI index mirror — CLAUS RUDD b. 9 Jun 1893 d. Sep 1976 last res. Riverside 92504 (SSN 567-46-6678)"
+  - label: "SSDI index mirror — CLAUS RUDD b. 9 Jun 1893 d. Sep 1976 last res. Riverside 92504 (SSN [redacted])"
     url: "https://www.locateancestors.com/rudd-born-in-1893/"
-  - label: "CADI 1940–1997 (Ancestry 5180 / 6365872) — Claus Y Rudd b. 9 Jun 1893 Minnesota; d. 23 Sep 1976 Riverside; SSN 567466678; mother’s maiden blank"
+  - label: "CADI 1940–1997 (Ancestry 5180 / 6365872) — Claus Y Rudd b. 9 Jun 1893 Minnesota; d. 23 Sep 1976 Riverside; SSN [redacted]; mother’s maiden blank"
     url: "https://www.ancestry.com/search/collections/5180/records/6365872"
   - label: "Henderson Edmonton 1921 — Rudd Claus T clk Revillon Whol (OCR T vs Y; not a parent household)"
     url: "https://archive.org/stream/P002962-15/P002962-15_djvu.txt"
@@ -108,7 +108,7 @@ Father of **George E. Rudd** (Morganne’s maternal grandfather). **C448 Locked*
 | Lived Edmonton → Corona CA (with family, 1931+) | Probable | George obit | PE URL | Market 8th & Joy |
 | Dual headstone Olivewood with Della E. | Probable | Shared FAG photo OCR | https://images.findagrave.com/photos/2013/22/103950419_135900125629.jpg | Media via `ref:` |
 | SSDI identity match (b. 9 Jun 1893; d. Sep 1976; Riverside 92504) | Probable | LocateAncestors SSDI mirror | https://www.locateancestors.com/rudd-born-in-1893/ | Prefer death day from Olivewood/FAG |
-| Birth 9 Jun 1893 **Minnesota**; death 23 Sep 1976 Riverside; SSN 567-46-6678; mother’s maiden blank | Probable | CADI Ancestry 5180 record 6365872 | https://www.ancestry.com/search/collections/5180/records/6365872 | Pack **C2241**; maiden empty in index (not veiled) |
+| Birth 9 Jun 1893 **Minnesota**; death 23 Sep 1976 Riverside; SSN [redacted]; mother’s maiden blank | Probable | CADI Ancestry 5180 record 6365872 | https://www.ancestry.com/search/collections/5180/records/6365872 | Pack **C2241**; maiden empty in index (not veiled) |
 | 1921 Edmonton: Claus T, clerk Revillon Wholesale | Probable | Henderson 1921 P002962-15 OCR | https://archive.org/stream/P002962-15/P002962-15_djvu.txt | Pack **C2331**; OCR T vs Y; not a parent household |
 | 1931 Edmonton: Chas Y, HBC wholesale salesman, rooms 10995 126th St (Turner) | Probable | Henderson 1931 P002962-25 OCR | https://archive.org/stream/P002962-25/P002962-25_djvu.txt | Pack **C2242**; not a Rudd parent household |
 | Proposed brother **Albin Edward Rudd** (Olivewood; CADI Edeson) | Probable | FAG 74876188 + CADI 6365809 + NUMIDENT same parents | https://www.findagrave.com/memorial/74876188/albin-edward-rudd | Pack **C2300** / **C2392** |

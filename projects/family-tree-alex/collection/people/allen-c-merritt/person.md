@@ -4,14 +4,14 @@ slug: allen-c-merritt
 name: Allen C. Merritt
 aka:
 birth: 1897-07-29
-death: 1976-03
+death: 1976-03-27
 birth_place: New York, USA
 death_place: Los Angeles County, California, USA
 burial:
 parents: [george_merritt, belle_conant_merritt]
-spouses: []
-children: []
-object_ids: []
+spouses: [anna_robinson_merritt]
+children: [annabelle_merritt_boxwell]
+object_ids: [FT-0795, FT-0819, FT-0829]
 confidence: Probable
 verified: false
 status: researching

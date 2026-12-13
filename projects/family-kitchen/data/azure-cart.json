@@ -1,16 +1,16 @@
 {
-  "order_id": "8804714",
+  "order_id": "",
   "status": "open_not_placed",
   "draft": true,
-  "account": "Alex #1365541",
+  "account": "",
   "drop": {
     "name": "Tyler TX",
-    "route": "Rose D794841",
-    "address": "8668 South Broadway Ave, Tyler, TX 75703",
+    "route": "",
+    "address": "",
     "week_of": "2026-09-13",
     "cutoff": "2026-09-09"
   },
-  "note": "Draft only. Order 8804714 is NOT placed. Nothing from proposed_adds was added to the live cart. Prices from grocery-receipts/azure-proposed-adds.json and .md, pulled Aug 27, 2026 Tyler-drop catalog.",
+  "note": "Draft only. Nothing from proposed_adds was added to the live cart. Prices from the Aug 27, 2026 drop catalog.",
   "totals": {
     "items_usd": 802.34,
     "shipping_usd": 69.58,
@@ -412,8 +412,8 @@
     },
     {
       "name": "wheat / oats / rice / EVOO / honey / popcorn",
-      "reason": "Already on 8804714. Do not rebuy."
+      "reason": "Already on the cart. Do not rebuy."
     }
   ],
-  "price_source": "/workspace/grocery-receipts/azure-proposed-adds.json + azure-proposed-adds.md (Aug 27, 2026). BE055 5 lb $13.37 from the md (25 lb kidney is in the json at $62.00)."
+  "price_source": "Azure catalog prices, Aug 27, 2026. BE055 5 lb $13.37 (25 lb kidney is $62.00)."
 }

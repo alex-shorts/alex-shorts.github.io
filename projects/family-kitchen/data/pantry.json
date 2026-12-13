@@ -1,6 +1,6 @@
 {
   "updated": "2026-08-27",
-  "note": "on_hand is household status. Do not invent quantities. azure_do_not_rebuy is cart 8804714 already-in. Homemaker writes this file; the phone only marks locally until Refresh.",
+  "note": "on_hand is what is already here. Do not invent quantities. azure_do_not_rebuy is already on the cart. The phone only marks locally until Refresh.",
   "on_hand": [
     { "id": "GP073", "name": "Chicken wheat animal feed, organic", "status": "unknown" },
     { "id": "GP559", "name": "Whole field peas animal feed, organic", "status": "unknown" },

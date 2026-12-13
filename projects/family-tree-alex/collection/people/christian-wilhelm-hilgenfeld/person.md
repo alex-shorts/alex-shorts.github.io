@@ -45,4 +45,4 @@ media: []
 
 ## Open questions
 
-Open Archion Werben baptism picture **51** and Falkenberg marriage picture **27**; resolve Christian vs Christoph; birth/death years unknown.
+**PARK 2026-09-18 (C4263):** free web still names **no parents**. Do not invent. Unlock = Archion Werben St. Johannis **Taufen 1751–1801** (his own baptism; Behrendorf eingepfarrt) + **Trauungen 1670–1836** (× Bielefeld may name his parents); spot-check son’s **Taufen 1802–1836 picture 51** / Falkenberg **1815–1859 picture 27** only if those miss. FS deferred. Proposal: `docs/research/people/proposals/hilgenfeld-up-2026-09-18.md`.

@@ -50,6 +50,6 @@ sources:
 ## Open questions
 
 - Adult death / burial / married name still **open** after free-source pass **2026-08-18** — **no** FAG / LOC / Roberts vitals / Archive.org match (**C2531**).
-- Hugo identification — **C2400** hold: Dan’s **Hugo** (**FT-0470**) vs census **Carl H Rud Jr**; do **not** rename. 1930 **Hugo C Rud** (**FT-0661** / **C2700**) is the same Roberts household; aka Hugo C proposed **C2701** only. DMF **RUDD, HUGO** b. **30 Jan 1899** d. **Oct 1983** (SSN 501-03-7187 ND) is **Possible** — no Carl J / Roberts on the row, **not minted** (**C2702**). Free FAG / SDGenWeb / draft extracts: no second cluster record (**C2703**, **C2705–C2708**). Compiled **Hugo C. Rudd** × Elizabeth H. snippet lacks Carl J × Maria Edison — parked **C2535** only.
+- Hugo identification — **C2400** hold: Dan’s **Hugo** (**FT-0470**) vs census **Carl H Rud Jr**; do **not** rename. 1930 **Hugo C Rud** (**FT-0661** / **C2700**) is the same Roberts household; aka Hugo C proposed **C2701** only. DMF **RUDD, HUGO** b. **30 Jan 1899** d. **Oct 1983** (SSN [redacted] ND) is **Possible** — no Carl J / Roberts on the row, **not minted** (**C2702**). Free FAG / SDGenWeb / draft extracts: no second cluster record (**C2703**, **C2705–C2708**). Compiled **Hugo C. Rudd** × Elizabeth H. snippet lacks Carl J × Maria Edison — parked **C2535** only.
 - Do **not** merge **Carl Leonard Olson** (**C2534**). Do **not** ingest Hammer SD 1921 Hugo (**C2307** / **C2704**).
 ---

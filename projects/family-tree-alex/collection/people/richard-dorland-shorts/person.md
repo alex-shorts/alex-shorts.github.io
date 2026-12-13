@@ -11,7 +11,7 @@ burial: Conejo Mountain Memorial Park, Camarillo, Ventura County, California, US
 parents: [earl, annabelle]
 spouses: [gloria]
 children: [william, carla, gigi]
-object_ids: [FT-0004, FT-0005, FT-0101, FT-0108, FT-0310, FT-0311, FT-0312, FT-0370, FT-0372, FT-0373, FT-0374, FT-0397]
+object_ids: [FT-0004, FT-0005, FT-0101, FT-0108, FT-0310, FT-0311, FT-0312, FT-0370, FT-0372, FT-0373, FT-0374, FT-0397, FT-0795, FT-0823, FT-0824, FT-0829, FT-0865, FT-0866, FT-0867]
 confidence: Confirmed
 verified: true
 status: cataloged

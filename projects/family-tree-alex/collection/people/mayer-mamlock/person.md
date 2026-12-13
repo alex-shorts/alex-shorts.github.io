@@ -54,4 +54,4 @@ media:
 
 ## Open questions
 
-- Parents still unknown (**C1740** / **C1671** / prior **C1450**). JG logged-in 2026-08-10: no parent names; JOWBR NY burial **Maimonides, Brooklyn** ae 68 (identity only). Reject Vienna/Krotoschin Meyer Mamlok (Emma’s father) as FAN (**C1747**). Death Manh. **17330** still not digitized. ISTG Moritz×Blamchen = FAN only.
+- Parents still unknown — Connect 2026-09-18 **C4550–C4564** (GGG **17330** index only; Open Data still **0**). Priors **C1740** / **C1671** / **C1450**. JG logged-in 2026-08-10: no parent names; JOWBR NY burial **Maimonides, Brooklyn** ae 68 (identity only). Reject Vienna/Krotoschin Meyer Mamlok (Emma’s father) as FAN (**C1747**). Death Manh. **17330** still not digitized. ISTG Moritz×Blamchen = FAN only. Unlock = order/digitize **17330**.

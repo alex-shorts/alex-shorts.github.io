@@ -11,7 +11,7 @@ burial: Conejo Mountain Memorial Park, Camarillo, Ventura County, California, US
 parents: [richard, gloria]
 spouses: []
 children: []
-object_ids: [FT-0005]
+object_ids: [FT-0005, FT-0795]
 confidence: Confirmed
 verified: true
 status: cataloged

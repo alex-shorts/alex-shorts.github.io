@@ -16,7 +16,7 @@ parent_links:
     confidence: Confirmed
 spouses: [martha]
 children: [gloria]
-object_ids: [FT-0005, FT-0098, FT-0354, FT-0583, FT-0585, FT-0586]
+object_ids: [FT-0005, FT-0098, FT-0354, FT-0583, FT-0585, FT-0586, FT-0860, FT-0870, FT-0885]
 confidence: Confirmed
 verified: true
 status: cataloged
@@ -43,6 +43,14 @@ sources:
     url: "https://www.familysearch.org/ark:/61903/1:1:M2CL-YL9"
   - label: "FamilySearch community person Irwin Carl Gatz GSHK-JXT"
     url: "https://www.familysearch.org/tree/person/details/GSHK-JXT"
+  - label: "Ancestry 2375 index — Irvin Carl Gatz VA headstone application (d. 1956, cemetery California; image paywalled 2026-09-18)"
+    url: "https://www.ancestry.com/search/collections/2375/?name=Irvin+Carl_Gatz&death=_1956"
+  - label: "Ancestry 2375 record 1239302 — first hit on that Irvin Carl Gatz 1956 search (form/image not open)"
+    url: "https://www.ancestry.com/search/collections/2375/records/1239302"
+  - label: "FS Headstone Applications 1916249 (1925–1949) — 0 for Irvin Carl Gatz d.1956 (C4856); campus unread on that collection"
+    url: "https://www.familysearch.org/en/search/record/results?count=20&f.collectionId=1916249&q.givenName=Irvin&q.surname=Gatz&q.deathLikeDate.from=1956&q.deathLikeDate.to=1956"
+  - label: "NARA 596118 / NAID 112889364 image 01465 — VA headstone app (FT-0885); SATC + University of Kansas"
+    url: "https://catalog.archives.gov/id/112889364"
   - label: "FamilySearch wave: docs/research/people/proposals/familysearch-wave.md (one-entry Irvin/Gatz 1900)"
     url: ""
   - label: "Free-sources wave: docs/research/people/proposals/free-sources-wave.md"

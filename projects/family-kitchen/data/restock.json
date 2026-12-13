@@ -3,7 +3,7 @@
   "note": "Not recipes. Standing household food and supplies that meals miss. Bought is filled from receipts or store emails, not invented.",
   "capture": {
     "how": [
-      "Photo of a receipt (Morganne or Alex)",
+      "Photo of a receipt",
       "Forwarded Walmart / Instacart / Sprouts email",
       "Azure cart we already have"
     ],
@@ -16,16 +16,16 @@
   "lanes": ["meals", "restock", "bought"],
   "standing_restock": [
     {
-      "id": "alex-lunch-beef",
+      "id": "weekday-lunch-beef",
       "name": "85/15 ground beef",
-      "why": "Alex M–F lunch, 2.5 lb/week",
+      "why": "Weekday lunch, 2.5 lb/week",
       "prefer": "Aldi Simply Nature organic grass-fed when $5.99/lb",
       "qty_hint": "2.5 lb"
     },
     {
       "id": "gold-potatoes",
       "name": "Gold potatoes",
-      "why": "Alex lunch roast",
+      "why": "Weekday lunch roast",
       "qty_hint": "3–5 lb"
     },
     {
@@ -44,7 +44,7 @@
     {
       "id": "mushrooms",
       "name": "Fresh white-button mushrooms",
-      "why": "Optional with Alex lunch. Never canned.",
+      "why": "Optional with weekday lunch. Never canned.",
       "optional": true,
       "qty_hint": "8–16 oz"
     },
@@ -61,7 +61,7 @@
     {
       "id": "household",
       "name": "Soap / paper / household",
-      "why": "Homemaker owns supplies. Azure Charlie’s Soap when that drop is the buy."
+      "why": "Supplies. Charlie's Soap when that drop is the buy."
     }
   ],
   "bought": {

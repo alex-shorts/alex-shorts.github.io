@@ -16,7 +16,7 @@ parent_links:
     confidence: Probable
 spouses: [charles_c_gatz]
 children: [irvin]
-object_ids: [FT-0581, FT-0586, FT-0737]
+object_ids: [FT-0581, FT-0586, FT-0737, FT-0870, FT-0871]
 confidence: Confirmed
 verified: true
 status: cataloged

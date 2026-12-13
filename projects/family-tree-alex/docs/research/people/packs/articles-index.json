@@ -1,6 +1,30 @@
 {
-  "updated": "2026-08-19",
+  "updated": "2026-12-13",
   "articles": [
+    {
+      "slug": "rudd-family-memoir",
+      "title": "From Ruderud — a family memoir",
+      "edition": "article",
+      "href": "docs/research/people/packs/rudd-family-memoir.html",
+      "compiled": "13 Dec 2026",
+      "kicker": "FamilyTree · Rudd line"
+    },
+    {
+      "slug": "rudd-line",
+      "title": "From Ruderud soldattorp to the Corona corner market",
+      "edition": "article",
+      "href": "docs/research/people/packs/rudd-line-line-article.html",
+      "compiled": "6 Sep 2026",
+      "kicker": "FamilyTree · Rudd line"
+    },
+    {
+      "slug": "irvin-gatz-kansas-1918",
+      "title": "A cook at Inman and a private at Lawrence",
+      "edition": "article",
+      "href": "docs/research/people/packs/irvin-gatz-kansas-1918-line-article.html",
+      "compiled": "19 Sep 2026",
+      "kicker": "FamilyTree · Irvin Carl Gatz · Kansas, 1918"
+    },
     {
       "slug": "shorts-me-line",
       "title": "Father Shorts and the road from Hay Bay",

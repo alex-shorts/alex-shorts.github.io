@@ -18,7 +18,7 @@ parent_links:
     confidence: Probable
 spouses: []
 children: []
-object_ids: [FT-0737, FT-0739]
+object_ids: [FT-0737, FT-0739, FT-0871, FT-0873]
 confidence: Probable
 verified: false
 status: cataloged
@@ -31,6 +31,10 @@ sources:
     url: "http://iagenweb.org/boards/allamakee/obituaries/index.cgi?read=306683"
   - label: "Lean CONNECT 2026-08-18: docs/research/people/proposals/kruse-wolf-up-2026-08-18.md"
     url: ""
+  - label: "Allamakee 1941–42 death register — Heinrich Wilhelm L; John Kruse / Maria Wolfe"
+    url: "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
+  - label: "FT-0873 Allamakee 1941 death register"
+    url: "https://iagenweb.org/allamakee/death/1941-42_RO.htm"
 media: []
 ---
 ## Summary
@@ -43,7 +47,7 @@ media: []
 | --- | --- | --- | --- | --- |
 | Son of Henry Kruse × Marie Wolf Kruse | Probable | FAG parent grid | https://www.findagrave.com/memorial/126353799/heinrich_wilhelm_louis-kruse | **C2743** |
 | m. Frieda Dorothea Heitman (St. John's) | Probable | IAGenWeb church index | https://www.iagenweb.org/allamakee/church/StJohns_Wheatland.htm | **C1314** |
-| 11 Apr 1871 Allamakee – 9 Jul 1941 | Probable | FAG vitals | https://www.findagrave.com/memorial/126353799/heinrich_wilhelm_louis-kruse | |
+| 11 Apr 1871 Allamakee – 9 Jul 1941 | Probable | FAG vitals + Allamakee 1941 register | https://iagenweb.org/allamakee/death/1941-42_RO.htm | **FT-0873**; parents John Kruse / Maria Wolfe |
 
 ## Open questions
 

@@ -16,7 +16,7 @@ parent_links:
     confidence: Probable
 spouses: []
 children: []
-object_ids: [FT-0737]
+object_ids: [FT-0737, FT-0871]
 confidence: Probable
 verified: false
 status: cataloged
