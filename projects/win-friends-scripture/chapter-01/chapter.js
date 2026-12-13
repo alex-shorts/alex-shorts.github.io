@@ -275,30 +275,27 @@ window.CHAPTER = {
       }
     ]
   },
-  fence: {
-    title: "Before you answer",
-    paragraphs: [
-      "\"Don't criticize\" is easy to hear as \"never say that anything is wrong.\" It is not that. Matthew 7:5 still sends you to the speck, after the log is out. Galatians 6:1 says restore the person, gently, watching yourself. Matthew 18:15 says go alone. What this chapter and these verses rule out is condemning someone, complaining about him, and cutting him down where other people can hear.",
-    ]
-  },
   questions: [
-    "Where, at school or at work or on a team, did you tell the story so that you came out clean?",
-    "Whose fault have you been naming out there, and what in you makes that fault so easy to see?",
-    "Who did you put on trial in a conversation, a text, or a group they were not part of?",
-    "What angry message is already drafted — a text, an email, a remark — and what happens if you never send it?",
-    "Where does a real fault still need a private word, and what would saying it in front of other people cost?",
-    "Where are you keeping score of small faults and missing the person in front of you?"
+    "Last time you told someone about an argument, what part did you leave out so you would sound reasonable?",
+    "Who have you complained about this week when they were not in the room?",
+    "What have you typed, or practiced saying, and not sent?",
+    "When did you correct someone while other people could hear, and what did they do afterward?",
+    "What small thing — how someone eats, drives, dresses, or does a job — have you brought up more than once?",
+    "If you had to say the real fault with nobody else listening, what is the one sentence?"
   ],
   challenge: {
-    title: "Seven days, hold the sentence",
-    intro: "Home is the place, unless your sharp words actually come out with a team or at work — then practice it there.",
-    steps: [
-      "Do not complain about a person, and do not criticize someone out loud.",
-      "When a sharp sentence shows up, hold it. Notice the part of the story you usually leave out.",
-      "Once, give a soft answer on purpose, in a moment when a harsh one would have been easier.",
-      "If a real wrong has to be named, name it to the person, alone, in one or two sentences, then stop. No recap to anyone else."
+    title: "This week",
+    paragraphs: [
+      "\"Don't criticize\" does not mean you never say that something is wrong. Matthew 7:5 still has you help with the speck, after the log is out. Galatians 6:1 says restore the person, gently, watching yourself. Matthew 18:15 says go to him alone. What is ruled out is condemning someone, complaining about him, and cutting him down where other people can hear."
     ],
-    close: "On the last day, say Proverbs 15:1. Notice one place the week was harder than you expected, and one sentence you are glad you did not send."
+    intro: "Seven days. At home, or wherever the sharp words actually come out.",
+    steps: [
+      "Do not complain about a person, and do not criticize someone where other people can hear.",
+      "When the sharp sentence shows up, do not say it.",
+      "Once, answer softly when the harsh word would have been easier.",
+      "If something really has to be said, say it to the person, alone, in one or two sentences, and then stop."
+    ],
+    close: "On the last day, say Proverbs 15:1. Name one place the week was hard, and one sentence you are glad you did not send."
   },
   memory: {
     ref: "Proverbs 15:1",

@@ -93,20 +93,14 @@
         '<p class="source-note">' + esc(chapter.sourceNote || "") + "</p>" +
       "</section>" +
       retellingHtml(chapter.retelling) +
-      (chapter.fence ? (
-        '<section class="fence"><h2>' + esc(chapter.fence.title) + "</h2>" +
-        (chapter.fence.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
-        "</section>"
-      ) : "") +
       "<section>" +
         "<h2>Questions</h2>" +
-        '<p class="ask-note">One line each. They point past this page.</p>' +
         questions(chapter.questions) +
       "</section>" +
       '<section class="challenge">' +
-        "<h2>This week's challenge</h2>" +
-        "<p><strong>" + esc(challenge.title || "") + "</strong></p>" +
-        "<p>" + esc(challenge.intro || "") + "</p>" +
+        "<h2>" + esc(challenge.title || "This week") + "</h2>" +
+        (challenge.paragraphs || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+        (challenge.intro ? "<p>" + esc(challenge.intro) + "</p>" : "") +
         (steps ? '<ol class="steps">' + steps + "</ol>" : "") +
         (challenge.close ? "<p>" + esc(challenge.close) + "</p>" : "") +
       "</section>" +
