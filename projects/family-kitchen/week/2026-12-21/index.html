@@ -243,6 +243,19 @@ body.pv-nophotos .pv-photo{display:none}
 .pv-headmeta{flex:1 1 auto;min-width:0}
 .pv-headrow .pv-photo{width:1.45in;flex:0 0 auto;margin:0;border:1px solid #bbb}
 .pv-diagram{margin-top:6px;max-width:100%;overflow-x:auto}
+.pv-cols.pv-classic-after{margin-top:14px;padding-top:8px;border-top:1px solid #ccc}
+.pv-classic-after h3{break-after:avoid;page-break-after:avoid}
+@media print{
+ .pv-sheet.pv-recipe.pv-both{font-size:11pt;line-height:1.3}
+ .pv-sheet.pv-both .pv-headrow{margin-bottom:4px}
+ .pv-sheet.pv-both .pv-headrow .pv-photo{width:1.15in}
+ .pv-sheet.pv-both .pv-classic-after{margin-top:10px;padding-top:6px}
+ .pv-sheet.pv-both .pv-classic-after li{margin:1px 0}
+ .pv-sheet.pv-both .cfe-tbl td{padding:2px 5px}
+ .pv-sheet.pv-both .cfe-tbl{font-size:8.4pt;line-height:1.22}
+ .pv-sheet.pv-both .cfe-tbl .cfe-ing{font-size:8.2pt}
+ .pv-sheet.pv-both .pv-diagram{margin-top:4px}
+}
 .cfe-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font:9pt/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#111;border:1.5px solid #222;background:#fff}
 .cfe-tbl.cfe-compact{font-size:8.2pt;line-height:1.22}
 .cfe-tbl.cfe-avoid-split{break-inside:avoid;page-break-inside:avoid}
@@ -514,6 +527,7 @@ details.ss{max-width:100%;min-width:0}
   <div class="pv-toggles">
    <label><input type="checkbox" id="pv-full" checked> Full recipes</label>
    <label><input type="checkbox" id="pv-diagram" checked> Diagram</label>
+   <label><input type="checkbox" id="pv-steps-fmt" checked> Steps</label>
    <label><input type="checkbox" id="pv-list" checked> Recipe list</label>
    <label><input type="checkbox" id="pv-shop"> Shopping list</label>
    <label><input type="checkbox" id="pv-photos" checked> Photos</label>
@@ -1728,7 +1742,7 @@ function renderStaples(){
 }
 
 /* ---- print preview (Dec 13) ---- */
-var PV={full:true,diagram:true,list:true,shop:false,photos:true};
+var PV={full:true,diagram:true,steps:true,list:true,shop:false,photos:true};
 var pvOpen=false, pvPrevHash="";
 function pvIds(){
  var ids=S.picked.filter(function(i){return byId[i];});
@@ -2156,11 +2170,13 @@ function renderPrint(){
    hr.appendChild(hm);
    if(c.photo_uri){var im=el("img","pv-photo"); im.src=c.photo_uri; im.alt=c.title; hr.appendChild(im);}
    sh.appendChild(hr);
-   var diagEl=PV.diagram?renderRecipeDiagram(c,m):null;
-   if(diagEl){
-    sh.appendChild(diagEl);
-   }else{
-    var cols=el("div","pv-cols");
+   var wantDiag=!!PV.diagram, wantSteps=!!PV.steps;
+   if(!wantDiag && !wantSteps) wantSteps=true; /* at least one format */
+   var diagEl=wantDiag?renderRecipeDiagram(c,m):null;
+   if(diagEl) sh.appendChild(diagEl);
+   var bothOn=!!(diagEl && (wantSteps||!diagEl) && wantSteps);
+   if(wantSteps || !diagEl){
+    var cols=el("div","pv-cols"+(diagEl?" pv-classic-after":""));
     var left=el("div"); left.appendChild(el("h3",null,"Ingredients"));
     var ul=el("ul","pv-ings");
     pvIngredients(c,m).forEach(function(x){ul.appendChild(el("li",null,x));});
@@ -2173,6 +2189,7 @@ function renderPrint(){
      var p=el("p","pv-steps-missing","Steps: see source "); p.appendChild(document.createTextNode(c.url)); right.appendChild(p);
     }
     cols.appendChild(left); cols.appendChild(right); sh.appendChild(cols);
+    if(diagEl) sh.classList.add("pv-both");
    }
    addSheet(sh);
   });
@@ -2237,7 +2254,7 @@ function renderPrint(){
  if(first){ var e=pvSheet("pv-empty"); e.appendChild(el("p",null,"Nothing selected to print. Turn on a section above.")); box.appendChild(e); }
 }
 function pvSyncToolbar(){
- [["pv-full","full"],["pv-diagram","diagram"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
+ [["pv-full","full"],["pv-diagram","diagram"],["pv-steps-fmt","steps"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
   var i=document.getElementById(p[0]); if(i) i.checked=!!PV[p[1]];
  });
 }
@@ -2267,7 +2284,7 @@ function pvInit(){
  var lp=document.getElementById("print"); if(lp) lp.onclick=function(){openPrint();};
  var back=document.getElementById("pv-back"); if(back) back.onclick=function(){closePrint(false);};
  var pr=document.getElementById("pv-print"); if(pr) pr.onclick=function(){window.print();};
- [["pv-full","full"],["pv-diagram","diagram"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
+ [["pv-full","full"],["pv-diagram","diagram"],["pv-steps-fmt","steps"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
   var i=document.getElementById(p[0]); if(!i)return;
   i.onchange=function(){PV[p[1]]=i.checked; renderPrint();};
  });
