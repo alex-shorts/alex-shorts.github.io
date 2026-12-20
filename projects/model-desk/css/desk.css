@@ -124,6 +124,39 @@ body[data-view="viewer"] #app { overflow: hidden; }
   max-width: 16rem;
 }
 .actions .rebuild-note { flex: 1 0 100%; }
+.handoff-card {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  margin: 0 0 1rem;
+  box-shadow: var(--shadow);
+}
+.handoff-card img, .handoff-card .handoff-ph {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #e7dcc8;
+  display: block;
+}
+.handoff-card .handoff-ph {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+.handoff-card h2 { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 1.25rem; }
+.handoff-card p { margin: 0.25rem 0 0; color: var(--muted); }
+.handoff-card .row { margin-top: 0.55rem; }
+@media (max-width: 640px) {
+  .handoff-card { grid-template-columns: 1fr; }
+}
 .import-box {
   background: var(--panel);
   border: 1px solid var(--line);
