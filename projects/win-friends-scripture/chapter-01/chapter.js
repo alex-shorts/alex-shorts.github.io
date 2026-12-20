@@ -22,6 +22,7 @@ window.CHAPTER = {
   principle: "Don't criticize, condemn, or complain.",
   lede: "All truth finds its source in the Bible. Carnegie borrowed this principle. We are taking it back to the verses, one chapter a week.",
   sourceNote: "The chapter title and the principle line are Carnegie's. The summary is ours. Verse text is the English Standard Version (ESV).",
+  next: { href: "../chapter-02/", label: "Chapter 2 · The Big Secret of Dealing with People" },
   summary: [
     "If you want honey, do not kick the beehive: criticism, condemnation, and complaint sting pride, and the person you aimed at defends himself instead of changing."
   ],
