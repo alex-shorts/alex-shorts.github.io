@@ -1,0 +1,11 @@
+name = "family-kitchen-doorbell"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Do not put secrets in this file. They live only in Cloudflare's secret store.
+# After `npx wrangler login` from this directory, set the two secrets:
+#   npx wrangler secret put FAMILY_KITCHEN_WEBHOOK_URL
+#     -> paste: https://api2.cursor.sh/automations/webhook/<YOUR_WEBHOOK_ID>
+#   npx wrangler secret put FAMILY_KITCHEN_WEBHOOK_SECRET
+#     -> paste the webhook secret copied from the routine panel in Grok Bot
+# Then deploy with: npx wrangler deploy
