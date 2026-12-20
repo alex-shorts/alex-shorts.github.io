@@ -238,13 +238,37 @@ body.pv-nophotos .pv-photo{display:none}
 .pv-shop td.q{width:1.3in;white-space:nowrap}
 .pv-shop td.p{width:.8in;text-align:right;white-space:nowrap}
 .pv-grand{margin-top:10px;font-weight:700;text-align:right}
+/* Cooking-for-Engineers tabular recipe diagram */
+.pv-headrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.pv-headmeta{flex:1 1 auto;min-width:0}
+.pv-headrow .pv-photo{width:1.45in;flex:0 0 auto;margin:0;border:1px solid #bbb}
+.pv-diagram{margin-top:6px;max-width:100%;overflow-x:auto}
+.cfe-tbl{width:100%;border-collapse:collapse;table-layout:fixed;font:9pt/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#111;border:1.5px solid #222;background:#fff}
+.cfe-tbl.cfe-compact{font-size:8.2pt;line-height:1.22}
+.cfe-tbl.cfe-avoid-split{break-inside:avoid;page-break-inside:avoid}
+.cfe-tbl tr{break-inside:avoid;page-break-inside:avoid}
+.cfe-tbl td{border:1px solid #333;padding:4px 6px;vertical-align:middle;overflow-wrap:break-word;word-wrap:break-word}
+.cfe-tbl.cfe-compact td{padding:3px 5px}
+.cfe-banner{background:#eae8e2!important;font-weight:700;text-align:center;font-size:9.2pt;padding:5px 8px!important;border-bottom:1.5px solid #222!important}
+.cfe-ing{background:#f9f8f5;text-align:left;font-size:8.8pt}
+.cfe-tbl.cfe-compact .cfe-ing{font-size:8pt}
+.cfe-qty{font-weight:700}
+.cfe-step{background:#fff;text-align:left}
+.cfe-step.cfe-d1{background:#fff}
+.cfe-step.cfe-d2{background:#f7f7f4}
+.cfe-step.cfe-d3{background:#f1f1ec}
+.cfe-step.cfe-d4{background:#ecece6}
+.cfe-substep+.cfe-substep{border-top:1px dashed #888;margin-top:5px;padding-top:5px}
+.cfe-hl{font-weight:700}
 @media (max-width:820px){
  .pv-sheet{min-height:0;padding:18px 16px;font-size:11pt}
  .pv-cols{grid-template-columns:1fr}
  .pv-photo{width:2.2in}
 }
 @media print{
- @page{size:letter;margin:.6in}
+ @page{size:letter;margin:.5in .55in}
+ .pv-diagram{overflow:visible}
+ .pv-headrow .pv-photo{width:1.35in}
  body{background:#fff!important;padding:0!important}
  body.print-preview>*:not(#printview){display:none!important}
  body:not(.print-preview) #printview{display:none!important}
@@ -410,25 +434,26 @@ details.ss>summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:
 details.ss>summary::-webkit-details-marker{display:none}
 details.ss>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;flex:0 0 auto}
 details.ss[open]>summary::after{transform:rotate(-135deg)}
-.ss-body{padding:0 12px 10px}
-.ss-body h3{font-size:.9rem;margin:8px 0 4px;color:var(--accent)}
+.ss-body{padding:0 10px 8px}
+.ss-body h3{font-size:.78rem;margin:6px 0 2px;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
 .ss-list{list-style:none;margin:0;padding:0}
-.ss-list li{padding:6px 0;border-top:1px solid #f0ede6;font-size:.88rem;min-width:0}
+.ss-list li{padding:3px 0;border-top:1px solid #f0ede6;font-size:13px;line-height:1.3;min-width:0}
 .ss-list li:first-child{border-top:0}
 .ss-row{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
+.ss-left{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 5px;min-width:0;flex:1 1 auto}
 .ss-name{font-weight:600;min-width:0;overflow-wrap:anywhere}
-.ss-price{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;flex:0 1 auto;min-width:0;max-width:55%;overflow-wrap:anywhere}
+.ss-price{display:inline-flex;align-items:baseline;gap:4px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;flex:0 0 auto;white-space:nowrap}
 .ss-price .ss-amt{white-space:nowrap}
-.ss-pricewrap{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:0 0 auto;max-width:55%;text-align:right}
-.ss-discount{font-size:.72rem;font-weight:700;color:#b3261e;white-space:nowrap;background:#fbeaea;border-radius:999px;padding:0 6px;line-height:1.5}
-
+.ss-pricewrap{display:inline-flex;align-items:baseline;gap:5px;flex:0 0 auto;white-space:nowrap;text-align:right}
+.ss-discount{font-size:11px;font-weight:700;color:#b3261e;white-space:nowrap;background:#fbeaea;border-radius:999px;padding:0 5px;line-height:1.35}
+.ss-sub{color:var(--muted);font-size:12px;line-height:1.25;gap:8px;padding:1px 0 1px 10px}
 .ss-sub>span:first-child{min-width:0;overflow-wrap:anywhere}
+.ss-sub .ss-price{white-space:nowrap;flex:0 0 auto}
 details.ss{max-width:100%;min-width:0}
-.ss-store{color:var(--muted);font-weight:600;font-size:.8rem;margin-right:4px}
-.ss-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.ss-tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:#f7f5f0;color:var(--ink);text-decoration:none;cursor:pointer}
+.ss-store{color:var(--muted);font-weight:600;font-size:11.5px;margin-right:0}
+.ss-tags{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:baseline;min-width:0;max-width:100%}
+.ss-tag{font-size:11px;line-height:1.3;border:1px solid var(--line);border-radius:999px;padding:0 6px;background:#f7f5f0;color:var(--ink);text-decoration:none;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-tag.alt{color:var(--muted)}
-.ss-sub{color:var(--muted);font-size:.8rem}
 </style>
 </head>
 <body class="view-plan">
@@ -488,6 +513,7 @@ details.ss{max-width:100%;min-width:0}
  <div class="pv-toolbar" id="pv-toolbar">
   <div class="pv-toggles">
    <label><input type="checkbox" id="pv-full" checked> Full recipes</label>
+   <label><input type="checkbox" id="pv-diagram" checked> Diagram</label>
    <label><input type="checkbox" id="pv-list" checked> Recipe list</label>
    <label><input type="checkbox" id="pv-shop"> Shopping list</label>
    <label><input type="checkbox" id="pv-photos" checked> Photos</label>
@@ -1702,7 +1728,7 @@ function renderStaples(){
 }
 
 /* ---- print preview (Dec 13) ---- */
-var PV={full:true,list:true,shop:false,photos:true};
+var PV={full:true,diagram:true,list:true,shop:false,photos:true};
 var pvOpen=false, pvPrevHash="";
 function pvIds(){
  var ids=S.picked.filter(function(i){return byId[i];});
@@ -1742,6 +1768,376 @@ function pvHead(sheet,title){
  sheet.appendChild(el("h1",null,title));
  sheet.appendChild(el("p","pv-serv",D.range));
 }
+
+/* ---- Cooking-for-Engineers tabular recipe diagram compiler (general for every recipe) ---- */
+var CFE_STOP={};
+("a an the and or of to for with in on at by from as into about like plus more if you your can cans jar jars oz ounce ounces lb lbs pound pounds cup cups tbsp tablespoon tablespoons tsp teaspoon teaspoons clove cloves package packages pkg envelope box bag sleeve bunch head stalk stalks sprig sprigs slice slices piece pieces pint quart gallon liter ml g gram grams kg inch small medium large extra whole half quarter fresh dried dry lean boneless skinless low sodium reduced fat free light heavy unsalted salted plain raw cooked uncooked canned frozen condensed shredded grated sliced diced minced chopped crushed pressed melted softened divided optional needed additional taste serving serve packed drained rinsed finely very thinly roughly coarsely peeled cubed quartered beaten whipped cold warm hot boiling room temperature any kind style brand used i use good quality approx approximately each per up all purpose sweet yellow white red green black brown golden mini instant quick old fashioned pure real natural organic liquid ground kosher sea table coarse fine virgin mild sharp blend mix sauce soup oil rib ribs").split(" ").forEach(function(w){CFE_STOP[w]=1;});
+var CFE_COMPOUNDS=[
+ ["cream of chicken",["cream of chicken","chicken soup"]],
+ ["cream of mushroom",["cream of mushroom","mushroom soup"]],
+ ["french onion soup",["french onion soup","onion soup"]],
+ ["onion soup mix",["onion soup mix","onion soup"]],
+ ["chicken broth",["chicken broth","broth","stock"]],
+ ["beef broth",["beef broth","broth","stock"]],
+ ["vegetable broth",["vegetable broth","broth","stock"]],
+ ["chicken stock",["chicken stock","stock","broth"]],
+ ["beef stock",["beef stock","stock","broth"]],
+ ["chicken bullion",["chicken bullion","bullion","bouillon"]],
+ ["chicken bouillon",["chicken bouillon","bouillon","bullion"]],
+ ["sour cream",["sour cream"]],
+ ["cream cheese",["cream cheese"]],
+ ["heavy cream",["heavy cream","whipping cream","cream"]],
+ ["half and half",["half and half"]],
+ ["brown sugar",["brown sugar"]],
+ ["powdered sugar",["powdered sugar","confectioners sugar"]],
+ ["garlic powder",["garlic powder"]],
+ ["garlic salt",["garlic salt"]],
+ ["onion powder",["onion powder"]],
+ ["chili powder",["chili powder"]],
+ ["curry powder",["curry powder"]],
+ ["seasoning salt",["seasoning salt"]],
+ ["taco seasoning",["taco seasoning"]],
+ ["italian seasoning",["italian seasoning"]],
+ ["poultry seasoning",["poultry seasoning"]],
+ ["ranch seasoning",["ranch seasoning"]],
+ ["tomato sauce",["tomato sauce"]],
+ ["pasta sauce",["pasta sauce","marinara","spaghetti sauce"]],
+ ["marinara",["marinara","pasta sauce"]],
+ ["tomato paste",["tomato paste"]],
+ ["sun dried tomato",["sun dried tomato","sundried tomato"]],
+ ["diced tomato",["diced tomato","tomatoes"]],
+ ["soy sauce",["soy sauce"]],
+ ["worcestershire",["worcestershire"]],
+ ["hot sauce",["hot sauce"]],
+ ["enchilada sauce",["enchilada sauce"]],
+ ["balsamic vinegar",["balsamic vinegar","balsamic"]],
+ ["apple cider vinegar",["apple cider vinegar","cider vinegar","vinegar"]],
+ ["rice vinegar",["rice vinegar","vinegar"]],
+ ["olive oil",["olive oil","oil"]],
+ ["sesame oil",["sesame oil"]],
+ ["bell pepper",["bell pepper","peppers","pepper"]],
+ ["red pepper flake",["red pepper flake","pepper flake","crushed red pepper"]],
+ ["black pepper",["black pepper","pepper"]],
+ ["cayenne pepper",["cayenne"]],
+ ["black bean",["black bean"]],
+ ["pinto bean",["pinto bean"]],
+ ["kidney bean",["kidney bean"]],
+ ["green bean",["green bean"]],
+ ["green chile",["green chile","rotel"]],
+ ["rotel",["rotel","diced tomatoes with green"]],
+ ["corn starch",["corn starch","cornstarch"]],
+ ["cornstarch",["cornstarch","corn starch"]],
+ ["cornbread",["cornbread","jiffy"]],
+ ["creamed corn",["creamed corn","cream style corn"]],
+ ["corn tortilla",["corn tortilla","tortilla"]],
+ ["flour tortilla",["flour tortilla","tortilla"]],
+ ["tortilla chip",["tortilla chip","chips"]],
+ ["egg noodle",["egg noodle","noodle"]],
+ ["hoagie roll",["hoagie roll","hoagie","rolls","roll"]],
+ ["bread crumb",["bread crumb","breadcrumb","panko"]],
+ ["panko",["panko","bread crumb","breadcrumb"]],
+ ["ritz",["ritz","cracker","crumb"]],
+ ["artichoke heart",["artichoke"]],
+ ["chuck roast",["chuck roast","roast","beef"]],
+ ["stew meat",["stew meat","beef"]],
+ ["ground beef",["ground beef","beef"]],
+ ["ground turkey",["ground turkey","turkey"]],
+ ["chicken breast",["chicken breast","chicken"]],
+ ["chicken thigh",["chicken thigh","chicken"]],
+ ["mixed vegetable",["mixed vegetable","frozen vegetable","vegetables","veggies"]],
+ ["gold potato",["gold potato","potato"]],
+ ["russet potato",["russet potato","potato"]],
+ ["sweet potato",["sweet potato"]],
+ ["green onion",["green onion","scallion"]],
+ ["black olive",["black olive","olive"]],
+ ["peanut butter",["peanut butter"]],
+ ["maple syrup",["maple syrup","syrup"]],
+ ["baking powder",["baking powder"]],
+ ["baking soda",["baking soda"]]
+];
+function cfeStem(w){
+ w=String(w||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ if(w.length>4&&w.slice(-3)==="ies")return w.slice(0,-3)+"y";
+ if(w.length>4&&w.slice(-3)==="oes")return w.slice(0,-2);
+ if(w.length>4&&/(ch|sh|x|s)es$/.test(w))return w.slice(0,-2);
+ if(w.length>3&&w.slice(-1)==="s"&&w.slice(-2)!=="ss"&&w.slice(-2)!=="us")return w.slice(0,-1);
+ return w;
+}
+function cfeNorm(s){return String(s||"").toLowerCase().replace(/[\u2018\u2019']/g,"").replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim();}
+function cfeProfile(line){
+ var raw=String(line||""), n=cfeNorm(raw);
+ var isOpt=/\b(optional|topping|toppings|for serving|garnish|to serve)\b/i.test(raw);
+ var isSpice=/\b(salt|pepper|garlic powder|onion powder|chili powder|cumin|oregano|thyme|sage|paprika|cinnamon|nutmeg|parsley|cilantro|basil|rosemary|italian seasoning|taco seasoning|poultry seasoning|ranch seasoning|seasoning|spice|spices|red pepper flakes|cayenne|bay leaf|dried)\b/i.test(raw);
+ var isCheese=/\b(cheese|cheddar|mozzarella|provolone|parmesan|monterey|colby|swiss|feta|ricotta)\b/i.test(raw);
+ var isPasta=/\b(pasta|macaroni|noodles|penne|spaghetti|rigatoni|fusilli|rotini|shells|fettuccine|lasagna|orzo)\b/i.test(raw);
+ var isBroth=/\b(broth|stock|bullion|bouillon)\b/i.test(raw);
+ var isVeg=/\b(vegetable|veggie|carrot|potato|spinach|broccoli|pea|bean|corn|onion|pepper|mushroom|celery|tomato|artichoke|zucchini|squash|cabbage)\b/i.test(raw);
+ var comps=[];
+ CFE_COMPOUNDS.forEach(function(pair){if(n.indexOf(pair[0])>=0)comps.push(pair);});
+ var mainPart=cfeNorm(raw.replace(/\([^)]*\)/g," ").replace(/,.*$/," "));
+ function toks(str){
+  var out=[], seen={};
+  str.split(/\s+/).forEach(function(w){
+   if(w.length>=3&&!/^\d/.test(w)&&!CFE_STOP[w]){var t=cfeStem(w); if(!seen[t]){seen[t]=1; out.push(t);}}
+  });
+  return out;
+ }
+ var t1=toks(mainPart), tokens=t1.length?t1:toks(n);
+ return {raw:raw,n:n,comps:comps,tokens:tokens,isOpt:isOpt,isSpice:isSpice,isCheese:isCheese,isPasta:isPasta,isBroth:isBroth,isVeg:isVeg};
+}
+function cfeMatchScore(prof, stepNorm){
+ var stSet={};
+ stepNorm.split(/\s+/).forEach(function(w){stSet[cfeStem(w)]=1;});
+ var score=0;
+ if(prof.comps.length){
+  prof.comps.forEach(function(pair){
+   pair[1].forEach(function(alt,ai){
+    var re=new RegExp("\\b"+alt.replace(/ /g,"\\s+")+"s?\\b");
+    var hay=(alt==="onion soup")?stepNorm.replace(/\bonion soup mix\b/g," "):stepNorm;
+    if(re.test(hay)) score=Math.max(score, ai===0?5:3);
+   });
+  });
+  if(score>0) return score;
+ }else{
+  var hits=0;
+  prof.tokens.forEach(function(t){
+   if(t==="corn"){
+    var cl=stepNorm.replace(/\b(creamed corn|cream style corn|cornbread|cornstarch|corn starch|corn tortillas?)\b/g," ");
+    if(/\bcorn\b/.test(cl)) hits++;
+   }else if(stSet[t]) hits++;
+  });
+  if(hits>0) score=Math.max(score, hits>=2?4:3);
+ }
+ if(/\bsalt\b/.test(prof.n)&&!/\bgarlic salt\b|\bseasoning salt\b/.test(prof.n)&&/\bsalt\b/.test(stepNorm.replace(/\b(garlic salt|seasoning salt)\b/g," "))) score=Math.max(score,3);
+ if(/\beggs?\b/.test(prof.n)&&!/\begg noodle/.test(prof.n)&&/\beggs?\b/.test(stepNorm.replace(/\begg noodles?\b/g," "))) score=Math.max(score,3);
+ if(/\bmilk\b/.test(prof.n)&&/\bmilk\b/.test(stepNorm)) score=Math.max(score,3);
+ if(/\bbutter\b/.test(prof.n)&&!/\bpeanut butter\b/.test(prof.n)&&/\bbutter\b/.test(stepNorm)) score=Math.max(score,3);
+ if(/\bhoney\b/.test(prof.n)&&/\bhoney\b/.test(stepNorm)) score=Math.max(score,3);
+ if(/\bgarlic\b/.test(prof.n)&&!/\bgarlic powder\b|\bgarlic salt\b/.test(prof.n)&&/\bgarlic\b/.test(stepNorm.replace(/\bgarlic (powder|salt)\b/g," "))) score=Math.max(score,3);
+ if(/\bonion\b/.test(prof.n)&&!/\bonion soup\b|\bonion powder\b|\bgreen onion/.test(prof.n)&&/\bonions?\b/.test(stepNorm.replace(/\b(french onion soup|onion soup mix|onion soup|onion powder|green onions?)\b/g," "))) score=Math.max(score,3);
+ if(/\brice\b/.test(prof.n)&&!/\brice vinegar\b/.test(prof.n)&&/\brice\b/.test(stepNorm)) score=Math.max(score,3);
+ if(/\bflour\b/.test(prof.n)&&/\bflour\b/.test(stepNorm)) score=Math.max(score,3);
+ if(/\bsugar\b/.test(prof.n)&&!/\bbrown sugar\b|\bpowdered sugar\b/.test(prof.n)&&/\bsugar\b/.test(stepNorm.replace(/\b(brown|powdered) sugar\b/g," "))) score=Math.max(score,3);
+ if(/\boil\b/.test(prof.n)&&!/\bsesame oil\b/.test(prof.n)&&/\boil\b/.test(stepNorm)) score=Math.max(score,2);
+ if(score===0){
+  if(prof.isSpice&&/\b(spices|seasonings|seasoning|herbs)\b/.test(stepNorm)) score=1.5;
+  if(prof.isCheese&&/\bcheese\b/.test(stepNorm)) score=2.5;
+  if(prof.isPasta&&/\b(pasta|noodles|macaroni)\b/.test(stepNorm)) score=2;
+  if(prof.isBroth&&/\b(broth|stock)\b/.test(stepNorm)) score=2;
+  if(prof.isOpt&&/\b(toppings|topping|garnish|garnishes)\b/.test(stepNorm)) score=2.5;
+  if(prof.isVeg&&/\b(vegetables|veggies)\b/.test(stepNorm)) score=1.5;
+ }
+ return score;
+}
+function cfeIsBanner(stepText, profiles){
+ var n=cfeNorm(stepText);
+ if(!/\b(preheat|line a |line the |grease |spray |coat .* with .* spray|position .* rack|prepare .* baking dish|prepare .* slow cooker|prepare .* crock\s*pot)\b/.test(n)) return false;
+ for(var i=0;i<profiles.length;i++){ if(cfeMatchScore(profiles[i],n)>=2.5) return false; }
+ return String(stepText).length<=160;
+}
+function cfeIsNewBranch(stepNorm, blocksLen, newIngCount){
+ if(!blocksLen||!newIngCount) return false;
+ if(/\b(in a (?:small|medium|large|separate) (?:mixing )?bowl|whisk together|mix up the glaze|prepare the .* topping|crush the|prepare the .* per package|melt the remaining|in a separate|in another bowl)\b/.test(stepNorm)) return true;
+ if(/\bin a (?:large|medium|small|heavy|deep|oven-safe)[\w\s,-]{0,25}(?:skillet|pot|saucepan|pan|bowl)\b/.test(stepNorm)&&!/\b(transfer .* to|add .* to the .* mixture|pour .* over)\b/.test(stepNorm)) return true;
+ return false;
+}
+function compileRecipeDiagram(c, m){
+ var ings=pvIngredients(c,m), steps=(c.steps||[]).slice();
+ if(!ings.length||!steps.length) return null;
+ if(c.diagram && c.diagram.rows && c.diagram.totalCols){
+  return {banners:c.diagram.banners||[], totalCols:c.diagram.totalCols, rows:c.diagram.rows, workSteps:c.diagram.workSteps||steps, ings:ings};
+ }
+ var profiles=ings.map(cfeProfile);
+ var banners=[], si=0;
+ while(si<steps.length-1 && cfeIsBanner(steps[si],profiles)){ banners.push(steps[si]); si++; }
+ var workSteps=steps.slice(si), workNorms=workSteps.map(cfeNorm);
+ var firstStep=ings.map(function(){return -1;});
+ for(var i=0;i<ings.length;i++){
+  var bestStrong=-1, bestWeak=-1;
+  for(var s=0;s<workSteps.length;s++){
+   var sc=cfeMatchScore(profiles[i],workNorms[s]);
+   if(sc>=3&&bestStrong===-1) bestStrong=s;
+   if(sc>=1.5&&bestWeak===-1) bestWeak=s;
+  }
+  firstStep[i]=bestStrong!==-1?bestStrong:bestWeak;
+ }
+ for(var s=0;s<workSteps.length;s++){
+  if(/\b(remaining ingredients|rest of the ingredients|all remaining)\b/.test(workNorms[s])){
+   for(var i=0;i<ings.length;i++){ if(firstStep[i]===-1&&!profiles[i].isOpt) firstStep[i]=s; }
+  }
+ }
+ var groupSteps=[];
+ for(var s=0;s<workSteps.length;s++){
+  if(/\b(all (of the )?(\w+ )?ingredients|everything|all the)\b/.test(workNorms[s])) groupSteps.push(s);
+ }
+ for(var i=0;i<ings.length;i++){
+  if(firstStep[i]!==-1) continue;
+  if(profiles[i].isOpt){ firstStep[i]=workSteps.length-1; continue; }
+  if(groupSteps.length===1) firstStep[i]=groupSteps[0];
+  else if(groupSteps.length>1) firstStep[i]=(i>ings.length*0.65)?groupSteps[groupSteps.length-1]:groupSteps[0];
+  else firstStep[i]=0;
+ }
+ var newIngs=workSteps.map(function(_,s){
+  var arr=[]; for(var i=0;i<ings.length;i++){ if(firstStep[i]===s) arr.push(i); } return arr;
+ });
+ var blocks=[];
+ for(var s=0;s<workSteps.length;s++){
+  var leaves=newIngs[s].map(function(idx){return {kind:"leaf",ingIdx:idx};});
+  var n=workNorms[s];
+  if(!blocks.length){
+   blocks.push({kind:"step",steps:[s],children:leaves});
+  }else if(cfeIsNewBranch(n,blocks.length,leaves.length)){
+   blocks.push({kind:"step",steps:[s],children:leaves});
+  }else{
+   var isLast=(s===workSteps.length-1);
+   var mergesAll=isLast||blocks.length===1||/\b(spread .* over|pour .* over|spoon .* over|top with|put the lid on|cover and cook|cook on (?:low|high)|bake|roast|broil|serve)\b/.test(n);
+   if(mergesAll){
+    blocks=[{kind:"step",steps:[s],children:blocks.concat(leaves)}];
+   }else{
+    var last=blocks.pop();
+    blocks.push({kind:"step",steps:[s],children:[last].concat(leaves)});
+   }
+  }
+ }
+ function hasLeaf(node){
+  if(node.kind==="leaf") return true;
+  return node.children.some(hasLeaf);
+ }
+ function absorbEmpty(node){
+  if(node.kind!=="step") return node;
+  var next=[], pre=[];
+  node.children.forEach(function(ch){
+   var c2=absorbEmpty(ch);
+   if(c2.kind==="step"&&!hasLeaf(c2)) pre=pre.concat(c2.steps);
+   else next.push(c2);
+  });
+  node.steps=pre.concat(node.steps);
+  node.children=next;
+  return node;
+ }
+ blocks=blocks.map(absorbEmpty);
+ function depth(node){
+  if(node.kind==="leaf") return 1;
+  var mx=0; node.children.forEach(function(ch){mx=Math.max(mx,depth(ch));});
+  return 1+mx;
+ }
+ function collapseChains(node, maxD){
+  if(node.kind==="step"){
+   node.children=node.children.map(function(ch){return collapseChains(ch,maxD);});
+   while(node.children.length===1&&node.children[0].kind==="step"&&depth(node)>maxD){
+    var ch=node.children[0];
+    node.steps=ch.steps.concat(node.steps);
+    node.children=ch.children;
+   }
+  }
+  return node;
+ }
+ function capDepth(node, maxD){
+  node=collapseChains(node,maxD);
+  while(node.kind==="step"&&depth(node)>maxD){
+   var bestIdx=-1, bestD=0;
+   node.children.forEach(function(ch,idx){
+    if(ch.kind==="step"){var d=depth(ch); if(d>bestD){bestD=d; bestIdx=idx;}}
+   });
+   if(bestIdx===-1) break;
+   var ch=node.children[bestIdx];
+   node.steps=ch.steps.concat(node.steps);
+   var args=[bestIdx,1].concat(ch.children);
+   Array.prototype.splice.apply(node.children,args);
+  }
+  return node;
+ }
+ var MAX_COLS=5;
+ blocks=blocks.map(function(b){return capDepth(b,MAX_COLS);});
+ var totalCols=2;
+ blocks.forEach(function(b){totalCols=Math.max(totalCols,depth(b));});
+ var rows=[];
+ function layout(node, colRight){
+  if(node.kind==="leaf"){
+   rows.push([{kind:"ing",ingIdx:node.ingIdx,colspan:colRight+1,rowspan:1}]);
+   return {startRow:rows.length-1,height:1};
+  }
+  var startRow=rows.length, totalH=0;
+  node.children.forEach(function(ch){
+   var res=layout(ch,colRight-1);
+   totalH+=res.height;
+  });
+  rows[startRow].push({kind:"step",steps:node.steps,colspan:1,rowspan:totalH,col:colRight});
+  return {startRow:startRow,height:totalH};
+ }
+ blocks.forEach(function(b){layout(b,totalCols-1);});
+ return {banners:banners,totalCols:totalCols,rows:rows,workSteps:workSteps,ings:ings};
+}
+function cfeAppendIngText(td, text){
+ var m=String(text||"").match(/^((?:\d+\s*)?(?:\d+\/\d+|[¼½¾⅓⅔⅛⅜⅝⅞]|\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?)(?:\s*(?:cups?|tbsp\.?|tablespoons?|tsp\.?|teaspoons?|oz\.?|ounces?|lbs?\.?|pounds?|cans?|jars?|cloves?|packages?|pkgs?|envelopes?|boxes?|bags?|sleeves?|bunches?|heads?|stalks?|slices?|pieces?|quarts?|pints?)\b)?)\s+(.*)$/i);
+ if(m){
+  td.appendChild(el("span","cfe-qty",m[1]));
+  td.appendChild(document.createTextNode(" "+m[2]));
+ }else{
+  td.textContent=text;
+ }
+}
+function cfeAppendStepText(container, text){
+ var re=/(\b\d{3}\s*[°˚]?\s*F\b|\b\d+(?:\.\d+)?(?:\s*[-–]\s*\d+(?:\.\d+)?)?\s*(?:hours?|hrs?|minutes?|mins?)\b|\b(?:LOW|HIGH)\b)/g;
+ var last=0, m;
+ while((m=re.exec(text))!==null){
+  if(m.index>last) container.appendChild(document.createTextNode(text.slice(last,m.index)));
+  container.appendChild(el("span","cfe-hl",m[0]));
+  last=m.index+m[0].length;
+ }
+ if(last<text.length) container.appendChild(document.createTextNode(text.slice(last)));
+}
+function renderRecipeDiagram(c, m){
+ var diag=compileRecipeDiagram(c,m);
+ if(!diag) return null;
+ var wrap=el("div","pv-diagram");
+ var tbl=el("table","cfe-tbl"+(diag.rows.length>=13?" cfe-compact":"")+(diag.rows.length<=16?" cfe-avoid-split":""));
+ tbl.setAttribute("data-cols",String(diag.totalCols));
+ tbl.setAttribute("data-rows",String(diag.rows.length));
+ var cg=document.createElement("colgroup");
+ var ingW=diag.totalCols<=3?34:(diag.totalCols===4?30:27);
+ var actW=((100-ingW)/(diag.totalCols-1)).toFixed(2);
+ var c0=document.createElement("col"); c0.style.width=ingW+"%"; cg.appendChild(c0);
+ for(var ci=1;ci<diag.totalCols;ci++){ var cx=document.createElement("col"); cx.style.width=actW+"%"; cg.appendChild(cx); }
+ tbl.appendChild(cg);
+ var tb=document.createElement("tbody");
+ diag.banners.forEach(function(bt){
+  var tr=el("tr","cfe-banner-row");
+  var td=el("td","cfe-banner"); td.colSpan=diag.totalCols;
+  cfeAppendStepText(td,bt);
+  tr.appendChild(td); tb.appendChild(tr);
+ });
+ diag.rows.forEach(function(row){
+  var tr=el("tr","cfe-row");
+  row.forEach(function(cell){
+   if(cell.kind==="ing"){
+    var td=el("td","cfe-ing");
+    td.setAttribute("data-ing-idx",String(cell.ingIdx));
+    if(cell.colspan>1) td.colSpan=cell.colspan;
+    if(cell.rowspan>1) td.rowSpan=cell.rowspan;
+    cfeAppendIngText(td, diag.ings[cell.ingIdx]);
+    tr.appendChild(td);
+   }else{
+    var dcls="cfe-d"+Math.min(4,Math.max(1,cell.col||1));
+    var td=el("td","cfe-step "+dcls);
+    if(cell.colspan>1) td.colSpan=cell.colspan;
+    if(cell.rowspan>1) td.rowSpan=cell.rowspan;
+    cell.steps.forEach(function(si){
+     var div=el("div","cfe-substep");
+     div.setAttribute("data-step-idx",String(si));
+     cfeAppendStepText(div, diag.workSteps[si]);
+     td.appendChild(div);
+    });
+    tr.appendChild(td);
+   }
+  });
+  tb.appendChild(tr);
+ });
+ tbl.appendChild(tb);
+ wrap.appendChild(tbl);
+ return wrap;
+}
+
 function renderPrint(){
  var box=document.getElementById("pv-pages"); if(!box)return; box.innerHTML="";
  document.body.classList.toggle("pv-nophotos", !PV.photos);
@@ -1752,24 +2148,32 @@ function renderPrint(){
    var c=byId[id], m=currentMult(id);
    var sh=pvSheet("pv-recipe"); sh.setAttribute("data-id",id);
    if(none && id===ids[0]) sh.appendChild(el("p","pv-note","No picks yet — showing all"));
-   sh.appendChild(el("h1",null,c.title));
-   var src=el("p","pv-src",pvSourceLine(c)); src.setAttribute("data-src","1"); sh.appendChild(src);
-   var u=el("p","pv-url",c.url); u.setAttribute("data-url",c.url); sh.appendChild(u);
-   sh.appendChild(el("p","pv-serv","Servings: "+fmtNum(servingsMade(c,m))+" ("+fmtQty(m)+"×)"));
-   if(c.photo_uri){var im=el("img","pv-photo"); im.src=c.photo_uri; im.alt=c.title; sh.appendChild(im);}
-   var cols=el("div","pv-cols");
-   var left=el("div"); left.appendChild(el("h3",null,"Ingredients"));
-   var ul=el("ul","pv-ings");
-   pvIngredients(c,m).forEach(function(x){ul.appendChild(el("li",null,x));});
-   left.appendChild(ul);
-   var right=el("div"); right.appendChild(el("h3",null,"Steps"));
-   var steps=c.steps||[];
-   if(steps.length){
-    var ol=el("ol","pv-steps"); steps.forEach(function(x){ol.appendChild(el("li",null,x));}); right.appendChild(ol);
+   var hr=el("div","pv-headrow"), hm=el("div","pv-headmeta");
+   hm.appendChild(el("h1",null,c.title));
+   var src=el("p","pv-src",pvSourceLine(c)); src.setAttribute("data-src","1"); hm.appendChild(src);
+   var u=el("p","pv-url",c.url); u.setAttribute("data-url",c.url); hm.appendChild(u);
+   hm.appendChild(el("p","pv-serv","Servings: "+fmtNum(servingsMade(c,m))+" ("+fmtQty(m)+"×)"));
+   hr.appendChild(hm);
+   if(c.photo_uri){var im=el("img","pv-photo"); im.src=c.photo_uri; im.alt=c.title; hr.appendChild(im);}
+   sh.appendChild(hr);
+   var diagEl=PV.diagram?renderRecipeDiagram(c,m):null;
+   if(diagEl){
+    sh.appendChild(diagEl);
    }else{
-    var p=el("p","pv-steps-missing","Steps: see source "); p.appendChild(document.createTextNode(c.url)); right.appendChild(p);
+    var cols=el("div","pv-cols");
+    var left=el("div"); left.appendChild(el("h3",null,"Ingredients"));
+    var ul=el("ul","pv-ings");
+    pvIngredients(c,m).forEach(function(x){ul.appendChild(el("li",null,x));});
+    left.appendChild(ul);
+    var right=el("div"); right.appendChild(el("h3",null,"Steps"));
+    var steps=c.steps||[];
+    if(steps.length){
+     var ol=el("ol","pv-steps"); steps.forEach(function(x){ol.appendChild(el("li",null,x));}); right.appendChild(ol);
+    }else{
+     var p=el("p","pv-steps-missing","Steps: see source "); p.appendChild(document.createTextNode(c.url)); right.appendChild(p);
+    }
+    cols.appendChild(left); cols.appendChild(right); sh.appendChild(cols);
    }
-   cols.appendChild(left); cols.appendChild(right); sh.appendChild(cols);
    addSheet(sh);
   });
  }
@@ -1833,7 +2237,7 @@ function renderPrint(){
  if(first){ var e=pvSheet("pv-empty"); e.appendChild(el("p",null,"Nothing selected to print. Turn on a section above.")); box.appendChild(e); }
 }
 function pvSyncToolbar(){
- [["pv-full","full"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
+ [["pv-full","full"],["pv-diagram","diagram"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
   var i=document.getElementById(p[0]); if(i) i.checked=!!PV[p[1]];
  });
 }
@@ -1863,7 +2267,7 @@ function pvInit(){
  var lp=document.getElementById("print"); if(lp) lp.onclick=function(){openPrint();};
  var back=document.getElementById("pv-back"); if(back) back.onclick=function(){closePrint(false);};
  var pr=document.getElementById("pv-print"); if(pr) pr.onclick=function(){window.print();};
- [["pv-full","full"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
+ [["pv-full","full"],["pv-diagram","diagram"],["pv-list","list"],["pv-shop","shop"],["pv-photos","photos"]].forEach(function(p){
   var i=document.getElementById(p[0]); if(!i)return;
   i.onchange=function(){PV[p[1]]=i.checked; renderPrint();};
  });
@@ -2092,13 +2496,23 @@ function renderSalesSeasonal(){
     rows.forEach(function(r){
       var li=document.createElement("li");
       var row=document.createElement("div"); row.className="ss-row";
-      var nm=document.createElement("span"); nm.className="ss-name"; nm.textContent=r.item; row.appendChild(nm);
-      if(!seasonalGroup){ var pw=document.createElement("span"); pw.className="ss-pricewrap";
+      var left=document.createElement("span"); left.className="ss-left";
+      var nm=document.createElement("span"); nm.className="ss-name"; nm.textContent=r.item; left.appendChild(nm);
+      var tags=document.createElement("span"); tags.className="ss-tags";
+      (r.recipes||[]).forEach(function(x){tags.appendChild(ssTag(x));});
+      (r.also||[]).forEach(function(x){tags.appendChild(ssTag(x,"alt","Mentioned in "));});
+      (r.side||[]).forEach(function(x){tags.appendChild(ssTag(x,"alt","Side for "));});
+      if(tags.childNodes.length) left.appendChild(tags);
+      row.appendChild(left);
+      if(!seasonalGroup){
+        var pw=document.createElement("span"); pw.className="ss-pricewrap";
         pw.appendChild(ssPriceLine(r.store, r.price));
         if(r.discount){ var dsc=document.createElement("span"); dsc.className="ss-discount"; dsc.textContent=r.discount; dsc.setAttribute("data-discount", r.discount); pw.appendChild(dsc); }
-        row.appendChild(pw); }
-      else if((r.prices||[]).length===1){ var p0=r.prices[0]; row.appendChild(ssPriceLine(p0.store, p0.price));
-        if(p0.label && p0.label!==r.item){ var lb=document.createElement("div"); lb.className="ss-sub"; lb.textContent=p0.label; li.appendChild(lb);} }
+        row.appendChild(pw);
+      }else if((r.prices||[]).length===1){
+        var p0=r.prices[0], pr0=String(p0.price||""), ci0=pr0.indexOf(" \u00b7 ");
+        row.appendChild(ssPriceLine(p0.store, ci0>=0?pr0.slice(0,ci0):pr0));
+      }
       li.appendChild(row);
       if(seasonalGroup && (r.prices||[]).length!==1){
         (r.prices||[]).forEach(function(p){
@@ -2110,11 +2524,6 @@ function renderSalesSeasonal(){
         });
         if(!(r.prices||[]).length){var np=document.createElement("div"); np.className="ss-sub"; np.textContent="No price listed this week"; li.appendChild(np);}
       }
-      var tags=document.createElement("div"); tags.className="ss-tags";
-      (r.recipes||[]).forEach(function(x){tags.appendChild(ssTag(x));});
-      (r.also||[]).forEach(function(x){tags.appendChild(ssTag(x,"alt","Mentioned in "));});
-      (r.side||[]).forEach(function(x){tags.appendChild(ssTag(x,"alt","Side for "));});
-      if(tags.childNodes.length) li.appendChild(tags);
       ul.appendChild(li);
     });
     box.appendChild(ul);
