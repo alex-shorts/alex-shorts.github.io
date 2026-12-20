@@ -227,6 +227,7 @@ h1 {
   overflow: hidden;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.card .actions .btn { flex: 1 1 8.5rem; }
 .btn, .file-btn {
   display: inline-flex;
   align-items: center;
