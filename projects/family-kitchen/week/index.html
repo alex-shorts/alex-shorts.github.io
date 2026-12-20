@@ -410,16 +410,29 @@ table.bulk-table td.is-winner{font-weight:800}
 @media (max-width:480px){table.bulk-table{font-size:.8rem}table.bulk-table th,table.bulk-table td{padding:5px 6px}table.bulk-table th.bulk-item{max-width:132px}}
 
 /* ---- Dec 20 tables: shopping list table + Org/Reg toggle ---- */
+body.view-shop table.shop-check{margin:4px 0 6px}
+body.view-shop table.shop-check td{padding:9px 6px;border-top:0;border-bottom:1px solid #e3dfd6;vertical-align:middle}
+body.view-shop table.shop-check td.sc-box{width:40px;padding-left:2px;padding-right:4px}
+body.view-shop table.shop-check .mark{display:inline-block;width:24px;height:24px;border:2px solid #222;border-radius:3px;background:#fff;position:relative}
+body.view-shop table.shop-check tr.srow.done .mark{background:#222;border-color:#222}
+body.view-shop table.shop-check tr.srow.done .mark:after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+body.view-shop table.shop-check td.sc-item{font-size:1rem;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+body.view-shop table.shop-check td.sc-qty{width:84px;color:var(--muted);font-size:.88rem;white-space:normal}
+body.view-shop table.shop-check td.sc-total{width:72px;text-align:right;font-weight:700;white-space:nowrap;padding-right:2px}
+body.view-shop table.shop-check tr.srow.done td.sc-item{text-decoration:line-through;color:var(--muted)}
+@media (max-width:420px){body.view-shop table.shop-check td.sc-qty{width:70px;font-size:.82rem}body.view-shop table.shop-check td.sc-total{width:64px}}
+
 table.shop-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 table.shop-table th,table.shop-table td{padding:5px 4px;vertical-align:middle;border-top:1px solid #ece9e2;text-align:left}
 table.shop-table thead th{border-top:0;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding-top:2px;padding-bottom:3px}
-table.shop-table .c-check{width:28px;padding-right:2px;text-align:center}
+table.shop-table .c-check{width:44px;padding-left:2px;text-align:center;white-space:nowrap}
+table.shop-table thead .c-check{text-align:center}
 table.shop-table .c-price{width:74px;text-align:right;font-size:.78rem;color:var(--ink);white-space:normal}
 table.shop-table .c-qty{width:58px;text-align:right;font-size:.78rem;color:var(--muted);white-space:nowrap;white-space:normal;overflow-wrap:normal}
 table.shop-table .c-total{width:56px;text-align:right;font-weight:700;font-size:.86rem;white-space:nowrap}
 table.shop-table .c-store{width:84px;text-align:right;padding-left:4px}
 table.shop-table thead .c-price,table.shop-table thead .c-qty,table.shop-table thead .c-total,table.shop-table thead .c-store{text-align:right}
-table.shop-table td.c-item .name{font-weight:600;font-size:.9rem;line-height:1.25;overflow-wrap:anywhere}
+table.shop-table td.c-item .name{font-weight:600;font-size:.9rem;line-height:1.25;overflow-wrap:break-word;word-break:normal}
 table.shop-table input[type=checkbox]{width:20px;height:20px;margin:0;vertical-align:middle}
 table.shop-table tr.srow.done td.c-item .name{text-decoration:line-through;color:var(--muted)}
 table.shop-table tr.picker-row>td{border-top:0;padding:2px 0 6px}
@@ -432,11 +445,12 @@ body.view-shop table.shop-table tr.srow{cursor:pointer}
 body.view-shop table.shop-table td{padding-top:7px;padding-bottom:7px}
 body.view-shop table.shop-table .mark{display:inline-block;width:24px;height:24px}
 @media (max-width:420px){
- table.shop-table .c-check{width:26px}
- table.shop-table .c-price{width:62px;font-size:.7rem;white-space:normal}
- table.shop-table .c-qty{width:46px;font-size:.72rem}
- table.shop-table .c-total{width:50px;font-size:.8rem}
- table.shop-table .c-store{width:74px}
+ table.shop-table .c-check{width:40px}
+ table.shop-table thead .c-check{letter-spacing:0;padding-left:0;padding-right:0}
+ table.shop-table .c-price{width:58px;font-size:.66rem;white-space:normal}
+ table.shop-table .c-qty{width:42px;font-size:.7rem}
+ table.shop-table .c-total{width:48px;font-size:.78rem}
+ table.shop-table .c-store{width:66px}
  table.shop-table td.c-item .name{font-size:.86rem}
  .store-chip{font-size:.7rem;padding:0 5px}
 }
@@ -1265,7 +1279,7 @@ function buildList(){
  var groups={}, order=[];
  function add(it){var g=groups[it.key]; if(!g){g=groups[it.key]={key:it.key,parts:[]};order.push(it.key);} g.parts.push(it);}
  S.picked.forEach(function(id){var c=byId[id];scaledShop(c,currentMult(id)).forEach(add);});
- (D.lunch&&D.lunch.shop||[]).forEach(add);
+ /* lunch.shop is never auto-added: the list holds only ingredients of the picked recipes */
  return order.map(function(k){
   var g=groups[k], cat=D.catalog[k]||{};
   var nums=g.parts.filter(function(p){return typeof p.need==="number";});
@@ -1425,16 +1439,40 @@ function orgToggle(it){
 function listTable(cls){
  var tbl=el('table','list shop-table'+(cls?' '+cls:''));
  var thead=el('thead'), tr=el('tr','list-head');
- var h0=el('th','c-check',''); h0.setAttribute('aria-label','Check'); tr.appendChild(h0);
  var h1=el('th','c-item','Item'); h1.setAttribute('scope','col'); tr.appendChild(h1);
  [['c-price','Price'],['c-qty','Qty'],['c-total','Total'],['c-store','Store']].forEach(function(p){
   var th=el('th',p[0],p[1]); th.setAttribute('scope','col'); tr.appendChild(th);
  });
+ var h0=el('th','c-check','Got it'); h0.setAttribute('scope','col'); tr.appendChild(h0);
  thead.appendChild(tr); tbl.appendChild(thead);
  var tb=el('tbody'); tbl.appendChild(tb);
  tbl._body=tb;
  return tbl;
 }
+function shopCheckTable(cls){
+ var tbl=el('table','list shop-check'+(cls?' '+cls:''));
+ var tb=el('tbody'); tbl.appendChild(tb); tbl._body=tb;
+ return tbl;
+}
+function appendShopRow(ul, it){
+ var li=el('tr','srow scrow'); li.setAttribute('data-key',it.key); li.setAttribute('data-store',it.store);
+ if(it.est!=null)li.setAttribute('data-total',String(Math.round(it.est*100)/100));
+ var dk=doneKey(it.key); if(isDone(it.key))li.classList.add('done');
+ var tdBox=el('td','sc-box');
+ var mark=el('span','mark'); mark.setAttribute('aria-hidden','true'); tdBox.appendChild(mark);
+ li.setAttribute('role','checkbox');
+ li.setAttribute('aria-checked', isDone(it.key)?"true":"false");
+ li.setAttribute('tabindex','0');
+ li.setAttribute('aria-label', (isDone(it.key)?"In cart: ":"Mark in cart: ")+shopLabel(it));
+ li.onclick=function(){ toggleDone(it.key); };
+ li.onkeydown=function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleDone(it.key);} };
+ var tdItem=el('td','sc-item'); tdItem.appendChild(el('span','name',it.item));
+ var tdQty=el('td','sc-qty qty', it.qty||"");
+ var tdTotal=el('td','sc-total line', it.have?"":(it.est!=null?money(it.est):"\u2014"));
+ li.appendChild(tdBox); li.appendChild(tdItem); li.appendChild(tdQty); li.appendChild(tdTotal);
+ (ul._body||ul).appendChild(li);
+}
+
 function appendListRow(ul, it, shop){
  var li=el('tr','srow'); li.setAttribute('data-key',it.key); li.setAttribute('data-store',it.store);
  if(it.est!=null)li.setAttribute('data-total',String(Math.round(it.est*100)/100));
@@ -1506,7 +1544,7 @@ function appendListRow(ul, it, shop){
   li.onclick=function(e){ if(e.target && e.target.closest && (e.target.closest('.store-chip')||e.target.closest('.store-picker')||e.target.closest('.org-tog'))) return; toggleDone(it.key); };
   li.onkeydown=function(e){ if(e.target && e.target.closest && e.target.closest('.store-chip,.store-picker,.org-tog')) return; if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleDone(it.key);} };
  }
- li.appendChild(tdCheck); li.appendChild(tdItem); li.appendChild(tdPrice); li.appendChild(tdQty); li.appendChild(tdTotal); li.appendChild(tdStore);
+ li.appendChild(tdItem); li.appendChild(tdPrice); li.appendChild(tdQty); li.appendChild(tdTotal); li.appendChild(tdStore); li.appendChild(tdCheck);
  var body=ul._body||ul;
  body.appendChild(li);
  if(!pickHost.hidden) body.appendChild(pickHost);
@@ -1527,7 +1565,7 @@ function renderList(){
  var lh=document.getElementById("list-heading");
  if(lh) lh.textContent=isShop()?(S.shopStore?storeName(S.shopStore):"Shop"):"List";
  applyView();
- if(!S.picked.length && !(D.lunch&&D.lunch.shop&&D.lunch.shop.length)){
+ if(!S.picked.length){
   box.appendChild(el('div','empty-state',isShop()?"No list yet. Pick dinners in Plan.":"Pick dinners and the list builds here."));
   return;
  }
@@ -1577,16 +1615,16 @@ function renderList(){
    }
   }
   if(remaining.length){
-   var ul=listTable('remaining');
-   remaining.forEach(function(it){appendListRow(ul,it,isShop());});
+   var ul=isShop()?shopCheckTable('remaining'):listTable('remaining');
+   remaining.forEach(function(it){ if(isShop()) appendShopRow(ul,it); else appendListRow(ul,it,false); });
    card.appendChild(ul);
   }
   if(isShop() && got.length){
    var det=el('details','in-cart');
    if(!remaining.length) det.open=true;
    det.appendChild(el('summary',null,"In cart ("+got.length+")"));
-   var gul=listTable('');
-   got.forEach(function(it){appendListRow(gul,it,true);});
+   var gul=shopCheckTable('');
+   got.forEach(function(it){appendShopRow(gul,it);});
    det.appendChild(gul);
    card.appendChild(det);
   }
@@ -2554,7 +2592,7 @@ function renderAll(){if(pvOpen)renderPrint();applyView();renderOverlap();renderC
 document.getElementById('t').textContent=D.title;
 document.getElementById('sub').textContent=[D.range,D.shop_by_short].filter(Boolean).join(" · ");
 var nt=document.getElementById('notice');
-/* Dec 20: top lunch/notes box removed; lunch items stay in the shopping list and stretch line. */
+/* Dec 20: top lunch/notes box removed; lunch.shop items are not auto-added to the shopping list. */
 if(nt) nt.hidden=true;
 document.getElementById('pickhelp').textContent="Pick about "+(D.need_dinners||3)+" of these "+C.filter(function(c){return !isPastOnlyGrid(c);}).length+". Tap a title for the recipe.";
 document.getElementById('foot').textContent="Built "+(D.built||"")+". "+(D.foot_note||"Prices from Tyler Aldi/Sprouts ads and in-store listings.")+" Sam's is a secondary price only. Picks save on this device. List only — nothing is ordered.";
