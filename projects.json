@@ -36,6 +36,16 @@
       "updated": "2026-12-20"
     },
     {
+      "id": "3d-prints",
+      "name": "3D Prints catalog",
+      "desc": "Browse categorized print ideas, star favorites, then load a design into Model Desk.",
+      "href": "projects/3d-prints/",
+      "image": "projects/3d-prints/thumb.svg",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-20"
+    },
+    {
       "id": "model-desk",
       "name": "Model Desk",
       "desc": "Design 3D prints for the Bambu X2D, pull the parts to test them, then leave a note.",
