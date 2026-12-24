@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "bedroom-pegboard",
+      "name": "Bedroom pegboard",
+      "desc": "Interactive 3D bedroom. Move the white furniture and try a pegboard on the walls. All dimensions are estimates.",
+      "href": "projects/bedroom-pegboard/",
+      "image": "projects/bedroom-pegboard/thumb.png",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-24"
+    },
+    {
       "id": "win-friends-scripture",
       "name": "Win Friends & Scripture",
       "desc": "Father-and-son reading of How to Win Friends and Influence People, one chapter a week, set next to Scripture.",
