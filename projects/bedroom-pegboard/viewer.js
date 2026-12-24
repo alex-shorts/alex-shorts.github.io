@@ -188,6 +188,7 @@ const mats = {
   carpet: new THREE.MeshStandardMaterial({ color: 0x4d5461, roughness: 0.96, metalness: 0 }),
   wood: new THREE.MeshStandardMaterial({ color: 0x8d5a34, roughness: 0.72, metalness: 0.02 }),
   woodDark: new THREE.MeshStandardMaterial({ color: 0x6e4528, roughness: 0.7, metalness: 0.02 }),
+  ladder: new THREE.MeshStandardMaterial({ color: 0xc9a36e, roughness: 0.66, metalness: 0.02 }),
   bunk: new THREE.MeshStandardMaterial({ color: 0x667d94, roughness: 0.62, metalness: 0.04 }),
   mattress: new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.9, metalness: 0 }),
   white: new THREE.MeshStandardMaterial({ color: 0xf0ede6, roughness: 0.55, metalness: 0.02 }),
@@ -473,20 +474,7 @@ function addBunk() {
     addBox(roomGroup, px0 - 0.3, yy, 0.5, px0, yy + 0.6, R.bunk_h + 3.5, mats.woodDark);
   }
 
-  const lean = Math.atan(R.ladder_foot / (R.upper_deck + 2));
-  const ladder = new THREE.Group();
-  const lx = x0 + 14;
-  const lw = 17;
-  const ztop = R.upper_deck + 2;
-  const L = ztop / Math.cos(lean);
-  addBox(ladder, 0, 0, 0, 1.5, 1.5, L, mats.wood);
-  addBox(ladder, lw, 0, 0, lw + 1.5, 1.5, L, mats.wood);
-  for (let k = 1; k <= 7; k++) {
-    addBox(ladder, 0, -0.6, (k * L) / 8, lw + 1.5, 2.6, (k * L) / 8 + 1, mats.wood);
-  }
-  ladder.position.set(lx, y1 + R.ladder_foot, 0);
-  ladder.rotation.x = lean;
-  roomGroup.add(ladder);
+  addBunkLadder(x0, y1);
 
   addBox(
     roomGroup,
@@ -498,6 +486,105 @@ function addBunk() {
     R.box_h + 0.5,
     mats.wood
   );
+}
+
+function addBunkLadder(x0, bunkFrontY) {
+  // Estimated from the ladder photo and the room model. Inches.
+  const railW = 3.5;
+  const railT = 1.5;
+  const gap = 13;
+  const treadD = 5.5;
+  const treadT = 1.25;
+  const treadCount = 8;
+  const topZ = ROOM.ceil_h - 3;
+  const footY = bunkFrontY + ROOM.ladder_foot;
+  const lx = x0 + 14;
+  const lean = Math.atan(ROOM.ladder_foot / (ROOM.upper_deck + 14));
+  const ladder = new THREE.Group();
+  ladder.name = "bunk-ladder";
+
+  ladder.add(makeLadderRail(lx, lx + railW, footY, lean, topZ, railT));
+  ladder.add(makeLadderRail(lx + railW + gap, lx + railW + gap + railW, footY, lean, topZ, railT));
+
+  const firstTread = 8;
+  const lastTread = 78;
+  for (let i = 0; i < treadCount; i++) {
+    const z = firstTread + (i * (lastTread - firstTread)) / (treadCount - 1);
+    const yMid = footY - z * Math.tan(lean);
+    addBox(
+      ladder,
+      lx,
+      yMid - treadD / 2,
+      z,
+      lx + railW * 2 + gap,
+      yMid + treadD / 2,
+      z + treadT,
+      mats.ladder
+    );
+  }
+  roomGroup.add(ladder);
+}
+
+function makeLadderRail(x0, x1, footY, lean, topZ, railT) {
+  const half = railT / 2;
+  const cos = Math.cos(lean);
+  const sin = Math.sin(lean);
+  const topY = footY - topZ * Math.tan(lean);
+  const corners = [];
+  for (const x of [x0, x1]) {
+    for (const side of [-half, half]) {
+      corners.push([x, footY + side / cos, 0]);
+    }
+  }
+  for (const x of [x0, x1]) {
+    for (const side of [-half, half]) {
+      corners.push([x, topY + side * cos, topZ + side * sin]);
+    }
+  }
+  // corners: 0 x0 back foot, 1 x0 front foot, 2 x1 back foot, 3 x1 front foot
+  // 4 x0 back top, 5 x0 front top, 6 x1 back top, 7 x1 front top
+  const faces = [
+    [0, 2, 3, 1],
+    [4, 5, 7, 6],
+    [0, 1, 5, 4],
+    [2, 6, 7, 3],
+    [0, 4, 6, 2],
+    [1, 3, 7, 5],
+  ];
+  const positions = [];
+  const normals = [];
+  const uvs = [];
+  for (const [a, b, c, d] of faces) {
+    const quad = [corners[a], corners[b], corners[c], corners[a], corners[c], corners[d]];
+    const normal = faceNormal(quad[0], quad[1], quad[2]);
+    for (const p of quad) {
+      positions.push(p[0], p[1], p[2]);
+      normals.push(normal[0], normal[1], normal[2]);
+      uvs.push(0, 0);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  const mesh = new THREE.Mesh(geo, mats.ladder);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function faceNormal(a, b, c) {
+  const ux = b[0] - a[0];
+  const uy = b[1] - a[1];
+  const uz = b[2] - a[2];
+  const vx = c[0] - a[0];
+  const vy = c[1] - a[1];
+  const vz = c[2] - a[2];
+  const nx = uy * vz - uz * vy;
+  const ny = uz * vx - ux * vz;
+  const nz = ux * vy - uy * vx;
+  const len = Math.hypot(nx, ny, nz) || 1;
+  return [nx / len, ny / len, nz / len];
 }
 
 function addBeanbag() {
