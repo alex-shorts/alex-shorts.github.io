@@ -1,0 +1,1125 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// Dimensions from bedroom.scad. Every number is an estimate from photos.
+const ROOM = {
+  room_w: 132,
+  room_d: 144,
+  alcove_w: 58,
+  alcove_d: 42,
+  ceil_h: 96,
+  wall_t: 4.5,
+  ceil_t: 3,
+  base_h: 5.5,
+  base_t: 0.75,
+  crown_h: 3.5,
+  win_w: 70,
+  win_h: 62,
+  win_sill: 26,
+  win_from_west: 34,
+  win_trim: 3.5,
+  curtain_w: 14,
+  curtain_rod_h: 90,
+  door_w: 30,
+  door_h: 80,
+  door_trim: 3,
+  back_door_from_east: 18,
+  side_door_from_south: 6,
+  bunk_len: 80,
+  bunk_depth: 44,
+  bunk_h: 72,
+  post: 3.5,
+  lower_deck: 14,
+  upper_deck: 54,
+  mattress_t: 8,
+  slat_panel_t: 1,
+  ladder_foot: 17,
+  dresser_w: 56,
+  dresser_d: 19,
+  dresser_h: 34,
+  dresser_from_north: 22,
+  book_w: 31.5,
+  book_d: 11,
+  book_h: 79.5,
+  book_from_north: 20,
+  beanbag_d: 34,
+  beanbag_h: 26,
+  purifier_w: 13,
+  purifier_d: 12,
+  purifier_h: 22,
+  box_w: 20,
+  box_d: 16,
+  box_h: 14,
+  fan_span: 44,
+  fan_drop: 12,
+};
+
+ROOM.south_y = ROOM.alcove_d;
+ROOM.north_y = ROOM.alcove_d + ROOM.room_d;
+ROOM.alc_x0 = ROOM.room_w - ROOM.alcove_w;
+
+const STORE_KEY = "bedroom-pegboard-v1";
+const INSET = 0.6;
+
+const DEFAULT_DRESSER = {
+  x: ROOM.room_w - ROOM.dresser_d / 2,
+  y: ROOM.north_y - ROOM.dresser_from_north - ROOM.dresser_w / 2,
+  rot: 0,
+};
+const DEFAULT_BOOKCASE = {
+  x: ROOM.book_d / 2,
+  y: ROOM.north_y - ROOM.book_from_north - ROOM.book_w / 2,
+  rot: 0,
+};
+const DEFAULT_PEG = {
+  wall: "west",
+  along: 58,
+  bottom: 28,
+  width: 24,
+  height: 48,
+};
+
+const WALLS = {
+  west: {
+    origin: [0, ROOM.south_y],
+    along: [0, 1],
+    inward: [1, 0],
+    length: ROOM.room_d,
+    yaw: -Math.PI / 2,
+  },
+  north: {
+    origin: [0, ROOM.north_y],
+    along: [1, 0],
+    inward: [0, -1],
+    length: ROOM.room_w,
+    yaw: Math.PI,
+  },
+  east: {
+    origin: [ROOM.room_w, 0],
+    along: [0, 1],
+    inward: [-1, 0],
+    length: ROOM.north_y,
+    yaw: Math.PI / 2,
+  },
+  south: {
+    origin: [0, ROOM.south_y],
+    along: [1, 0],
+    inward: [0, 1],
+    length: ROOM.alc_x0,
+    yaw: 0,
+  },
+  "alcove-west": {
+    origin: [ROOM.alc_x0, 0],
+    along: [0, 1],
+    inward: [1, 0],
+    length: ROOM.south_y,
+    yaw: -Math.PI / 2,
+  },
+  "alcove-south": {
+    origin: [ROOM.alc_x0, 0],
+    along: [1, 0],
+    inward: [0, 1],
+    length: ROOM.alcove_w,
+    yaw: 0,
+  },
+};
+
+const canvas = document.getElementById("view");
+const loadEl = document.getElementById("load");
+const statusEl = document.getElementById("status");
+const selLabel = document.getElementById("sel-label");
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd9cbb6);
+scene.fog = new THREE.Fog(0xd9cbb6, 280, 520);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 1, 800);
+camera.up.set(0, 0, 1);
+camera.position.set(175, -55, 168);
+
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(68, 98, 18);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 40;
+controls.maxDistance = 340;
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+controls.update();
+
+const hemi = new THREE.HemisphereLight(0xfff4e4, 0x8a97a3, 1.15);
+hemi.position.set(0, 0, 1);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1dc, 1.15);
+sun.position.set(90, -20, 170);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 10;
+sun.shadow.camera.far = 420;
+sun.shadow.camera.left = -160;
+sun.shadow.camera.right = 160;
+sun.shadow.camera.top = 160;
+sun.shadow.camera.bottom = -160;
+sun.shadow.bias = -0.0008;
+sun.shadow.normalBias = 0.04;
+sun.target.position.set(66, 93, 20);
+scene.add(sun);
+scene.add(sun.target);
+const windowLight = new THREE.DirectionalLight(0xd7e7f2, 0.7);
+windowLight.position.set(70, 240, 70);
+scene.add(windowLight);
+const fill = new THREE.PointLight(0xfff6ea, 80, 260, 1.6);
+fill.position.set(66, 100, 70);
+scene.add(fill);
+scene.add(new THREE.AmbientLight(0xffffff, 0.42));
+
+const mats = {
+  wall: new THREE.MeshStandardMaterial({ color: 0x788c99, roughness: 0.88, metalness: 0.02 }),
+  trim: new THREE.MeshStandardMaterial({ color: 0x333d4a, roughness: 0.7, metalness: 0.04 }),
+  carpet: new THREE.MeshStandardMaterial({ color: 0x4d5461, roughness: 0.96, metalness: 0 }),
+  wood: new THREE.MeshStandardMaterial({ color: 0x8d5a34, roughness: 0.72, metalness: 0.02 }),
+  woodDark: new THREE.MeshStandardMaterial({ color: 0x6e4528, roughness: 0.7, metalness: 0.02 }),
+  bunk: new THREE.MeshStandardMaterial({ color: 0x667d94, roughness: 0.62, metalness: 0.04 }),
+  mattress: new THREE.MeshStandardMaterial({ color: 0xeeeae0, roughness: 0.9, metalness: 0 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf0ede6, roughness: 0.55, metalness: 0.02 }),
+  whiteSoft: new THREE.MeshStandardMaterial({ color: 0xe4e0d8, roughness: 0.6, metalness: 0.02 }),
+  glass: new THREE.MeshStandardMaterial({
+    color: 0xb7d0dc,
+    roughness: 0.12,
+    metalness: 0.08,
+    transparent: true,
+    opacity: 0.55,
+  }),
+  curtain: new THREE.MeshStandardMaterial({ color: 0x7a5c4d, roughness: 0.92, metalness: 0 }),
+  door: new THREE.MeshStandardMaterial({ color: 0x455261, roughness: 0.68, metalness: 0.03 }),
+  doorInset: new THREE.MeshStandardMaterial({ color: 0x384350, roughness: 0.7, metalness: 0.03 }),
+  bean: new THREE.MeshStandardMaterial({ color: 0x9e6633, roughness: 0.86, metalness: 0 }),
+  purifier: new THREE.MeshStandardMaterial({ color: 0xd9dcde, roughness: 0.5, metalness: 0.08 }),
+  fan: new THREE.MeshStandardMaterial({ color: 0xe8e8e6, roughness: 0.45, metalness: 0.12 }),
+  ceiling: new THREE.MeshStandardMaterial({ color: 0xeeeeec, roughness: 0.92, metalness: 0 }),
+  peg: new THREE.MeshStandardMaterial({ color: 0xc4a574, roughness: 0.78, metalness: 0.02 }),
+  pegFrame: new THREE.MeshStandardMaterial({ color: 0x8a6840, roughness: 0.7, metalness: 0.03 }),
+  select: new THREE.MeshStandardMaterial({
+    color: 0xf0ede6,
+    roughness: 0.5,
+    metalness: 0.02,
+    emissive: 0x3d5a6c,
+    emissiveIntensity: 0.18,
+  }),
+};
+
+mats.carpet.map = makeCarpetTexture();
+mats.wood.map = makeWoodTexture();
+mats.peg.map = makePegTexture();
+
+const roomGroup = new THREE.Group();
+const southCut = new THREE.Group();
+const eastCut = new THREE.Group();
+const ceilingGroup = new THREE.Group();
+const fanGroup = new THREE.Group();
+scene.add(roomGroup, southCut, eastCut, ceilingGroup, fanGroup);
+
+buildRoom();
+
+const dresser = makeDresser();
+const bookcase = makeBookcase();
+const pegboard = makePegboard();
+scene.add(dresser.group, bookcase.group, pegboard.group);
+
+const furniture = { dresser, bookcase };
+let peg = { ...DEFAULT_PEG };
+let poses = {
+  dresser: { ...DEFAULT_DRESSER },
+  bookcase: { ...DEFAULT_BOOKCASE },
+};
+let selected = null;
+let mode = "look";
+let cutaway = true;
+let showCeiling = false;
+let drag = null;
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const floorPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const hitPoint = new THREE.Vector3();
+
+loadState();
+applyFurniture();
+applyPegboard();
+applyViewFlags();
+syncUi();
+bindUi();
+resize();
+loadEl.classList.add("gone");
+renderer.setAnimationLoop(tick);
+
+window.bedroomViewer = {
+  getState() {
+    return {
+      poses: structuredClone(poses),
+      peg: { ...peg },
+      selected,
+      mode,
+      cutaway,
+      showCeiling,
+    };
+  },
+  setMode,
+  select: setSelected,
+  project(id) {
+    const item = furniture[id];
+    if (!item) return null;
+    const v = item.group.position.clone();
+    v.z = 16;
+    v.project(camera);
+    return {
+      x: ((v.x + 1) / 2) * window.innerWidth,
+      y: ((-v.y + 1) / 2) * window.innerHeight,
+    };
+  },
+  moveFurniture(id, x, y, rot) {
+    const pose = poses[id];
+    if (!pose) return false;
+    const ok = tryMove(id, x, y, rot ?? pose.rot);
+    applyFurniture();
+    saveState();
+    return ok;
+  },
+  resetAll,
+};
+
+function tick() {
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+function buildRoom() {
+  const R = ROOM;
+  addFloor();
+
+  // West wall
+  addBox(roomGroup, -R.wall_t, R.south_y - R.wall_t, -0.5, 0, R.north_y + R.wall_t, R.ceil_h, mats.wall);
+
+  // North wall around the window
+  const wx0 = R.win_from_west;
+  const wx1 = R.win_from_west + R.win_w;
+  const wz0 = R.win_sill;
+  const wz1 = R.win_sill + R.win_h;
+  addBox(roomGroup, -R.wall_t, R.north_y, -0.5, wx0, R.north_y + R.wall_t, R.ceil_h, mats.wall);
+  addBox(roomGroup, wx1, R.north_y, -0.5, R.room_w + R.wall_t, R.north_y + R.wall_t, R.ceil_h, mats.wall);
+  addBox(roomGroup, wx0, R.north_y, -0.5, wx1, R.north_y + R.wall_t, wz0, mats.wall);
+  addBox(roomGroup, wx0, R.north_y, wz1, wx1, R.north_y + R.wall_t, R.ceil_h, mats.wall);
+
+  // South wall of the main room, west of the alcove
+  addBox(roomGroup, -R.wall_t, R.south_y - R.wall_t, -0.5, R.alc_x0 - R.wall_t, R.south_y, R.ceil_h, mats.wall);
+  // Alcove west wall
+  addBox(roomGroup, R.alc_x0 - R.wall_t, -R.wall_t, -0.5, R.alc_x0, R.south_y, R.ceil_h, mats.wall);
+
+  // Alcove south wall with back door
+  const bd_x1 = R.room_w - R.back_door_from_east;
+  const bd_x0 = bd_x1 - R.door_w;
+  addBox(southCut, R.alc_x0 - R.wall_t, -R.wall_t, -0.5, bd_x0, 0, R.ceil_h, mats.wall);
+  addBox(southCut, bd_x1, -R.wall_t, -0.5, R.room_w + R.wall_t, 0, R.ceil_h, mats.wall);
+  addBox(southCut, bd_x0, -R.wall_t, R.door_h, bd_x1, 0, R.ceil_h, mats.wall);
+
+  // East wall with closet door
+  const sd_y0 = R.side_door_from_south;
+  const sd_y1 = sd_y0 + R.door_w;
+  addBox(eastCut, R.room_w, -R.wall_t, -0.5, R.room_w + R.wall_t, sd_y0, R.ceil_h, mats.wall);
+  addBox(eastCut, R.room_w, sd_y1, -0.5, R.room_w + R.wall_t, R.north_y + R.wall_t, R.ceil_h, mats.wall);
+  addBox(eastCut, R.room_w, sd_y0, R.door_h, R.room_w + R.wall_t, sd_y1, R.ceil_h, mats.wall);
+
+  addTrim();
+  addWindow();
+  addDoors(bd_x0, bd_x1, sd_y0, sd_y1);
+  addBunk();
+  addBeanbag();
+  addPurifier();
+  addCeiling();
+  addFan();
+}
+
+function addFloor() {
+  const R = ROOM;
+  const shape = new THREE.Shape();
+  shape.moveTo(0, R.south_y);
+  shape.lineTo(R.alc_x0, R.south_y);
+  shape.lineTo(R.alc_x0, 0);
+  shape.lineTo(R.room_w, 0);
+  shape.lineTo(R.room_w, R.north_y);
+  shape.lineTo(0, R.north_y);
+  shape.closePath();
+  const carpet = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.5, bevelEnabled: false }), mats.carpet);
+  carpet.receiveShadow = true;
+  roomGroup.add(carpet);
+
+  const woodShape = new THREE.Shape();
+  woodShape.moveTo(0, R.south_y);
+  woodShape.lineTo(R.alc_x0, R.south_y);
+  woodShape.lineTo(R.alc_x0, 0);
+  woodShape.lineTo(R.room_w, 0);
+  woodShape.lineTo(R.room_w, R.south_y + R.bunk_depth);
+  woodShape.lineTo(0, R.south_y + R.bunk_depth);
+  woodShape.closePath();
+  const wood = new THREE.Mesh(new THREE.ExtrudeGeometry(woodShape, { depth: 0.08, bevelEnabled: false }), mats.wood);
+  wood.position.z = 0.5;
+  wood.receiveShadow = true;
+  roomGroup.add(wood);
+}
+
+function addTrim() {
+  const R = ROOM;
+  const bands = [
+    [0, R.base_h],
+    [R.ceil_h - R.crown_h, R.crown_h],
+  ];
+  for (const [h0, h] of bands) {
+    addBox(roomGroup, 0, R.south_y, h0, R.base_t, R.north_y, h0 + h, mats.trim);
+    addBox(roomGroup, 0, R.north_y - R.base_t, h0, R.room_w, R.north_y, h0 + h, mats.trim);
+    addBox(roomGroup, 0, R.south_y, h0, R.alc_x0, R.south_y + R.base_t, h0 + h, mats.trim);
+    addBox(roomGroup, R.alc_x0, 0, h0, R.alc_x0 + R.base_t, R.south_y, h0 + h, mats.trim);
+    addBox(southCut, R.alc_x0, 0, h0, R.room_w, R.base_t, h0 + h, mats.trim);
+    addBox(eastCut, R.room_w - R.base_t, 0, h0, R.room_w, R.north_y, h0 + h, mats.trim);
+  }
+}
+
+function addWindow() {
+  const R = ROOM;
+  const x0 = R.win_from_west;
+  const x1 = x0 + R.win_w;
+  const z0 = R.win_sill;
+  const z1 = z0 + R.win_h;
+  addBox(roomGroup, x0, R.north_y + 1.5, z0, x1, R.north_y + 1.8, z1, mats.glass);
+  const f = 2;
+  addBox(roomGroup, x0, R.north_y - 0.5, z0, x0 + f, R.north_y + 2, z1, mats.trim);
+  addBox(roomGroup, x1 - f, R.north_y - 0.5, z0, x1, R.north_y + 2, z1, mats.trim);
+  addBox(roomGroup, x0, R.north_y - 0.5, z1 - f, x1, R.north_y + 2, z1, mats.trim);
+  addBox(roomGroup, x0, R.north_y - 0.5, z0, x1, R.north_y + 2, z0 + f, mats.trim);
+  addBox(roomGroup, (x0 + x1) / 2 - 1.5, R.north_y - 0.5, z0, (x0 + x1) / 2 + 1.5, R.north_y + 2, z1, mats.trim);
+  addBox(roomGroup, x0, R.north_y - 0.3, (z0 + z1) / 2 - 1, x1, R.north_y + 2, (z0 + z1) / 2 + 1, mats.trim);
+  const c = R.win_trim;
+  addBox(roomGroup, x0 - c, R.north_y - 0.75, z0 - 1.5, x0, R.north_y, z1 + c, mats.trim);
+  addBox(roomGroup, x1, R.north_y - 0.75, z0 - 1.5, x1 + c, R.north_y, z1 + c, mats.trim);
+  addBox(roomGroup, x0 - c, R.north_y - 0.75, z1, x1 + c, R.north_y, z1 + c, mats.trim);
+  addBox(roomGroup, x0 - c, R.north_y - 1.5, z0 - 1.25, x1 + c, R.north_y, z0, mats.trim);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, x1 + 12 - (x0 - 16), 16), mats.trim);
+  rod.rotation.z = Math.PI / 2;
+  rod.position.set((x0 - 16 + x1 + 12) / 2, R.north_y - 4, R.curtain_rod_h);
+  rod.castShadow = true;
+  roomGroup.add(rod);
+  addBox(roomGroup, x0 - 16, R.north_y - 5, 1, x0 - 16 + R.curtain_w, R.north_y - 3.5, R.curtain_rod_h, mats.curtain);
+}
+
+function addDoors(bd_x0, bd_x1, sd_y0, sd_y1) {
+  const R = ROOM;
+  addDoorSlab(southCut, bd_x0, -R.wall_t + 1.675, 0, R.door_w, 1.375, R.door_h, "south");
+  addDoorSlab(eastCut, R.room_w + R.wall_t - 1.675 - 1.375, sd_y0, 0, 1.375, R.door_w, R.door_h, "east");
+  const c = R.door_trim;
+  addBox(southCut, bd_x0 - c, 0, 0, bd_x0, 0.75, R.door_h + c, mats.trim);
+  addBox(southCut, bd_x1, 0, 0, bd_x1 + c, 0.75, R.door_h + c, mats.trim);
+  addBox(southCut, bd_x0 - c, 0, R.door_h, bd_x1 + c, 0.75, R.door_h + c, mats.trim);
+  addBox(eastCut, R.room_w - 0.75, sd_y0 - c, 0, R.room_w, sd_y0, R.door_h + c, mats.trim);
+  addBox(eastCut, R.room_w - 0.75, sd_y1, 0, R.room_w, sd_y1 + c, R.door_h + c, mats.trim);
+  addBox(eastCut, R.room_w - 0.75, sd_y0 - c, R.door_h, R.room_w, sd_y1 + c, R.door_h + c, mats.trim);
+}
+
+function addDoorSlab(parent, x, y, z, w, d, h, facing) {
+  addBox(parent, x, y, z, x + w, y + d, z + h, mats.door);
+  if (facing === "south") {
+    addBox(parent, x + 4, y + d, 4, x + w - 4, y + d + 0.2, 4 + h * 0.38, mats.doorInset);
+    addBox(parent, x + 4, y + d, 4 + h * 0.38 + 5, x + w - 4, y + d + 0.2, h - 4, mats.doorInset);
+  } else {
+    addBox(parent, x - 0.2, y + 4, 4, x, y + d - 4, 4 + h * 0.38, mats.doorInset);
+    addBox(parent, x - 0.2, y + 4, 4 + h * 0.38 + 5, x, y + d - 4, h - 4, mats.doorInset);
+  }
+}
+
+function addBunk() {
+  const R = ROOM;
+  const x0 = 0;
+  const x1 = R.bunk_len;
+  const y0 = R.south_y;
+  const y1 = R.south_y + R.bunk_depth;
+  const p = R.post;
+  addBox(roomGroup, x0, y0, 0, x0 + p, y0 + p, R.bunk_h, mats.bunk);
+  addBox(roomGroup, x0, y1 - p, 0, x0 + p, y1, R.bunk_h, mats.bunk);
+  addBox(roomGroup, x1 - p, y0, 0, x1, y0 + p, R.bunk_h, mats.bunk);
+  addBox(roomGroup, x1 - p, y1 - p, 0, x1, y1, R.bunk_h, mats.bunk);
+  for (const z of [R.lower_deck - 6, R.upper_deck - 6]) {
+    addBox(roomGroup, x0, y1 - 1.5, z, x1, y1, z + 6, mats.bunk);
+    addBox(roomGroup, x0, y0, z, x1, y0 + 1.5, z + 6, mats.bunk);
+  }
+  addBox(roomGroup, x0, y1 - 1.5, R.upper_deck + R.mattress_t + 4, x1, y1, R.upper_deck + R.mattress_t + 8, mats.bunk);
+  addBox(roomGroup, x0, y0, R.upper_deck + R.mattress_t + 4, x1, y0 + 1.5, R.upper_deck + R.mattress_t + 8, mats.bunk);
+  addBox(roomGroup, x0, y0, R.lower_deck - 1.5, x1, y1, R.lower_deck, mats.bunk);
+  addBox(roomGroup, x0, y0, R.upper_deck - 1.5, x1, y1, R.upper_deck, mats.bunk);
+  addBox(roomGroup, x0, y1 - 1.5, 0, x1, y1, 4, mats.bunk);
+  addBox(roomGroup, x0 + p, y0 + 1, R.lower_deck, x1 - p, y1 - 1, R.lower_deck + R.mattress_t, mats.mattress);
+  addBox(roomGroup, x0 + p, y0 + 1, R.upper_deck, x1 - p, y1 - 1, R.upper_deck + R.mattress_t, mats.mattress);
+
+  const px0 = x1 - p - R.slat_panel_t;
+  addBox(roomGroup, px0, y0, 0, px0 + R.slat_panel_t, y1, R.bunk_h + 4, mats.wood);
+  const n = 9;
+  for (let i = 0; i < n; i++) {
+    const yy = y0 + 1 + (i * (R.bunk_depth - 2)) / n;
+    addBox(roomGroup, px0 - 0.3, yy, 0.5, px0, yy + 0.6, R.bunk_h + 3.5, mats.woodDark);
+  }
+
+  const lean = Math.atan(R.ladder_foot / (R.upper_deck + 2));
+  const ladder = new THREE.Group();
+  const lx = x0 + 14;
+  const lw = 17;
+  const ztop = R.upper_deck + 2;
+  const L = ztop / Math.cos(lean);
+  addBox(ladder, 0, 0, 0, 1.5, 1.5, L, mats.wood);
+  addBox(ladder, lw, 0, 0, lw + 1.5, 1.5, L, mats.wood);
+  for (let k = 1; k <= 7; k++) {
+    addBox(ladder, 0, -0.6, (k * L) / 8, lw + 1.5, 2.6, (k * L) / 8 + 1, mats.wood);
+  }
+  ladder.position.set(lx, y1 + R.ladder_foot, 0);
+  ladder.rotation.x = lean;
+  roomGroup.add(ladder);
+
+  addBox(
+    roomGroup,
+    x1 - p - R.box_w - 2,
+    y0 + 4,
+    0.58,
+    x1 - p - 2,
+    y0 + 4 + R.box_d,
+    R.box_h + 0.5,
+    mats.wood
+  );
+}
+
+function addBeanbag() {
+  const R = ROOM;
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(R.beanbag_d / 2, 32, 24), mats.bean);
+  mesh.scale.set(1, 1, R.beanbag_h / R.beanbag_d);
+  mesh.position.set(R.book_d + 22, R.north_y - R.book_from_north - R.book_w / 2 - 4, R.beanbag_h / 2);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  roomGroup.add(mesh);
+}
+
+function addPurifier() {
+  const R = ROOM;
+  const x1 = R.room_w - 1;
+  const x0 = x1 - R.purifier_d;
+  const y0 = R.north_y - R.dresser_from_north + 3;
+  addBox(roomGroup, x0, y0, 0, x1, y0 + R.purifier_w, R.purifier_h, mats.purifier);
+}
+
+function addCeiling() {
+  const R = ROOM;
+  const shape = new THREE.Shape();
+  shape.moveTo(0, R.south_y);
+  shape.lineTo(R.alc_x0, R.south_y);
+  shape.lineTo(R.alc_x0, 0);
+  shape.lineTo(R.room_w, 0);
+  shape.lineTo(R.room_w, R.north_y);
+  shape.lineTo(0, R.north_y);
+  shape.closePath();
+  const ceil = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: R.ceil_t, bevelEnabled: false }), mats.ceiling);
+  ceil.position.z = R.ceil_h;
+  ceil.receiveShadow = true;
+  ceilingGroup.add(ceil);
+}
+
+function addFan() {
+  const R = ROOM;
+  const cx = R.room_w / 2;
+  const cy = R.south_y + R.room_d / 2;
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4, 16), mats.fan);
+  stem.rotation.x = Math.PI / 2;
+  stem.position.set(cx, cy, R.ceil_h - 2);
+  fanGroup.add(stem);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, R.fan_drop - 4, 24), mats.fan);
+  hub.rotation.x = Math.PI / 2;
+  hub.position.set(cx, cy, R.ceil_h - R.fan_drop / 2 - 2);
+  hub.castShadow = true;
+  fanGroup.add(hub);
+  for (let a = 0; a < 360; a += 120) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(R.fan_span / 2 - 4, 5, 0.6), mats.fan);
+    const rad = (a * Math.PI) / 180;
+    blade.position.set(cx + Math.cos(rad) * (R.fan_span / 4), cy + Math.sin(rad) * (R.fan_span / 4), R.ceil_h - R.fan_drop + 3);
+    blade.rotation.z = rad;
+    blade.castShadow = true;
+    fanGroup.add(blade);
+  }
+}
+
+function makeDresser() {
+  const R = ROOM;
+  const group = new THREE.Group();
+  group.name = "dresser";
+  const hw = R.dresser_d / 2;
+  const hd = R.dresser_w / 2;
+  addBox(group, -hw, -hd, 4, hw, hd, R.dresser_h, mats.white);
+  for (const yy of [-hd + 1, hd - 3]) {
+    for (const xx of [-hw + 1, hw - 3]) {
+      addBox(group, xx, yy, 0, xx + 2, yy + 2, 4, mats.white);
+    }
+  }
+  for (let c = 0; c < 2; c++) {
+    for (let r = 0; r < 3; r++) {
+      const yy = -hd + 1.5 + c * (R.dresser_w / 2);
+      const zz = 6 + r * 9;
+      addBox(group, -hw - 0.3, yy, zz, -hw, yy + R.dresser_w / 2 - 3, zz + 7.5, mats.whiteSoft);
+    }
+  }
+  group.userData.kind = "furniture";
+  group.userData.id = "dresser";
+  group.userData.hw = hw;
+  group.userData.hd = hd;
+  return { group, hw, hd };
+}
+
+function makeBookcase() {
+  const R = ROOM;
+  const group = new THREE.Group();
+  group.name = "bookcase";
+  const hw = R.book_d / 2;
+  const hd = R.book_w / 2;
+  addBox(group, -hw, -hd, 0, -hw + 0.75, hd, R.book_h, mats.white);
+  addBox(group, -hw, -hd, 0, hw, -hd + 1, R.book_h, mats.white);
+  addBox(group, -hw, hd - 1, 0, hw, hd, R.book_h, mats.white);
+  addBox(group, -hw, -hd, R.book_h - 1, hw, hd, R.book_h, mats.white);
+  for (let k = 1; k <= 4; k++) {
+    addBox(group, -hw, -hd, k * 15, hw, hd, k * 15 + 0.75, mats.white);
+  }
+  addBox(group, -hw, -hd, 0, hw, hd, 2, mats.white);
+  group.userData.kind = "furniture";
+  group.userData.id = "bookcase";
+  group.userData.hw = hw;
+  group.userData.hd = hd;
+  return { group, hw, hd };
+}
+
+function makePegboard() {
+  const group = new THREE.Group();
+  group.name = "pegboard";
+  group.userData.kind = "pegboard";
+  return { group };
+}
+
+function rebuildPegMesh() {
+  while (pegboard.group.children.length) {
+    const child = pegboard.group.children[0];
+    pegboard.group.remove(child);
+    child.geometry?.dispose();
+  }
+  const t = 0.35;
+  const frame = 0.7;
+  addBox(pegboard.group, -peg.width / 2, -t, 0, peg.width / 2, 0, peg.height, mats.peg);
+  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, -frame, peg.width / 2 + frame, 0.05, 0, mats.pegFrame);
+  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, peg.height, peg.width / 2 + frame, 0.05, peg.height + frame, mats.pegFrame);
+  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, 0, -peg.width / 2, 0.05, peg.height, mats.pegFrame);
+  addBox(pegboard.group, peg.width / 2, -t - 0.15, 0, peg.width / 2 + frame, 0.05, peg.height, mats.pegFrame);
+}
+
+function applyFurniture() {
+  for (const id of ["dresser", "bookcase"]) {
+    const pose = poses[id];
+    const item = furniture[id];
+    item.group.position.set(pose.x, pose.y, 0);
+    item.group.rotation.z = pose.rot;
+  }
+  highlightSelection();
+}
+
+function applyPegboard() {
+  clampPeg();
+  rebuildPegMesh();
+  const wall = WALLS[peg.wall];
+  const cx = wall.origin[0] + wall.along[0] * (peg.along + peg.width / 2) + wall.inward[0] * 0.08;
+  const cy = wall.origin[1] + wall.along[1] * (peg.along + peg.width / 2) + wall.inward[1] * 0.08;
+  pegboard.group.position.set(cx, cy, peg.bottom);
+  pegboard.group.rotation.set(0, 0, wall.yaw);
+}
+
+function clampPeg() {
+  const wall = WALLS[peg.wall];
+  peg.width = clamp(peg.width, 12, Math.min(48, wall.length - 1));
+  peg.height = clamp(peg.height, 16, ROOM.ceil_h - 8);
+  peg.along = clamp(peg.along, 0.5, wall.length - peg.width - 0.5);
+  peg.bottom = clamp(peg.bottom, 6, ROOM.ceil_h - peg.height - 2);
+}
+
+function applyViewFlags() {
+  southCut.visible = !cutaway;
+  eastCut.visible = !cutaway;
+  ceilingGroup.visible = showCeiling;
+  fanGroup.visible = true;
+}
+
+function highlightSelection() {
+  for (const id of ["dresser", "bookcase"]) {
+    furniture[id].group.traverse((obj) => {
+      if (obj.isMesh && obj.material === mats.select) obj.material = mats.white;
+    });
+  }
+  if (selected === "dresser" || selected === "bookcase") {
+    furniture[selected].group.traverse((obj) => {
+      if (obj.isMesh && (obj.material === mats.white || obj.material === mats.whiteSoft)) {
+        obj.userData.baseMat = obj.material;
+        obj.material = mats.select;
+      }
+    });
+  }
+}
+
+function setSelected(id) {
+  if (selected === "dresser" || selected === "bookcase") {
+    furniture[selected].group.traverse((obj) => {
+      if (obj.isMesh && obj.userData.baseMat) {
+        obj.material = obj.userData.baseMat;
+        delete obj.userData.baseMat;
+      }
+    });
+  }
+  selected = id;
+  highlightSelection();
+  const furnitureOn = id === "dresser" || id === "bookcase";
+  document.getElementById("rot-left").disabled = !furnitureOn;
+  document.getElementById("rot-right").disabled = !furnitureOn;
+  document.getElementById("rot-90").disabled = !furnitureOn;
+  if (id === "dresser") selLabel.textContent = "White dresser. Drag it on the floor, then rotate.";
+  else if (id === "bookcase") selLabel.textContent = "White bookcase. Drag it on the floor, then rotate.";
+  else if (id === "pegboard") selLabel.textContent = "Pegboard. Drag it along the wall, or use the sliders.";
+  else selLabel.textContent = "Nothing selected. Switch to Move furniture, then tap the dresser, bookcase, or pegboard.";
+}
+
+function bindUi() {
+  document.getElementById("mode-look").addEventListener("click", () => setMode("look"));
+  document.getElementById("mode-move").addEventListener("click", () => setMode("move"));
+  document.getElementById("toggle-cutaway").addEventListener("click", () => {
+    cutaway = !cutaway;
+    document.getElementById("toggle-cutaway").setAttribute("aria-pressed", String(cutaway));
+    applyViewFlags();
+  });
+  document.getElementById("toggle-ceiling").addEventListener("click", () => {
+    showCeiling = !showCeiling;
+    document.getElementById("toggle-ceiling").setAttribute("aria-pressed", String(showCeiling));
+    applyViewFlags();
+  });
+  document.getElementById("reset-all").addEventListener("click", resetAll);
+  document.getElementById("toggle-panel").addEventListener("click", () => {
+    const panel = document.getElementById("panel");
+    const collapsed = panel.classList.toggle("collapsed");
+    panel.dataset.userOpened = collapsed ? "" : "1";
+    document.getElementById("toggle-panel").setAttribute("aria-pressed", String(!collapsed));
+  });
+  if (window.innerWidth <= 820) {
+    document.getElementById("panel").classList.add("collapsed");
+    document.getElementById("toggle-panel").setAttribute("aria-pressed", "false");
+  }
+  document.getElementById("reset-furniture").addEventListener("click", resetFurniture);
+  document.getElementById("reset-peg").addEventListener("click", resetPeg);
+  document.getElementById("rot-left").addEventListener("click", () => rotateSelected(-Math.PI / 12));
+  document.getElementById("rot-right").addEventListener("click", () => rotateSelected(Math.PI / 12));
+  document.getElementById("rot-90").addEventListener("click", () => rotateSelected(Math.PI / 2));
+
+  const wallSel = document.getElementById("peg-wall");
+  wallSel.addEventListener("change", () => {
+    peg.wall = wallSel.value;
+    applyPegboard();
+    applyViewFlags();
+    syncUi();
+    saveState();
+  });
+  bindRange("peg-along", (v) => {
+    peg.along = v;
+  });
+  bindRange("peg-bottom", (v) => {
+    peg.bottom = v;
+  });
+  bindRange("peg-width", (v) => {
+    peg.width = v;
+  });
+  bindRange("peg-height", (v) => {
+    peg.height = v;
+  });
+
+  canvas.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
+  window.addEventListener("resize", () => {
+    resize();
+    if (window.innerWidth <= 820 && !document.getElementById("panel").dataset.userOpened) {
+      document.getElementById("panel").classList.add("collapsed");
+      document.getElementById("toggle-panel").setAttribute("aria-pressed", "false");
+    }
+  });
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "r" || ev.key === "R") rotateSelected(Math.PI / 12);
+  });
+}
+
+function bindRange(id, setter) {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => {
+    setter(Number(el.value));
+    applyPegboard();
+    applyViewFlags();
+    syncUi();
+    saveState();
+  });
+}
+
+function setMode(next) {
+  mode = next;
+  document.getElementById("mode-look").setAttribute("aria-pressed", String(mode === "look"));
+  document.getElementById("mode-move").setAttribute("aria-pressed", String(mode === "move"));
+  controls.enabled = mode === "look" && !drag;
+  canvas.style.cursor = mode === "move" ? "grab" : "default";
+}
+
+function onPointerDown(ev) {
+  if (ev.button !== 0 && ev.pointerType === "mouse") return;
+  setPointer(ev);
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects([dresser.group, bookcase.group, pegboard.group], true);
+  if (!hits.length) {
+    if (mode === "move") setSelected(null);
+    return;
+  }
+  const root = findRoot(hits[0].object);
+  if (!root) return;
+  if (mode !== "move" && root.userData.kind !== "pegboard") return;
+  if (mode === "look" && root.userData.kind === "pegboard") {
+    setSelected("pegboard");
+    return;
+  }
+  ev.preventDefault();
+  canvas.setPointerCapture?.(ev.pointerId);
+  controls.enabled = false;
+  setSelected(root.userData.id || root.name);
+  if (root.userData.kind === "furniture") {
+    floorPlane.constant = 0;
+    if (!raycaster.ray.intersectPlane(floorPlane, hitPoint)) return;
+    const pose = poses[root.userData.id];
+    drag = {
+      kind: "furniture",
+      id: root.userData.id,
+      dx: pose.x - hitPoint.x,
+      dy: pose.y - hitPoint.y,
+    };
+  } else if (root.userData.kind === "pegboard") {
+    drag = { kind: "pegboard" };
+    movePegToPointer();
+  }
+}
+
+function onPointerMove(ev) {
+  if (!drag) return;
+  setPointer(ev);
+  raycaster.setFromCamera(pointer, camera);
+  if (drag.kind === "furniture") {
+    if (!raycaster.ray.intersectPlane(floorPlane, hitPoint)) return;
+    tryMove(drag.id, hitPoint.x + drag.dx, hitPoint.y + drag.dy, poses[drag.id].rot);
+    applyFurniture();
+  } else if (drag.kind === "pegboard") {
+    movePegToPointer();
+  }
+}
+
+function onPointerUp() {
+  if (!drag) return;
+  drag = null;
+  controls.enabled = mode === "look";
+  saveState();
+  flash("Saved");
+}
+
+function movePegToPointer() {
+  const wall = WALLS[peg.wall];
+  const normal = new THREE.Vector3(wall.inward[0], wall.inward[1], 0);
+  const point = new THREE.Vector3(wall.origin[0], wall.origin[1], 0);
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, point);
+  if (!raycaster.ray.intersectPlane(plane, hitPoint)) return;
+  const along =
+    (hitPoint.x - wall.origin[0]) * wall.along[0] + (hitPoint.y - wall.origin[1]) * wall.along[1];
+  peg.along = along - peg.width / 2;
+  peg.bottom = hitPoint.z - peg.height / 2;
+  applyPegboard();
+  syncUi();
+}
+
+function tryMove(id, x, y, rot) {
+  if (fits(id, x, y, rot)) {
+    poses[id].x = x;
+    poses[id].y = y;
+    poses[id].rot = rot;
+    return true;
+  }
+  if (fits(id, x, poses[id].y, rot)) {
+    poses[id].x = x;
+    poses[id].rot = rot;
+    return true;
+  }
+  if (fits(id, poses[id].x, y, rot)) {
+    poses[id].y = y;
+    poses[id].rot = rot;
+    return true;
+  }
+  return false;
+}
+
+function rotateSelected(delta) {
+  if (selected !== "dresser" && selected !== "bookcase") return;
+  const pose = poses[selected];
+  const next = pose.rot + delta;
+  if (fits(selected, pose.x, pose.y, next)) {
+    pose.rot = next;
+    applyFurniture();
+    saveState();
+    return;
+  }
+  const nudges = [
+    [0, 0],
+    [-4, 0],
+    [4, 0],
+    [0, -4],
+    [0, 4],
+    [-8, 0],
+    [8, 0],
+    [0, -8],
+    [0, 8],
+    [-12, -8],
+    [-12, 8],
+    [12, -8],
+    [12, 8],
+  ];
+  for (const [dx, dy] of nudges) {
+    if (fits(selected, pose.x + dx, pose.y + dy, next)) {
+      pose.x += dx;
+      pose.y += dy;
+      pose.rot = next;
+      applyFurniture();
+      saveState();
+      return;
+    }
+  }
+  flash("That turn hits a wall");
+}
+
+function fits(id, x, y, rot) {
+  const item = furniture[id];
+  const corners = footprint(x, y, item.hw, item.hd, rot);
+  return corners.every(([cx, cy]) => insideRoom(cx, cy));
+}
+
+function footprint(x, y, hw, hd, rot) {
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  return [
+    [-hw, -hd],
+    [hw, -hd],
+    [hw, hd],
+    [-hw, hd],
+  ].map(([lx, ly]) => [x + lx * c - ly * s, y + lx * s + ly * c]);
+}
+
+function insideRoom(x, y) {
+  const R = ROOM;
+  if (y < INSET || y > R.north_y - INSET) return false;
+  if (y >= R.south_y) return x >= INSET && x <= R.room_w - INSET;
+  return x >= R.alc_x0 + INSET && x <= R.room_w - INSET;
+}
+
+function findRoot(obj) {
+  let cur = obj;
+  while (cur) {
+    if (cur.userData?.kind) return cur;
+    cur = cur.parent;
+  }
+  return null;
+}
+
+function setPointer(ev) {
+  const rect = canvas.getBoundingClientRect();
+  pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+}
+
+function resetFurniture() {
+  poses = { dresser: { ...DEFAULT_DRESSER }, bookcase: { ...DEFAULT_BOOKCASE } };
+  applyFurniture();
+  saveState();
+  flash("Furniture reset");
+}
+
+function resetPeg() {
+  peg = { ...DEFAULT_PEG };
+  applyPegboard();
+  applyViewFlags();
+  syncUi();
+  saveState();
+  flash("Pegboard reset");
+}
+
+function resetAll() {
+  resetFurniture();
+  resetPeg();
+  setSelected(null);
+}
+
+function syncUi() {
+  const wall = WALLS[peg.wall];
+  document.getElementById("peg-wall").value = peg.wall;
+  setRange("peg-along", 0.5, wall.length - peg.width - 0.5, peg.along, `${peg.along.toFixed(1)} in`);
+  setRange("peg-bottom", 6, ROOM.ceil_h - peg.height - 2, peg.bottom, `${peg.bottom.toFixed(1)} in`);
+  setRange("peg-width", 12, Math.min(48, wall.length - 1), peg.width, `${peg.width.toFixed(1)} in`);
+  setRange("peg-height", 16, ROOM.ceil_h - 8, peg.height, `${peg.height.toFixed(1)} in`);
+}
+
+function setRange(id, min, max, value, label) {
+  const el = document.getElementById(id);
+  el.min = String(min);
+  el.max = String(Math.max(min, max));
+  el.value = String(value);
+  document.getElementById(`${id}-val`).textContent = label;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ poses, peg }));
+  } catch {
+    /* private mode */
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.poses?.dresser && data.poses?.bookcase) {
+      poses.dresser = sanitizePose("dresser", data.poses.dresser, DEFAULT_DRESSER);
+      poses.bookcase = sanitizePose("bookcase", data.poses.bookcase, DEFAULT_BOOKCASE);
+    }
+    if (data.peg && WALLS[data.peg.wall]) {
+      peg = {
+        wall: data.peg.wall,
+        along: Number(data.peg.along) || DEFAULT_PEG.along,
+        bottom: Number(data.peg.bottom) || DEFAULT_PEG.bottom,
+        width: Number(data.peg.width) || DEFAULT_PEG.width,
+        height: Number(data.peg.height) || DEFAULT_PEG.height,
+      };
+    }
+  } catch {
+    /* ignore bad saved state */
+  }
+}
+
+function sanitizePose(id, pose, fallback) {
+  const next = {
+    x: Number(pose.x),
+    y: Number(pose.y),
+    rot: Number(pose.rot) || 0,
+  };
+  if (!Number.isFinite(next.x) || !Number.isFinite(next.y) || !fits(id, next.x, next.y, next.rot)) {
+    return { ...fallback };
+  }
+  return next;
+}
+
+function flash(text) {
+  statusEl.textContent = text;
+  statusEl.classList.add("show");
+  clearTimeout(flash.tid);
+  flash.tid = setTimeout(() => statusEl.classList.remove("show"), 1200);
+}
+
+function resize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+
+function addBox(parent, x0, y0, z0, x1, y1, z1, mat) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat);
+  mesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function clamp(v, a, b) {
+  return Math.min(b, Math.max(a, v));
+}
+
+function makeCarpetTexture() {
+  const c = document.createElement("canvas");
+  c.width = 128;
+  c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = "#4d5461";
+  g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 900; i++) {
+    const n = 70 + Math.random() * 30;
+    g.fillStyle = `rgba(${n},${n + 6},${n + 14},0.18)`;
+    g.fillRect(Math.random() * 128, Math.random() * 128, 1.4, 1.4);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(18, 22);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeWoodTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#8d5a34";
+  g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) {
+    g.fillStyle = y % 32 === 0 ? "#7a4c2c" : "#96643a";
+    g.fillRect(0, y, 256, 15);
+    g.strokeStyle = "rgba(40,24,12,0.35)";
+    g.beginPath();
+    g.moveTo(0, y + 15);
+    g.lineTo(256, y + 15);
+    g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 8);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makePegTexture() {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = "#c4a574";
+  g.fillRect(0, 0, 256, 512);
+  g.fillStyle = "#6a4e2a";
+  for (let y = 16; y < 512; y += 18) {
+    for (let x = 16; x < 256; x += 18) {
+      g.beginPath();
+      g.arc(x, y, 3.1, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
