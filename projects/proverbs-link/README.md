@@ -43,6 +43,7 @@ Share URL is the repo Pages root — it opens **The Way of Life**.
 | [`verses.html`](verses.html) | Verses for a climb category (`#diligence`) |
 | [`themes.html`](themes.html) | Theme Board — drag verses between columns (10–31) |
 | [`matrices.html`](matrices.html) | Speech / Shema / Frame matrices |
+| [`carnegie.html`](carnegie.html) | How to Win Friends — each principle chapter mapped to Proverbs |
 | [`bibles.html`](bibles.html) | Local CJB / ESV / KJV / NKJV / CSB |
 | [`proposals.html`](proposals.html) | Proposal review tools |
 | [`reports/`](reports/) | Printable Speech reports |
@@ -59,6 +60,7 @@ python scripts/build_category_verse_map.py
 ## Data
 
 - `data/themes.json` — Miro theme columns + CJB passages (source of truth for most verse lists)
+- `data/carnegie-proverbs.json` — Carnegie principle chapters mapped to Proverbs (CJB wording reused from the study data)
 - `data/matrices/speech-lips-words.json` — Speech sub-columns
 - `data/category-verse-map.json` — climb category id → verse source(s)
 - `data/proverbs-1-9/` — foundation board (Categories + master story)
