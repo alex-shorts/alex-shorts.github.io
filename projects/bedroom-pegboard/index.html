@@ -188,6 +188,16 @@
 
     label.row input[type="range"] { grid-column: 1 / -1; width: 100%; }
 
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.7rem;
+      margin: 0.35rem 0 0.2rem;
+      font-size: 0.86rem;
+    }
+
+    .checks label { display: flex; gap: 0.3rem; align-items: center; }
+
     select {
       width: 100%;
       padding: 0.38rem 0.45rem;
@@ -296,13 +306,15 @@
     <div class="title-card">
       <p class="eyebrow">Room planner</p>
       <h1>Bedroom pegboard</h1>
-      <p class="sub">Orbit, pan, and zoom. Drag the white dresser and bookcase. The bunk, walls, window, and doors stay put. <a href="../../">All projects</a></p>
+      <p class="sub">Orbit, pan, and zoom. Move the hoop wall, shelves, extra pegboards, and white furniture. <a href="../../">All projects</a></p>
     </div>
     <div class="tools" role="toolbar" aria-label="View">
       <button type="button" id="mode-look" aria-pressed="true">Look</button>
       <button type="button" id="mode-move" aria-pressed="false">Move furniture</button>
       <button type="button" id="toggle-cutaway" aria-pressed="true">Cutaway</button>
       <button type="button" id="toggle-ceiling" aria-pressed="false">Ceiling</button>
+      <button type="button" id="toggle-night" aria-pressed="false">Night</button>
+      <button type="button" id="see-hoop">See hoop wall</button>
       <button type="button" id="reset-all">Reset</button>
       <button type="button" id="toggle-panel" aria-pressed="true">Place things</button>
     </div>
@@ -310,19 +322,92 @@
 
   <aside class="panel" id="panel">
     <h2>Place things</h2>
-    <p class="note">Starter pegboard is on the west wall, in the open stretch between the bunk and the bookcase. No hoop in this pass.</p>
+    <p class="note">Two-hoop peg wall starts on the west wall, past the ladder. The bookcase starts on the north wall so that stretch stays clear. Dimensions follow the two-hoop design and are still estimates.</p>
 
     <h3>Selected</h3>
-    <p class="note" id="sel-label">Nothing selected. Switch to Move furniture, then tap the dresser, bookcase, or pegboard.</p>
+    <p class="note" id="sel-label">Nothing selected. Switch to Move furniture, then tap furniture, the hoop wall, a shelf, or an extra pegboard.</p>
     <div class="btn-row">
       <button type="button" id="rot-left" disabled>Rotate left</button>
       <button type="button" id="rot-right" disabled>Rotate right</button>
       <button type="button" id="rot-90" disabled>Turn 90°</button>
     </div>
 
-    <h3>Pegboard</h3>
+    <h3>Two-hoop wall</h3>
     <label class="row">Wall
-      <select id="peg-wall">
+      <select id="hoop-wall">
+        <option value="west">West wall</option>
+        <option value="east">East wall</option>
+      </select>
+    </label>
+    <label class="row">Along the wall <span class="val" id="hoop-along-val"></span>
+      <input type="range" id="hoop-along" min="0" max="100" step="0.5" />
+    </label>
+    <div class="checks">
+      <label><input type="checkbox" id="mod-leftHoop" checked /> Left hoop</label>
+      <label><input type="checkbox" id="mod-rightHoop" checked /> Right hoop</label>
+      <label><input type="checkbox" id="mod-scoreboard" checked /> Scoreboard</label>
+      <label><input type="checkbox" id="mod-books" checked /> Book shelf</label>
+      <label><input type="checkbox" id="mod-mid" checked /> Bin and ball</label>
+      <label><input type="checkbox" id="mod-hooks" checked /> Hooks</label>
+      <label><input type="checkbox" id="mod-low" checked /> Low shelf</label>
+      <label><input type="checkbox" id="mod-ballCradle" checked /> Ball cradle</label>
+      <label><input type="checkbox" id="mod-rightShelf" /> Right shelf</label>
+      <label><input type="checkbox" id="mod-rightHook" /> Right hook</label>
+      <label><input type="checkbox" id="mod-night" /> Night LEDs</label>
+    </div>
+    <label class="row">Left desk
+      <select id="left-desk">
+        <option value="off">Off</option>
+        <option value="closed">Folded up</option>
+        <option value="open">Open</option>
+      </select>
+    </label>
+    <label class="row">Right desk
+      <select id="right-desk">
+        <option value="off">Off</option>
+        <option value="closed">Folded up</option>
+        <option value="open" selected>Open</option>
+      </select>
+    </label>
+
+    <h3>Extra shelves</h3>
+    <div class="btn-row">
+      <button type="button" id="add-shelf">Add shelf</button>
+      <button type="button" id="remove-shelf" disabled>Remove shelf</button>
+    </div>
+    <label class="row">Panel
+      <select id="shelf-host" disabled>
+        <option value="left">Left hoop panel</option>
+        <option value="right">Right hoop panel</option>
+      </select>
+    </label>
+    <label class="row">Along the panel <span class="val" id="shelf-along-val"></span>
+      <input type="range" id="shelf-along" min="0" max="32" step="2" />
+    </label>
+    <label class="row">Height <span class="val" id="shelf-height-val"></span>
+      <input type="range" id="shelf-height" min="10" max="78" step="2" />
+    </label>
+    <label class="row">Width <span class="val" id="shelf-width-val"></span>
+      <input type="range" id="shelf-width" min="8" max="32" step="2" />
+    </label>
+    <div class="btn-row">
+      <button type="button" id="shelf-left">Nudge left</button>
+      <button type="button" id="shelf-right">Nudge right</button>
+      <button type="button" id="shelf-up">Nudge up</button>
+      <button type="button" id="shelf-down">Nudge down</button>
+    </div>
+
+    <h3>Extra pegboards</h3>
+    <div class="btn-row">
+      <button type="button" id="add-extra">Add pegboard</button>
+      <button type="button" id="remove-extra" disabled>Remove</button>
+    </div>
+    <label class="row">Selected board
+      <select id="extra-pick"><option value="">None</option></select>
+    </label>
+    <label class="checks"><input type="checkbox" id="extra-on" disabled /> Show this pegboard</label>
+    <label class="row">Wall
+      <select id="extra-wall" disabled>
         <option value="west">West wall</option>
         <option value="north">North (window) wall</option>
         <option value="east">East wall</option>
@@ -331,30 +416,28 @@
         <option value="alcove-south">Alcove back wall</option>
       </select>
     </label>
-    <label class="row">Along the wall <span class="val" id="peg-along-val"></span>
-      <input type="range" id="peg-along" min="0" max="100" step="0.5" />
+    <label class="row">Along the wall <span class="val" id="extra-along-val"></span>
+      <input type="range" id="extra-along" min="0" max="100" step="0.5" />
     </label>
-    <label class="row">Bottom height <span class="val" id="peg-bottom-val"></span>
-      <input type="range" id="peg-bottom" min="6" max="72" step="0.5" />
+    <label class="row">Bottom height <span class="val" id="extra-bottom-val"></span>
+      <input type="range" id="extra-bottom" min="6" max="72" step="0.5" />
     </label>
-    <label class="row">Width <span class="val" id="peg-width-val"></span>
-      <input type="range" id="peg-width" min="12" max="48" step="0.5" />
+    <label class="row">Width <span class="val" id="extra-width-val"></span>
+      <input type="range" id="extra-width" min="12" max="48" step="0.5" />
     </label>
-    <label class="row">Height <span class="val" id="peg-height-val"></span>
-      <input type="range" id="peg-height" min="16" max="72" step="0.5" />
+    <label class="row">Height <span class="val" id="extra-height-val"></span>
+      <input type="range" id="extra-height" min="16" max="72" step="0.5" />
     </label>
-    <div class="btn-row">
-      <button type="button" id="reset-peg">Reset pegboard</button>
-    </div>
 
     <h3>White furniture</h3>
     <div class="btn-row">
       <button type="button" id="reset-furniture">Reset furniture</button>
+      <button type="button" id="reset-layout">Reset layout</button>
     </div>
     <p class="note">Positions stay in this browser. Units on the sliders are inches, still estimates.</p>
   </aside>
 
-  <p class="hint">Look: drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Move furniture: drag the dresser or bookcase on the floor. Drag the pegboard along its wall.</p>
+  <p class="hint">Look: drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Move furniture: drag the dresser, bookcase, hoop wall, shelves, or extra pegboards.</p>
   <div class="status" id="status" role="status"></div>
 
   <script type="module" src="viewer.js"></script>
