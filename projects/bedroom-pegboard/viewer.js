@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { HOOP, defaultHoopState, buildHoopWall, buildExtraPegboard } from "./hoop-wall.js";
 
 // Dimensions from bedroom.scad. Every number is an estimate from photos.
 const ROOM = {
@@ -58,7 +59,7 @@ ROOM.south_y = ROOM.alcove_d;
 ROOM.north_y = ROOM.alcove_d + ROOM.room_d;
 ROOM.alc_x0 = ROOM.room_w - ROOM.alcove_w;
 
-const STORE_KEY = "bedroom-pegboard-v1";
+const STORE_KEY = "bedroom-pegboard-v2";
 const INSET = 0.6;
 
 const DEFAULT_DRESSER = {
@@ -67,16 +68,9 @@ const DEFAULT_DRESSER = {
   rot: 0,
 };
 const DEFAULT_BOOKCASE = {
-  x: ROOM.book_d / 2,
-  y: ROOM.north_y - ROOM.book_from_north - ROOM.book_w / 2,
-  rot: 0,
-};
-const DEFAULT_PEG = {
-  wall: "west",
-  along: 58,
-  bottom: 28,
-  width: 24,
-  height: 48,
+  x: 2 + ROOM.book_w / 2,
+  y: ROOM.north_y - ROOM.book_d / 2,
+  rot: -Math.PI / 2,
 };
 
 const WALLS = {
@@ -84,45 +78,53 @@ const WALLS = {
     origin: [0, ROOM.south_y],
     along: [0, 1],
     inward: [1, 0],
+    right: [0, 1],
+    alongFromLeft: true,
     length: ROOM.room_d,
-    yaw: -Math.PI / 2,
   },
   north: {
     origin: [0, ROOM.north_y],
     along: [1, 0],
     inward: [0, -1],
+    right: [1, 0],
+    alongFromLeft: true,
     length: ROOM.room_w,
-    yaw: Math.PI,
   },
   east: {
     origin: [ROOM.room_w, 0],
     along: [0, 1],
     inward: [-1, 0],
+    right: [0, -1],
+    alongFromLeft: false,
     length: ROOM.north_y,
-    yaw: Math.PI / 2,
   },
   south: {
     origin: [0, ROOM.south_y],
     along: [1, 0],
     inward: [0, 1],
+    right: [-1, 0],
+    alongFromLeft: false,
     length: ROOM.alc_x0,
-    yaw: 0,
   },
   "alcove-west": {
     origin: [ROOM.alc_x0, 0],
     along: [0, 1],
     inward: [1, 0],
+    right: [0, 1],
+    alongFromLeft: true,
     length: ROOM.south_y,
-    yaw: -Math.PI / 2,
   },
   "alcove-south": {
     origin: [ROOM.alc_x0, 0],
     along: [1, 0],
     inward: [0, 1],
+    right: [-1, 0],
+    alongFromLeft: false,
     length: ROOM.alcove_w,
-    yaw: 0,
   },
 };
+
+const HOOP_WALLS = ["west", "east"];
 
 const canvas = document.getElementById("view");
 const loadEl = document.getElementById("load");
@@ -233,15 +235,22 @@ buildRoom();
 
 const dresser = makeDresser();
 const bookcase = makeBookcase();
-const pegboard = makePegboard();
-scene.add(dresser.group, bookcase.group, pegboard.group);
+const hoopWall = new THREE.Group();
+hoopWall.name = "hoop-wall";
+const extraRoot = new THREE.Group();
+scene.add(dresser.group, bookcase.group, hoopWall, extraRoot);
 
 const furniture = { dresser, bookcase };
-let peg = { ...DEFAULT_PEG };
+let hoop = defaultHoopState();
+let shelves = [];
+let extras = [];
+let extraGroups = new Map();
 let poses = {
   dresser: { ...DEFAULT_DRESSER },
   bookcase: { ...DEFAULT_BOOKCASE },
 };
+let shelfSeq = 1;
+let extraSeq = 1;
 let selected = null;
 let mode = "look";
 let cutaway = true;
@@ -254,7 +263,9 @@ const hitPoint = new THREE.Vector3();
 
 loadState();
 applyFurniture();
-applyPegboard();
+applyHoopWall();
+applyExtras();
+applyNight();
 applyViewFlags();
 syncUi();
 bindUi();
@@ -266,12 +277,44 @@ window.bedroomViewer = {
   getState() {
     return {
       poses: structuredClone(poses),
-      peg: { ...peg },
+      hoop: structuredClone(hoop),
+      shelves: structuredClone(shelves),
+      extras: structuredClone(extras),
       selected,
       mode,
       cutaway,
       showCeiling,
     };
+  },
+  setHoop(patch) {
+    hoop = { ...hoop, ...patch };
+    applyHoopWall();
+    applyNight();
+    syncUi();
+    saveState();
+  },
+  addShelf(partial) {
+    return addShelfItem(partial || {});
+  },
+  addExtra(partial) {
+    return addExtraPanel(partial || {});
+  },
+  focusHoop() {
+    const wall = WALLS[hoop.wall];
+    const midAlong = hoop.along + HOOP.overallW / 2;
+    const mid = {
+      x: wall.origin[0] + wall.along[0] * midAlong,
+      y: wall.origin[1] + wall.along[1] * midAlong,
+    };
+    const inward = wall.inward;
+    if (hoop.wall === "east") {
+      camera.position.set(36, mid.y, 56);
+      controls.target.set(mid.x - 2, mid.y, 44);
+    } else {
+      camera.position.set(mid.x + inward[0] * 118 + wall.right[0] * 18, mid.y + inward[1] * 118 + wall.right[1] * 18, 58);
+      controls.target.set(mid.x + inward[0] * 2, mid.y + inward[1] * 2, 44);
+    }
+    controls.update();
   },
   setMode,
   select: setSelected,
@@ -691,26 +734,88 @@ function makeBookcase() {
   return { group, hw, hd };
 }
 
-function makePegboard() {
-  const group = new THREE.Group();
-  group.name = "pegboard";
-  group.userData.kind = "pegboard";
-  return { group };
+function clearGroup(group) {
+  while (group.children.length) {
+    const child = group.children[0];
+    group.remove(child);
+    child.traverse?.((obj) => {
+      obj.geometry?.dispose();
+    });
+  }
 }
 
-function rebuildPegMesh() {
-  while (pegboard.group.children.length) {
-    const child = pegboard.group.children[0];
-    pegboard.group.remove(child);
-    child.geometry?.dispose();
+function applyHoopWall() {
+  clampHoop();
+  clearGroup(hoopWall);
+  const built = buildHoopWall(hoop, shelves);
+  while (built.children.length) hoopWall.add(built.children[0]);
+  hoopWall.userData.kind = "hoop-wall";
+  hoopWall.userData.id = "hoop-wall";
+  placeHoopWall();
+}
+
+function placeHoopWall() {
+  const wall = WALLS[hoop.wall];
+  placeAssembly(hoopWall, wall, hoop.along, hoop.bottom, HOOP.overallW);
+}
+
+function placeAssembly(group, wall, along, bottom, span) {
+  const originAlong = wall.alongFromLeft ? along : along + span;
+  const left = {
+    x: wall.origin[0] + wall.along[0] * originAlong,
+    y: wall.origin[1] + wall.along[1] * originAlong,
+  };
+  const right = new THREE.Vector3(wall.right[0], wall.right[1], 0);
+  const toward = new THREE.Vector3(-wall.inward[0], -wall.inward[1], 0);
+  const up = new THREE.Vector3(0, 0, 1);
+  const basis = new THREE.Matrix4().makeBasis(right, toward, up);
+  group.quaternion.setFromRotationMatrix(basis);
+  group.position.set(left.x, left.y, bottom);
+}
+
+function clampHoop() {
+  if (!HOOP_WALLS.includes(hoop.wall)) hoop.wall = "west";
+  const wall = WALLS[hoop.wall];
+  hoop.along = clamp(hoop.along, 1, wall.length - HOOP.overallW - 1);
+  hoop.bottom = HOOP.bottom;
+  if (hoop.wall === "east") hoop.along = Math.max(hoop.along, 88);
+  if (hoop.wall === "west") hoop.along = Math.max(hoop.along, 48);
+}
+
+function applyExtras() {
+  clearGroup(extraRoot);
+  extraGroups = new Map();
+  for (const panel of extras) {
+    if (!panel.on) continue;
+    clampExtra(panel);
+    const group = buildExtraPegboard(panel, shelves, hoop.night);
+    group.userData.kind = "extra-peg";
+    group.userData.id = panel.id;
+    placeAssembly(group, WALLS[panel.wall], panel.along, panel.bottom, panel.width);
+    extraRoot.add(group);
+    extraGroups.set(panel.id, group);
   }
-  const t = 0.35;
-  const frame = 0.7;
-  addBox(pegboard.group, -peg.width / 2, -t, 0, peg.width / 2, 0, peg.height, mats.peg);
-  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, -frame, peg.width / 2 + frame, 0.05, 0, mats.pegFrame);
-  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, peg.height, peg.width / 2 + frame, 0.05, peg.height + frame, mats.pegFrame);
-  addBox(pegboard.group, -peg.width / 2 - frame, -t - 0.15, 0, -peg.width / 2, 0.05, peg.height, mats.pegFrame);
-  addBox(pegboard.group, peg.width / 2, -t - 0.15, 0, peg.width / 2 + frame, 0.05, peg.height, mats.pegFrame);
+}
+
+function clampExtra(panel) {
+  if (!WALLS[panel.wall]) panel.wall = "north";
+  const wall = WALLS[panel.wall];
+  panel.width = clamp(panel.width, 12, Math.min(48, wall.length - 2));
+  panel.height = clamp(panel.height, 16, ROOM.ceil_h - 10);
+  panel.along = clamp(panel.along, 1, wall.length - panel.width - 1);
+  panel.bottom = clamp(panel.bottom, 6, ROOM.ceil_h - panel.height - 2);
+}
+
+function applyNight() {
+  const night = !!hoop.night;
+  scene.background = new THREE.Color(night ? 0x1c1814 : 0xd9cbb6);
+  scene.fog.color.set(night ? 0x1c1814 : 0xd9cbb6);
+  hemi.intensity = night ? 0.28 : 1.15;
+  sun.intensity = night ? 0.18 : 1.15;
+  windowLight.intensity = night ? 0.12 : 0.7;
+  fill.intensity = night ? 12 : 80;
+  renderer.toneMappingExposure = night ? 0.92 : 1.05;
+  document.getElementById("toggle-night")?.setAttribute("aria-pressed", String(night));
 }
 
 function applyFurniture() {
@@ -723,23 +828,6 @@ function applyFurniture() {
   highlightSelection();
 }
 
-function applyPegboard() {
-  clampPeg();
-  rebuildPegMesh();
-  const wall = WALLS[peg.wall];
-  const cx = wall.origin[0] + wall.along[0] * (peg.along + peg.width / 2) + wall.inward[0] * 0.08;
-  const cy = wall.origin[1] + wall.along[1] * (peg.along + peg.width / 2) + wall.inward[1] * 0.08;
-  pegboard.group.position.set(cx, cy, peg.bottom);
-  pegboard.group.rotation.set(0, 0, wall.yaw);
-}
-
-function clampPeg() {
-  const wall = WALLS[peg.wall];
-  peg.width = clamp(peg.width, 12, Math.min(48, wall.length - 1));
-  peg.height = clamp(peg.height, 16, ROOM.ceil_h - 8);
-  peg.along = clamp(peg.along, 0.5, wall.length - peg.width - 0.5);
-  peg.bottom = clamp(peg.bottom, 6, ROOM.ceil_h - peg.height - 2);
-}
 
 function applyViewFlags() {
   southCut.visible = !cutaway;
@@ -781,8 +869,11 @@ function setSelected(id) {
   document.getElementById("rot-90").disabled = !furnitureOn;
   if (id === "dresser") selLabel.textContent = "White dresser. Drag it on the floor, then rotate.";
   else if (id === "bookcase") selLabel.textContent = "White bookcase. Drag it on the floor, then rotate.";
-  else if (id === "pegboard") selLabel.textContent = "Pegboard. Drag it along the wall, or use the sliders.";
-  else selLabel.textContent = "Nothing selected. Switch to Move furniture, then tap the dresser, bookcase, or pegboard.";
+  else if (id === "hoop-wall") selLabel.textContent = "Two-hoop peg wall. Drag it along the wall, or switch walls.";
+  else if (id && String(id).startsWith("extra-")) selLabel.textContent = "Extra pegboard. Drag it along its wall, or use the sliders.";
+  else if (id && String(id).startsWith("shelf-")) selLabel.textContent = "Shelf. Drag it on the peg grid, or nudge it.";
+  else selLabel.textContent = "Nothing selected. Switch to Move furniture, then tap furniture, the hoop wall, a shelf, or an extra pegboard.";
+  syncUi();
 }
 
 function bindUi() {
@@ -810,31 +901,77 @@ function bindUi() {
     document.getElementById("toggle-panel").setAttribute("aria-pressed", "false");
   }
   document.getElementById("reset-furniture").addEventListener("click", resetFurniture);
-  document.getElementById("reset-peg").addEventListener("click", resetPeg);
+  document.getElementById("reset-layout").addEventListener("click", resetLayout);
+  document.getElementById("toggle-night").addEventListener("click", () => {
+    hoop.night = !hoop.night;
+    refreshLayout();
+  });
+  document.getElementById("see-hoop").addEventListener("click", () => window.bedroomViewer.focusHoop());
   document.getElementById("rot-left").addEventListener("click", () => rotateSelected(-Math.PI / 12));
   document.getElementById("rot-right").addEventListener("click", () => rotateSelected(Math.PI / 12));
   document.getElementById("rot-90").addEventListener("click", () => rotateSelected(Math.PI / 2));
 
-  const wallSel = document.getElementById("peg-wall");
-  wallSel.addEventListener("change", () => {
-    peg.wall = wallSel.value;
-    applyPegboard();
-    applyViewFlags();
-    syncUi();
-    saveState();
+  document.getElementById("hoop-wall").addEventListener("change", (ev) => {
+    hoop.wall = ev.target.value;
+    refreshLayout();
   });
-  bindRange("peg-along", (v) => {
-    peg.along = v;
+  bindRange("hoop-along", (v) => {
+    hoop.along = v;
+    refreshLayout(false);
   });
-  bindRange("peg-bottom", (v) => {
-    peg.bottom = v;
+
+  for (const id of ["leftHoop", "rightHoop", "scoreboard", "books", "mid", "hooks", "low", "ballCradle", "rightShelf", "rightHook", "night"]) {
+    document.getElementById(`mod-${id}`).addEventListener("change", (ev) => {
+      hoop[id] = ev.target.checked;
+      refreshLayout();
+    });
+  }
+  document.getElementById("left-desk").addEventListener("change", (ev) => {
+    hoop.leftDesk = ev.target.value;
+    refreshLayout();
   });
-  bindRange("peg-width", (v) => {
-    peg.width = v;
+  document.getElementById("right-desk").addEventListener("change", (ev) => {
+    hoop.rightDesk = ev.target.value;
+    refreshLayout();
   });
-  bindRange("peg-height", (v) => {
-    peg.height = v;
+
+  document.getElementById("add-shelf").addEventListener("click", () => addShelfItem({}));
+  document.getElementById("remove-shelf").addEventListener("click", removeSelectedShelf);
+  document.getElementById("shelf-host").addEventListener("change", (ev) => {
+    const shelf = selectedShelf();
+    if (!shelf) return;
+    shelf.host = ev.target.value;
+    refreshLayout();
   });
+  bindRange("shelf-along", (v) => nudgeShelfValue("along", v));
+  bindRange("shelf-height", (v) => nudgeShelfValue("height", v));
+  bindRange("shelf-width", (v) => nudgeShelfValue("width", v));
+  document.getElementById("shelf-left").addEventListener("click", () => nudgeShelf(-2, 0));
+  document.getElementById("shelf-right").addEventListener("click", () => nudgeShelf(2, 0));
+  document.getElementById("shelf-up").addEventListener("click", () => nudgeShelf(0, 2));
+  document.getElementById("shelf-down").addEventListener("click", () => nudgeShelf(0, -2));
+
+  document.getElementById("add-extra").addEventListener("click", () => addExtraPanel({}));
+  document.getElementById("extra-pick").addEventListener("change", (ev) => {
+    setSelected(ev.target.value || null);
+  });
+  document.getElementById("extra-on").addEventListener("change", (ev) => {
+    const panel = selectedExtra();
+    if (!panel) return;
+    panel.on = ev.target.checked;
+    refreshLayout();
+  });
+  document.getElementById("extra-wall").addEventListener("change", (ev) => {
+    const panel = selectedExtra();
+    if (!panel) return;
+    panel.wall = ev.target.value;
+    refreshLayout();
+  });
+  bindRange("extra-along", (v) => updateExtra("along", v));
+  bindRange("extra-bottom", (v) => updateExtra("bottom", v));
+  bindRange("extra-width", (v) => updateExtra("width", v));
+  bindRange("extra-height", (v) => updateExtra("height", v));
+  document.getElementById("remove-extra").addEventListener("click", removeSelectedExtra);
 
   canvas.addEventListener("pointerdown", onPointerDown);
   window.addEventListener("pointermove", onPointerMove);
@@ -856,11 +993,28 @@ function bindRange(id, setter) {
   const el = document.getElementById(id);
   el.addEventListener("input", () => {
     setter(Number(el.value));
-    applyPegboard();
-    applyViewFlags();
-    syncUi();
-    saveState();
+    refreshLayout();
   });
+}
+
+function refreshLayout(rebuild = true) {
+  if (rebuild) {
+    applyHoopWall();
+    applyExtras();
+  } else {
+    clampHoop();
+    placeHoopWall();
+    for (const panel of extras) {
+      const group = extraGroups.get(panel.id);
+      if (!group) continue;
+      clampExtra(panel);
+      placeAssembly(group, WALLS[panel.wall], panel.along, panel.bottom, panel.width);
+    }
+  }
+  applyNight();
+  applyViewFlags();
+  syncUi();
+  saveState();
 }
 
 function setMode(next) {
@@ -875,23 +1029,26 @@ function onPointerDown(ev) {
   if (ev.button !== 0 && ev.pointerType === "mouse") return;
   setPointer(ev);
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects([dresser.group, bookcase.group, pegboard.group], true);
+  const hits = raycaster.intersectObjects([dresser.group, bookcase.group, hoopWall, extraRoot], true);
   if (!hits.length) {
     if (mode === "move") setSelected(null);
     return;
   }
-  const root = findRoot(hits[0].object);
-  if (!root) return;
-  if (mode !== "move" && root.userData.kind !== "pegboard") return;
-  if (mode === "look" && root.userData.kind === "pegboard") {
-    setSelected("pegboard");
+  const hit = hits[0].object;
+  const shelfId = hit.userData.kind === "shelf" ? hit.userData.id : null;
+  const root = findRoot(hit) || findLayoutRoot(hit);
+  if (!root && !shelfId) return;
+  const kind = shelfId ? "shelf" : root.userData.kind;
+  if (mode !== "move" && kind === "furniture") return;
+  if (mode === "look") {
+    setSelected(shelfId || root.userData.id || root.name);
     return;
   }
   ev.preventDefault();
   canvas.setPointerCapture?.(ev.pointerId);
   controls.enabled = false;
-  setSelected(root.userData.id || root.name);
-  if (root.userData.kind === "furniture") {
+  setSelected(shelfId || root.userData.id || root.name);
+  if (kind === "furniture") {
     floorPlane.constant = 0;
     if (!raycaster.ray.intersectPlane(floorPlane, hitPoint)) return;
     const pose = poses[root.userData.id];
@@ -901,9 +1058,15 @@ function onPointerDown(ev) {
       dx: pose.x - hitPoint.x,
       dy: pose.y - hitPoint.y,
     };
-  } else if (root.userData.kind === "pegboard") {
-    drag = { kind: "pegboard" };
-    movePegToPointer();
+  } else if (kind === "hoop-wall") {
+    drag = { kind: "hoop-wall" };
+    moveHoopToPointer();
+  } else if (kind === "extra-peg") {
+    drag = { kind: "extra-peg", id: root.userData.id };
+    moveExtraToPointer();
+  } else if (kind === "shelf") {
+    drag = { kind: "shelf", id: shelfId };
+    moveShelfToPointer();
   }
 }
 
@@ -915,8 +1078,12 @@ function onPointerMove(ev) {
     if (!raycaster.ray.intersectPlane(floorPlane, hitPoint)) return;
     tryMove(drag.id, hitPoint.x + drag.dx, hitPoint.y + drag.dy, poses[drag.id].rot);
     applyFurniture();
-  } else if (drag.kind === "pegboard") {
-    movePegToPointer();
+  } else if (drag.kind === "hoop-wall") {
+    moveHoopToPointer();
+  } else if (drag.kind === "extra-peg") {
+    moveExtraToPointer();
+  } else if (drag.kind === "shelf") {
+    moveShelfToPointer();
   }
 }
 
@@ -928,18 +1095,58 @@ function onPointerUp() {
   flash("Saved");
 }
 
-function movePegToPointer() {
-  const wall = WALLS[peg.wall];
+function wallHit(wall) {
   const normal = new THREE.Vector3(wall.inward[0], wall.inward[1], 0);
   const point = new THREE.Vector3(wall.origin[0], wall.origin[1], 0);
   const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, point);
-  if (!raycaster.ray.intersectPlane(plane, hitPoint)) return;
-  const along =
-    (hitPoint.x - wall.origin[0]) * wall.along[0] + (hitPoint.y - wall.origin[1]) * wall.along[1];
-  peg.along = along - peg.width / 2;
-  peg.bottom = hitPoint.z - peg.height / 2;
-  applyPegboard();
+  if (!raycaster.ray.intersectPlane(plane, hitPoint)) return null;
+  return hitPoint.clone();
+}
+
+function originAlong(wall, hit) {
+  return (hit.x - wall.origin[0]) * wall.along[0] + (hit.y - wall.origin[1]) * wall.along[1];
+}
+
+function sliderAlong(wall, hit, span) {
+  return originAlong(wall, hit) - span / 2;
+}
+
+function moveHoopToPointer() {
+  const wall = WALLS[hoop.wall];
+  const hit = wallHit(wall);
+  if (!hit) return;
+  hoop.along = sliderAlong(wall, hit, HOOP.overallW);
+  clampHoop();
+  placeHoopWall();
   syncUi();
+}
+
+function moveExtraToPointer() {
+  const panel = extras.find((item) => item.id === drag.id);
+  if (!panel) return;
+  const wall = WALLS[panel.wall];
+  const hit = wallHit(wall);
+  if (!hit) return;
+  panel.along = sliderAlong(wall, hit, panel.width);
+  panel.bottom = hit.z - panel.height / 2;
+  clampExtra(panel);
+  const group = extraGroups.get(panel.id);
+  if (group) placeAssembly(group, wall, panel.along, panel.bottom, panel.width);
+  syncUi();
+}
+
+function moveShelfToPointer() {
+  const shelf = shelves.find((item) => item.id === drag.id);
+  if (!shelf) return;
+  const host = shelfHost(shelf.host);
+  if (!host) return;
+  const hit = wallHit(WALLS[host.wall]);
+  if (!hit) return;
+  const local = localOnHost(host, hit);
+  shelf.along = snap(local.along - shelf.width / 2);
+  shelf.height = snap(local.height);
+  clampShelf(shelf);
+  refreshLayout();
 }
 
 function tryMove(id, x, y, rot) {
@@ -1046,28 +1253,207 @@ function resetFurniture() {
   flash("Furniture reset");
 }
 
-function resetPeg() {
-  peg = { ...DEFAULT_PEG };
-  applyPegboard();
-  applyViewFlags();
-  syncUi();
-  saveState();
-  flash("Pegboard reset");
+function resetLayout() {
+  hoop = defaultHoopState();
+  shelves = [];
+  extras = [];
+  shelfSeq = 1;
+  extraSeq = 1;
+  refreshLayout();
+  setSelected(null);
+  flash("Layout reset");
 }
 
 function resetAll() {
   resetFurniture();
-  resetPeg();
+  resetLayout();
   setSelected(null);
 }
 
 function syncUi() {
-  const wall = WALLS[peg.wall];
-  document.getElementById("peg-wall").value = peg.wall;
-  setRange("peg-along", 0.5, wall.length - peg.width - 0.5, peg.along, `${peg.along.toFixed(1)} in`);
-  setRange("peg-bottom", 6, ROOM.ceil_h - peg.height - 2, peg.bottom, `${peg.bottom.toFixed(1)} in`);
-  setRange("peg-width", 12, Math.min(48, wall.length - 1), peg.width, `${peg.width.toFixed(1)} in`);
-  setRange("peg-height", 16, ROOM.ceil_h - 8, peg.height, `${peg.height.toFixed(1)} in`);
+  const wall = WALLS[hoop.wall];
+  document.getElementById("hoop-wall").value = hoop.wall;
+  const minAlong = hoop.wall === "east" ? 88 : 48;
+  setRange("hoop-along", minAlong, wall.length - HOOP.overallW - 1, hoop.along, `${hoop.along.toFixed(1)} in`);
+  for (const id of ["leftHoop", "rightHoop", "scoreboard", "books", "mid", "hooks", "low", "ballCradle", "rightShelf", "rightHook", "night"]) {
+    document.getElementById(`mod-${id}`).checked = !!hoop[id];
+  }
+  document.getElementById("left-desk").value = hoop.leftDesk;
+  document.getElementById("right-desk").value = hoop.rightDesk;
+  document.getElementById("toggle-night").setAttribute("aria-pressed", String(!!hoop.night));
+
+  const shelf = selectedShelf();
+  document.getElementById("shelf-host").disabled = !shelf;
+  document.getElementById("remove-shelf").disabled = !shelf;
+  fillShelfHosts();
+  if (shelf) {
+    document.getElementById("shelf-host").value = shelf.host;
+    const host = shelfHost(shelf.host);
+    const maxAlong = Math.max(0, (host?.width || 36) - shelf.width);
+    setRange("shelf-along", 0, maxAlong, shelf.along, `${shelf.along.toFixed(0)} in`);
+    setRange("shelf-height", 10, 78, shelf.height, `${shelf.height.toFixed(0)} in`);
+    setRange("shelf-width", 8, 32, shelf.width, `${shelf.width.toFixed(0)} in`);
+  }
+
+  const pick = document.getElementById("extra-pick");
+  pick.innerHTML = `<option value="">None</option>` + extras.map((panel) => `<option value="${panel.id}">${panel.id}</option>`).join("");
+  const extra = selectedExtra();
+  pick.value = extra ? extra.id : "";
+  document.getElementById("extra-on").disabled = !extra;
+  document.getElementById("extra-wall").disabled = !extra;
+  document.getElementById("remove-extra").disabled = !extra;
+  if (extra) {
+    document.getElementById("extra-on").checked = !!extra.on;
+    document.getElementById("extra-wall").value = extra.wall;
+    const extraWall = WALLS[extra.wall];
+    setRange("extra-along", 1, extraWall.length - extra.width - 1, extra.along, `${extra.along.toFixed(1)} in`);
+    setRange("extra-bottom", 6, ROOM.ceil_h - extra.height - 2, extra.bottom, `${extra.bottom.toFixed(1)} in`);
+    setRange("extra-width", 12, Math.min(48, extraWall.length - 2), extra.width, `${extra.width.toFixed(1)} in`);
+    setRange("extra-height", 16, ROOM.ceil_h - 10, extra.height, `${extra.height.toFixed(1)} in`);
+  }
+}
+
+function fillShelfHosts() {
+  const sel = document.getElementById("shelf-host");
+  const current = sel.value;
+  sel.innerHTML =
+    `<option value="left">Left hoop panel</option><option value="right">Right hoop panel</option>` +
+    extras.map((panel) => `<option value="${panel.id}">${panel.id}</option>`).join("");
+  if ([...sel.options].some((opt) => opt.value === current)) sel.value = current;
+}
+
+function selectedShelf() {
+  return shelves.find((item) => item.id === selected) || null;
+}
+
+function selectedExtra() {
+  if (selected && extras.some((item) => item.id === selected)) {
+    return extras.find((item) => item.id === selected);
+  }
+  const pick = document.getElementById("extra-pick")?.value;
+  return extras.find((item) => item.id === pick) || null;
+}
+
+function shelfHost(host) {
+  if (host === "left") return { wall: hoop.wall, along: hoop.along, bottom: hoop.bottom, width: HOOP.panelW, height: HOOP.panelH };
+  if (host === "right") {
+    return {
+      wall: hoop.wall,
+      along: hoop.along + HOOP.panelW + HOOP.gap,
+      bottom: hoop.bottom,
+      width: HOOP.panelW,
+      height: HOOP.panelH,
+    };
+  }
+  const panel = extras.find((item) => item.id === host);
+  if (!panel) return null;
+  return { wall: panel.wall, along: panel.along, bottom: panel.bottom, width: panel.width, height: panel.height };
+}
+
+function localOnHost(host, hit) {
+  const wall = WALLS[host.wall];
+  const origin = originAlong(wall, hit);
+  const leftOrigin = wall.alongFromLeft ? host.along : host.along + host.width;
+  const along = wall.alongFromLeft ? origin - host.along : leftOrigin - origin;
+  return { along, height: hit.z };
+}
+
+function addShelfItem(partial) {
+  const host = partial.host || "left";
+  const shelf = {
+    id: `shelf-${shelfSeq++}`,
+    host,
+    along: snap(partial.along ?? 8),
+    height: snap(partial.height ?? 28),
+    width: snap(partial.width ?? 16),
+    depth: 7,
+  };
+  clampShelf(shelf);
+  shelves.push(shelf);
+  refreshLayout();
+  setSelected(shelf.id);
+  flash("Shelf added");
+  return shelf.id;
+}
+
+function clampShelf(shelf) {
+  const host = shelfHost(shelf.host) || { width: 36, height: 84, bottom: 4 };
+  shelf.width = clamp(snap(shelf.width), 8, Math.min(32, host.width - 2));
+  shelf.along = clamp(snap(shelf.along), 1, host.width - shelf.width - 1);
+  shelf.height = clamp(snap(shelf.height), host.bottom + 6, host.bottom + host.height - 4);
+}
+
+function nudgeShelf(dx, dz) {
+  const shelf = selectedShelf();
+  if (!shelf) return;
+  shelf.along += dx;
+  shelf.height += dz;
+  clampShelf(shelf);
+  refreshLayout();
+}
+
+function nudgeShelfValue(key, value) {
+  const shelf = selectedShelf();
+  if (!shelf) return;
+  shelf[key] = value;
+  clampShelf(shelf);
+}
+
+function removeSelectedShelf() {
+  const shelf = selectedShelf();
+  if (!shelf) return;
+  shelves = shelves.filter((item) => item.id !== shelf.id);
+  setSelected(null);
+  refreshLayout();
+  flash("Shelf removed");
+}
+
+function addExtraPanel(partial) {
+  const panel = {
+    id: `extra-${extraSeq++}`,
+    on: partial.on !== false,
+    wall: partial.wall || "north",
+    along: partial.along ?? 8,
+    bottom: partial.bottom ?? 30,
+    width: partial.width ?? 24,
+    height: partial.height ?? 36,
+  };
+  clampExtra(panel);
+  extras.push(panel);
+  refreshLayout();
+  setSelected(panel.id);
+  flash("Pegboard added");
+  return panel.id;
+}
+
+function updateExtra(key, value) {
+  const panel = selectedExtra();
+  if (!panel) return;
+  panel[key] = value;
+  clampExtra(panel);
+}
+
+function removeSelectedExtra() {
+  const panel = selectedExtra();
+  if (!panel) return;
+  extras = extras.filter((item) => item.id !== panel.id);
+  shelves = shelves.filter((item) => item.host !== panel.id);
+  setSelected(null);
+  refreshLayout();
+  flash("Pegboard removed");
+}
+
+function findLayoutRoot(obj) {
+  let cur = obj;
+  while (cur) {
+    if (cur.userData?.kind === "hoop-wall" || cur.userData?.kind === "extra-peg" || cur.userData?.kind === "furniture") return cur;
+    cur = cur.parent;
+  }
+  return null;
+}
+
+function snap(v) {
+  return Math.round(v / 2) * 2;
 }
 
 function setRange(id, min, max, value, label) {
@@ -1080,7 +1466,7 @@ function setRange(id, min, max, value, label) {
 
 function saveState() {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ poses, peg }));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ poses, hoop, shelves, extras, shelfSeq, extraSeq }));
   } catch {
     /* private mode */
   }
@@ -1095,15 +1481,13 @@ function loadState() {
       poses.dresser = sanitizePose("dresser", data.poses.dresser, DEFAULT_DRESSER);
       poses.bookcase = sanitizePose("bookcase", data.poses.bookcase, DEFAULT_BOOKCASE);
     }
-    if (data.peg && WALLS[data.peg.wall]) {
-      peg = {
-        wall: data.peg.wall,
-        along: Number(data.peg.along) || DEFAULT_PEG.along,
-        bottom: Number(data.peg.bottom) || DEFAULT_PEG.bottom,
-        width: Number(data.peg.width) || DEFAULT_PEG.width,
-        height: Number(data.peg.height) || DEFAULT_PEG.height,
-      };
+    if (data.hoop && HOOP_WALLS.includes(data.hoop.wall)) {
+      hoop = { ...defaultHoopState(), ...data.hoop };
     }
+    if (Array.isArray(data.shelves)) shelves = data.shelves;
+    if (Array.isArray(data.extras)) extras = data.extras;
+    if (Number.isFinite(data.shelfSeq)) shelfSeq = data.shelfSeq;
+    if (Number.isFinite(data.extraSeq)) extraSeq = data.extraSeq;
   } catch {
     /* ignore bad saved state */
   }
