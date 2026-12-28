@@ -1,9 +1,7 @@
 /* Win Friends & Scripture — one chapter.
  *
- * To add the next chapter:
- * 1. Copy this folder to chapter-02/ (index.html can stay as it is).
- * 2. Replace the CHAPTER object below.
- * 3. In ../outline.json set that row's status to "live" and href to "chapter-02/".
+ * To add the next chapter, follow ../SKILL.md.
+ * Chapter 1 is the format. Do not add a second copy, a verse map, or a memory verse.
  *
  * Verse text is the English Standard Version (ESV). Keep the translation label and the copyright notice.
  * Do not paste Carnegie's prose. A short phrase, or the principle line, is enough of his wording.

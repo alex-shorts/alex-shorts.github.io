@@ -60,7 +60,7 @@
             '<div class="chapter-list">' + (part.chapters || []).map(card).join("") + "</div></section>";
         }).join("");
         var foot = document.getElementById("foot");
-        foot.innerHTML = esc(data.addChapter || "") + " The list of weeks lives in <code>outline.json</code>.";
+        foot.innerHTML = esc(data.addChapter || "") + " The list of weeks lives in <code>outline.json</code>. The chapter format lives in <code>SKILL.md</code>.";
       } catch (err) {
         document.getElementById("intro").textContent = "Could not load outline.json.";
         console.error(err);

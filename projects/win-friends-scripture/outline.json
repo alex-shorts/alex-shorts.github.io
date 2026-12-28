@@ -1,7 +1,7 @@
 {
   "title": "Win Friends & Scripture",
   "intro": "Alex and his son are reading Dale Carnegie's How to Win Friends and Influence People, about one chapter a week. All truth finds its source in the Bible. Where a principle here is true, Carnegie borrowed it. Each week we name the principle, then set it next to Scripture.",
-  "addChapter": "To add a chapter, copy chapter-01/ to the next folder (the index.html shell can stay as it is), edit chapter.js, then set that row's status to live and href to the new folder.",
+  "addChapter": "To add a chapter, follow SKILL.md. Chapter 1 is the format.",
   "parts": [
     {
       "name": "Part One",
