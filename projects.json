@@ -6,6 +6,16 @@
   },
   "projects": [
     {
+      "id": "htpc-builds",
+      "name": "Living-room PC builds",
+      "desc": "Compare two living-room PC builds part by part. Live totals, compatibility warnings, and retailer links.",
+      "href": "projects/htpc-builds/",
+      "image": "projects/htpc-builds/thumb.jpg",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-28"
+    },
+    {
       "id": "bedroom-pegboard",
       "name": "Bedroom pegboard",
       "desc": "Interactive 3D bedroom. Move the white furniture and try a pegboard on the walls. All dimensions are estimates.",
