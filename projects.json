@@ -132,6 +132,16 @@
       "updated": "2026-09-08"
     },
     {
+      "id": "family-tree-explorer",
+      "name": "Family Tree Explorer",
+      "desc": "Radial fan chart, interactive family tree, and migration map across four family volumes.",
+      "href": "projects/family-tree-explorer/",
+      "image": "assets/thumbs/family-tree-explorer.png",
+      "lane": "personal",
+      "private": true,
+      "updated": "2026-12-28"
+    },
+    {
       "id": "the-preparation",
       "name": "Spark cycles",
       "desc": "Spark cycles — plans, checklists, CLEP catalog, and training links.",
