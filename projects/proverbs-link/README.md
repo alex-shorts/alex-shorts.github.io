@@ -37,6 +37,7 @@ Share URL is the repo Pages root — it opens **The Way of Life**.
 | [`index.html`](index.html) | **The Way of Life** — hinge hub (entry) |
 | [`climb.html`](climb.html) | A Man’s Climb — Proverbs 10–31 |
 | [`order.html`](order.html) | The Order — submission climb (family → throne) |
+| [`../submission-wheel/`](../submission-wheel/) | Submission in context — NT and Proverbs wheel |
 | [`build.html`](build.html) | The House — court plan after Order (same five courts, many names) |
 | [`proverbs-1-9.html`](proverbs-1-9.html) | A Firm Foundation — Proverbs 1–9 (still evolving) |
 | [`way-of-life.html`](way-of-life.html) | Redirect → site entry |

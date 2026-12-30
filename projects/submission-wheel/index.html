@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Submission in Context · New Testament &amp; Proverbs</title>
+  <meta name="description" content="Every New Testament and Proverbs passage on submission, sorted by relationship. KJV text with the Greek or Hebrew word." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">Proverbs Link · Order</p>
+        <h1>Submission in context</h1>
+        <p>New Testament and Proverbs · King James Version</p>
+      </div>
+      <div class="top-actions">
+        <a class="text-btn" href="../proverbs-link/order.html">The Order</a>
+        <button type="button" class="text-btn" id="open-index">Index</button>
+      </div>
+    </header>
+
+    <div class="match-bar" id="match-bar">
+      <span id="match-text"></span>
+      <button type="button" id="clear-match">Clear</button>
+    </div>
+
+    <div class="stage">
+      <nav class="rail" id="rail" aria-label="Categories"></nav>
+      <div class="wheel" id="wheel">
+        <div class="track-y" id="track-y"></div>
+      </div>
+    </div>
+
+    <footer class="bottom">
+      <p class="hint">Swipe or scroll · up and down for categories · left and right for verses · tap a word to find it elsewhere</p>
+      <p class="where" id="where" hidden></p>
+      <div class="stepper">
+        <button type="button" id="prev-verse" aria-label="Previous verse">‹</button>
+        <button type="button" id="next-verse" aria-label="Next verse">›</button>
+      </div>
+      <div class="dots" id="dots" aria-label="Verses in this category"></div>
+    </footer>
+  </div>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-card">
+      <h2 id="sheet-title">Categories</h2>
+      <div class="jump" id="jump"></div>
+      <h2 style="margin-top:1rem">Left out</h2>
+      <ul class="left-out" id="left-out"></ul>
+      <p style="margin:0.8rem 0 0"><a href="../../">Projects</a> · <a href="../proverbs-link/">Proverbs Link</a></p>
+      <button type="button" class="text-btn" id="close-sheet" style="margin-top:0.8rem">Close</button>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    const list = document.getElementById("left-out");
+    list.innerHTML = (window.SUBMISSION_DATA.leftOut || []).map((item) =>
+      `<li><strong>${item.ref}</strong> — ${item.reason}</li>`
+    ).join("");
+  </script>
+</body>
+</html>

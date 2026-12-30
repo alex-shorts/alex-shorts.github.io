@@ -162,6 +162,15 @@
       "updated": "2026-08-23"
     },
     {
+      "id": "submission-wheel",
+      "name": "Submission in context",
+      "desc": "New Testament and Proverbs verses on submission, sorted by relationship. Swipe categories up and down, verses left and right.",
+      "href": "projects/submission-wheel/",
+      "image": "projects/submission-wheel/thumb.svg",
+      "lane": "personal",
+      "updated": "2026-12-30"
+    },
+    {
       "id": "proverbs-link",
       "name": "Proverbs - A Foundation & A Climb",
       "desc": "Proverbs as a climb — Way of Life (10–31) above, firm foundation (1–9) below.",
