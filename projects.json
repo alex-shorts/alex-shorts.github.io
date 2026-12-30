@@ -164,7 +164,7 @@
     {
       "id": "submission-wheel",
       "name": "Submission in context",
-      "desc": "New Testament and Proverbs verses on submission, sorted by relationship. Swipe categories up and down, verses left and right.",
+      "desc": "New Testament and Proverbs verses on submission, in the ESV, sorted by relationship. Swipe categories up and down, verses left and right.",
       "href": "projects/submission-wheel/",
       "image": "projects/submission-wheel/thumb.svg",
       "lane": "personal",

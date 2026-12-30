@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data.js from the public-domain KJV JSON. Verse text is copied, not typed."""
+"""Old KJV builder. The published page now uses ESV text in data.js. Do not run this unless replacing that text on purpose."""
 
 from __future__ import annotations
 

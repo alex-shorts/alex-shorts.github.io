@@ -1,7 +1,7 @@
 window.SUBMISSION_DATA = {
   "title": "Submission in Context",
-  "translation": "KJV",
-  "translationNote": "King James Version, public domain. Greek and Hebrew labels follow Strong’s numbering.",
+  "translation": "ESV",
+  "translationNote": "English Standard Version. Greek and Hebrew labels follow Strong’s numbering. Verse text from esv.org.",
   "categories": [
     {
       "id": "christ-god",
@@ -12,7 +12,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "1 Cor 15:28",
-          "text": "And when all things shall be subdued unto him, then shall the Son also himself be subject unto him that put all things under him, that God may be all in all.",
+          "text": "When all things are subjected to him, then the Son himself will also be subjected to him who put all things in subjection under him, that God may be all in all.",
           "words": [
             {
               "id": "hupotasso",
@@ -25,7 +25,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Cor 15:27",
-          "text": "For he hath put all things under his feet. But when he saith all things are put under him, it is manifest that he is excepted, which did put all things under him.",
+          "text": "For “God has put all things in subjection under his feet.” But when it says, “all things are put in subjection,” it is plain that he is excepted who put all things in subjection under him.",
           "words": [
             {
               "id": "hupotasso",
@@ -38,7 +38,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Eph 1:22",
-          "text": "And hath put all things under his feet, and gave him to be the head over all things to the church,",
+          "text": "And he put all things under his feet and gave him as head over all things to the church,",
           "words": [
             {
               "id": "hupotasso",
@@ -51,7 +51,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Phil 3:21",
-          "text": "Who shall change our vile body, that it may be fashioned like unto his glorious body, according to the working whereby he is able even to subdue all things unto himself.",
+          "text": "who will transform our lowly body to be like his glorious body, by the power that enables him even to subject all things to himself.",
           "words": [
             {
               "id": "hupotasso",
@@ -64,7 +64,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 2:8",
-          "text": "Thou hast put all things in subjection under his feet. For in that he put all in subjection under him, he left nothing that is not put under him. But now we see not yet all things put under him.",
+          "text": "Now in putting everything in subjection to him, he left nothing outside his control. At present, we do not yet see everything in subjection to him.",
           "words": [
             {
               "id": "hupotasso",
@@ -83,7 +83,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 2:5",
-          "text": "For unto the angels hath he not put in subjection the world to come, whereof we speak.",
+          "text": "For it was not to angels that God subjected the world to come, of which we are speaking.",
           "words": [
             {
               "id": "hupotasso",
@@ -96,7 +96,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 3:22",
-          "text": "Who is gone into heaven, and is on the right hand of God; angels and authorities and powers being made subject unto him.",
+          "text": "who has gone into heaven and is at the right hand of God, with angels, authorities, and powers having been subjected to him.",
           "words": [
             {
               "id": "hupotasso",
@@ -122,7 +122,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 12:9",
-          "text": "Furthermore we have had fathers of our flesh which corrected us , and we gave them reverence: shall we not much rather be in subjection unto the Father of spirits, and live?",
+          "text": "Besides this, we have had earthly fathers who disciplined us and we respected them. Shall we not much more be subject to the Father of spirits and live?",
           "words": [
             {
               "id": "hupotasso",
@@ -135,7 +135,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 8:7",
-          "text": "Because the carnal mind is enmity against God: for it is not subject to the law of God, neither indeed can be.",
+          "text": "For the mind that is set on the flesh is hostile to God, for it does not submit to God’s law; indeed, it cannot.",
           "words": [
             {
               "id": "hupotasso",
@@ -148,7 +148,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 10:3",
-          "text": "For they being ignorant of God’s righteousness, and going about to establish their own righteousness, have not submitted themselves unto the righteousness of God.",
+          "text": "For, being ignorant of the righteousness of God, and seeking to establish their own, they did not submit to God’s righteousness.",
           "words": [
             {
               "id": "hupotasso",
@@ -161,7 +161,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 5:8",
-          "text": "Though he were a Son, yet learned he obedience by the things which he suffered;",
+          "text": "Although he was a son, he learned obedience through what he suffered.",
           "words": [
             {
               "id": "hupakoe",
@@ -174,7 +174,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 5:9",
-          "text": "And being made perfect, he became the author of eternal salvation unto all them that obey him;",
+          "text": "And being made perfect, he became the source of eternal salvation to all who obey him,",
           "words": [
             {
               "id": "hupakouo",
@@ -187,7 +187,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 5:19",
-          "text": "For as by one man’s disobedience many were made sinners, so by the obedience of one shall many be made righteous.",
+          "text": "For as by the one man’s disobedience the many were made sinners, so by the one man’s obedience the many will be made righteous.",
           "words": [
             {
               "id": "hupakoe",
@@ -200,7 +200,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 5:32",
-          "text": "And we are his witnesses of these things; and so is also the Holy Ghost, whom God hath given to them that obey him.",
+          "text": "And we are witnesses to these things, and so is the Holy Spirit, whom God has given to those who obey him.”",
           "words": [
             {
               "id": "peitharcheo",
@@ -213,7 +213,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Heb 11:8",
-          "text": "By faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went.",
+          "text": "By faith Abraham obeyed when he was called to go out to a place that he was to receive as an inheritance. And he went out, not knowing where he was going.",
           "words": [
             {
               "id": "hupakouo",
@@ -226,7 +226,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Phil 2:12",
-          "text": "Wherefore, my beloved, as ye have always obeyed, not as in my presence only, but now much more in my absence, work out your own salvation with fear and trembling.",
+          "text": "Therefore, my beloved, as you have always obeyed, so now, not only as in my presence but much more in my absence, work out your own salvation with fear and trembling,",
           "words": [
             {
               "id": "hupakouo",
@@ -239,7 +239,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Cor 10:5",
-          "text": "Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ;",
+          "text": "We destroy arguments and every lofty opinion raised against the knowledge of God, and take every thought captive to obey Christ,",
           "words": [
             {
               "id": "hupakoe",
@@ -252,7 +252,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 1:2",
-          "text": "Elect according to the foreknowledge of God the Father, through sanctification of the Spirit, unto obedience and sprinkling of the blood of Jesus Christ: Grace unto you, and peace, be multiplied.",
+          "text": "May grace and peace be multiplied to you.",
           "words": [
             {
               "id": "hupakoe",
@@ -274,7 +274,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Eph 5:22",
-          "text": "Wives, submit yourselves unto your own husbands, as unto the Lord.",
+          "text": "Wives, submit to your own husbands, as to the Lord.",
           "words": [
             {
               "id": "hupotasso",
@@ -283,11 +283,11 @@ window.SUBMISSION_DATA = {
               "label": "hupotasso"
             }
           ],
-          "note": "KJV follows the Textus Receptus, which reads hupotassesthe here. Some early manuscripts omit the verb and carry it from 5:21."
+          "note": "Some early manuscripts omit the verb here and carry it forward from 5:21."
         },
         {
           "ref": "Eph 5:24",
-          "text": "Therefore as the church is subject unto Christ, so let the wives be to their own husbands in every thing.",
+          "text": "Now as the church submits to Christ, so also wives should submit in everything to their husbands.",
           "words": [
             {
               "id": "hupotasso",
@@ -300,7 +300,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Col 3:18",
-          "text": "Wives, submit yourselves unto your own husbands, as it is fit in the Lord.",
+          "text": "Wives, submit to your husbands, as is fitting in the Lord.",
           "words": [
             {
               "id": "hupotasso",
@@ -313,7 +313,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 3:1",
-          "text": "Likewise, ye wives, be in subjection to your own husbands; that, if any obey not the word, they also may without the word be won by the conversation of the wives;",
+          "text": "Likewise, wives, be subject to your own husbands, so that even if some do not obey the word, they may be won without a word by the conduct of their wives,",
           "words": [
             {
               "id": "hupotasso",
@@ -326,7 +326,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 3:5",
-          "text": "For after this manner in the old time the holy women also, who trusted in God, adorned themselves, being in subjection unto their own husbands:",
+          "text": "For this is how the holy women who hoped in God used to adorn themselves, by submitting to their own husbands,",
           "words": [
             {
               "id": "hupotasso",
@@ -339,7 +339,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Titus 2:5",
-          "text": "To be discreet, chaste, keepers at home, good, obedient to their own husbands, that the word of God be not blasphemed.",
+          "text": "to be self-controlled, pure, working at home, kind, and submissive to their own husbands, that the word of God may not be reviled.",
           "words": [
             {
               "id": "hupotasso",
@@ -352,7 +352,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 3:6",
-          "text": "Even as Sara obeyed Abraham, calling him lord: whose daughters ye are, as long as ye do well, and are not afraid with any amazement.",
+          "text": "as Sarah obeyed Abraham, calling him lord. And you are her children, if you do good and do not fear anything that is frightening.",
           "words": [
             {
               "id": "hupakouo",
@@ -365,7 +365,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Tim 2:11",
-          "text": "Let the woman learn in silence with all subjection.",
+          "text": "Let a woman learn quietly with all submissiveness.",
           "words": [
             {
               "id": "hupotage",
@@ -378,7 +378,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Cor 14:34",
-          "text": "Let your women keep silence in the churches: for it is not permitted unto them to speak; but they are commanded to be under obedience, as also saith the law.",
+          "text": "the women should keep silent in the churches. For they are not permitted to speak, but should be in submission, as the Law also says.",
           "words": [
             {
               "id": "hupotasso",
@@ -391,7 +391,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 12:4",
-          "text": "A virtuous woman is a crown to her husband: but she that maketh ashamed is as rottenness in his bones.",
+          "text": "but she who brings shame is like rottenness in his bones.",
           "words": [
             {
               "id": "eshet",
@@ -410,7 +410,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:14",
-          "text": "House and riches are the inheritance of fathers: and a prudent wife is from the LORD .",
+          "text": "but a prudent wife is from the Lord.",
           "words": [
             {
               "id": "ishah",
@@ -423,7 +423,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 18:22",
-          "text": "Whoso findeth a wife findeth a good thing , and obtaineth favour of the LORD .",
+          "text": "and obtains favor from the Lord.",
           "words": [
             {
               "id": "ishah",
@@ -436,7 +436,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:10",
-          "text": "Who can find a virtuous woman? for her price is far above rubies.",
+          "text": "She is far more precious than jewels.",
           "words": [
             {
               "id": "eshet",
@@ -449,7 +449,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:11",
-          "text": "The heart of her husband doth safely trust in her, so that he shall have no need of spoil.",
+          "text": "and he will have no lack of gain.",
           "words": [
             {
               "id": "baal",
@@ -462,7 +462,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:12",
-          "text": "She will do him good and not evil all the days of her life.",
+          "text": "all the days of her life.",
           "words": [
             {
               "id": "baal",
@@ -475,7 +475,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:26",
-          "text": "She openeth her mouth with wisdom; and in her tongue is the law of kindness.",
+          "text": "and the teaching of kindness is on her tongue.",
           "words": [
             {
               "id": "torah",
@@ -488,7 +488,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:28",
-          "text": "Her children arise up, and call her blessed; her husband also , and he praiseth her.",
+          "text": "her husband also, and he praises her:",
           "words": [
             {
               "id": "baal",
@@ -501,7 +501,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:30",
-          "text": "Favour is deceitful, and beauty is vain: but a woman that feareth the LORD , she shall be praised.",
+          "text": "but a woman who fears the Lord is to be praised.",
           "words": [
             {
               "id": "ishah",
@@ -529,7 +529,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Eph 6:1",
-          "text": "Children, obey your parents in the Lord: for this is right.",
+          "text": "Children, obey your parents in the Lord, for this is right.",
           "words": [
             {
               "id": "hupakouo",
@@ -542,7 +542,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Col 3:20",
-          "text": "Children, obey your parents in all things: for this is well pleasing unto the Lord.",
+          "text": "Children, obey your parents in everything, for this pleases the Lord.",
           "words": [
             {
               "id": "hupakouo",
@@ -555,7 +555,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Luke 2:51",
-          "text": "And he went down with them, and came to Nazareth, and was subject unto them: but his mother kept all these sayings in her heart.",
+          "text": "And he went down with them and came to Nazareth and was submissive to them. And his mother treasured up all these things in her heart.",
           "words": [
             {
               "id": "hupotasso",
@@ -568,7 +568,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Tim 3:4",
-          "text": "One that ruleth well his own house, having his children in subjection with all gravity;",
+          "text": "He must manage his own household well, with all dignity keeping his children submissive,",
           "words": [
             {
               "id": "hupotage",
@@ -581,7 +581,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Titus 1:6",
-          "text": "If any be blameless, the husband of one wife, having faithful children not accused of riot or unruly.",
+          "text": "if anyone is above reproach, the husband of one wife, and his children are believers and not open to the charge of debauchery or insubordination.",
           "words": [
             {
               "id": "anupotaktos",
@@ -594,7 +594,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 1:14",
-          "text": "As obedient children, not fashioning yourselves according to the former lusts in your ignorance:",
+          "text": "As obedient children, do not be conformed to the passions of your former ignorance,",
           "words": [
             {
               "id": "hupakoe",
@@ -607,7 +607,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 1:8",
-          "text": "My son, hear the instruction of thy father, and forsake not the law of thy mother:",
+          "text": "and forsake not your mother’s teaching,",
           "words": [
             {
               "id": "shama",
@@ -644,7 +644,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 6:20",
-          "text": "My son, keep thy father’s commandment, and forsake not the law of thy mother:",
+          "text": "and forsake not your mother’s teaching.",
           "words": [
             {
               "id": "mitsvah",
@@ -675,7 +675,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 4:1",
-          "text": "Hear, ye children, the instruction of a father, and attend to know understanding.",
+          "text": "and be attentive, that you may gain insight,",
           "words": [
             {
               "id": "shama",
@@ -700,7 +700,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 13:1",
-          "text": "A wise son heareth his father’s instruction: but a scorner heareth not rebuke.",
+          "text": "but a scoffer does not listen to rebuke.",
           "words": [
             {
               "id": "musar",
@@ -725,7 +725,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:5",
-          "text": "A fool despiseth his father’s instruction: but he that regardeth reproof is prudent.",
+          "text": "but whoever heeds reproof is prudent.",
           "words": [
             {
               "id": "musar",
@@ -750,7 +750,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 23:22",
-          "text": "Hearken unto thy father that begat thee, and despise not thy mother when she is old.",
+          "text": "and do not despise your mother when she is old.",
           "words": [
             {
               "id": "shama",
@@ -775,7 +775,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 10:1",
-          "text": "The proverbs of Solomon. A wise son maketh a glad father: but a foolish son is the heaviness of his mother.",
+          "text": "but a foolish son is a sorrow to his mother.",
           "words": [
             {
               "id": "av",
@@ -794,7 +794,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:20",
-          "text": "A wise son maketh a glad father: but a foolish man despiseth his mother.",
+          "text": "but a foolish man despises his mother.",
           "words": [
             {
               "id": "av",
@@ -813,7 +813,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 17:25",
-          "text": "A foolish son is a grief to his father, and bitterness to her that bare him.",
+          "text": "and bitterness to her who bore him.",
           "words": [
             {
               "id": "av",
@@ -826,7 +826,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:26",
-          "text": "He that wasteth his father, and chaseth away his mother, is a son that causeth shame, and bringeth reproach.",
+          "text": "is a son who brings shame and reproach.",
           "words": [
             {
               "id": "av",
@@ -845,7 +845,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 20:20",
-          "text": "Whoso curseth his father or his mother, his lamp shall be put out in obscure darkness.",
+          "text": "his lamp will be put out in utter darkness.",
           "words": [
             {
               "id": "av",
@@ -864,7 +864,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 23:25",
-          "text": "Thy father and thy mother shall be glad, and she that bare thee shall rejoice.",
+          "text": "let her who bore you rejoice.",
           "words": [
             {
               "id": "av",
@@ -883,7 +883,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 28:24",
-          "text": "Whoso robbeth his father or his mother, and saith, It is no transgression; the same is the companion of a destroyer.",
+          "text": "is a companion to a man who destroys.",
           "words": [
             {
               "id": "av",
@@ -902,7 +902,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 29:15",
-          "text": "The rod and reproof give wisdom: but a child left to himself bringeth his mother to shame.",
+          "text": "but a child left to himself brings shame to his mother.",
           "words": [
             {
               "id": "tokachath",
@@ -921,7 +921,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 29:17",
-          "text": "Correct thy son, and he shall give thee rest; yea, he shall give delight unto thy soul.",
+          "text": "he will give delight to your heart.",
           "words": [
             {
               "id": "yasar",
@@ -934,7 +934,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 30:11",
-          "text": "There is a generation that curseth their father, and doth not bless their mother.",
+          "text": "and do not bless their mothers.",
           "words": [
             {
               "id": "av",
@@ -953,7 +953,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 30:17",
-          "text": "The eye that mocketh at his father, and despiseth to obey his mother, the ravens of the valley shall pick it out, and the young eagles shall eat it.",
+          "text": "and eaten by the vultures.",
           "words": [
             {
               "id": "av",
@@ -978,7 +978,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 31:1",
-          "text": "The words of king Lemuel, the prophecy that his mother taught him.",
+          "text": "The words of King Lemuel. An oracle that his mother taught him:",
           "words": [
             {
               "id": "melek",
@@ -1012,7 +1012,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Titus 2:9",
-          "text": "Exhort servants to be obedient unto their own masters, and to please them well in all things ; not answering again;",
+          "text": "Bondservants are to be submissive to their own masters in everything; they are to be well-pleasing, not argumentative,",
           "words": [
             {
               "id": "hupotasso",
@@ -1025,7 +1025,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 2:18",
-          "text": "Servants, be subject to your masters with all fear; not only to the good and gentle, but also to the froward.",
+          "text": "Servants, be subject to your masters with all respect, not only to the good and gentle but also to the unjust.",
           "words": [
             {
               "id": "hupotasso",
@@ -1038,7 +1038,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Eph 6:5",
-          "text": "Servants, be obedient to them that are your masters according to the flesh, with fear and trembling, in singleness of your heart, as unto Christ;",
+          "text": "Bondservants, obey your earthly masters with fear and trembling, with a sincere heart, as you would Christ,",
           "words": [
             {
               "id": "hupakouo",
@@ -1051,7 +1051,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Col 3:22",
-          "text": "Servants, obey in all things your masters according to the flesh; not with eyeservice, as menpleasers; but in singleness of heart, fearing God:",
+          "text": "Bondservants, obey in everything those who are your earthly masters, not by way of eye-service, as people-pleasers, but with sincerity of heart, fearing the Lord.",
           "words": [
             {
               "id": "hupakouo",
@@ -1064,7 +1064,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 6:16",
-          "text": "Know ye not, that to whom ye yield yourselves servants to obey, his servants ye are to whom ye obey; whether of sin unto death, or of obedience unto righteousness?",
+          "text": "Do you not know that if you present yourselves to anyone as obedient slaves, you are slaves of the one whom you obey, either of sin, which leads to death, or of obedience, which leads to righteousness?",
           "words": [
             {
               "id": "hupakouo",
@@ -1083,7 +1083,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Philem 1:21",
-          "text": "Having confidence in thy obedience I wrote unto thee, knowing that thou wilt also do more than I say.",
+          "text": "Confident of your obedience, I write to you, knowing that you will do even more than I say.",
           "words": [
             {
               "id": "hupakoe",
@@ -1102,7 +1102,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 14:35",
-          "text": "The king’s favour is toward a wise servant: but his wrath is against him that causeth shame.",
+          "text": "but his wrath falls on one who acts shamefully.",
           "words": [
             {
               "id": "melek",
@@ -1124,7 +1124,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Rom 13:1",
-          "text": "Let every soul be subject unto the higher powers. For there is no power but of God: the powers that be are ordained of God.",
+          "text": "Let every person be subject to the governing authorities. For there is no authority except from God, and those that exist have been instituted by God.",
           "words": [
             {
               "id": "hupotasso",
@@ -1137,7 +1137,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 13:5",
-          "text": "Wherefore ye must needs be subject, not only for wrath, but also for conscience sake.",
+          "text": "Therefore one must be in subjection, not only to avoid God’s wrath but also for the sake of conscience.",
           "words": [
             {
               "id": "hupotasso",
@@ -1150,7 +1150,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Titus 3:1",
-          "text": "Put them in mind to be subject to principalities and powers, to obey magistrates, to be ready to every good work,",
+          "text": "Remind them to be submissive to rulers and authorities, to be obedient, to be ready for every good work,",
           "words": [
             {
               "id": "hupotasso",
@@ -1169,7 +1169,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 2:13",
-          "text": "Submit yourselves to every ordinance of man for the Lord’s sake: whether it be to the king, as supreme;",
+          "text": "Be subject for the Lord’s sake to every human institution, whether it be to the emperor as supreme,",
           "words": [
             {
               "id": "hupotasso",
@@ -1182,7 +1182,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 5:29",
-          "text": "Then Peter and the other apostles answered and said, We ought to obey God rather than men.",
+          "text": "But Peter and the apostles answered, “We must obey God rather than men.",
           "words": [
             {
               "id": "peitharcheo",
@@ -1195,7 +1195,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Tim 1:9",
-          "text": "Knowing this, that the law is not made for a righteous man, but for the lawless and disobedient, for the ungodly and for sinners, for unholy and profane, for murderers of fathers and murderers of mothers, for manslayers,",
+          "text": "understanding this, that the law is not laid down for the just but for the lawless and disobedient, for the ungodly and sinners, for the unholy and profane, for those who strike their fathers and mothers, for murderers,",
           "words": [
             {
               "id": "anupotaktos",
@@ -1208,7 +1208,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Titus 1:10",
-          "text": "For there are many unruly and vain talkers and deceivers, specially they of the circumcision:",
+          "text": "For there are many who are insubordinate, empty talkers and deceivers, especially those of the circumcision party.",
           "words": [
             {
               "id": "anupotaktos",
@@ -1221,7 +1221,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 24:21",
-          "text": "My son, fear thou the LORD and the king: and meddle not with them that are given to change:",
+          "text": "and do not join with those who do otherwise,",
           "words": [
             {
               "id": "yare",
@@ -1240,7 +1240,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 24:22",
-          "text": "For their calamity shall rise suddenly; and who knoweth the ruin of them both?",
+          "text": "and who knows the ruin that will come from them both?",
           "words": [
             {
               "id": "yare",
@@ -1253,7 +1253,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 8:15",
-          "text": "By me kings reign, and princes decree justice.",
+          "text": "and rulers decree what is just;",
           "words": [
             {
               "id": "melek",
@@ -1266,7 +1266,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 8:16",
-          "text": "By me princes rule, and nobles, even all the judges of the earth.",
+          "text": "and nobles, all who govern justly.",
           "words": [
             {
               "id": "sar",
@@ -1279,7 +1279,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 16:10",
-          "text": "A divine sentence is in the lips of the king: his mouth transgresseth not in judgment.",
+          "text": "his mouth does not sin in judgment.",
           "words": [
             {
               "id": "melek",
@@ -1292,7 +1292,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 16:12",
-          "text": "It is an abomination to kings to commit wickedness: for the throne is established by righteousness.",
+          "text": "for the throne is established by righteousness.",
           "words": [
             {
               "id": "melek",
@@ -1305,7 +1305,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 16:13",
-          "text": "Righteous lips are the delight of kings; and they love him that speaketh right.",
+          "text": "and he loves him who speaks what is right.",
           "words": [
             {
               "id": "melek",
@@ -1318,7 +1318,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 16:14",
-          "text": "The wrath of a king is as messengers of death: but a wise man will pacify it.",
+          "text": "and a wise man will appease it.",
           "words": [
             {
               "id": "melek",
@@ -1331,7 +1331,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 16:15",
-          "text": "In the light of the king’s countenance is life; and his favour is as a cloud of the latter rain.",
+          "text": "and his favor is like the clouds that bring the spring rain.",
           "words": [
             {
               "id": "melek",
@@ -1344,7 +1344,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:12",
-          "text": "The king’s wrath is as the roaring of a lion; but his favour is as dew upon the grass.",
+          "text": "but his favor is like dew on the grass.",
           "words": [
             {
               "id": "melek",
@@ -1357,7 +1357,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 20:2",
-          "text": "The fear of a king is as the roaring of a lion: whoso provoketh him to anger sinneth against his own soul.",
+          "text": "whoever provokes him to anger forfeits his life.",
           "words": [
             {
               "id": "melek",
@@ -1370,7 +1370,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 20:8",
-          "text": "A king that sitteth in the throne of judgment scattereth away all evil with his eyes.",
+          "text": "winnows all evil with his eyes.",
           "words": [
             {
               "id": "melek",
@@ -1383,7 +1383,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 20:26",
-          "text": "A wise king scattereth the wicked, and bringeth the wheel over them.",
+          "text": "and drives the wheel over them.",
           "words": [
             {
               "id": "melek",
@@ -1396,7 +1396,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 21:1",
-          "text": "The king’s heart is in the hand of the LORD , as the rivers of water: he turneth it whithersoever he will.",
+          "text": "he turns it wherever he will.",
           "words": [
             {
               "id": "melek",
@@ -1409,7 +1409,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 22:11",
-          "text": "He that loveth pureness of heart, for the grace of his lips the king shall be his friend.",
+          "text": "and whose speech is gracious, will have the king as his friend.",
           "words": [
             {
               "id": "melek",
@@ -1422,7 +1422,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 25:6",
-          "text": "Put not forth thyself in the presence of the king, and stand not in the place of great men:",
+          "text": "or stand in the place of the great,",
           "words": [
             {
               "id": "melek",
@@ -1444,7 +1444,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Heb 13:17",
-          "text": "Obey them that have the rule over you, and submit yourselves: for they watch for your souls, as they that must give account, that they may do it with joy, and not with grief: for that is unprofitable for you.",
+          "text": "Obey your leaders and submit to them, for they are keeping watch over your souls, as those who will have to give an account. Let them do this with joy and not with groaning, for that would be of no advantage to you.",
           "words": [
             {
               "id": "peithomai",
@@ -1463,7 +1463,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Cor 16:16",
-          "text": "That ye submit yourselves unto such, and to every one that helpeth with us , and laboureth.",
+          "text": "be subject to such as these, and to every fellow worker and laborer.",
           "words": [
             {
               "id": "hupotasso",
@@ -1476,7 +1476,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Cor 14:32",
-          "text": "And the spirits of the prophets are subject to the prophets.",
+          "text": "and the spirits of prophets are subject to prophets.",
           "words": [
             {
               "id": "hupotasso",
@@ -1489,7 +1489,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Cor 7:15",
-          "text": "And his inward affection is more abundant toward you, whilst he remembereth the obedience of you all, how with fear and trembling ye received him.",
+          "text": "And his affection for you is even greater, as he remembers the obedience of you all, how you received him with fear and trembling.",
           "words": [
             {
               "id": "hupakoe",
@@ -1502,7 +1502,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Cor 10:6",
-          "text": "And having in a readiness to revenge all disobedience, when your obedience is fulfilled.",
+          "text": "being ready to punish every disobedience, when your obedience is complete.",
           "words": [
             {
               "id": "hupakoe",
@@ -1515,7 +1515,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Thess 3:14",
-          "text": "And if any man obey not our word by this epistle, note that man, and have no company with him, that he may be ashamed.",
+          "text": "If anyone does not obey what we say in this letter, take note of that person, and have nothing to do with him, that he may be ashamed.",
           "words": [
             {
               "id": "hupakouo",
@@ -1528,7 +1528,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 27:21",
-          "text": "But after long abstinence Paul stood forth in the midst of them, and said, Sirs, ye should have hearkened unto me, and not have loosed from Crete, and to have gained this harm and loss.",
+          "text": "Since they had been without food for a long time, Paul stood up among them and said, “Men, you should have listened to me and not have set sail from Crete and incurred this injury and loss.",
           "words": [
             {
               "id": "peitharcheo",
@@ -1550,7 +1550,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Eph 5:21",
-          "text": "Submitting yourselves one to another in the fear of God.",
+          "text": "submitting to one another out of reverence for Christ.",
           "words": [
             {
               "id": "hupotasso",
@@ -1563,7 +1563,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 5:5",
-          "text": "Likewise, ye younger, submit yourselves unto the elder. Yea, all of you be subject one to another, and be clothed with humility: for God resisteth the proud, and giveth grace to the humble.",
+          "text": "Likewise, you who are younger, be subject to the elders. Clothe yourselves, all of you, with humility toward one another, for “God opposes the proud but gives grace to the humble.”",
           "words": [
             {
               "id": "hupotasso",
@@ -1576,7 +1576,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Gal 2:5",
-          "text": "To whom we gave place by subjection, no, not for an hour; that the truth of the gospel might continue with you.",
+          "text": "to them we did not yield in submission even for a moment, so that the truth of the gospel might be preserved for you.",
           "words": [
             {
               "id": "hupotage",
@@ -1589,7 +1589,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "1 Pet 1:22",
-          "text": "Seeing ye have purified your souls in obeying the truth through the Spirit unto unfeigned love of the brethren, see that ye love one another with a pure heart fervently:",
+          "text": "Having purified your souls by your obedience to the truth for a sincere brotherly love, love one another earnestly from a pure heart,",
           "words": [
             {
               "id": "hupakoe",
@@ -1602,7 +1602,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 5:36",
-          "text": "For before these days rose up Theudas, boasting himself to be somebody; to whom a number of men, about four hundred, joined themselves: who was slain; and all, as many as obeyed him, were scattered, and brought to nought.",
+          "text": "For before these days Theudas rose up, claiming to be somebody, and a number of men, about four hundred, joined him. He was killed, and all who followed him were dispersed and came to nothing.",
           "words": [
             {
               "id": "peithomai",
@@ -1615,7 +1615,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 5:37",
-          "text": "After this man rose up Judas of Galilee in the days of the taxing, and drew away much people after him: he also perished; and all, even as many as obeyed him, were dispersed.",
+          "text": "After him Judas the Galilean rose up in the days of the census and drew away some of the people after him. He too perished, and all who followed him were scattered.",
           "words": [
             {
               "id": "peithomai",
@@ -1637,7 +1637,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Luke 10:17",
-          "text": "And the seventy returned again with joy, saying, Lord, even the devils are subject unto us through thy name.",
+          "text": "The seventy-two returned with joy, saying, “Lord, even the demons are subject to us in your name!”",
           "words": [
             {
               "id": "hupotasso",
@@ -1650,7 +1650,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Luke 10:20",
-          "text": "Notwithstanding in this rejoice not, that the spirits are subject unto you; but rather rejoice, because your names are written in heaven.",
+          "text": "Nevertheless, do not rejoice in this, that the spirits are subject to you, but rejoice that your names are written in heaven.”",
           "words": [
             {
               "id": "hupotasso",
@@ -1663,7 +1663,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Mark 1:27",
-          "text": "And they were all amazed, insomuch that they questioned among themselves, saying, What thing is this? what new doctrine is this? for with authority commandeth he even the unclean spirits, and they do obey him.",
+          "text": "And they were all amazed, so that they questioned among themselves, saying, “What is this? A new teaching with authority! He commands even the unclean spirits, and they obey him.”",
           "words": [
             {
               "id": "hupakouo",
@@ -1676,7 +1676,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 8:20",
-          "text": "For the creature was made subject to vanity, not willingly, but by reason of him who hath subjected the same in hope,",
+          "text": "For the creation was subjected to futility, not willingly, but because of him who subjected it, in hope",
           "words": [
             {
               "id": "hupotasso",
@@ -1689,7 +1689,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Matt 8:27",
-          "text": "But the men marvelled, saying, What manner of man is this, that even the winds and the sea obey him!",
+          "text": "And the men marveled, saying, “What sort of man is this, that even winds and sea obey him?”",
           "words": [
             {
               "id": "hupakouo",
@@ -1702,7 +1702,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Mark 4:41",
-          "text": "And they feared exceedingly, and said one to another, What manner of man is this, that even the wind and the sea obey him?",
+          "text": "And they were filled with great fear and said to one another, “Who then is this, that even the wind and the sea obey him?”",
           "words": [
             {
               "id": "hupakouo",
@@ -1715,7 +1715,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Luke 8:25",
-          "text": "And he said unto them, Where is your faith? And they being afraid wondered, saying one to another, What manner of man is this! for he commandeth even the winds and water, and they obey him.",
+          "text": "He said to them, “Where is your faith?” And they were afraid, and they marveled, saying to one another, “Who then is this, that he commands even winds and water, and they obey him?”",
           "words": [
             {
               "id": "hupakouo",
@@ -1728,7 +1728,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Luke 17:6",
-          "text": "And the Lord said, If ye had faith as a grain of mustard seed, ye might say unto this sycamine tree, Be thou plucked up by the root, and be thou planted in the sea; and it should obey you.",
+          "text": "And the Lord said, “If you had faith like a grain of mustard seed, you could say to this mulberry tree, ‘Be uprooted and planted in the sea,’ and it would obey you.",
           "words": [
             {
               "id": "hupakouo",
@@ -1741,7 +1741,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Jas 3:3",
-          "text": "Behold, we put bits in the horses’ mouths, that they may obey us; and we turn about their whole body.",
+          "text": "If we put bits into the mouths of horses so that they obey us, we guide their whole bodies as well.",
           "words": [
             {
               "id": "peithomai",
@@ -1763,7 +1763,7 @@ window.SUBMISSION_DATA = {
       "verses": [
         {
           "ref": "Prov 4:10",
-          "text": "Hear, O my son, and receive my sayings; and the years of thy life shall be many.",
+          "text": "that the years of your life may be many.",
           "words": [
             {
               "id": "shama",
@@ -1776,7 +1776,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 4:13",
-          "text": "Take fast hold of instruction; let her not go: keep her; for she is thy life.",
+          "text": "guard her, for she is your life.",
           "words": [
             {
               "id": "musar",
@@ -1789,7 +1789,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 4:20",
-          "text": "My son, attend to my words; incline thine ear unto my sayings.",
+          "text": "incline your ear to my sayings.",
           "words": [
             {
               "id": "qashab",
@@ -1802,7 +1802,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 5:1",
-          "text": "My son, attend unto my wisdom, and bow thine ear to my understanding:",
+          "text": "incline your ear to my understanding,",
           "words": [
             {
               "id": "qashab",
@@ -1815,7 +1815,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 5:7",
-          "text": "Hear me now therefore, O ye children, and depart not from the words of my mouth.",
+          "text": "and do not depart from the words of my mouth.",
           "words": [
             {
               "id": "shama",
@@ -1828,7 +1828,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 5:12",
-          "text": "And say, How have I hated instruction, and my heart despised reproof;",
+          "text": "and my heart despised reproof!",
           "words": [
             {
               "id": "musar",
@@ -1847,7 +1847,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 5:13",
-          "text": "And have not obeyed the voice of my teachers, nor inclined mine ear to them that instructed me!",
+          "text": "or incline my ear to my instructors.",
           "words": [
             {
               "id": "shama",
@@ -1860,7 +1860,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 7:24",
-          "text": "Hearken unto me now therefore, O ye children, and attend to the words of my mouth.",
+          "text": "and be attentive to the words of my mouth.",
           "words": [
             {
               "id": "shama",
@@ -1873,7 +1873,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 8:32",
-          "text": "Now therefore hearken unto me, O ye children: for blessed are they that keep my ways.",
+          "text": "blessed are those who keep my ways.",
           "words": [
             {
               "id": "shama",
@@ -1886,7 +1886,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 8:33",
-          "text": "Hear instruction, and be wise, and refuse it not.",
+          "text": "and do not neglect it.",
           "words": [
             {
               "id": "shama",
@@ -1905,7 +1905,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 8:34",
-          "text": "Blessed is the man that heareth me, watching daily at my gates, waiting at the posts of my doors.",
+          "text": "waiting beside my doors.",
           "words": [
             {
               "id": "shama",
@@ -1918,7 +1918,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 1:23",
-          "text": "Turn you at my reproof: behold, I will pour out my spirit unto you, I will make known my words unto you.",
+          "text": "I will make my words known to you.",
           "words": [
             {
               "id": "tokachath",
@@ -1931,7 +1931,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 1:25",
-          "text": "But ye have set at nought all my counsel, and would none of my reproof:",
+          "text": "and would have none of my reproof,",
           "words": [
             {
               "id": "tokachath",
@@ -1944,7 +1944,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 1:30",
-          "text": "They would none of my counsel: they despised all my reproof.",
+          "text": "and despised all my reproof,",
           "words": [
             {
               "id": "tokachath",
@@ -1957,7 +1957,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 1:33",
-          "text": "But whoso hearkeneth unto me shall dwell safely, and shall be quiet from fear of evil.",
+          "text": "and will be at ease, without dread of disaster.”",
           "words": [
             {
               "id": "shama",
@@ -1970,7 +1970,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 3:11",
-          "text": "My son, despise not the chastening of the LORD ; neither be weary of his correction:",
+          "text": "or be weary of his reproof,",
           "words": [
             {
               "id": "musar",
@@ -1989,7 +1989,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 3:12",
-          "text": "For whom the LORD loveth he correcteth; even as a father the son in whom he delighteth.",
+          "text": "as a father the son in whom he delights.",
           "words": [
             {
               "id": "yakach",
@@ -2008,7 +2008,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 6:23",
-          "text": "For the commandment is a lamp; and the law is light; and reproofs of instruction are the way of life:",
+          "text": "and the reproofs of discipline are the way of life,",
           "words": [
             {
               "id": "mitsvah",
@@ -2039,7 +2039,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 9:8",
-          "text": "Reprove not a scorner, lest he hate thee: rebuke a wise man, and he will love thee.",
+          "text": "reprove a wise man, and he will love you.",
           "words": [
             {
               "id": "yakach",
@@ -2052,7 +2052,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 10:17",
-          "text": "He is in the way of life that keepeth instruction: but he that refuseth reproof erreth.",
+          "text": "but he who rejects reproof leads others astray.",
           "words": [
             {
               "id": "musar",
@@ -2071,7 +2071,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 12:1",
-          "text": "Whoso loveth instruction loveth knowledge: but he that hateth reproof is brutish.",
+          "text": "but he who hates reproof is stupid.",
           "words": [
             {
               "id": "musar",
@@ -2090,7 +2090,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 12:15",
-          "text": "The way of a fool is right in his own eyes: but he that hearkeneth unto counsel is wise.",
+          "text": "but a wise man listens to advice.",
           "words": [
             {
               "id": "shama",
@@ -2103,7 +2103,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 13:18",
-          "text": "Poverty and shame shall be to him that refuseth instruction: but he that regardeth reproof shall be honoured.",
+          "text": "but whoever heeds reproof is honored.",
           "words": [
             {
               "id": "musar",
@@ -2122,7 +2122,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:10",
-          "text": "Correction is grievous unto him that forsaketh the way: and he that hateth reproof shall die.",
+          "text": "whoever hates reproof will die.",
           "words": [
             {
               "id": "musar",
@@ -2141,7 +2141,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:12",
-          "text": "A scorner loveth not one that reproveth him: neither will he go unto the wise.",
+          "text": "he will not go to the wise.",
           "words": [
             {
               "id": "yakach",
@@ -2154,7 +2154,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:31",
-          "text": "The ear that heareth the reproof of life abideth among the wise.",
+          "text": "will dwell among the wise.",
           "words": [
             {
               "id": "shama",
@@ -2173,7 +2173,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:32",
-          "text": "He that refuseth instruction despiseth his own soul: but he that heareth reproof getteth understanding.",
+          "text": "but he who listens to reproof gains intelligence.",
           "words": [
             {
               "id": "musar",
@@ -2198,7 +2198,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 15:33",
-          "text": "The fear of the LORD is the instruction of wisdom; and before honour is humility.",
+          "text": "and humility comes before honor.",
           "words": [
             {
               "id": "musar",
@@ -2211,7 +2211,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:20",
-          "text": "Hear counsel, and receive instruction, that thou mayest be wise in thy latter end.",
+          "text": "that you may gain wisdom in the future.",
           "words": [
             {
               "id": "shama",
@@ -2230,7 +2230,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:25",
-          "text": "Smite a scorner, and the simple will beware: and reprove one that hath understanding, and he will understand knowledge.",
+          "text": "reprove a man of understanding, and he will gain knowledge.",
           "words": [
             {
               "id": "yakach",
@@ -2243,7 +2243,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 19:27",
-          "text": "Cease, my son, to hear the instruction that causeth to err from the words of knowledge.",
+          "text": "and you will stray from the words of knowledge.",
           "words": [
             {
               "id": "shama",
@@ -2262,7 +2262,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 22:17",
-          "text": "Bow down thine ear, and hear the words of the wise, and apply thine heart unto my knowledge.",
+          "text": "and apply your heart to my knowledge,",
           "words": [
             {
               "id": "shama",
@@ -2275,7 +2275,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 23:12",
-          "text": "Apply thine heart unto instruction, and thine ears to the words of knowledge.",
+          "text": "and your ear to words of knowledge.",
           "words": [
             {
               "id": "musar",
@@ -2288,7 +2288,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 23:19",
-          "text": "Hear thou, my son, and be wise, and guide thine heart in the way.",
+          "text": "and direct your heart in the way.",
           "words": [
             {
               "id": "shama",
@@ -2301,7 +2301,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 25:12",
-          "text": "As an earring of gold, and an ornament of fine gold, so is a wise reprover upon an obedient ear.",
+          "text": "is a wise reprover to a listening ear.",
           "words": [
             {
               "id": "shama",
@@ -2314,7 +2314,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 27:5",
-          "text": "Open rebuke is better than secret love.",
+          "text": "than hidden love.",
           "words": [
             {
               "id": "tokachath",
@@ -2327,7 +2327,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 28:9",
-          "text": "He that turneth away his ear from hearing the law, even his prayer shall be abomination.",
+          "text": "even his prayer is an abomination.",
           "words": [
             {
               "id": "shama",
@@ -2346,7 +2346,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Prov 29:1",
-          "text": "He, that being often reproved hardeneth his neck, shall suddenly be destroyed, and that without remedy.",
+          "text": "will suddenly be broken beyond healing.",
           "words": [
             {
               "id": "tokachath",
@@ -2359,7 +2359,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 1:5",
-          "text": "By whom we have received grace and apostleship, for obedience to the faith among all nations, for his name:",
+          "text": "through whom we have received grace and apostleship to bring about the obedience of faith for the sake of his name among all the nations,",
           "words": [
             {
               "id": "hupakoe",
@@ -2372,7 +2372,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 6:12",
-          "text": "Let not sin therefore reign in your mortal body, that ye should obey it in the lusts thereof.",
+          "text": "Let not sin therefore reign in your mortal body, to make you obey its passions.",
           "words": [
             {
               "id": "hupakouo",
@@ -2385,7 +2385,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 6:17",
-          "text": "But God be thanked, that ye were the servants of sin, but ye have obeyed from the heart that form of doctrine which was delivered you.",
+          "text": "But thanks be to God, that you who were once slaves of sin have become obedient from the heart to the standard of teaching to which you were committed,",
           "words": [
             {
               "id": "hupakouo",
@@ -2398,7 +2398,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 10:16",
-          "text": "But they have not all obeyed the gospel. For Esaias saith, Lord, who hath believed our report?",
+          "text": "But they have not all obeyed the gospel. For Isaiah says, “Lord, who has believed what he has heard from us?”",
           "words": [
             {
               "id": "hupakouo",
@@ -2411,7 +2411,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 15:18",
-          "text": "For I will not dare to speak of any of those things which Christ hath not wrought by me, to make the Gentiles obedient, by word and deed,",
+          "text": "For I will not venture to speak of anything except what Christ has accomplished through me to bring the Gentiles to obedience—by word and deed,",
           "words": [
             {
               "id": "hupakoe",
@@ -2424,7 +2424,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 16:19",
-          "text": "For your obedience is come abroad unto all men . I am glad therefore on your behalf: but yet I would have you wise unto that which is good, and simple concerning evil.",
+          "text": "For your obedience is known to all, so that I rejoice over you, but I want you to be wise as to what is good and innocent as to what is evil.",
           "words": [
             {
               "id": "hupakoe",
@@ -2437,7 +2437,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 16:26",
-          "text": "But now is made manifest, and by the scriptures of the prophets, according to the commandment of the everlasting God, made known to all nations for the obedience of faith:",
+          "text": "but has now been disclosed and through the prophetic writings has been made known to all nations, according to the command of the eternal God, to bring about the obedience of faith—",
           "words": [
             {
               "id": "hupakoe",
@@ -2450,7 +2450,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Rom 2:8",
-          "text": "But unto them that are contentious, and do not obey the truth, but obey unrighteousness, indignation and wrath,",
+          "text": "but for those who are self-seeking and do not obey the truth, but obey unrighteousness, there will be wrath and fury.",
           "words": [
             {
               "id": "peithomai",
@@ -2463,7 +2463,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Gal 3:1",
-          "text": "O foolish Galatians, who hath bewitched you, that ye should not obey the truth, before whose eyes Jesus Christ hath been evidently set forth, crucified among you?",
+          "text": "O foolish Galatians! Who has bewitched you? It was before your eyes that Jesus Christ was publicly portrayed as crucified.",
           "words": [
             {
               "id": "peithomai",
@@ -2472,11 +2472,11 @@ window.SUBMISSION_DATA = {
               "label": "peithomai"
             }
           ],
-          "note": "That ye should not obey the truth. KJV follows the Textus Receptus; some manuscripts omit this clause."
+          "note": "Some manuscripts omit the clause about obeying the truth."
         },
         {
           "ref": "Gal 5:7",
-          "text": "Ye did run well; who did hinder you that ye should not obey the truth?",
+          "text": "You were running well. Who hindered you from obeying the truth?",
           "words": [
             {
               "id": "peithomai",
@@ -2489,7 +2489,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Cor 9:13",
-          "text": "Whiles by the experiment of this ministration they glorify God for your professed subjection unto the gospel of Christ, and for your liberal distribution unto them, and unto all men ;",
+          "text": "By their approval of this service, they will glorify God because of your submission that comes from your confession of the gospel of Christ, and the generosity of your contribution for them and for all others,",
           "words": [
             {
               "id": "hupotage",
@@ -2502,7 +2502,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 6:7",
-          "text": "And the word of God increased; and the number of the disciples multiplied in Jerusalem greatly; and a great company of the priests were obedient to the faith.",
+          "text": "And the word of God continued to increase, and the number of the disciples multiplied greatly in Jerusalem, and a great many of the priests became obedient to the faith.",
           "words": [
             {
               "id": "hupakouo",
@@ -2515,7 +2515,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "2 Thess 1:8",
-          "text": "In flaming fire taking vengeance on them that know not God, and that obey not the gospel of our Lord Jesus Christ:",
+          "text": "in flaming fire, inflicting vengeance on those who do not know God and on those who do not obey the gospel of our Lord Jesus.",
           "words": [
             {
               "id": "hupakouo",
@@ -2528,7 +2528,7 @@ window.SUBMISSION_DATA = {
         },
         {
           "ref": "Acts 23:21",
-          "text": "But do not thou yield unto them: for there lie in wait for him of them more than forty men, which have bound themselves with an oath, that they will neither eat nor drink till they have killed him: and now are they ready, looking for a promise from thee.",
+          "text": "But do not be persuaded by them, for more than forty of their men are lying in ambush for him, who have bound themselves by an oath neither to eat nor drink till they have killed him. And now they are ready, waiting for your consent.”",
           "words": [
             {
               "id": "peithomai",
@@ -2567,5 +2567,6 @@ window.SUBMISSION_DATA = {
   "counts": {
     "categories": 9,
     "verses": 165
-  }
+  },
+  "copyright": "Scripture quotations are from The ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."
 };
