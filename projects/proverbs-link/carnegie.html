@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Win Friends and Proverbs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1914;
+      --muted: #5c564c;
+      --paper: #f7f2e8;
+      --line: rgba(28, 25, 20, 0.12);
+      --accent: #8a4b1f;
+      --life: #2f5d3a;
+      --card: rgba(255, 255, 255, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #efe6d2 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #e4ddd0 0%, transparent 50%),
+        linear-gradient(180deg, #faf6ef 0%, var(--paper) 40%, #f3ebe0 100%);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .wrap {
+      position: relative;
+      width: min(920px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 4.5rem;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+    .site-nav a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .site-nav a[aria-current="page"] {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    header.page {
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .lede, .fine {
+      margin: 0;
+      max-width: 40rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .fine { font-size: 0.92rem; }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.35rem 0 0.2rem;
+    }
+    .tools button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+    }
+    .tools button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .showing {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toc {
+      display: grid;
+      gap: 1rem;
+      margin: 0.4rem 0 2rem;
+    }
+    .toc-part h2 {
+      margin: 0 0 0.4rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.2rem 1.25rem;
+      grid-template-columns: 1fr 1fr;
+    }
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      line-height: 1.35;
+    }
+    .toc a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+    .toc .n {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      margin-right: 0.35rem;
+    }
+
+    .part { margin: 0 0 2.5rem; }
+    .part > h2 {
+      margin: 0 0 1rem;
+      padding-top: 0.4rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .part-kicker {
+      margin: 0 0 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .chapter {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.15rem 1.15rem 1.25rem;
+      margin: 0 0 0.9rem;
+    }
+    .chapter header { display: grid; gap: 0.35rem; }
+    .ch-kicker {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .chapter h3 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.28rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .principle {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .summary, .sources, .why, .differs p {
+      margin: 0.35rem 0 0;
+      line-height: 1.5;
+    }
+    .sources { color: var(--muted); font-size: 0.95rem; }
+    .sources a { color: var(--accent); font-weight: 650; }
+    .mapping-note {
+      margin: 0.55rem 0 0;
+      padding: 0.55rem 0.7rem;
+      background: #f6e4d4;
+      border-left: 3px solid var(--accent);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.16rem 0.42rem;
+      border: 1px solid var(--line);
+    }
+    .badge.direct { background: #e5f0e6; color: #24512f; }
+    .badge.indirect { background: #f3ead7; color: #6a4a1e; }
+    .badge.looser { background: #f6e4d4; color: var(--accent); }
+
+    .chapter h4 {
+      margin: 1.05rem 0 0.45rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .matches, .diff-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .match, .diff-list li {
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--line);
+    }
+    .match-head, .diff-list .match-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.55rem;
+      align-items: baseline;
+    }
+    .ref {
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .ref:hover { color: var(--accent); }
+    blockquote.verse {
+      margin: 0.35rem 0 0;
+      padding: 0 0 0 0.75rem;
+      border-left: 2px solid color-mix(in srgb, var(--life) 45%, var(--line));
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .why { color: var(--ink); }
+
+    .differs {
+      margin-top: 1rem;
+      padding: 0.85rem 0.9rem 0.95rem;
+      background: #f8efe6;
+      border-left: 3px solid var(--accent);
+    }
+    .differs h4 { margin-top: 0; }
+    .differs .verse { border-left-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+
+    footer.colophon {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    footer.colophon p { margin: 0.3rem 0; }
+
+    .error {
+      padding: 0.8rem 0.9rem;
+      background: #f8e4dc;
+      border: 1px solid var(--line);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .toc ol { grid-template-columns: 1fr; }
+      .chapter { padding: 1rem 0.9rem 1.1rem; }
+    }
+
+    @media print {
+      body::before { display: none; }
+      .site-nav, .tools, .toc { display: none; }
+      .chapter, .differs { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Site">
+      <a href="./index.html">Way of Life</a>
+      <a href="./climb.html">Climb</a>
+      <a href="./proverbs-1-9.html">Foundation</a>
+      <a href="./themes.html">Themes</a>
+      <a href="./verses.html">Verses</a>
+      <a href="./matrices.html">Matrices</a>
+      <a href="./bibles.html">Bibles</a>
+      <a href="./reports/">Reports</a>
+      <a href="./carnegie.html" aria-current="page">Carnegie</a>
+    </nav>
+
+    <header class="page">
+      <p class="eyebrow">Proverbs Link · study</p>
+      <h1 id="title">How to Win Friends and Proverbs</h1>
+      <p class="lede" id="lede">Loading the study…</p>
+      <p class="fine" id="fine"></p>
+      <div class="tools" id="tools" hidden>
+        <button type="button" id="showAll" aria-pressed="true">All chapters</button>
+        <button type="button" id="showLooser" aria-pressed="false">Looser mappings</button>
+        <span class="showing" id="showing"></span>
+      </div>
+    </header>
+
+    <nav class="toc" id="toc" aria-label="Chapters" hidden></nav>
+    <div id="study"></div>
+    <footer class="colophon" id="colophon" hidden></footer>
+  </div>
+
+  <noscript>
+    <p>This study loads from <code>data/carnegie-proverbs.json</code>. Enable JavaScript, or open that file directly.</p>
+  </noscript>
+
+  <script>
+    const study = document.getElementById("study");
+
+    function passageUrl(ref) {
+      return "https://www.biblegateway.com/passage/?search="
+        + encodeURIComponent(ref) + "&version=CJB";
+    }
+
+    function displayText(ref, text) {
+      const single = ref.match(/^Proverbs \d+:(\d+)$/);
+      if (!single) return text;
+      return text.replace(new RegExp("^" + single[1] + "\\s+"), "");
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function refLink(ref) {
+      const a = el("a", "ref", ref);
+      a.href = passageUrl(ref);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    function verseBlock(ref, text) {
+      if (!text) {
+        const p = el("p", "why", "Wording is not stored on this site. ");
+        const a = el("a", "ref", "Read " + ref + " (CJB)");
+        a.href = passageUrl(ref);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        p.appendChild(a);
+        return p;
+      }
+      return el("blockquote", "verse", displayText(ref, text));
+    }
+
+    function matchItem(item) {
+      const li = el("li", "match");
+      const head = el("div", "match-head");
+      head.appendChild(refLink(item.ref));
+      const kind = item.kind === "direct" ? "Direct" : "Indirect";
+      head.appendChild(el("span", "badge " + item.kind, kind));
+      li.appendChild(head);
+      li.appendChild(verseBlock(item.ref, item.text));
+      li.appendChild(el("p", "why", item.note));
+      return li;
+    }
+
+    function render(doc) {
+      const meta = doc.meta;
+      document.title = meta.title + " — Proverbs Link";
+      document.getElementById("title").textContent = meta.title;
+      document.getElementById("lede").textContent =
+        "A chapter-by-chapter study of Dale Carnegie's " + meta.book
+        + ". Each principle is paraphrased, then set next to Proverbs that teach the same idea or press back on it. "
+        + meta.edition_note;
+      document.getElementById("fine").textContent = meta.paraphrase_note + " " + meta.translation_note;
+
+      const toc = document.getElementById("toc");
+      toc.hidden = false;
+      const tools = document.getElementById("tools");
+      tools.hidden = false;
+
+      doc.parts.forEach((part) => {
+        const block = el("div", "toc-part");
+        block.appendChild(el("h2", null, "Part " + part.number + ". " + part.title));
+        const list = document.createElement("ol");
+        part.chapters.forEach((ch) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "#" + ch.id;
+          const n = el("span", "n", part.number + "." + ch.number);
+          a.appendChild(n);
+          a.appendChild(document.createTextNode(ch.title));
+          li.appendChild(a);
+          list.appendChild(li);
+        });
+        block.appendChild(list);
+        toc.appendChild(block);
+      });
+
+      doc.parts.forEach((part) => {
+        const section = el("section", "part");
+        section.id = part.id;
+        section.appendChild(el("p", "part-kicker", "Part " + part.number));
+        section.appendChild(el("h2", null, part.title));
+        part.chapters.forEach((ch) => {
+          const article = el("article", "chapter");
+          article.id = ch.id;
+          if (ch.mapping === "looser") article.dataset.looser = "true";
+
+          const head = document.createElement("header");
+          head.appendChild(el(
+            "p",
+            "ch-kicker",
+            "Part " + part.number + " · Chapter " + ch.number + " · " + ch.global_number + " of " + meta.chapter_count
+          ));
+          const titleRow = el("div", "badges");
+          const h3 = el("h3", null, ch.title);
+          head.appendChild(h3);
+          if (ch.mapping === "looser") titleRow.appendChild(el("span", "badge looser", "Looser mapping"));
+          if (titleRow.childNodes.length) head.appendChild(titleRow);
+          head.appendChild(el("p", "principle", ch.principle));
+          article.appendChild(head);
+
+          article.appendChild(el("p", "summary", ch.summary));
+          if (ch.sources) {
+            const src = el("p", "sources", ch.sources.note + " ");
+            (ch.sources.refs || []).forEach((ref, i) => {
+              if (i) src.appendChild(document.createTextNode(" "));
+              const a = el("a", null, ref);
+              a.href = passageUrl(ref);
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              src.appendChild(a);
+            });
+            article.appendChild(src);
+          }
+          if (ch.mapping_note) article.appendChild(el("p", "mapping-note", ch.mapping_note));
+
+          article.appendChild(el("h4", null, "Proverbs that match"));
+          const matches = el("ol", "matches");
+          ch.matches.forEach((item) => matches.appendChild(matchItem(item)));
+          article.appendChild(matches);
+
+          if (ch.differs) {
+            const aside = el("aside", "differs");
+            aside.appendChild(el("h4", null, "Where Proverbs differs"));
+            aside.appendChild(el("p", null, ch.differs.note));
+            const list = el("ul", "diff-list");
+            ch.differs.verses.forEach((item) => {
+              const li = document.createElement("li");
+              const head = el("div", "match-head");
+              head.appendChild(refLink(item.ref));
+              li.appendChild(head);
+              li.appendChild(verseBlock(item.ref, item.text));
+              li.appendChild(el("p", "why", item.note));
+              list.appendChild(li);
+            });
+            aside.appendChild(list);
+            article.appendChild(aside);
+          }
+          section.appendChild(article);
+        });
+        study.appendChild(section);
+      });
+
+      const colophon = document.getElementById("colophon");
+      colophon.hidden = false;
+      colophon.appendChild(el("p", null, meta.translation_note));
+      colophon.appendChild(el("p", null, meta.paraphrase_note));
+
+      const chapters = () => Array.from(document.querySelectorAll(".chapter"));
+      const showing = document.getElementById("showing");
+
+      function applyFilter(looserOnly) {
+        document.getElementById("showAll").setAttribute("aria-pressed", String(!looserOnly));
+        document.getElementById("showLooser").setAttribute("aria-pressed", String(looserOnly));
+        let visible = 0;
+        chapters().forEach((node) => {
+          const show = !looserOnly || node.dataset.looser === "true";
+          node.hidden = !show;
+          if (show) visible += 1;
+        });
+        document.querySelectorAll(".part").forEach((part) => {
+          part.hidden = !part.querySelector(".chapter:not([hidden])");
+        });
+        document.querySelectorAll(".toc-part").forEach((block, i) => {
+          const part = doc.parts[i];
+          const any = part.chapters.some((ch) => !looserOnly || ch.mapping === "looser");
+          block.hidden = !any;
+          block.querySelectorAll("li").forEach((li, j) => {
+            const ch = part.chapters[j];
+            li.hidden = looserOnly && ch.mapping !== "looser";
+          });
+        });
+        showing.textContent = "Showing " + visible + " of " + meta.chapter_count;
+      }
+
+      document.getElementById("showAll").addEventListener("click", () => applyFilter(false));
+      document.getElementById("showLooser").addEventListener("click", () => applyFilter(true));
+      applyFilter(false);
+
+      if (location.hash) {
+        const target = document.querySelector(location.hash);
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    fetch("./data/carnegie-proverbs.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("Could not load the study (" + res.status + ").");
+        return res.json();
+      })
+      .then(render)
+      .catch((err) => {
+        document.getElementById("lede").textContent = "";
+        const box = el("p", "error", err.message || "Could not load the study.");
+        study.appendChild(box);
+      });
+  </script>
+</body>
+</html>

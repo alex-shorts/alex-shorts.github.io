@@ -1,0 +1,1913 @@
+{
+  "meta": {
+    "title": "How to Win Friends and Proverbs",
+    "book": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "edition_note": "Thirty principle chapters across the four parts of the revised edition. Front matter (how the book was written, the nine study suggestions, Lowell Thomas's introduction) and the end-of-part recap lists are not separate chapters here.",
+    "translation": "Complete Jewish Bible (CJB)",
+    "translation_note": "Passage text is the Complete Jewish Bible wording already stored in this project. Copyright © 1998 by David H. Stern. Personal study use.",
+    "paraphrase_note": "Chapter titles and principle lines name the book. Summaries and notes are paraphrase, not Carnegie's text.",
+    "chapter_count": 30,
+    "part_count": 4,
+    "match_count": 170,
+    "direct_count": 72
+  },
+  "parts": [
+    {
+      "number": 1,
+      "title": "Fundamental Techniques in Handling People",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "If You Want to Gather Honey, Don't Kick Over the Beehive",
+          "principle": "Don't criticize, condemn, or complain.",
+          "summary": "Condemnation puts people on the defensive and rarely changes them. This chapter's counsel is to stop criticizing, condemning, and complaining, and to face your own fault before you pick up someone else's. A harsh word stirs the fight it claims to settle.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A gentle response turns fury aside, and a harsh word is what makes tempers rise.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 12:18",
+              "kind": "direct",
+              "note": "Idle talk pierces like a sword, while the tongue of the wise heals.",
+              "text": "Idle talk can pierce like a sword, but the tongue of the wise can heal."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words are sweet and they heal, which is the speech this chapter wants instead of a kick.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "direct",
+              "note": "Patience and a gentle tongue win a person over, where force would only break the peace.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            },
+            {
+              "ref": "Proverbs 16:2",
+              "kind": "indirect",
+              "note": "A man's way looks pure to himself, so a critic is a poor judge of the person he has not weighed.",
+              "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+            },
+            {
+              "ref": "Proverbs 21:2",
+              "kind": "indirect",
+              "note": "What looks right in our own view is still weighed by Adonai, which is reason enough not to condemn quickly.",
+              "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+            },
+            {
+              "ref": "Proverbs 13:10",
+              "kind": "direct",
+              "note": "Insolence produces only strife, and wisdom sits with the person who can take advice.",
+              "text": "Insolence produces only strife, but wisdom is found with those who take advice."
+            },
+            {
+              "ref": "Proverbs 15:4",
+              "kind": "direct",
+              "note": "A soothing tongue is a tree of life, and speech that twists things breaks the spirit.",
+              "text": "A soothing tongue is a tree of life, but when it twists things, it breaks the spirit."
+            },
+            {
+              "ref": "Proverbs 17:27",
+              "kind": "direct",
+              "note": "Knowledge shows itself by a controlled tongue and a controlled temper, not by a complaint.",
+              "text": "27 A knowledgeable person controls his tongue; a discerning person controls his temper."
+            },
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "indirect",
+              "note": "Answering before you have heard the person is foolish, and condemnation often speaks that soon.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "indirect",
+              "note": "Real intentions lie deep, and only discernment draws them out, so a snap judgment does not know enough.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 19:11",
+              "kind": "direct",
+              "note": "Good sense is slow to anger, and it is a glory to overlook an offense.",
+              "text": "People with good sense are slow to anger, and it is their glory to overlook an offense."
+            },
+            {
+              "ref": "Proverbs 17:9",
+              "kind": "direct",
+              "note": "Covering an offense promotes love, and harping on it can separate close friends.",
+              "text": "He who conceals an offense promotes love, but he who harps on it can separate even close friends."
+            },
+            {
+              "ref": "Proverbs 20:3",
+              "kind": "direct",
+              "note": "Avoiding a quarrel is an honor, and any fool can explode.",
+              "text": "Avoiding quarrels brings a person honor; for any fool can explode in anger."
+            },
+            {
+              "ref": "Proverbs 16:32",
+              "kind": "direct",
+              "note": "Ruling your own spirit is a greater win than taking a city.",
+              "text": "He who controls his temper is better than a war hero, he who rules his spirit better than he who captures a city."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs does not retire correction. Open rebuke is better than love that never speaks, and a friend's wound is faithful while an enemy's kiss is not. The warning against condemnation still stands, and so does the duty to tell a needed truth.",
+            "verses": [
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Open rebuke beats hidden love, and a friend's wound is well-meant in a way an enemy's kisses are not.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              }
+            ]
+          },
+          "sources": {
+            "note": "This chapter's only Bible line is Matthew 7:1, which Carnegie gives as a favorite of Lincoln's. The line about beginning with yourself is from Confucius.",
+            "refs": [
+              "Matthew 7:1"
+            ]
+          },
+          "id": "p1-c1",
+          "global_number": 1
+        },
+        {
+          "number": 2,
+          "title": "The Big Secret of Dealing with People",
+          "principle": "Give honest and sincere appreciation.",
+          "summary": "People hunger to be valued, and a true word of appreciation reaches that hunger in a way fault-finding never does. The appreciation has to be honest. Praise that is not true is a different thing, and it does not belong in this principle.",
+          "matches": [
+            {
+              "ref": "Proverbs 12:25",
+              "kind": "direct",
+              "note": "A kind word cheers a heart that anxiety has weighed down.",
+              "text": "Anxiety in a person’s heart weighs him down, but a kind word cheers him up."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words are a honeycomb: sweet, and healing for the body.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "direct",
+              "note": "The good thing is a word at the right time, which is what honest appreciation has to be.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 3:27",
+              "kind": "indirect",
+              "note": "Do not withhold good from the person who is entitled to it when it is in your power to give it.",
+              "text": "Don’t withhold good from someone entitled to it when you have in hand the power to do it."
+            },
+            {
+              "ref": "Proverbs 27:2",
+              "kind": "indirect",
+              "note": "Real praise comes from someone else's mouth, not from your own performance.",
+              "text": "2 Let someone else praise you, not your own mouth, a stranger and not your own lips."
+            },
+            {
+              "ref": "Proverbs 11:25",
+              "kind": "indirect",
+              "note": "The person who blesses others and satisfies them prospers in turn.",
+              "text": "The person who blesses others will prosper; he who satisfies others will be satisfied himself."
+            }
+          ],
+          "differs": {
+            "note": "Honest appreciation is not flattery. A flattering mouth causes ruin and spreads a net, and praise also tests the person who receives it.",
+            "verses": [
+              {
+                "ref": "Proverbs 26:28",
+                "note": "A flattering mouth causes ruin. Praise that is not true belongs here, not with appreciation.",
+                "text": "A lying tongue hates its victims, and a flattering mouth causes ruin."
+              },
+              {
+                "ref": "Proverbs 29:5",
+                "note": "Flattering a neighbor spreads a net for the speaker's own steps.",
+                "text": "A person who flatters his neighbor spreads a net for his own steps."
+              },
+              {
+                "ref": "Proverbs 27:21",
+                "note": "A person is tested by praise. Appreciation is not a neutral technique.",
+                "text": "The crucible [tests] silver, and the furnace [tests] gold, but a person [is tested] by [his reaction to] praise."
+              }
+            ]
+          },
+          "id": "p1-c2",
+          "global_number": 2
+        },
+        {
+          "number": 3,
+          "title": "He Who Can Do This Has the Whole World with Him. He Who Cannot Walks a Lonely Way",
+          "principle": "Arouse in the other person an eager want.",
+          "summary": "Before you ask for something, find the want the other person already has and show how your request meets it. Talk about what they stand to gain, not about what you need from them. An appeal aimed only at your own wish leaves them unmoved.",
+          "matches": [
+            {
+              "ref": "Proverbs 16:26",
+              "kind": "indirect",
+              "note": "Hunger itself presses a worker on, which is the plain fact under any appeal to a want they already have.",
+              "text": "A working man’s appetite acts on his behalf, because his hunger presses him on."
+            },
+            {
+              "ref": "Proverbs 27:7",
+              "kind": "indirect",
+              "note": "What a full person refuses, a hungry person will take. An appeal lands when it meets a real appetite.",
+              "text": "A person who is full loathes a honeycomb; but to the hungry, any bitter thing is sweet."
+            },
+            {
+              "ref": "Proverbs 13:19",
+              "kind": "indirect",
+              "note": "A fulfilled desire is sweet to the soul, which is why a want is strong enough to move someone.",
+              "text": "Desire fulfilled is sweet to the soul, but turning away from evil is abhorrent to fools."
+            },
+            {
+              "ref": "Proverbs 16:21",
+              "kind": "indirect",
+              "note": "Sweetness of speech adds to learning. The pleasing word is what carries the point across.",
+              "text": "A wise-hearted person is said to have discernment, and sweetness of speech adds to learning."
+            },
+            {
+              "ref": "Proverbs 11:25",
+              "kind": "indirect",
+              "note": "Satisfying the other person is the path that also leaves you satisfied.",
+              "text": "The person who blesses others will prosper; he who satisfies others will be satisfied himself."
+            }
+          ],
+          "differs": {
+            "note": "Stirring a want can be a trap, and Adonai weighs the heart that does the stirring. Desire that separates a person from sound advice is not a good you helped them find.",
+            "verses": [
+              {
+                "ref": "Proverbs 1:10",
+                "note": "Do not go along when sinners entice you with a share of the gain. An eager want can be bait.",
+                "text": "My son, if sinners entice you, don’t go along with them."
+              },
+              {
+                "ref": "Proverbs 18:1",
+                "note": "The person who goes off by himself indulges his desires and shows contempt for sound advice.",
+                "text": "He who separates himself indulges his desires and shows contempt for sound advice of any kind."
+              },
+              {
+                "ref": "Proverbs 21:2",
+                "note": "A way can look right in the speaker's own view while Adonai is weighing the heart behind the appeal.",
+                "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+              }
+            ]
+          },
+          "id": "p1-c3",
+          "global_number": 3
+        }
+      ],
+      "id": "part-1"
+    },
+    {
+      "number": 2,
+      "title": "Six Ways to Make People Like You",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Do This and You'll Be Welcome Anywhere",
+          "principle": "Become genuinely interested in other people.",
+          "summary": "Being welcomed follows from real curiosity about the other person, not from trying to seem interesting. Care about their life before you ask them to care about yours. Interest that is only a method will be felt as a method.",
+          "matches": [
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "direct",
+              "note": "Interest begins by hearing someone out. Answering before that is both stupid and embarrassing.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "direct",
+              "note": "Real intentions lie in deep water, and discernment draws them out rather than guessing.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 18:15",
+              "kind": "direct",
+              "note": "The ear of the wise seeks knowledge. Genuine interest is that kind of ear.",
+              "text": "The mind of a person with discernment gets knowledge, and the ear of the wise seeks knowledge."
+            },
+            {
+              "ref": "Proverbs 27:17",
+              "kind": "indirect",
+              "note": "A person sharpens a friend's character by real engagement, not by performing at them.",
+              "text": "Just as iron sharpens iron, a person sharpens the character of his friend."
+            },
+            {
+              "ref": "Proverbs 17:17",
+              "kind": "indirect",
+              "note": "A friend shows friendship at all times, and is there for adversity, which is interest that stays.",
+              "text": "A friend shows his friendship at all times — it is for adversity that [such] a brother is born."
+            },
+            {
+              "ref": "Proverbs 18:24",
+              "kind": "indirect",
+              "note": "Some friends only pretend. A true friend sticks closer than a brother.",
+              "text": "Some “friends” pretend to be friends, but a true friend sticks closer than a brother."
+            }
+          ],
+          "differs": {
+            "note": "Interest can be staged. A host can say eat and drink and not mean it, and pleasant speech can hide hatred. Proverbs wants the friend who is actually a friend.",
+            "verses": [
+              {
+                "ref": "Proverbs 23:6",
+                "note": "Do not eat a stingy man's food or be greedy for his delicacies. The welcome can be false.",
+                "text": "Don’t eat the food of a stingy man; don’t be greedy for his delicacies."
+              },
+              {
+                "ref": "Proverbs 23:7",
+                "note": "He says eat and drink and keeps accounts. He does not really mean the welcome.",
+                "text": "For he is like someone who keeps accounts — “Eat! Drink!” he says to you, but he doesn’t really mean it."
+              },
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "Lips can burn with friendship over a hating heart, and pleasant speech is not yet trust.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              }
+            ]
+          },
+          "id": "p2-c1",
+          "global_number": 4
+        },
+        {
+          "number": 2,
+          "title": "A Simple Way to Make a Good First Impression",
+          "principle": "Smile.",
+          "summary": "A glad face is the simplest way this chapter offers to make a first meeting easier. The expression changes the tone of the room before any speech does. What Proverbs blesses is the face that comes from a glad heart, not a face worn as a mask.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:13",
+              "kind": "direct",
+              "note": "A glad heart makes a face happy, and heartache breaks the spirit.",
+              "text": "A glad heart makes a face happy, but heartache breaks the spirit."
+            },
+            {
+              "ref": "Proverbs 15:30",
+              "kind": "direct",
+              "note": "A cheerful glance brings joy to the heart. The face itself does good.",
+              "text": "A cheerful glance brings joy to the heart, and good news invigorates the bones."
+            },
+            {
+              "ref": "Proverbs 17:22",
+              "kind": "indirect",
+              "note": "A happy heart is good medicine. The glad face has an inner source.",
+              "text": "A happy heart is good medicine, but low spirits sap one’s strength."
+            },
+            {
+              "ref": "Proverbs 27:19",
+              "kind": "indirect",
+              "note": "As water reflects a face, one heart reflects another. The face is showing the person.",
+              "text": "Just as water reflects the face, so one human heart reflects another."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "indirect",
+              "note": "Pleasant words are the speech that belongs with a glad face: sweet, and healing.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            }
+          ],
+          "differs": {
+            "note": "Laughter can sit on a sad heart, and pleasant speech can cover hatred. A smile is not proof of goodwill.",
+            "verses": [
+              {
+                "ref": "Proverbs 14:13",
+                "note": "Even in laughter the heart can be sad, and joy may end in sorrow.",
+                "text": "Even in laughter the heart can be sad, and joy may end in sorrow."
+              },
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "Pleasant speech over a hating heart is slag on a clay pot. Do not trust it on the face alone.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              }
+            ]
+          },
+          "id": "p2-c2",
+          "global_number": 5
+        },
+        {
+          "number": 3,
+          "title": "If You Don't Do This, You Are Headed for Trouble",
+          "principle": "Remember that a person's name is to that person the sweetest and most important sound in any language.",
+          "summary": "A person's name is, for them, the sound of being known. Remembering it and using it is treated here as basic respect, and forgetting it as a small way of saying they did not matter. The practice is attention that lasts past the moment.",
+          "matches": [
+            {
+              "ref": "Proverbs 22:1",
+              "kind": "indirect",
+              "note": "A good reputation is chosen over silver and gold. Proverbs treats a name as that kind of weight.",
+              "text": "Rather than wealth, choose a good reputation, esteem over silver and gold."
+            },
+            {
+              "ref": "Proverbs 10:7",
+              "kind": "indirect",
+              "note": "The memory of the righteous becomes a blessing, and a wicked reputation rots. A name carries a life.",
+              "text": "The memory of the righteous will be for a blessing, but the reputation of the wicked will rot."
+            },
+            {
+              "ref": "Proverbs 3:4",
+              "kind": "indirect",
+              "note": "Grace and truth lead to favor and esteem before God and people. Esteem is the fruit, not a label you collect.",
+              "text": "Then you will win favor and esteem in the sight of God and of people."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "indirect",
+              "note": "Discernment draws out who a person really is. A remembered name matters as a sign of that attention.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 27:2",
+              "kind": "indirect",
+              "note": "Let the honor in the room be spoken by someone else. Their name, not your own praise, is the subject.",
+              "text": "2 Let someone else praise you, not your own mouth, a stranger and not your own lips."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs cares whether a name is true. Remembering someone's name while hiding contempt is still the pleasant speech that covers a hating heart. A wicked reputation rots even if people still say the name.",
+            "verses": [
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "A person can speak pleasantly, even say the right name, and still harbor deceit.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              },
+              {
+                "ref": "Proverbs 26:28",
+                "note": "A flattering mouth causes ruin. Sweetness about a name is not yet a true one.",
+                "text": "A lying tongue hates its victims, and a flattering mouth causes ruin."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "Proverbs speaks of a good name as reputation and memory, not of the habit of remembering someone's name in conversation. The link is the weight of a name, and it is indirect.",
+          "id": "p2-c3",
+          "global_number": 6
+        },
+        {
+          "number": 4,
+          "title": "An Easy Way to Become a Good Conversationalist",
+          "principle": "Be a good listener. Encourage others to talk about themselves.",
+          "summary": "A good conversationalist, in this chapter, is a good listener. People would rather talk about their own concerns than hear a performance, so draw them out and stay with what they are saying. Listening here means attention, not a pause while you prepare your reply.",
+          "matches": [
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "direct",
+              "note": "To answer before hearing someone out is stupid and embarrassing.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 18:2",
+              "kind": "direct",
+              "note": "A fool takes no pleasure in understanding and only wants to express his own opinion.",
+              "text": "A fool takes no pleasure in trying to understand; he only wants to express his own opinion."
+            },
+            {
+              "ref": "Proverbs 18:15",
+              "kind": "direct",
+              "note": "The ear of the wise seeks knowledge rather than waiting to talk.",
+              "text": "The mind of a person with discernment gets knowledge, and the ear of the wise seeks knowledge."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "indirect",
+              "note": "People take pleasure in anything they say, so making room for their words fits the first line of this proverb.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 10:19",
+              "kind": "direct",
+              "note": "When words are many, sin is not lacking. Controlling your own speech leaves the floor open.",
+              "text": "When words are many, sin is not lacking; so he who controls his speech is wise."
+            },
+            {
+              "ref": "Proverbs 17:28",
+              "kind": "indirect",
+              "note": "Silence can pass for wisdom. A shut mouth makes room for the other person.",
+              "text": "Even a fool, if he stays silent, is thought wise; he who keeps his mouth shut can pass for smart."
+            },
+            {
+              "ref": "Proverbs 22:17",
+              "kind": "indirect",
+              "note": "Pay attention and listen to the words of the wise. Proverbs aims listening at wisdom, not only at drawing out a self-story.",
+              "text": "Pay attention, and listen to the words of the wise; apply your heart to my knowledge;"
+            }
+          ],
+          "differs": {
+            "note": "Listening is not good no matter the source. An evildoer heeds wicked lips, and if you stop heeding discipline you stray from knowledge. Proverbs wants you to listen in order to be taught, not only so the speaker feels heard.",
+            "verses": [
+              {
+                "ref": "Proverbs 17:4",
+                "note": "An evildoer heeds wicked lips, and a liar listens to destructive talk.",
+                "text": "4 An evildoer heeds wicked lips; a liar listens to destructive talk."
+              },
+              {
+                "ref": "Proverbs 19:27",
+                "note": "Stop heeding discipline and you stray from the principles of knowledge.",
+                "text": "My son, if you stop heeding discipline, you will stray from the principles of knowledge."
+              }
+            ]
+          },
+          "id": "p2-c4",
+          "global_number": 7
+        },
+        {
+          "number": 5,
+          "title": "How to Interest People",
+          "principle": "Talk in terms of the other person's interests.",
+          "summary": "The conversation that holds someone is the one that enters what they already care about. Learn those interests by paying attention, then meet them there. A monologue about your own affairs gives them nothing to stay for.",
+          "matches": [
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "direct",
+              "note": "Draw out the intentions that are actually in the other person's heart.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 18:2",
+              "kind": "direct",
+              "note": "The fool only wants his own opinion out. That is the failure this chapter warns against.",
+              "text": "A fool takes no pleasure in trying to understand; he only wants to express his own opinion."
+            },
+            {
+              "ref": "Proverbs 25:11",
+              "kind": "indirect",
+              "note": "A word appropriately spoken is set for the moment and the hearer, like gold apples in silver.",
+              "text": "Like apples of gold in settings of silver is a word appropriately spoken."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "indirect",
+              "note": "A word at the right time is good. Fitness to the person is the point.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 16:21",
+              "kind": "indirect",
+              "note": "Sweetness of speech adds to learning when it serves the ear that is listening.",
+              "text": "A wise-hearted person is said to have discernment, and sweetness of speech adds to learning."
+            }
+          ],
+          "differs": {
+            "note": "Their interests are not a path you must walk. Think carefully about who is before you, and do not go along when the thing they want is a trap.",
+            "verses": [
+              {
+                "ref": "Proverbs 23:1",
+                "note": "When you dine with a ruler, think carefully about who is before you. Do not lose your judgment in the setting.",
+                "text": "When you sit down to dine with a ruler, think carefully about who is before you."
+              },
+              {
+                "ref": "Proverbs 18:1",
+                "note": "Indulging one's own desires and showing contempt for advice is the shadow side of living by appetite.",
+                "text": "He who separates himself indulges his desires and shows contempt for sound advice of any kind."
+              },
+              {
+                "ref": "Proverbs 1:10",
+                "note": "If sinners entice you, do not go along. Interest in their offer is not yet wisdom.",
+                "text": "My son, if sinners entice you, don’t go along with them."
+              }
+            ]
+          },
+          "id": "p2-c5",
+          "global_number": 8
+        },
+        {
+          "number": 6,
+          "title": "How to Make People Like You Instantly",
+          "principle": "Make the other person feel important, and do it sincerely.",
+          "summary": "What people want underneath the other techniques is to feel that they matter, and to feel it because it is true. Importance handed out as a trick will not hold. The practice is to recognize what is actually so about a person, and to say that.",
+          "matches": [
+            {
+              "ref": "Proverbs 12:25",
+              "kind": "direct",
+              "note": "A kind word cheers the heart that has been weighed down. Being taken seriously does that.",
+              "text": "Anxiety in a person’s heart weighs him down, but a kind word cheers him up."
+            },
+            {
+              "ref": "Proverbs 3:27",
+              "kind": "direct",
+              "note": "Do not withhold the good a person is entitled to when you have it in hand.",
+              "text": "Don’t withhold good from someone entitled to it when you have in hand the power to do it."
+            },
+            {
+              "ref": "Proverbs 14:31",
+              "kind": "indirect",
+              "note": "Kindness to the needy honors their Maker. People are not props for your manner.",
+              "text": "The oppressor of the poor insults his maker, but he who is kind to the needy honors him."
+            },
+            {
+              "ref": "Proverbs 17:5",
+              "kind": "indirect",
+              "note": "Mocking the poor insults their Maker. Diminishing a person is an offense against God.",
+              "text": "He who mocks the poor insults his maker; he who rejoices at calamity will not go unpunished."
+            },
+            {
+              "ref": "Proverbs 14:21",
+              "kind": "indirect",
+              "note": "Despising a fellow is sin, and compassion to the humble is the happy path.",
+              "text": "He who despises his fellow sins, but he who shows compassion to the humble is happy."
+            },
+            {
+              "ref": "Proverbs 22:1",
+              "kind": "indirect",
+              "note": "Esteem is worth more than silver. People live on a true reputation, not on a performed importance.",
+              "text": "Rather than wealth, choose a good reputation, esteem over silver and gold."
+            }
+          ],
+          "differs": {
+            "note": "Making someone feel important slides into flattery the moment it is not true, and seeking honor after honor is itself not good. Sincerity is the line this principle already draws, and Proverbs makes the false version a snare.",
+            "verses": [
+              {
+                "ref": "Proverbs 29:5",
+                "note": "Flattery spreads a net for your own steps.",
+                "text": "A person who flatters his neighbor spreads a net for his own steps."
+              },
+              {
+                "ref": "Proverbs 26:28",
+                "note": "A flattering mouth causes ruin.",
+                "text": "A lying tongue hates its victims, and a flattering mouth causes ruin."
+              },
+              {
+                "ref": "Proverbs 25:27",
+                "note": "It is not good to eat too much honey or to seek honor after honor.",
+                "text": "It isn’t good to eat too much honey or to seek honor after honor."
+              }
+            ]
+          },
+          "id": "p2-c6",
+          "global_number": 9
+        }
+      ],
+      "id": "part-2"
+    },
+    {
+      "number": 3,
+      "title": "How to Win People to Your Way of Thinking",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "You Can't Win an Argument",
+          "principle": "The only way to get the best of an argument is to avoid it.",
+          "summary": "An argument you win still leaves the other person feeling beaten, and less open to you. The counsel is to avoid the argument, and to meet disagreement without a fight. Proving you are right is a poor trade for the person.",
+          "matches": [
+            {
+              "ref": "Proverbs 17:14",
+              "kind": "direct",
+              "note": "Starting a fight is like letting water through a dike. Stop the quarrel before it gets worse.",
+              "text": "Starting a fight is like letting water through [a dike] — better stop the quarrel before it gets worse."
+            },
+            {
+              "ref": "Proverbs 20:3",
+              "kind": "direct",
+              "note": "Avoiding quarrels brings honor, and any fool can explode in anger.",
+              "text": "Avoiding quarrels brings a person honor; for any fool can explode in anger."
+            },
+            {
+              "ref": "Proverbs 15:18",
+              "kind": "direct",
+              "note": "Hot-tempered people stir strife, and patient people quiet quarrels.",
+              "text": "Hot-tempered people stir up strife, but patient people quiet quarrels."
+            },
+            {
+              "ref": "Proverbs 26:20-21",
+              "kind": "direct",
+              "note": "Take away the gossip and contention stops. A quarrelsome person is fuel for the fire.",
+              "text": "If there’s no wood, the fire goes out; if nobody gossips, contention stops. As coals are to embers and wood to fire is a quarrelsome person to kindling strife."
+            },
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A gentle response deflects fury. The harsh word is how a dispute becomes a fight.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 18:19",
+              "kind": "indirect",
+              "note": "An offended brother is harder to win than a strong city. Winning the point can lose the person.",
+              "text": "It is harder to win an offended brother than a strong city; their fights are like the bars of a fortress."
+            }
+          ],
+          "differs": {
+            "note": "Avoiding a quarrel is not the same as never contradicting. Open rebuke can be love, a real rebuke can win more thanks than flattery, and wisdom sometimes does answer the fool.",
+            "verses": [
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Better open rebuke than hidden love. A friend's wound is not a quarrel you were supposed to dodge.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              },
+              {
+                "ref": "Proverbs 28:23",
+                "note": "A rebuke gets more thanks in the end than flattery does.",
+                "text": "He who rebukes another person in the end gets more thanks than the flatterer."
+              },
+              {
+                "ref": "Proverbs 26:4",
+                "note": "Do not answer a fool in the terms of his folly, or you sink to that level.",
+                "text": "Don’t answer a fool in terms of his folly, or you will be descending to his level;"
+              },
+              {
+                "ref": "Proverbs 26:5",
+                "note": "Do answer a fool as his folly deserves, so he will not think he is wise. Wisdom sometimes engages.",
+                "text": "but answer a fool as his folly deserves, so that he won’t think he is wise."
+              }
+            ]
+          },
+          "id": "p3-c1",
+          "global_number": 10
+        },
+        {
+          "number": 2,
+          "title": "A Sure Way of Making Enemies—and How to Avoid It",
+          "principle": "Show respect for the other person's opinions. Never say, \"You're wrong.\"",
+          "summary": "Telling someone outright that they are wrong makes them defend the very point you hoped they would leave. Respect their opinion, and do not open by striking it down. If a correction is needed, leave them room to change their own mind.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A harsh word makes tempers rise. Opening with a blunt dismissal is that word.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 9:7",
+              "kind": "indirect",
+              "note": "Correcting a scoffer only gets you insulted. Some people cannot hear \"wrong\" as anything but an attack.",
+              "text": "“He who corrects a scoffer only gets insulted; reproving a wicked man becomes his blemish."
+            },
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "indirect",
+              "note": "Do not deliver the verdict before you have heard them out.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 16:2",
+              "kind": "indirect",
+              "note": "His way looks pure in his own view. Your certainty is not the measure, because Adonai weighs the spirit.",
+              "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+            },
+            {
+              "ref": "Proverbs 21:2",
+              "kind": "indirect",
+              "note": "A person can be right in his own eyes while Adonai weighs the heart. Speak as someone who knows that.",
+              "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "indirect",
+              "note": "Patience and a gentle tongue win a ruler over. The soft approach moves what a blow would lock in place.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs does tell you to say that someone is wrong, when the person can hear it. Reprove a wise man and he will love you. The person who loves knowledge loves discipline, and a rebuke outlasts flattery.",
+            "verses": [
+              {
+                "ref": "Proverbs 9:8",
+                "note": "Reprove a wise man and he will love you. The ban is on contempt, not on truth.",
+                "text": "If you reprove a scoffer, he will hate you; if you reprove a wise man, he will love you."
+              },
+              {
+                "ref": "Proverbs 12:1",
+                "note": "Whoever loves knowledge loves discipline, and whoever hates correction is a boor.",
+                "text": "He who loves knowledge loves discipline, but he who hates correction is a boor."
+              },
+              {
+                "ref": "Proverbs 28:23",
+                "note": "In the end a rebuke gets more thanks than a flatterer does.",
+                "text": "He who rebukes another person in the end gets more thanks than the flatterer."
+              }
+            ]
+          },
+          "id": "p3-c2",
+          "global_number": 11
+        },
+        {
+          "number": 3,
+          "title": "If You're Wrong, Admit It",
+          "principle": "If you are wrong, admit it quickly and emphatically.",
+          "summary": "When you are the one in the wrong, say so quickly and without hedging. A frank admission often disarms blame and makes the other person ready to share the fault. Defending a clear mistake costs more than owning it.",
+          "matches": [
+            {
+              "ref": "Proverbs 28:13",
+              "kind": "direct",
+              "note": "Concealing sin does not succeed. Confessing it and abandoning it gains mercy.",
+              "text": "He who conceals his sins will not succeed; he who confesses and abandons them will gain mercy."
+            },
+            {
+              "ref": "Proverbs 3:7",
+              "kind": "direct",
+              "note": "Do not be conceited about your own wisdom. Fear Adonai and turn from evil.",
+              "text": "Don’t be conceited about your own wisdom; but fear Adonai, and turn from evil."
+            },
+            {
+              "ref": "Proverbs 11:2",
+              "kind": "direct",
+              "note": "Pride comes first, then disgrace, and wisdom is with the humble.",
+              "text": "2 First comes pride, then disgrace; but with the humble is wisdom."
+            },
+            {
+              "ref": "Proverbs 29:23",
+              "kind": "direct",
+              "note": "The proud are humbled, and the humble are honored.",
+              "text": "The proud will be humbled, but the humble will be honored."
+            },
+            {
+              "ref": "Proverbs 18:17",
+              "kind": "indirect",
+              "note": "The first account, including yours, only seems right until it is cross-examined.",
+              "text": "The first to state his case seems right, till the other one comes and cross-examines."
+            }
+          ],
+          "differs": {
+            "note": "The proverb wants confession and abandonment, not a quick admission that buys goodwill and changes nothing. Many people announce their kindness. Owning a fault in order to look humble is a thinner thing than mercy.",
+            "verses": [
+              {
+                "ref": "Proverbs 20:6",
+                "note": "Most people announce that they show kindness. A faithful person is harder to find, including in a quick admission.",
+                "text": "Most people announce that they show kindness, but who can find someone faithful [enough to do it]?"
+              }
+            ]
+          },
+          "id": "p3-c3",
+          "global_number": 12
+        },
+        {
+          "number": 4,
+          "title": "A Drop of Honey",
+          "principle": "Begin in a friendly way.",
+          "summary": "Start a hard conversation in a friendly way. A sharp opening raises the guard that a warm one lowers, and then the person cannot hear what follows. Friendliness is the way in, not a substitute for the thing you still need to say.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A gentle response deflects fury, which is what a friendly opening is for.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words heal. That is the sweetness of the start.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 15:4",
+              "kind": "direct",
+              "note": "A soothing tongue is a tree of life, and a twisted tongue breaks the spirit.",
+              "text": "A soothing tongue is a tree of life, but when it twists things, it breaks the spirit."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "direct",
+              "note": "A gentle tongue can break bones. Friendliness is strong, not soft in the sense of empty.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            },
+            {
+              "ref": "Proverbs 12:18",
+              "kind": "indirect",
+              "note": "The wise tongue heals what idle, piercing talk has opened.",
+              "text": "Idle talk can pierce like a sword, but the tongue of the wise can heal."
+            }
+          ],
+          "differs": {
+            "note": "Honey that never becomes a true word is hidden love. A friend may still need to give a wound, and too much honey makes you throw it up. Friendliness is the start.",
+            "verses": [
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Open rebuke is better than love that stays hidden, and a friend's wounds are well-meant.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              },
+              {
+                "ref": "Proverbs 25:16",
+                "note": "If you find honey, eat only what you need. Too much of it and you may throw it up.",
+                "text": "If you find honey, eat only what you need; for if you eat too much of it, you may throw it up;"
+              }
+            ]
+          },
+          "id": "p3-c4",
+          "global_number": 13
+        },
+        {
+          "number": 5,
+          "title": "The Secret of Socrates",
+          "principle": "Get the other person saying \"yes, yes\" immediately.",
+          "summary": "Get a true agreement early, and the rest of the conversation has somewhere to stand. A talk that begins with refusal tends to stay there. Ask what the other person can honestly affirm, and build from that, instead of opening on the disputed point.",
+          "matches": [
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "indirect",
+              "note": "Patience wins a ruler over. Movement comes by a gentle tongue, not by forcing the first no.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            },
+            {
+              "ref": "Proverbs 16:21",
+              "kind": "indirect",
+              "note": "Sweetness of speech adds to learning. The agreeable word can carry instruction.",
+              "text": "A wise-hearted person is said to have discernment, and sweetness of speech adds to learning."
+            },
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "indirect",
+              "note": "Hear them before you steer. A yes that you have not listened for is not yet theirs.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "indirect",
+              "note": "Questions that draw out what is already in the heart are the honest form of this practice.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "indirect",
+              "note": "A word at the right time is good. Timing the agreement is not the same as manufacturing it.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            }
+          ],
+          "differs": {
+            "note": "The first speech often seems right until someone cross-examines it. Quick agreement can be that first speech. Pleasant words can also lead a person on while the heart is somewhere else.",
+            "verses": [
+              {
+                "ref": "Proverbs 18:17",
+                "note": "The first to state his case seems right, until the other comes and cross-examines.",
+                "text": "The first to state his case seems right, till the other one comes and cross-examines."
+              },
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "Pleasant speech can hide deceit. A string of early yeses is not yet a true mind.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "No proverb teaches leading questions in order to manufacture agreement. These verses are about gentle, timely speech and about not treating the first yes as the whole case.",
+          "id": "p3-c5",
+          "global_number": 14
+        },
+        {
+          "number": 6,
+          "title": "The Safety Valve in Handling Complaints",
+          "principle": "Let the other person do a great deal of the talking.",
+          "summary": "Let the other person talk, especially when they are upset. Once they have said it, they are more able to hear. You also learn the real complaint by not filling the silence with your own answer.",
+          "matches": [
+            {
+              "ref": "Proverbs 18:2",
+              "kind": "direct",
+              "note": "The fool's failure is wanting only to express his own opinion. Do the opposite.",
+              "text": "A fool takes no pleasure in trying to understand; he only wants to express his own opinion."
+            },
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "direct",
+              "note": "Hear the person out before you answer.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "direct",
+              "note": "People take pleasure in anything they say. Letting them talk meets that, and the timely word can wait.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 10:19",
+              "kind": "direct",
+              "note": "Many words are where sin is not lacking. Hold yours.",
+              "text": "When words are many, sin is not lacking; so he who controls his speech is wise."
+            },
+            {
+              "ref": "Proverbs 17:28",
+              "kind": "direct",
+              "note": "Even a fool who stays silent is thought wise. Keep your mouth shut and let them finish.",
+              "text": "Even a fool, if he stays silent, is thought wise; he who keeps his mouth shut can pass for smart."
+            },
+            {
+              "ref": "Proverbs 29:20",
+              "kind": "direct",
+              "note": "Someone too anxious to speak is worse off than a fool. Do not rush your reply.",
+              "text": "20 Do you see someone too anxious to speak? There is more hope for a fool than for him."
+            },
+            {
+              "ref": "Proverbs 15:28",
+              "kind": "indirect",
+              "note": "The righteous mind thinks before speaking, instead of gushing an answer.",
+              "text": "The mind of the righteous thinks before speaking, but the mouth of the wicked spews out evil stuff."
+            }
+          ],
+          "differs": {
+            "note": "Letting someone talk is not letting poison run. If nobody gossips, contention stops, and there is a kind of listening that only feeds wicked lips.",
+            "verses": [
+              {
+                "ref": "Proverbs 26:20-21",
+                "note": "If nobody gossips, contention stops. An open ear for slander keeps the fire fed.",
+                "text": "If there’s no wood, the fire goes out; if nobody gossips, contention stops. As coals are to embers and wood to fire is a quarrelsome person to kindling strife."
+              },
+              {
+                "ref": "Proverbs 17:4",
+                "note": "An evildoer heeds wicked lips. Not every long speech deserves an audience.",
+                "text": "4 An evildoer heeds wicked lips; a liar listens to destructive talk."
+              }
+            ]
+          },
+          "id": "p3-c6",
+          "global_number": 15
+        },
+        {
+          "number": 7,
+          "title": "How to Get Cooperation",
+          "principle": "Let the other person feel that the idea is his or hers.",
+          "summary": "People stand behind what they had a hand in shaping. Let the other person share in forming the idea, so that carrying it out feels like their own choice. Cooperation comes from that ownership, not from being handed a finished order.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:22",
+              "kind": "indirect",
+              "note": "Plans go wrong without deliberation, and they succeed with many advisers. People carry what they helped plan.",
+              "text": "Without deliberation, plans go wrong; but with many advisers, they succeed."
+            },
+            {
+              "ref": "Proverbs 20:18",
+              "kind": "indirect",
+              "note": "After consultation, plans succeed. Ask for wise advice rather than arriving with a finished order.",
+              "text": "After consultation, plans succeed; so take wise advice when waging war."
+            },
+            {
+              "ref": "Proverbs 24:6",
+              "kind": "indirect",
+              "note": "Victory comes from having many advisers. The work is shared before it is won.",
+              "text": "For with clever strategy you wage your war, and victory comes from having many advisers."
+            },
+            {
+              "ref": "Proverbs 27:17",
+              "kind": "indirect",
+              "note": "Iron sharpens iron. A friend puts an edge on the idea, so it is no longer only yours.",
+              "text": "Just as iron sharpens iron, a person sharpens the character of his friend."
+            }
+          ],
+          "differs": {
+            "note": "Shared counsel is not the same as planting an idea so someone thinks they invented it. The answer of the tongue is from Adonai, his plan prevails over many plans, and pleasant speech can hide another motive.",
+            "verses": [
+              {
+                "ref": "Proverbs 16:1",
+                "note": "A person prepares the heart, but how the tongue speaks is from Adonai. Ownership is not the deepest truth.",
+                "text": "A person is responsible to prepare his heart, but how the tongue speaks is from Adonai."
+              },
+              {
+                "ref": "Proverbs 19:21",
+                "note": "Many plans sit in the mind, and Adonai's plan prevails.",
+                "text": "One can devise many plans in one’s mind, but Adonai’s plan will prevail."
+              },
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "Making an idea feel like theirs, when it is your maneuver, is pleasant speech over another heart.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "Proverbs praises shared counsel. It does not teach the tactic of arranging for someone to believe your idea was originally theirs.",
+          "id": "p3-c7",
+          "global_number": 16
+        },
+        {
+          "number": 8,
+          "title": "A Formula That Will Work Wonders for You",
+          "principle": "Try honestly to see things from the other person's point of view.",
+          "summary": "Stop and honestly imagine the situation from the other person's side, including pressures you do not feel. This is not the same as agreeing with them. It is the work of seeing why their view makes sense to them, and letting that change both your request and your tone.",
+          "matches": [
+            {
+              "ref": "Proverbs 18:13",
+              "kind": "direct",
+              "note": "Hear him out before you answer. You do not have his view until you do.",
+              "text": "To answer someone before hearing him out is both stupid and embarrassing."
+            },
+            {
+              "ref": "Proverbs 18:17",
+              "kind": "direct",
+              "note": "The first statement seems right until the other side cross-examines it.",
+              "text": "The first to state his case seems right, till the other one comes and cross-examines."
+            },
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "direct",
+              "note": "Draw out intentions you cannot see from the outside.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 16:2",
+              "kind": "indirect",
+              "note": "His way is pure in his own view. You have to reckon with that view, and Adonai still weighs the spirit.",
+              "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+            },
+            {
+              "ref": "Proverbs 24:17",
+              "kind": "indirect",
+              "note": "Do not gloat when an enemy falls. A purely one-sided joy is already a failure of sight.",
+              "text": "Don’t rejoice when your enemy falls; don’t let your heart be glad when he stumbles."
+            }
+          ],
+          "differs": {
+            "note": "Seeing their view is not adopting it. There is a way that seems right to a person and ends in death, and Adonai weighs the heart either way.",
+            "verses": [
+              {
+                "ref": "Proverbs 14:12",
+                "note": "A way can seem right and still end in the ways of death.",
+                "text": "There can be a way which seems right to a person, but at its end are the ways of death."
+              },
+              {
+                "ref": "Proverbs 21:2",
+                "note": "Adonai weighs the heart. Understanding their reasons does not replace that.",
+                "text": "All a person’s ways are right in his own view, but Adonai weighs the heart."
+              }
+            ]
+          },
+          "id": "p3-c8",
+          "global_number": 17
+        },
+        {
+          "number": 9,
+          "title": "What Everybody Wants",
+          "principle": "Be sympathetic with the other person's ideas and desires.",
+          "summary": "Meet the other person's feeling before you argue with their conclusion. People want their desires understood, and a little real sympathy does more than a stack of reasons. The sympathy has to be sincere, or it is only another tactic.",
+          "matches": [
+            {
+              "ref": "Proverbs 12:25",
+              "kind": "direct",
+              "note": "A kind word cheers the anxious heart. Sympathy is that word, said because you heard the weight.",
+              "text": "Anxiety in a person’s heart weighs him down, but a kind word cheers him up."
+            },
+            {
+              "ref": "Proverbs 21:13",
+              "kind": "direct",
+              "note": "Stop your ears at the cry of the poor, and your own cry goes unanswered.",
+              "text": "Whoever stops up his ears at the cry of the poor will himself cry, but not be answered."
+            },
+            {
+              "ref": "Proverbs 17:17",
+              "kind": "indirect",
+              "note": "A friend is born for adversity. Sympathy shows up when things are hard.",
+              "text": "A friend shows his friendship at all times — it is for adversity that [such] a brother is born."
+            },
+            {
+              "ref": "Proverbs 14:21",
+              "kind": "indirect",
+              "note": "Compassion to the humble is a happy path, and despising a fellow is sin.",
+              "text": "He who despises his fellow sins, but he who shows compassion to the humble is happy."
+            },
+            {
+              "ref": "Proverbs 24:11",
+              "kind": "indirect",
+              "note": "Rescue people being dragged off to death. Sympathy that will not act is not enough.",
+              "text": "Yes, rescue those being dragged off to death — won’t you save those about to be killed?"
+            },
+            {
+              "ref": "Proverbs 24:12",
+              "kind": "indirect",
+              "note": "Do not say you knew nothing. The one who weighs hearts discerns it and repays.",
+              "text": "If you say, “We knew nothing about it,” won’t he who weighs hearts discern it? Yes, he who guards you will know it and repay each one as his deeds deserve."
+            }
+          ],
+          "differs": {
+            "note": "Feeling with someone is not the same as going with them. Do not join sinners who entice you, and do not set your foot on the path of the wicked because you understand why they like it.",
+            "verses": [
+              {
+                "ref": "Proverbs 1:10",
+                "note": "If sinners entice you, do not go along with them.",
+                "text": "My son, if sinners entice you, don’t go along with them."
+              },
+              {
+                "ref": "Proverbs 4:14",
+                "note": "Do not follow the path of the wicked or walk the way of evildoers.",
+                "text": "Don’t follow the path of the wicked or walk on the way of evildoers."
+              }
+            ]
+          },
+          "id": "p3-c9",
+          "global_number": 18
+        },
+        {
+          "number": 10,
+          "title": "An Appeal That Everybody Likes",
+          "principle": "Appeal to the nobler motives.",
+          "summary": "People prefer to act from a motive they can respect. Appeal to fairness, duty, or a good name, rather than only to fear or to gain. Most people want to think well of what they are about to do.",
+          "matches": [
+            {
+              "ref": "Proverbs 11:27",
+              "kind": "direct",
+              "note": "Whoever strives for good obtains favor, and whoever searches for evil finds it coming to him.",
+              "text": "He who strives for good obtains favor, but he who searches for evil — it comes to him!"
+            },
+            {
+              "ref": "Proverbs 14:22",
+              "kind": "direct",
+              "note": "Those who plan what is good meet grace and truth. Appeal to that plan.",
+              "text": "Won’t those who plot evil go astray? But grace and truth are for those who plan good."
+            },
+            {
+              "ref": "Proverbs 21:21",
+              "kind": "direct",
+              "note": "Pursuing righteousness and kindness finds life, prosperity, and honor.",
+              "text": "He who pursues righteousness and kindness finds life, prosperity and honor."
+            },
+            {
+              "ref": "Proverbs 22:1",
+              "kind": "indirect",
+              "note": "A good reputation is the motive people will spend themselves for, ahead of silver and gold.",
+              "text": "Rather than wealth, choose a good reputation, esteem over silver and gold."
+            },
+            {
+              "ref": "Proverbs 20:11",
+              "kind": "indirect",
+              "note": "Even a child is known by whether his deeds are pure and right. Appeal to the conduct they want to be known for.",
+              "text": "The character of even a child is known by how he acts, by whether his deeds are pure and right."
+            }
+          ],
+          "differs": {
+            "note": "A noble motive can be only an announcement. Most people say they show kindness, a way can seem right and end in death, and the fear of Adonai is the beginning of knowledge, which is a higher appeal than a flattering self-image.",
+            "verses": [
+              {
+                "ref": "Proverbs 20:6",
+                "note": "Most people announce kindness. A faithful person who will actually do it is hard to find.",
+                "text": "Most people announce that they show kindness, but who can find someone faithful [enough to do it]?"
+              },
+              {
+                "ref": "Proverbs 14:12",
+                "note": "A way that seems right, including a noble-sounding one, can end in death.",
+                "text": "There can be a way which seems right to a person, but at its end are the ways of death."
+              },
+              {
+                "ref": "Proverbs 1:7",
+                "note": "The fear of Adonai is the beginning of knowledge. That is the motive Proverbs puts first.",
+                "text": "The fear of Adonai is the beginning of knowledge, but fools despise wisdom and discipline."
+              }
+            ]
+          },
+          "id": "p3-c10",
+          "global_number": 19
+        },
+        {
+          "number": 11,
+          "title": "The Movies Do It. TV Does It. Why Don't You Do It?",
+          "principle": "Dramatize your ideas.",
+          "summary": "An idea that is only stated is easy to set aside. An idea that is shown, by a scene, a comparison, or a demonstration, is harder to forget. Make the point something the other person can see.",
+          "matches": [
+            {
+              "ref": "Proverbs 24:30",
+              "kind": "indirect",
+              "note": "The teacher lets a scene teach: he passes the lazy man's field and the neglected vineyard.",
+              "text": "I passed by the field of the lazy man and the vineyard of the man lacking sense."
+            },
+            {
+              "ref": "Proverbs 24:32",
+              "kind": "indirect",
+              "note": "He looked, thought, and learned the lesson from what he saw, not from a bare command.",
+              "text": "I looked, and I thought about it; I saw, and I learned this lesson:"
+            },
+            {
+              "ref": "Proverbs 6:6",
+              "kind": "indirect",
+              "note": "Go to the ant and consider its ways. The lesson is a picture the hearer is told to look at.",
+              "text": "Go to the ant, you lazybones! Consider its ways, and be wise."
+            },
+            {
+              "ref": "Proverbs 25:11",
+              "kind": "indirect",
+              "note": "A word appropriately spoken is set like apples of gold in silver. The shaping of the word is the craft.",
+              "text": "Like apples of gold in settings of silver is a word appropriately spoken."
+            },
+            {
+              "ref": "Proverbs 1:20",
+              "kind": "indirect",
+              "note": "Wisdom calls aloud in the open air. She does not leave the lesson unspoken in a corner.",
+              "text": "Wisdom calls aloud in the open air and raises her voice in the public places;"
+            }
+          ],
+          "differs": {
+            "note": "A vivid show does not make the heart true, and many words are where sin is not lacking. The proverb's standard is a word appropriately spoken, not a spectacle, and fervent lips can sit on an evil heart.",
+            "verses": [
+              {
+                "ref": "Proverbs 10:19",
+                "note": "When words are many, sin is not lacking. Drama can become more talk.",
+                "text": "When words are many, sin is not lacking; so he who controls his speech is wise."
+              },
+              {
+                "ref": "Proverbs 26:23-26",
+                "note": "Lips that burn with friendship over a hating heart are slag over a clay pot.",
+                "text": "Like silver slag overlaid on a clay pot are lips that burn [with friendship] over a hating heart. He who hates may hide it with his speech; but inside, he harbors deceit. He may speak pleasantly, but don’t trust him; for seven abominations are in his heart. His hatred may be concealed by deceit, but his wickedness will be revealed in the assembly."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "Proverbs teaches with pictures, and wisdom speaks in public. It does not treat dramatizing an idea as a method of influence. These are cousins.",
+          "id": "p3-c11",
+          "global_number": 20
+        },
+        {
+          "number": 12,
+          "title": "When Nothing Else Works, Try This",
+          "principle": "Throw down a challenge.",
+          "summary": "When reasons stall, a challenge can wake a person's pride in doing the thing well. People will attempt what tests them if the test respects their ability. The spur is the chance to prove themselves, not a threat.",
+          "matches": [
+            {
+              "ref": "Proverbs 6:6",
+              "kind": "direct",
+              "note": "Go to the ant, lazybones, consider its ways and be wise. That is a concrete challenge to act.",
+              "text": "Go to the ant, you lazybones! Consider its ways, and be wise."
+            },
+            {
+              "ref": "Proverbs 13:4",
+              "kind": "indirect",
+              "note": "The lazy person wants and does not have. The diligent get their desires filled.",
+              "text": "The lazy person wants but doesn’t have; the diligent get their desires filled."
+            },
+            {
+              "ref": "Proverbs 14:23",
+              "kind": "indirect",
+              "note": "All work has profit, and mere talk produces only poverty. The challenge is to do the work.",
+              "text": "In all work there is profit, but mere talk produces only poverty."
+            },
+            {
+              "ref": "Proverbs 22:29",
+              "kind": "indirect",
+              "note": "A person skilled at his work will serve kings. Excellence is the summons.",
+              "text": "Do you see a man skilled at his work? He will serve kings, not obscure people."
+            },
+            {
+              "ref": "Proverbs 27:17",
+              "kind": "indirect",
+              "note": "Iron sharpens iron. A person is sharpened by a friend, which is a test that improves.",
+              "text": "Just as iron sharpens iron, a person sharpens the character of his friend."
+            }
+          ],
+          "differs": {
+            "note": "A challenge that only inflames pride, or boasts about tomorrow, or boasts of gifts never given, is the failure Proverbs names. Let someone else do the praising.",
+            "verses": [
+              {
+                "ref": "Proverbs 16:18",
+                "note": "Pride goes before destruction, and arrogance before failure.",
+                "text": "18 Pride goes before destruction, and arrogance before failure."
+              },
+              {
+                "ref": "Proverbs 27:1",
+                "note": "Do not boast about tomorrow, for you do not know what the day may bring.",
+                "text": "Don’t boast about tomorrow, for you don’t know what the day may bring."
+              },
+              {
+                "ref": "Proverbs 25:14",
+                "note": "Clouds and wind that bring no rain: that is the person who boasts of gifts he never gives.",
+                "text": "Like clouds and wind that bring no rain is he who boasts of gifts he never gives."
+              }
+            ]
+          },
+          "id": "p3-c12",
+          "global_number": 21
+        }
+      ],
+      "id": "part-3"
+    },
+    {
+      "number": 4,
+      "title": "Be a Leader: How to Change People Without Giving Offense or Arousing Resentment",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "If You Must Find Fault, This Is the Way to Begin",
+          "principle": "Begin with praise and honest appreciation.",
+          "summary": "If you must correct someone, begin with what is truly praiseworthy. Honest appreciation at the start means the person is not hearing that they are wholly a failure. The praise has to be real, or the correction after it will feel like a setup.",
+          "matches": [
+            {
+              "ref": "Proverbs 12:25",
+              "kind": "direct",
+              "note": "A kind word first cheers the weighed-down heart, so the hard word is not the only word.",
+              "text": "Anxiety in a person’s heart weighs him down, but a kind word cheers him up."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words heal. True praise at the start is that honeycomb.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "direct",
+              "note": "A word at the right time is good, including the true good word before the hard one.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 3:27",
+              "kind": "indirect",
+              "note": "Do not withhold the good they are entitled to, even on the day you must also correct them.",
+              "text": "Don’t withhold good from someone entitled to it when you have in hand the power to do it."
+            },
+            {
+              "ref": "Proverbs 27:2",
+              "kind": "indirect",
+              "note": "Praise belongs in someone else's mouth. A leader can be that someone, and should not be praising himself.",
+              "text": "2 Let someone else praise you, not your own mouth, a stranger and not your own lips."
+            }
+          ],
+          "differs": {
+            "note": "Beginning with praise must not cancel the rebuke or turn into flattery. In the end a rebuke gets more thanks than flattery, and open rebuke is better than love that never names the fault.",
+            "verses": [
+              {
+                "ref": "Proverbs 28:23",
+                "note": "Rebuking someone gets more thanks in the end than flattering them.",
+                "text": "He who rebukes another person in the end gets more thanks than the flatterer."
+              },
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Hidden love is worse than open rebuke. Praise is not a substitute for the wound.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              },
+              {
+                "ref": "Proverbs 26:28",
+                "note": "A flattering mouth causes ruin. The opening praise has to be true.",
+                "text": "A lying tongue hates its victims, and a flattering mouth causes ruin."
+              }
+            ]
+          },
+          "id": "p4-c1",
+          "global_number": 22
+        },
+        {
+          "number": 2,
+          "title": "How to Criticize—and Not Be Hated for It",
+          "principle": "Call attention to people's mistakes indirectly.",
+          "summary": "Point at the mistake from the side rather than with a blunt charge. An indirect word, in this chapter, lets the person notice the fault and correct it without the sting of being exposed. A question, a comparison, or your own example stands in for the accusation.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "direct",
+              "note": "A gentle response deflects fury, and a harsh word makes tempers rise. The manner is the part Proverbs shares.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "indirect",
+              "note": "A gentle tongue can win a ruler. Softness of speech is not the same thing as hiding the fault.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            },
+            {
+              "ref": "Proverbs 12:18",
+              "kind": "indirect",
+              "note": "Choose the tongue that heals rather than idle talk that pierces.",
+              "text": "Idle talk can pierce like a sword, but the tongue of the wise can heal."
+            },
+            {
+              "ref": "Proverbs 17:27",
+              "kind": "indirect",
+              "note": "Control of tongue and temper is the manner of a wise correction.",
+              "text": "27 A knowledgeable person controls his tongue; a discerning person controls his temper."
+            },
+            {
+              "ref": "Proverbs 25:12",
+              "kind": "indirect",
+              "note": "A wise reprover, to an ear that will receive it, is like gold. The reproof is visible and valued.",
+              "text": "Like a gold earring, like a fine gold necklace is a wise reprover to a receptive ear."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs often wants the rebuke open. Hidden love is worse than open rebuke, a rebuke outlasts flattery, and a wise reprover is jewelry on a receptive ear, not a hint that never lands.",
+            "verses": [
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Better open rebuke than hidden love. Indirectness can become the love that never speaks.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              },
+              {
+                "ref": "Proverbs 28:23",
+                "note": "The one who rebukes gets more thanks in the end than the flatterer.",
+                "text": "He who rebukes another person in the end gets more thanks than the flatterer."
+              },
+              {
+                "ref": "Proverbs 9:8",
+                "note": "Reprove a wise man and he will love you. Say the correction to the person who can hear it.",
+                "text": "If you reprove a scoffer, he will hate you; if you reprove a wise man, he will love you."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "The gentle-tongue verses support the manner of a correction. They do not teach hiding the fault. The differs note is the point to keep.",
+          "id": "p4-c2",
+          "global_number": 23
+        },
+        {
+          "number": 3,
+          "title": "Talk About Your Own Mistakes First",
+          "principle": "Talk about your own mistakes before criticizing the other person.",
+          "summary": "Before you name someone else's mistake, name one of your own. That humility takes the superiority out of the correction and makes it easier to hear. You stand with them as someone who also gets it wrong, not over them.",
+          "matches": [
+            {
+              "ref": "Proverbs 28:13",
+              "kind": "direct",
+              "note": "The one who confesses and abandons his sins gains mercy. Start with your own.",
+              "text": "He who conceals his sins will not succeed; he who confesses and abandons them will gain mercy."
+            },
+            {
+              "ref": "Proverbs 3:7",
+              "kind": "direct",
+              "note": "Do not be conceited about your own wisdom.",
+              "text": "Don’t be conceited about your own wisdom; but fear Adonai, and turn from evil."
+            },
+            {
+              "ref": "Proverbs 11:2",
+              "kind": "direct",
+              "note": "With the humble is wisdom. Pride is what comes before disgrace.",
+              "text": "2 First comes pride, then disgrace; but with the humble is wisdom."
+            },
+            {
+              "ref": "Proverbs 18:17",
+              "kind": "indirect",
+              "note": "Your own first statement is the one that only seems right until it is tested.",
+              "text": "The first to state his case seems right, till the other one comes and cross-examines."
+            },
+            {
+              "ref": "Proverbs 27:2",
+              "kind": "indirect",
+              "note": "You are not the one who should be praising yourself while you correct someone else.",
+              "text": "2 Let someone else praise you, not your own mouth, a stranger and not your own lips."
+            }
+          ],
+          "differs": {
+            "note": "Confession in Proverbs is real abandonment, not a rhetorical move to make your criticism land. A small admitted fault can still leave you the person whose way looks pure in his own view. Adonai weighs the spirit either way.",
+            "verses": [
+              {
+                "ref": "Proverbs 16:2",
+                "note": "All a man's ways are pure in his own view, even while he owns a convenient fault. Adonai weighs the spirit.",
+                "text": "All a man’s ways are pure in his own view, but Adonai weighs the spirit."
+              }
+            ]
+          },
+          "id": "p4-c3",
+          "global_number": 24
+        },
+        {
+          "number": 4,
+          "title": "No One Likes to Take Orders",
+          "principle": "Ask questions instead of giving direct orders.",
+          "summary": "An order raises resistance. A question invites the person to think and leaves them the dignity of deciding. The work still gets named, but not as a shove.",
+          "matches": [
+            {
+              "ref": "Proverbs 20:5",
+              "kind": "indirect",
+              "note": "Discernment draws the deep intention out, rather than pinning an order on the person.",
+              "text": "The heart’s real intentions are like deep water; but a person with discernment draws them out."
+            },
+            {
+              "ref": "Proverbs 15:22",
+              "kind": "indirect",
+              "note": "Many advisers make plans succeed. Deliberation is not a lone command.",
+              "text": "Without deliberation, plans go wrong; but with many advisers, they succeed."
+            },
+            {
+              "ref": "Proverbs 20:18",
+              "kind": "indirect",
+              "note": "Take wise advice when you wage war. Consultation comes before the move.",
+              "text": "After consultation, plans succeed; so take wise advice when waging war."
+            },
+            {
+              "ref": "Proverbs 13:10",
+              "kind": "indirect",
+              "note": "Insolence produces only strife, and wisdom is with those who take advice.",
+              "text": "Insolence produces only strife, but wisdom is found with those who take advice."
+            },
+            {
+              "ref": "Proverbs 25:15",
+              "kind": "indirect",
+              "note": "Even a ruler is won by patience and a gentle tongue, not only by rank.",
+              "text": "15 With patience a ruler may be won over, and a gentle tongue can break bones."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs is also full of direct commands, and it says some people will not be moved by words alone. A question does not retire clear instruction, rebuke, or consequence.",
+            "verses": [
+              {
+                "ref": "Proverbs 3:1-2",
+                "note": "My son, do not forget the teaching. Keep the commands in your heart. That is a direct charge.",
+                "text": "1 My son, don’t forget my teaching, keep my commands in your heart; 2 for they will add to you many days, years of life and peace."
+              },
+              {
+                "ref": "Proverbs 29:15",
+                "note": "The rod and rebuke give wisdom. A child left to himself brings shame.",
+                "text": "The rod and rebuke give wisdom, but a child left to himself brings shame on his mother."
+              },
+              {
+                "ref": "Proverbs 29:19",
+                "note": "A slave cannot be disciplined with words alone. He may understand and still not respond.",
+                "text": "A slave can’t be disciplined with words; he may understand, but he won’t respond."
+              }
+            ]
+          },
+          "id": "p4-c4",
+          "global_number": 25
+        },
+        {
+          "number": 5,
+          "title": "Let the Other Person Save Face",
+          "principle": "Let the other person save face.",
+          "summary": "Leave the other person a way to keep their dignity. Public embarrassment hardens people, and being right does not require stripping someone of their standing. Correction that humiliates costs you the person.",
+          "matches": [
+            {
+              "ref": "Proverbs 17:9",
+              "kind": "direct",
+              "note": "Concealing an offense promotes love, and harping on it separates close friends.",
+              "text": "He who conceals an offense promotes love, but he who harps on it can separate even close friends."
+            },
+            {
+              "ref": "Proverbs 19:11",
+              "kind": "direct",
+              "note": "It is a glory to overlook an offense.",
+              "text": "People with good sense are slow to anger, and it is their glory to overlook an offense."
+            },
+            {
+              "ref": "Proverbs 10:12",
+              "kind": "direct",
+              "note": "Hate stirs disputes, and love covers all kinds of transgressions.",
+              "text": "Hate stirs up disputes, but love covers all kinds of transgressions."
+            },
+            {
+              "ref": "Proverbs 11:12",
+              "kind": "direct",
+              "note": "Belittling another person lacks sense. The discerning person stays silent.",
+              "text": "He who belittles another lacks good sense, whereas a person of discernment stays silent."
+            },
+            {
+              "ref": "Proverbs 25:9",
+              "kind": "direct",
+              "note": "Discuss the dispute with your neighbor, and do not reveal another person's secrets.",
+              "text": "Discuss your dispute with your neighbor, but don’t reveal another person’s secrets."
+            },
+            {
+              "ref": "Proverbs 18:19",
+              "kind": "indirect",
+              "note": "Once a brother is offended, winning him is like taking a fortified city.",
+              "text": "It is harder to win an offended brother than a strong city; their fights are like the bars of a fortress."
+            }
+          ],
+          "differs": {
+            "note": "Covering is for a neighbor's dignity, not for hiding guilt that must be confessed. The one who conceals his sins does not succeed, and a friend still owes an open rebuke when love requires the wound.",
+            "verses": [
+              {
+                "ref": "Proverbs 28:13",
+                "note": "Whoever conceals his sins will not succeed. Saving face is not a cover for unrepented wrong.",
+                "text": "He who conceals his sins will not succeed; he who confesses and abandons them will gain mercy."
+              },
+              {
+                "ref": "Proverbs 27:5-6",
+                "note": "Open rebuke is still better than hidden love when the person needs the wound.",
+                "text": "Better open rebuke than hidden love. Wounds from a friend are received as well-meant, but an enemy’s kisses are insincere."
+              }
+            ]
+          },
+          "id": "p4-c5",
+          "global_number": 26
+        },
+        {
+          "number": 6,
+          "title": "How to Spur People On to Success",
+          "principle": "Praise the slightest improvement, and praise every improvement.",
+          "summary": "Notice real gains, including small ones, and say so. Specific praise of an improvement makes people want to continue, more than criticism of what is still wrong. The praise should land on the step they actually took.",
+          "matches": [
+            {
+              "ref": "Proverbs 15:23",
+              "kind": "direct",
+              "note": "A word at the right time is good, including the moment of a real gain.",
+              "text": "People take pleasure in anything they say; but a word at the right time, how good it is!"
+            },
+            {
+              "ref": "Proverbs 12:25",
+              "kind": "direct",
+              "note": "A kind word cheers the heart and helps it go on.",
+              "text": "Anxiety in a person’s heart weighs him down, but a kind word cheers him up."
+            },
+            {
+              "ref": "Proverbs 16:24",
+              "kind": "direct",
+              "note": "Pleasant words heal. Praise of a true improvement is that kind of word.",
+              "text": "Pleasant words are like a honeycomb, sweet to the taste and healing for the body."
+            },
+            {
+              "ref": "Proverbs 15:32",
+              "kind": "indirect",
+              "note": "The one who listens to correction grows in understanding. Praise the growth, not a fantasy.",
+              "text": "He who spurns discipline detests himself, but he who listens to correction grows in understanding."
+            },
+            {
+              "ref": "Proverbs 9:9",
+              "kind": "indirect",
+              "note": "Teach a wise man and he grows wiser. Notice the increase.",
+              "text": "Give to a wise man, and he grows still wiser; teach a righteous man, and he will learn still more."
+            }
+          ],
+          "differs": {
+            "note": "Praise tests a person, too much honey makes you sick, and seeking honor after honor is not good. Lavish praise of every slight step can become flattery, or praise of what is not there.",
+            "verses": [
+              {
+                "ref": "Proverbs 27:21",
+                "note": "A person is tested by his reaction to praise.",
+                "text": "The crucible [tests] silver, and the furnace [tests] gold, but a person [is tested] by [his reaction to] praise."
+              },
+              {
+                "ref": "Proverbs 25:27",
+                "note": "Too much honey is not good, nor is seeking honor after honor.",
+                "text": "It isn’t good to eat too much honey or to seek honor after honor."
+              },
+              {
+                "ref": "Proverbs 26:28",
+                "note": "A flattering mouth causes ruin. Praise of what did not happen belongs here.",
+                "text": "A lying tongue hates its victims, and a flattering mouth causes ruin."
+              }
+            ]
+          },
+          "id": "p4-c6",
+          "global_number": 27
+        },
+        {
+          "number": 7,
+          "title": "Give a Dog a Good Name",
+          "principle": "Give the other person a fine reputation to live up to.",
+          "summary": "Offer someone a good name that is a little ahead of them, and they will often try to live up to it. A fine reputation, sincerely given, becomes a standard they do not want to betray. The name has to be a true direction, not an empty label you stick on to steer them.",
+          "matches": [
+            {
+              "ref": "Proverbs 22:1",
+              "kind": "direct",
+              "note": "Choose a good reputation over great wealth. A name is the thing worth living toward.",
+              "text": "Rather than wealth, choose a good reputation, esteem over silver and gold."
+            },
+            {
+              "ref": "Proverbs 10:7",
+              "kind": "indirect",
+              "note": "The memory of the righteous is a blessing. That is the name worth handing on.",
+              "text": "The memory of the righteous will be for a blessing, but the reputation of the wicked will rot."
+            },
+            {
+              "ref": "Proverbs 20:11",
+              "kind": "indirect",
+              "note": "Character is known by deeds. The reputation has to be one their acts can carry.",
+              "text": "The character of even a child is known by how he acts, by whether his deeds are pure and right."
+            },
+            {
+              "ref": "Proverbs 21:21",
+              "kind": "indirect",
+              "note": "Pursuing righteousness and kindness is what ends in honor, not a label alone.",
+              "text": "He who pursues righteousness and kindness finds life, prosperity and honor."
+            },
+            {
+              "ref": "Proverbs 3:4",
+              "kind": "indirect",
+              "note": "Favor and esteem follow grace and truth, before God and before people.",
+              "text": "Then you will win favor and esteem in the sight of God and of people."
+            }
+          ],
+          "differs": {
+            "note": "A fine name given as a way to steer someone is a net. Praise tests the person, many people only announce their kindness, and boasting of a gift you never give is wind without rain.",
+            "verses": [
+              {
+                "ref": "Proverbs 29:5",
+                "note": "Flattery spreads a net for the speaker's own steps.",
+                "text": "A person who flatters his neighbor spreads a net for his own steps."
+              },
+              {
+                "ref": "Proverbs 27:21",
+                "note": "Praise tests a person. A reputation is a crucible, not a costume.",
+                "text": "The crucible [tests] silver, and the furnace [tests] gold, but a person [is tested] by [his reaction to] praise."
+              },
+              {
+                "ref": "Proverbs 20:6",
+                "note": "Many announce kindness. Faithfulness is rarer than the name they claim.",
+                "text": "Most people announce that they show kindness, but who can find someone faithful [enough to do it]?"
+              }
+            ]
+          },
+          "id": "p4-c7",
+          "global_number": 28
+        },
+        {
+          "number": 8,
+          "title": "Make the Fault Seem Easy to Correct",
+          "principle": "Use encouragement. Make the fault seem easy to correct.",
+          "summary": "Encouragement treats a fault as something that can be corrected, rather than as a fixed defect in the person. If the change looks possible, people will attempt it. Describe the next step, not a verdict on their character.",
+          "matches": [
+            {
+              "ref": "Proverbs 24:16",
+              "kind": "indirect",
+              "note": "The righteous one falls seven times and gets up again. Failure is not the end.",
+              "text": "For though he falls seven times, he will get up again; it’s the wicked who fail under stress."
+            },
+            {
+              "ref": "Proverbs 4:18",
+              "kind": "indirect",
+              "note": "The path of the righteous shines brighter toward full day. Growth is gradual, and it is real.",
+              "text": "But the path of the righteous is like the light of dawn, shining ever brighter until full daylight."
+            },
+            {
+              "ref": "Proverbs 15:32",
+              "kind": "indirect",
+              "note": "Listening to correction is how understanding grows. The fault can be a door.",
+              "text": "He who spurns discipline detests himself, but he who listens to correction grows in understanding."
+            },
+            {
+              "ref": "Proverbs 9:9",
+              "kind": "indirect",
+              "note": "A righteous man can learn still more. He is able to take the next lesson.",
+              "text": "Give to a wise man, and he grows still wiser; teach a righteous man, and he will learn still more."
+            },
+            {
+              "ref": "Proverbs 13:12",
+              "kind": "indirect",
+              "note": "Hope deferred makes the heart sick, and a fulfilled desire is a tree of life. People need a hope of change.",
+              "text": "Hope deferred makes the heart sick, but desire fulfilled is a tree of life."
+            }
+          ],
+          "differs": {
+            "note": "Proverbs encourages the person who will get up, and it does not call the fault a light thing. Mercy follows confessing and abandoning the sin. Fools mock at making amends, and Adonai's reproof is still reproof.",
+            "verses": [
+              {
+                "ref": "Proverbs 28:13",
+                "note": "The way back is confessing and abandoning the sin, not redescribing it as small.",
+                "text": "He who conceals his sins will not succeed; he who confesses and abandons them will gain mercy."
+              },
+              {
+                "ref": "Proverbs 14:9",
+                "note": "Fools treat guilt offerings as a mockery. Among the upright there is goodwill about real amends.",
+                "text": "Guilt offerings make a mockery of fools; but among the upright there is good will."
+              },
+              {
+                "ref": "Proverbs 3:11",
+                "note": "Do not despise Adonai's discipline or resent his reproof.",
+                "text": "My son, don’t despise Adonai’s discipline or resent his reproof;"
+              },
+              {
+                "ref": "Proverbs 3:12",
+                "note": "Adonai corrects those he loves, like a father who delights in his son. The correction is love, and it is still correction.",
+                "text": "for Adonai corrects those he loves like a father who delights in his son."
+              }
+            ]
+          },
+          "mapping": "looser",
+          "mapping_note": "The getting-up and the brightening path are real. \"Make the fault seem easy\" is the part Proverbs does not teach. Encouragement here is hope of change, not shrinking the sin.",
+          "id": "p4-c8",
+          "global_number": 29
+        },
+        {
+          "number": 9,
+          "title": "Making People Glad to Do What You Want",
+          "principle": "Make the other person happy about doing the thing you suggest.",
+          "summary": "End by helping the person be glad to do what you are asking. Show the good in the action for them, so that doing it is not only your win. The request should land as something they can want.",
+          "matches": [
+            {
+              "ref": "Proverbs 3:17",
+              "kind": "indirect",
+              "note": "Wisdom's ways are pleasant, and all her paths are peace. A good request can be that kind of path.",
+              "text": "Her ways are pleasant ways, and all her paths are peace."
+            },
+            {
+              "ref": "Proverbs 16:21",
+              "kind": "indirect",
+              "note": "Sweetness of speech adds to learning. The ask can be pleasant and still teach.",
+              "text": "A wise-hearted person is said to have discernment, and sweetness of speech adds to learning."
+            },
+            {
+              "ref": "Proverbs 11:17",
+              "kind": "indirect",
+              "note": "A kind man does himself good. They benefit, not only you.",
+              "text": "A man who is kind does himself good, but the cruel does harm to himself."
+            },
+            {
+              "ref": "Proverbs 11:25",
+              "kind": "indirect",
+              "note": "Whoever satisfies others will be satisfied himself. The good is mutual.",
+              "text": "The person who blesses others will prosper; he who satisfies others will be satisfied himself."
+            },
+            {
+              "ref": "Proverbs 15:1",
+              "kind": "indirect",
+              "note": "A gentle ask is the one that does not raise fury against the thing you want done.",
+              "text": "A gentle response deflects fury, but a harsh word makes tempers rise."
+            }
+          ],
+          "differs": {
+            "note": "Sinners also make an errand sound like a shared gain. Your plan is not the plan that must prevail, a way can seem right and end in death, and the gladness Proverbs praises is the pleasantness of wisdom's path.",
+            "verses": [
+              {
+                "ref": "Proverbs 1:10",
+                "note": "Sinners entice with a common purse. Making someone glad to do what you want can be that speech.",
+                "text": "My son, if sinners entice you, don’t go along with them."
+              },
+              {
+                "ref": "Proverbs 19:21",
+                "note": "Many plans sit in a person's heart, and Adonai's plan prevails.",
+                "text": "One can devise many plans in one’s mind, but Adonai’s plan will prevail."
+              },
+              {
+                "ref": "Proverbs 14:12",
+                "note": "A way that seems right can end in death. Glad compliance is not the measure.",
+                "text": "There can be a way which seems right to a person, but at its end are the ways of death."
+              }
+            ]
+          },
+          "id": "p4-c9",
+          "global_number": 30
+        }
+      ],
+      "id": "part-4"
+    }
+  ]
+}
