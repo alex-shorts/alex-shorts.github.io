@@ -4,7 +4,63 @@ import { filesSourceMarkup } from "./files-source.js?v=11";
 import { deleteDesign, listDesigns, newDesign, saveDesign } from "./store.js?v=10";
 
 const MAKERWORLD_URL = /^https?:\/\/(?:www\.)?makerworld\.com\/[^/?#]+\/models\/\d+(?:-[^/?#]*)?(?:[/?#]\S*)?$/i;
+const HANDOFF_KEY = "model-desk.catalog-handoff.v1";
 let stopFeed = () => {};
+
+function readHandoff() {
+  const params = new URLSearchParams(location.search);
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem(HANDOFF_KEY) || "null"); } catch { stored = null; }
+  const fromQuery = params.get("from") === "3d-prints" || params.get("id") || params.get("title") || params.get("url");
+  if (!fromQuery && !(stored && stored.title)) return null;
+  const handoff = {
+    from: "3d-prints",
+    id: params.get("id") || stored?.id || "",
+    title: params.get("title") || stored?.title || "Catalog print",
+    url: params.get("url") || stored?.url || "",
+    category: params.get("category") || stored?.category || "",
+    subcategory: stored?.subcategory || "",
+    description: stored?.description || "",
+    image: stored?.image || "",
+    license: stored?.license || "",
+    printTime: stored?.printTime || "",
+    commercialUse: stored?.commercialUse,
+  };
+  if (!handoff.title && !handoff.url) return null;
+  try { localStorage.setItem(HANDOFF_KEY, JSON.stringify({ ...stored, ...handoff, at: stored?.at || new Date().toISOString() })); } catch { /* card still shows */ }
+  return handoff;
+}
+
+function clearHandoff() {
+  try { localStorage.removeItem(HANDOFF_KEY); } catch { /* ignore */ }
+  if (location.search) history.replaceState(null, "", location.pathname + (location.hash || "#/"));
+}
+
+function handoffMarkup(handoff) {
+  if (!handoff) return "";
+  const photo = handoff.image
+    ? `<img src="${escapeAttr(handoff.image)}" alt="" data-handoff-img>`
+    : `<div class="handoff-ph">No photo</div>`;
+  const bits = [handoff.category, handoff.subcategory, handoff.printTime].filter(Boolean).map(escapeHtml).join(" · ");
+  const license = handoff.license ? `<p class="hint">${escapeHtml(handoff.license)}</p>` : "";
+  const makerworld = MAKERWORLD_URL.test(handoff.url || "");
+  return `<article class="handoff-card" id="catalog-handoff">
+    ${photo}
+    <div>
+      <p class="hint">From the 3D Prints catalog</p>
+      <h2>${escapeHtml(handoff.title)}</h2>
+      ${bits ? `<p>${bits}</p>` : ""}
+      ${handoff.description ? `<p>${escapeHtml(handoff.description)}</p>` : ""}
+      ${license}
+      <div class="row">
+        ${handoff.url ? `<a class="btn" href="${escapeAttr(handoff.url)}" target="_blank" rel="noopener noreferrer">Open source</a>` : ""}
+        ${makerworld ? `<button type="button" class="primary" id="handoff-import">Import from MakerWorld</button>` : ""}
+        <button type="button" id="handoff-shape">Start a new shape</button>
+        <button type="button" id="handoff-dismiss">Dismiss</button>
+      </div>
+    </div>
+  </article>`;
+}
 
 export async function showGallery(app) {
   document.body.dataset.view = "gallery";
@@ -23,10 +79,12 @@ export async function showGallery(app) {
       if (res.ok) imports.set(project.id, await res.json());
     } catch { /* the card still opens */ }
   }));
+  const handoff = readHandoff();
   app.innerHTML = `
     <div class="page">
       <h1>Model Desk</h1>
       <p class="lede">Design a print for the Bambu Lab X2D, pull the parts to see if they move, and leave a note. No logins. Each laptop keeps its own shapes until you export them or send a comment.</p>
+      ${handoffMarkup(handoff)}
       <div class="row" style="margin-bottom:1rem">
         <a class="btn primary" href="#/edit" id="new-design">New shape</a>
         <a class="btn" href="#/mold">Make a mold box</a>
@@ -77,6 +135,7 @@ export async function showGallery(app) {
       </div>
     </article>`).join("") || `<p class="hint">No projects yet.</p>`;
   mountImport();
+  mountHandoff(handoff);
   const host = document.getElementById("local-cards");
   host.innerHTML = local.map((d) => `
     <article class="card">
@@ -115,6 +174,50 @@ export async function showAllComments(app) {
     </div>`;
   stopFeed = startCommentDesk({ project: "*" });
   return { destroy() { stopFeed(); stopFeed = () => {}; } };
+}
+
+function mountHandoff(handoff) {
+  if (!handoff) return;
+  const img = document.querySelector("[data-handoff-img]");
+  if (img) {
+    img.addEventListener("error", () => {
+      const ph = document.createElement("div");
+      ph.className = "handoff-ph";
+      ph.textContent = "No photo";
+      img.replaceWith(ph);
+    }, { once: true });
+  }
+  const importBtn = document.getElementById("handoff-import");
+  if (importBtn) {
+    importBtn.onclick = () => {
+      const box = document.getElementById("import-box");
+      const url = document.getElementById("import-url");
+      box.hidden = false;
+      url.value = handoff.url || "";
+      url.focus();
+    };
+    if (MAKERWORLD_URL.test(handoff.url || "")) {
+      const box = document.getElementById("import-box");
+      const url = document.getElementById("import-url");
+      box.hidden = false;
+      url.value = handoff.url || "";
+    }
+  }
+  const shapeBtn = document.getElementById("handoff-shape");
+  if (shapeBtn) {
+    shapeBtn.onclick = () => {
+      const doc = newDesign(handoff.title || "Catalog print");
+      try { saveDesign(doc); } catch { /* editor will retry */ }
+      location.hash = `#/edit?design=${doc.id}`;
+    };
+  }
+  const dismiss = document.getElementById("handoff-dismiss");
+  if (dismiss) {
+    dismiss.onclick = () => {
+      clearHandoff();
+      document.getElementById("catalog-handoff")?.remove();
+    };
+  }
 }
 
 function mountImport() {

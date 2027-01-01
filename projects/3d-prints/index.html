@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>3D Prints catalog</title>
+  <meta name="description" content="Categorized 3D print catalog with favorites and Model Desk handoff." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/catalog.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <div>
+        <p class="eyebrow"><a href="../../">Projects</a> · 3D prints</p>
+        <h1>3D Prints catalog</h1>
+        <p class="lede">Browse the best-of lists, star the ones to keep, then load a print into Model Desk.</p>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="../model-desk/">Model Desk</a>
+        <button type="button" class="btn primary" id="open-favs">Favorites <span id="fav-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="wrap bar-inner">
+      <label class="search">
+        <span class="sr">Search prints</span>
+        <input id="search" type="search" placeholder="Search title, notes, tags, source list…" autocomplete="off" />
+      </label>
+      <label class="sort">
+        <span>Sort</span>
+        <select id="sort">
+          <option value="featured">Featured / Newest</option>
+          <option value="az">A–Z</option>
+          <option value="category">Category</option>
+        </select>
+      </label>
+    </div>
+    <div class="wrap pills" id="pills" role="tablist" aria-label="Categories"></div>
+    <div class="wrap filters">
+      <button type="button" class="chip-btn" id="filter-commercial" aria-pressed="false">Commercial use OK</button>
+      <button type="button" class="chip-btn" id="filter-time" aria-pressed="false">Has print time</button>
+      <button type="button" class="chip-btn" id="filter-photo" aria-pressed="false">Has photo</button>
+      <p class="result-count" id="result-count"></p>
+    </div>
+  </div>
+
+  <main class="wrap layout">
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading" class="sr">Prints</h2>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No prints match this search.</p>
+      <div class="more-row">
+        <button type="button" class="btn" id="show-more" hidden>Show more</button>
+      </div>
+    </section>
+
+    <aside class="fav-panel" id="fav-panel" aria-labelledby="fav-heading">
+      <div class="fav-head">
+        <h2 id="fav-heading">Favorites</h2>
+        <button type="button" class="btn ghost" id="close-favs">Close</button>
+      </div>
+      <p class="hint">Star a card to save it here. Notes and print status stay on this laptop.</p>
+      <div class="fav-tools">
+        <button type="button" class="btn" id="export-md">Copy Markdown</button>
+        <button type="button" class="btn" id="export-json">Copy JSON</button>
+        <button type="button" class="btn" id="download-json">Download JSON</button>
+        <label class="btn file-btn">Import JSON
+          <input id="import-json" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+      <div id="fav-list" class="fav-list"></div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="wrap foot">
+    Catalog data lives in <code>data/prints.json</code>. Add new prints there; this page reads that file.
+    <a href="../../">All projects</a>
+  </footer>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

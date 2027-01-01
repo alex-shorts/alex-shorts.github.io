@@ -2,6 +2,10 @@
 
 Designs for the Bambu Lab X2D. The gallery is `index.html`.
 
+## Catalog handoff
+
+**Load in Model Desk** on `../3d-prints/` opens this gallery with a reference card for that print. The card uses the query string plus `localStorage` key `model-desk.catalog-handoff.v1`. MakerWorld links fill the import box. Dismiss clears the card. Existing designs, comments, and the mold box stay as they were.
+
 ## Silicone mold box
 
 Open `#/mold` (or **Mold box** in the nav). Pick a desk part or drop an STL to get a printable base, contour walls, and clips in the browser — no login. See `mold-box/README.md`.
