@@ -1,0 +1,186 @@
+{
+  "id": "209-w-1st-dollhouse",
+  "name": "209 W 1st St Dollhouse (v9)",
+  "version": 9,
+  "printer": "Bambu Lab X2D",
+  "nozzle": "0.4",
+  "bed": [256, 256, 261],
+  "strength": "lean",
+  "kind": "mesh",
+  "category": "toy",
+  "source": "src/build_toy_house_v9.py",
+  "author": "Alex Shorts",
+  "summary": "Polly Pocket-style toy of the front half of a 1931 painted gray brick Tudor in Tyler, TX. Opens on a rear vertical 3-knuckle hinge; each roof half swings open 135° on two 3-knuckle hinges so kids can play without opening the house. Scale 4.11 mm/ft (~1:74).",
+  "updated": "2027-01-01",
+  "camera": {
+    "target": [88.7, 103.2, 60.0],
+    "span": [420.0, 520.0, 280.0],
+    "lift": 40
+  },
+  "parts": [
+    {
+      "id": "west-base",
+      "name": "West base",
+      "stlName": "west-base",
+      "file": "stl/209-w-1st-v9-west-base.stl",
+      "color": "#B8B0A4",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, 0, 0]
+    },
+    {
+      "id": "east-base",
+      "name": "East base",
+      "stlName": "east-base",
+      "file": "stl/209-w-1st-v9-east-base.stl",
+      "color": "#B8B0A4",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [40, 0, 0]
+    },
+    {
+      "id": "roof-west",
+      "name": "West roof",
+      "stlName": "roof-west",
+      "file": "stl/209-w-1st-v9-roof-west.stl",
+      "color": "#3A3F45",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, 0, 80]
+    },
+    {
+      "id": "roof-east",
+      "name": "East roof",
+      "stlName": "roof-east",
+      "file": "stl/209-w-1st-v9-roof-east.stl",
+      "color": "#3A3F45",
+      "pos": [0, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [40, 0, 100]
+    },
+    {
+      "id": "trim-plate-cream",
+      "name": "Cream trim plate",
+      "stlName": "trim-plate-cream",
+      "file": "stl/209-w-1st-v9-trim-plate-cream.stl",
+      "color": "#F2ECE1",
+      "pos": [220, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [60, 0, 0]
+    },
+    {
+      "id": "furniture-cream",
+      "name": "Furniture (cream)",
+      "stlName": "furniture-cream",
+      "file": "stl/209-w-1st-v9-furniture-cream.stl",
+      "color": "#F2ECE1",
+      "pos": [220, 220, 0],
+      "rot": [0, 0, 0],
+      "explode": [80, 40, 0]
+    },
+    {
+      "id": "furniture-accent",
+      "name": "Furniture (accent)",
+      "stlName": "furniture-accent",
+      "file": "stl/209-w-1st-v9-furniture-accent.stl",
+      "color": "#6C747E",
+      "pos": [220, 340, 0],
+      "rot": [0, 0, 0],
+      "explode": [80, 60, 0]
+    },
+    {
+      "id": "base-hinge-pin",
+      "name": "Base hinge pin",
+      "stlName": "base-hinge-pin",
+      "file": "stl/209-w-1st-v9-base-hinge-pin.stl",
+      "color": "#3A3F45",
+      "pos": [200, -60, 0],
+      "rot": [0, 0, 0],
+      "explode": [0, -40, 20]
+    },
+    {
+      "id": "roof-hinge-pins",
+      "name": "Roof hinge pins",
+      "stlName": "roof-hinge-pins",
+      "file": "stl/209-w-1st-v9-roof-hinge-pins.stl",
+      "color": "#3A3F45",
+      "pos": [250, -60, 0],
+      "rot": [0, 0, 0],
+      "explode": [20, -40, 40]
+    },
+    {
+      "id": "test-coupons-wall",
+      "name": "Test coupons (wall)",
+      "stlName": "test-coupons-wall",
+      "file": "stl/209-w-1st-v9-test-coupons-wall.stl",
+      "color": "#B8B0A4",
+      "pos": [-120, 0, 0],
+      "rot": [0, 0, 0],
+      "explode": [-40, 0, 0]
+    },
+    {
+      "id": "test-coupons-cream",
+      "name": "Test coupons (cream)",
+      "stlName": "test-coupons-cream",
+      "file": "stl/209-w-1st-v9-test-coupons-cream.stl",
+      "color": "#F2ECE1",
+      "pos": [-120, 100, 0],
+      "rot": [0, 0, 0],
+      "explode": [-40, 20, 0]
+    }
+  ],
+  "plates": [
+    "plates/209-w-1st-dollhouse-v9-X2D.3mf"
+  ],
+  "renders": [
+    "renders/render-v9-closed-hero.jpg",
+    "renders/render-v9-roof-open.jpg",
+    "renders/render-v9-roof-hinge-closeup.jpg",
+    "renders/render-v9-v8-vs-v9-hero.jpg",
+    "renders/render-v8-top-doors-open.jpg",
+    "renders/render-v8-kitchen-through-door-a.jpg",
+    "renders/render-v8-snap-door-closeup.jpg",
+    "renders/reference-front-photo.jpg",
+    "renders/cover.jpg"
+  ],
+  "dims": [
+    {
+      "a": [-9.8, -40, 0],
+      "b": [187.2, -40, 0],
+      "tick": [0, -1, 0],
+      "text": "Plan width ~197 mm"
+    },
+    {
+      "a": [-30, -33.7, 0],
+      "b": [-30, 240.1, 0],
+      "tick": [-1, 0, 0],
+      "text": "Plan depth ~274 mm"
+    },
+    {
+      "a": [-40, 103, 0],
+      "b": [-40, 103, 85],
+      "tick": [-1, 0, 0],
+      "text": "Eave 85 mm"
+    },
+    {
+      "a": [-50, 103, 0],
+      "b": [-50, 103, 131],
+      "tick": [-1, 0, 0],
+      "text": "Ridge 131 mm"
+    },
+    {
+      "a": [-60, 103, 0],
+      "b": [-60, 103, 156],
+      "tick": [-1, 0, 0],
+      "text": "Chimney 156 mm"
+    }
+  ],
+  "history": [
+    {
+      "version": 9,
+      "date": "2027-01-01",
+      "note": "Published finished v9 meshes and Bambu X2D 7-plate 3MF. Roofs open 135° on 3-knuckle hinges; snap-in cream trim and doors; furniture pegs; test coupons on plate 7."
+    }
+  ],
+  "generatedAt": "2027-01-01"
+}
